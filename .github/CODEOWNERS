@@ -2,18 +2,18 @@
 # (enforced by the "Protect main" ruleset). Owners must have write access to the repository.
 
 # GitHub sign-in, session and access token handling
-/src/lib/auth/ @manuelebeh @jeanphilz @TheRossDjickso
-/src/app/api/auth/ @manuelebeh @jeanphilz @TheRossDjickso
+/src/lib/auth/ @manuelebeh @The-darknova
+/src/app/api/auth/ @manuelebeh @The-darknova
 
 # CI, issue automation and Dependabot
-/.github/workflows/ @manuelebeh @jeanphilz @TheRossDjickso
-/.github/dependabot.yml @manuelebeh @jeanphilz @TheRossDjickso
+/.github/workflows/ @manuelebeh @The-darknova
+/.github/dependabot.yml @manuelebeh @The-darknova
 
 # Dependencies and supply-chain settings
-/package.json @manuelebeh @jeanphilz @TheRossDjickso
-/pnpm-lock.yaml @manuelebeh @jeanphilz @TheRossDjickso
-/pnpm-workspace.yaml @manuelebeh @jeanphilz @TheRossDjickso
+/package.json @manuelebeh @The-darknova
+/pnpm-lock.yaml @manuelebeh @The-darknova
+/pnpm-workspace.yaml @manuelebeh @The-darknova
 
 # Security policy and this file
-/SECURITY.md @manuelebeh @jeanphilz @TheRossDjickso
-/.github/CODEOWNERS @manuelebeh @jeanphilz @TheRossDjickso
+/SECURITY.md @manuelebeh @The-darknova
+/.github/CODEOWNERS @manuelebeh @The-darknova
