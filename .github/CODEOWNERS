@@ -1,9 +1,8 @@
 # Sensitive paths: a pull request touching them needs a review from one of the owners
 # (enforced by the "Protect main" ruleset). Owners must have write access to the repository.
 
-# GitHub sign-in, session and access token handling
-/src/lib/auth/ @manuelebeh @The-darknova
-/src/app/api/auth/ @manuelebeh @The-darknova
+# GitHub API access and server token handling
+/src/lib/github/ @manuelebeh @The-darknova
 
 # CI, issue automation and Dependabot
 /.github/workflows/ @manuelebeh @The-darknova

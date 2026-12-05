@@ -17,9 +17,8 @@ body:
         - '1. Setup'
         - '2. Data and stats'
         - '3. Story'
-        - '4. Sign-in'
-        - '5. Share card'
-        - '6. Launch'
+        - '4. Share card'
+        - '5. Launch'
         - Backlog
     validations:
       required: true
@@ -34,7 +33,6 @@ body:
         - 'ui: landing page, layout, styles, accessibility'
         - 'data: GitHub queries, fetching, cache'
         - 'stats: stats computation, persona rules'
-        - 'auth: GitHub sign-in, session'
         - 'share: share card, OG image, share links'
         - 'i18n: locales, routing, FR/EN messages'
         - 'docs: README, contributing, security'

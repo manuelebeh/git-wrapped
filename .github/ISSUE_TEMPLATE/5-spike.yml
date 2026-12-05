@@ -12,7 +12,7 @@ body:
     id: question
     attributes:
       label: Question
-      placeholder: Does the read:user scope return the private contributions count in contributionsCollection?
+      placeholder: Does commitContributionsByRepository return more than 100 repositories?
     validations:
       required: true
 
@@ -21,7 +21,7 @@ body:
     attributes:
       label: Why now
       description: What it blocks, and the related issue.
-      placeholder: Blocks the signed-in mode (#8)
+      placeholder: Blocks the languages slide (#10)
     validations:
       required: true
 
@@ -64,7 +64,6 @@ body:
         - 'ui: landing page, layout, styles, accessibility'
         - 'data: GitHub queries, fetching, cache'
         - 'stats: stats computation, persona rules'
-        - 'auth: GitHub sign-in, session'
         - 'share: share card, OG image, share links'
         - 'i18n: locales, routing, FR/EN messages'
         - 'ci: workflows, tooling, dependencies, deployment'

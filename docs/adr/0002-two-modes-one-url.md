@@ -1,6 +1,6 @@
 # ADR-0002: Two modes, one URL per Wrapped
 
-- Status: Accepted
+- Status: Superseded by [ADR-0011](0011-no-sign-in-in-v1.md)
 - Date: 2026-12-05
 
 ## Context

@@ -14,7 +14,11 @@
     "color": "fbca04",
     "description": "Wording, FR/EN translations, persona texts"
   },
-  { "name": "type:task", "color": "ededed", "description": "Planned work" },
+  {
+    "name": "type:task",
+    "color": "ededed",
+    "description": "Planned work"
+  },
   {
     "name": "type:spike",
     "color": "c5def5",
@@ -30,7 +34,6 @@
     "color": "0075ca",
     "description": "Missing, wrong or unclear documentation"
   },
-
   {
     "name": "area:story",
     "color": "1d76db",
@@ -52,11 +55,6 @@
     "description": "Stats computation and persona rules"
   },
   {
-    "name": "area:auth",
-    "color": "1d76db",
-    "description": "GitHub OAuth flow, session, signed-in mode"
-  },
-  {
     "name": "area:share",
     "color": "1d76db",
     "description": "Share card, OG image, share links"
@@ -66,13 +64,16 @@
     "color": "1d76db",
     "description": "Locales, routing, FR/EN messages"
   },
-  { "name": "area:docs", "color": "1d76db", "description": "Documentation" },
+  {
+    "name": "area:docs",
+    "color": "1d76db",
+    "description": "Documentation"
+  },
   {
     "name": "area:ci",
     "color": "1d76db",
     "description": "Workflows, tooling, dependencies, deployment"
   },
-
   {
     "name": "priority:P0",
     "color": "b60205",
@@ -88,7 +89,6 @@
     "color": "fbca04",
     "description": "Can come after the launch"
   },
-
   {
     "name": "severity:S0",
     "color": "b60205",
@@ -109,7 +109,6 @@
     "color": "0e8a16",
     "description": "Minor: visual, wording, edge case"
   },
-
   {
     "name": "status:triage",
     "color": "aaaaaa",
@@ -130,7 +129,6 @@
     "color": "ffffff",
     "description": "Will not be worked on"
   },
-
   {
     "name": "good first issue",
     "color": "7057ff",

@@ -22,9 +22,8 @@ You can expect an acknowledgment within 72 hours and an update on the fix within
 
 Of particular interest:
 
-- the GitHub OAuth flow (`state`, PKCE, callback handling),
-- session cookies and access token handling (a user's token must never reach the browser or another user),
-- leaks of private data through caching, logs, URLs or the share card,
-- abuse of the server-side GitHub token.
+- leaks of the server-side GitHub token (client bundle, logs, cache keys, error pages),
+- abuse of the server-side GitHub token or of the API routes (share card),
+- injection through usernames or other URL parameters.
 
 Out of scope: rate limiting of GitHub's API itself, issues in third-party dependencies without a demonstrated impact on this project (report those upstream), and social engineering.

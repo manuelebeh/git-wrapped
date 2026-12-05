@@ -1,6 +1,6 @@
 import { getTranslations } from "next-intl/server";
 
-// Landing: username input (public mode) + "Sign in with GitHub" (connected mode).
+// Landing: username and year, and how to include private contributions (US-01, US-02).
 export default async function HomePage() {
   const t = await getTranslations("Home");
   return (

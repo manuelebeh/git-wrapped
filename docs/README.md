@@ -1,11 +1,11 @@
 # Documentation
 
-| Document                           | What it covers                                                                          | Read it when                     |
-| ---------------------------------- | --------------------------------------------------------------------------------------- | -------------------------------- |
-| [product.md](product.md)           | Goals, scope, the two modes, user stories and acceptance criteria, quality requirements | Planning or accepting a feature  |
-| [stats.md](stats.md)               | Exact definition of every stat and persona rule, GitHub sources, edge cases             | Working on data, stats or slides |
-| [architecture.md](architecture.md) | Routes, modules, data flow, cache and privacy boundary, sign-in flow                    | Writing code                     |
-| [adr/](adr/README.md)              | Architecture decision records                                                           | Making or questioning a decision |
+| Document                           | What it covers                                                              | Read it when                     |
+| ---------------------------------- | --------------------------------------------------------------------------- | -------------------------------- |
+| [product.md](product.md)           | Goals, scope, user stories and acceptance criteria, quality requirements    | Planning or accepting a feature  |
+| [stats.md](stats.md)               | Exact definition of every stat and persona rule, GitHub sources, edge cases | Working on data, stats or slides |
+| [architecture.md](architecture.md) | Routes, modules, data flow, cache and secrets, errors                       | Writing code                     |
+| [adr/](adr/README.md)              | Architecture decision records                                               | Making or questioning a decision |
 
 ## Conventions
 

@@ -9,7 +9,7 @@ A Wrapped is computed from GitHub on demand. Storing data would bring privacy ob
 
 ## Decision
 
-No database. The only state is the session cookie. Public results are kept in the Next.js cache, which can be evicted at any time.
+No database. No user state at all (no session either since [ADR-0011](0011-no-sign-in-in-v1.md)). Public results are kept in the Next.js cache, which can be evicted at any time.
 
 ## Consequences
 

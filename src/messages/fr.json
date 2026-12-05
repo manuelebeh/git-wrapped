@@ -3,7 +3,7 @@
     "title": "Ton année en code",
     "usernamePlaceholder": "Pseudo GitHub",
     "submit": "Voir mon Wrapped",
-    "signIn": "Se connecter avec GitHub"
+    "privateContributionsTip": "Tu veux que ton activité privée soit comptée ? Active « Include private contributions on my profile » dans tes réglages GitHub."
   },
   "Story": {
     "comingSoon": "Wrapped {year} de {username} — bientôt",

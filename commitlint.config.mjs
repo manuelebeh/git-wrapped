@@ -28,7 +28,6 @@ export default {
         "ui",
         "data",
         "stats",
-        "auth",
         "share",
         "i18n",
         "docs",
