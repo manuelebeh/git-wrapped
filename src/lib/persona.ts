@@ -1,12 +1,12 @@
-import type { PersonaId, WrappedStats } from "@/lib/stats/types";
+import type { Persona, PersonaSignals } from "@/lib/stats/types";
 
 /**
- * Rules are checked in order; the first match wins.
- * night-owl > 35% commits 22h-4h · early-bird > 30% commits 5h-9h
- * marathoner streak ≥ 30 · weekend-warrior > 35% weekend
- * guardian reviews > PRs · polyglot ≥ 6 languages
- * builder ≥ 10 new repos · metronome (default)
+ * Persona rules: docs/stats.md §6.
+ * - no contribution → null (empty-year story)
+ * - 1 to 49 contributions → minimalist
+ * - otherwise every matching rule gets a score (value / threshold, capped at 3);
+ *   the highest wins, ties go to the lower P number, no match → metronome
  */
-export function pickPersona(_stats: Omit<WrappedStats, "persona">): PersonaId {
+export function pickPersona(_signals: PersonaSignals): Persona | null {
   throw new Error("Not implemented");
 }
