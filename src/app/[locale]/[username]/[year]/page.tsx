@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import { connection } from "next/server";
 import { getFormatter, getLocale, getTranslations } from "next-intl/server";
 import { ErrorPage } from "@/components/ErrorPage";
+import { StoryFrame } from "@/components/story/StoryFrame";
 import { Link, redirect } from "@/i18n/navigation";
 import { fetchWrapped } from "@/lib/github/fetch-wrapped";
 import { isValidUsername } from "@/lib/username";
@@ -68,8 +69,12 @@ export default async function WrappedPage({
   }
   const story = await getTranslations("Story");
   return (
-    <main className="flex flex-1 items-center justify-center">
-      <p>{story("comingSoon", { username, year })}</p>
-    </main>
+    <StoryFrame>
+      <main className="flex h-full items-center justify-center p-[6cqw]">
+        <p className="type-display text-headline text-center">
+          {story("comingSoon", { username, year })}
+        </p>
+      </main>
+    </StoryFrame>
   );
 }

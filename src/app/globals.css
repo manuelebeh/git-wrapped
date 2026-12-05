@@ -1,26 +1,196 @@
 @import "tailwindcss";
 
+/* Design tokens: docs/design.md. Change the doc first, then these values. */
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: dark;
+
+  /* §2 Colour */
+  --ground: #141414;
+  --white: #ffffff;
+  --key-green: #7cf29a;
+  --key-cyan: #6fd3ff;
+  --key-amber: #ffc861;
+  --key-pink: #ff8ac2;
+
+  /* Background art ramps (§5): dark halo at the edge (1) to the hot core (6). Art only, never text. */
+  --ramp-green-1: #1d3a29;
+  --ramp-green-2: #2e6a46;
+  --ramp-green-3: #3fa36a;
+  --ramp-green-4: #5fc7b8;
+  --ramp-green-5: #7fb2f0;
+  --ramp-green-6: #f2d479;
+
+  --ramp-cyan-1: #1b2f45;
+  --ramp-cyan-2: #2b5c93;
+  --ramp-cyan-3: #3e8fd1;
+  --ramp-cyan-4: #7b7cf0;
+  --ramp-cyan-5: #e78ad8;
+  --ramp-cyan-6: #ffe3a3;
+
+  --ramp-amber-1: #3a2817;
+  --ramp-amber-2: #7a4a1f;
+  --ramp-amber-3: #c27a2c;
+  --ramp-amber-4: #e0a93e;
+  --ramp-amber-5: #9ed36a;
+  --ramp-amber-6: #b9f0ff;
+
+  --ramp-pink-1: #3d1e33;
+  --ramp-pink-2: #7a2d5f;
+  --ramp-pink-3: #c04c8c;
+  --ramp-pink-4: #f08a6b;
+  --ramp-pink-5: #f7c25e;
+  --ramp-pink-6: #c9f5e8;
+
+  /* The chapter in use (§2): set by data-chapter, green by default. */
+  --key: var(--key-green);
+  --ramp-1: var(--ramp-green-1);
+  --ramp-2: var(--ramp-green-2);
+  --ramp-3: var(--ramp-green-3);
+  --ramp-4: var(--ramp-green-4);
+  --ramp-5: var(--ramp-green-5);
+  --ramp-6: var(--ramp-green-6);
+
+  /* §6 Motion, mirrored in src/lib/design/motion.ts for the motion package (easings: @theme below) */
+  --dur-enter: 650ms;
+  --dur-push: 380ms;
+  --dur-count: 1900ms;
+  --stagger: 100ms;
+  --stagger-body: 800ms;
+}
+
+[data-chapter="rhythm"] {
+  --key: var(--key-cyan);
+  --ramp-1: var(--ramp-cyan-1);
+  --ramp-2: var(--ramp-cyan-2);
+  --ramp-3: var(--ramp-cyan-3);
+  --ramp-4: var(--ramp-cyan-4);
+  --ramp-5: var(--ramp-cyan-5);
+  --ramp-6: var(--ramp-cyan-6);
+}
+
+[data-chapter="code"] {
+  --key: var(--key-amber);
+  --ramp-1: var(--ramp-amber-1);
+  --ramp-2: var(--ramp-amber-2);
+  --ramp-3: var(--ramp-amber-3);
+  --ramp-4: var(--ramp-amber-4);
+  --ramp-5: var(--ramp-amber-5);
+  --ramp-6: var(--ramp-amber-6);
+}
+
+[data-chapter="you"] {
+  --key: var(--key-pink);
+  --ramp-1: var(--ramp-pink-1);
+  --ramp-2: var(--ramp-pink-2);
+  --ramp-3: var(--ramp-pink-3);
+  --ramp-4: var(--ramp-pink-4);
+  --ramp-5: var(--ramp-pink-5);
+  --ramp-6: var(--ramp-pink-6);
+}
+
+[data-chapter="activity"] {
+  --key: var(--key-green);
+  --ramp-1: var(--ramp-green-1);
+  --ramp-2: var(--ramp-green-2);
+  --ramp-3: var(--ramp-green-3);
+  --ramp-4: var(--ramp-green-4);
+  --ramp-5: var(--ramp-green-5);
+  --ramp-6: var(--ramp-green-6);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
+  --color-ground: var(--ground);
+  --color-white: var(--white);
+  --color-key: var(--key);
+  --color-ramp-1: var(--ramp-1);
+  --color-ramp-2: var(--ramp-2);
+  --color-ramp-3: var(--ramp-3);
+  --color-ramp-4: var(--ramp-4);
+  --color-ramp-5: var(--ramp-5);
+  --color-ramp-6: var(--ramp-6);
+
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+  --font-display: var(--font-archivo);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@theme {
+  --ease-enter: cubic-bezier(0.25, 0.9, 0.35, 1);
+  --ease-push: cubic-bezier(0.2, 0.6, 0.35, 1);
+  --ease-count: cubic-bezier(0.45, 0, 0.4, 1);
+}
+
+/* §3 Type roles. Sizes in cqw scale with the story frame (§4). */
+@utility type-display {
+  font-family: var(--font-archivo);
+  font-stretch: 125%;
+  font-weight: 900;
+  line-height: 1.1;
+}
+
+@utility type-display-light {
+  font-family: var(--font-archivo);
+  font-stretch: 125%;
+  font-weight: 400;
+  line-height: 1.1;
+}
+
+@utility type-hero {
+  font-family: var(--font-archivo);
+  font-stretch: 100%;
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+@utility type-text {
+  font-family: var(--font-geist-sans);
+  font-weight: 400;
+  line-height: 1.4;
+}
+
+@utility text-hero {
+  font-size: 50cqw;
+}
+
+@utility text-headline {
+  font-size: 6.5cqw;
+}
+
+@utility text-body {
+  font-size: 4.2cqw;
+}
+
+@utility text-caption {
+  font-size: 3.4cqw;
+}
+
+/* §4 The story frame: the whole screen on a phone in portrait; elsewhere 9:16, at most 430 px wide
+   and never taller than the screen. */
+@utility story-frame {
+  position: relative;
+  container-type: inline-size;
+  width: min(100vw, 430px, calc(100dvh * 9 / 16));
+  aspect-ratio: 9 / 16;
+  overflow: hidden;
+  background: var(--ground);
+  color: var(--key);
+  padding: env(safe-area-inset-top) env(safe-area-inset-right)
+    env(safe-area-inset-bottom) env(safe-area-inset-left);
+}
+
+@media (max-width: 430px) and (max-aspect-ratio: 9 / 16) {
+  .story-frame {
+    width: 100vw;
+    height: 100dvh;
+    aspect-ratio: auto;
   }
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--ground);
+  color: var(--white);
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
 }
