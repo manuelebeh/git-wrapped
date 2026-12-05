@@ -6,43 +6,75 @@ export interface WrappedStats {
   name: string | null;
   avatarUrl: string;
   year: number;
+  /** The year is the current one: numbers are "so far" (stats §1). */
+  inProgress: boolean;
 
-  totals: {
-    contributions: number;
-    commits: number;
-    pullRequests: number;
-    issues: number;
-    reviews: number;
-    newRepositories: number;
-    /** Private contributions shown on the profile, already included in `contributions` (S-07). */
-    restricted: number;
-  };
-  /** Year-over-year change of total contributions, in % (null if no data for previous year). */
+  /** S-01 to S-07 (stats §3). */
+  totals: Totals;
+  /** S-08: change of S-01 versus the same dates of Y−1, in %; null when S-01(Y−1) is 0. */
   previousYearDelta: number | null;
 
-  rhythm: {
-    /** One entry per day of the year. */
-    calendar: { date: string; count: number }[];
-    longestStreak: { days: number; start: string; end: string } | null;
-    daysOff: number;
-    busiestMonth: number; // 0-11
-    busiestWeekday: number; // 0 = Sunday
-    /** Commits per hour (0-23) in the author's local time; null if not enough data (docs/stats.md S-15). */
-    hours: number[] | null;
-    weekendShare: number; // 0-1
-  };
+  /** S-09 to S-15 (stats §4). */
+  rhythm: Rhythm;
 
-  languages: { name: string; color: string | null; share: number }[];
-  topRepositories: {
-    nameWithOwner: string;
-    url: string;
-    commits: number;
-    primaryLanguage: string | null;
-    starsGained: number | null;
-  }[];
+  /** S-16 (stats §5). */
+  languages: Languages;
+  /** S-17: the 5 repositories with the most commit contributions. */
+  topRepositories: TopRepository[];
+  /** S-18: stars received in the period; null when not available. */
+  starsGained: number | null;
 
   /** null when the year has no contribution (empty-year story). */
   persona: Persona | null;
+}
+
+export interface Totals {
+  contributions: number; // S-01
+  commits: number; // S-02
+  pullRequests: number; // S-03
+  issues: number; // S-04
+  reviews: number; // S-05
+  newRepositories: number; // S-06
+  /** Private contributions shown on the profile, already included in `contributions` (S-07). */
+  restricted: number;
+}
+
+export interface Rhythm {
+  /** S-09: every day of the period, in date order. */
+  calendar: { date: string; count: number }[];
+  /** S-10: dates are YYYY-MM-DD, inclusive; null when S-01 is 0. */
+  longestStreak: { days: number; start: string; end: string } | null;
+  /** S-11. */
+  daysOff: number;
+  /** S-12: 0 = January … 11 = December; null when S-01 is 0. */
+  busiestMonth: number | null;
+  /** S-13: 0 = Sunday … 6 = Saturday (like Date.getUTCDay); ties go Monday first; null when S-01 is 0. */
+  busiestWeekday: number | null;
+  /** S-14: 0 to 1; null when S-01 is 0. */
+  weekendShare: number | null;
+  /** S-15: commits per hour 0–23 in the author's local time; null below 30 commits or without sample. */
+  hours: number[] | null;
+}
+
+export interface Language {
+  name: string;
+  color: string | null;
+  /** 0 to 1. */
+  share: number;
+}
+
+export interface Languages {
+  /** At most 5, highest share first. */
+  top: Language[];
+  /** Share of the languages after the top 5, 0 to 1 ("Other"). */
+  otherShare: number;
+}
+
+export interface TopRepository {
+  nameWithOwner: string;
+  url: string;
+  commits: number;
+  primaryLanguage: string | null;
 }
 
 export type PersonaId =

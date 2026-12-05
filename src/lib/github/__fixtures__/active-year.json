@@ -19,9 +19,9 @@
       "totalIssueContributions": 0,
       "totalPullRequestReviewContributions": 0,
       "totalRepositoryContributions": 3,
-      "restrictedContributionsCount": 0,
+      "restrictedContributionsCount": 499,
       "contributionCalendar": {
-        "totalContributions": 57,
+        "totalContributions": 556,
         "weeks": [
           {
             "contributionDays": [
@@ -67,11 +67,11 @@
               },
               {
                 "date": "2025-01-10",
-                "contributionCount": 0
+                "contributionCount": 1
               },
               {
                 "date": "2025-01-11",
-                "contributionCount": 0
+                "contributionCount": 3
               }
             ]
           },
@@ -83,23 +83,23 @@
               },
               {
                 "date": "2025-01-13",
-                "contributionCount": 0
+                "contributionCount": 2
               },
               {
                 "date": "2025-01-14",
-                "contributionCount": 0
+                "contributionCount": 1
               },
               {
                 "date": "2025-01-15",
-                "contributionCount": 0
+                "contributionCount": 3
               },
               {
                 "date": "2025-01-16",
-                "contributionCount": 0
+                "contributionCount": 1
               },
               {
                 "date": "2025-01-17",
-                "contributionCount": 0
+                "contributionCount": 1
               },
               {
                 "date": "2025-01-18",
@@ -111,19 +111,19 @@
             "contributionDays": [
               {
                 "date": "2025-01-19",
-                "contributionCount": 0
+                "contributionCount": 2
               },
               {
                 "date": "2025-01-20",
-                "contributionCount": 0
+                "contributionCount": 1
               },
               {
                 "date": "2025-01-21",
-                "contributionCount": 0
+                "contributionCount": 1
               },
               {
                 "date": "2025-01-22",
-                "contributionCount": 0
+                "contributionCount": 1
               },
               {
                 "date": "2025-01-23",
@@ -135,7 +135,7 @@
               },
               {
                 "date": "2025-01-25",
-                "contributionCount": 0
+                "contributionCount": 1
               }
             ]
           },
@@ -147,7 +147,7 @@
               },
               {
                 "date": "2025-01-27",
-                "contributionCount": 0
+                "contributionCount": 1
               },
               {
                 "date": "2025-01-28",
@@ -167,7 +167,7 @@
               },
               {
                 "date": "2025-02-01",
-                "contributionCount": 0
+                "contributionCount": 2
               }
             ]
           },
@@ -175,19 +175,19 @@
             "contributionDays": [
               {
                 "date": "2025-02-02",
-                "contributionCount": 0
+                "contributionCount": 1
               },
               {
                 "date": "2025-02-03",
-                "contributionCount": 0
+                "contributionCount": 1
               },
               {
                 "date": "2025-02-04",
-                "contributionCount": 0
+                "contributionCount": 1
               },
               {
                 "date": "2025-02-05",
-                "contributionCount": 0
+                "contributionCount": 1
               },
               {
                 "date": "2025-02-06",
@@ -199,7 +199,7 @@
               },
               {
                 "date": "2025-02-08",
-                "contributionCount": 0
+                "contributionCount": 1
               }
             ]
           },
@@ -243,7 +243,7 @@
               },
               {
                 "date": "2025-02-17",
-                "contributionCount": 0
+                "contributionCount": 1
               },
               {
                 "date": "2025-02-18",
@@ -255,7 +255,7 @@
               },
               {
                 "date": "2025-02-20",
-                "contributionCount": 0
+                "contributionCount": 1
               },
               {
                 "date": "2025-02-21",
@@ -263,7 +263,7 @@
               },
               {
                 "date": "2025-02-22",
-                "contributionCount": 0
+                "contributionCount": 4
               }
             ]
           },
@@ -279,7 +279,7 @@
               },
               {
                 "date": "2025-02-25",
-                "contributionCount": 0
+                "contributionCount": 5
               },
               {
                 "date": "2025-02-26",
@@ -287,7 +287,7 @@
               },
               {
                 "date": "2025-02-27",
-                "contributionCount": 0
+                "contributionCount": 7
               },
               {
                 "date": "2025-02-28",
@@ -303,7 +303,7 @@
             "contributionDays": [
               {
                 "date": "2025-03-02",
-                "contributionCount": 0
+                "contributionCount": 6
               },
               {
                 "date": "2025-03-03",
@@ -323,11 +323,11 @@
               },
               {
                 "date": "2025-03-07",
-                "contributionCount": 0
+                "contributionCount": 2
               },
               {
                 "date": "2025-03-08",
-                "contributionCount": 5
+                "contributionCount": 7
               }
             ]
           },
@@ -335,7 +335,7 @@
             "contributionDays": [
               {
                 "date": "2025-03-09",
-                "contributionCount": 0
+                "contributionCount": 3
               },
               {
                 "date": "2025-03-10",
@@ -383,11 +383,11 @@
               },
               {
                 "date": "2025-03-20",
-                "contributionCount": 0
+                "contributionCount": 2
               },
               {
                 "date": "2025-03-21",
-                "contributionCount": 0
+                "contributionCount": 1
               },
               {
                 "date": "2025-03-22",
@@ -403,23 +403,23 @@
               },
               {
                 "date": "2025-03-24",
-                "contributionCount": 1
+                "contributionCount": 4
               },
               {
                 "date": "2025-03-25",
-                "contributionCount": 0
+                "contributionCount": 2
               },
               {
                 "date": "2025-03-26",
-                "contributionCount": 0
+                "contributionCount": 2
               },
               {
                 "date": "2025-03-27",
-                "contributionCount": 0
+                "contributionCount": 1
               },
               {
                 "date": "2025-03-28",
-                "contributionCount": 0
+                "contributionCount": 3
               },
               {
                 "date": "2025-03-29",
@@ -431,15 +431,15 @@
             "contributionDays": [
               {
                 "date": "2025-03-30",
-                "contributionCount": 0
+                "contributionCount": 1
               },
               {
                 "date": "2025-03-31",
-                "contributionCount": 0
+                "contributionCount": 1
               },
               {
                 "date": "2025-04-01",
-                "contributionCount": 0
+                "contributionCount": 4
               },
               {
                 "date": "2025-04-02",
@@ -455,7 +455,7 @@
               },
               {
                 "date": "2025-04-05",
-                "contributionCount": 0
+                "contributionCount": 5
               }
             ]
           },
@@ -463,11 +463,11 @@
             "contributionDays": [
               {
                 "date": "2025-04-06",
-                "contributionCount": 0
+                "contributionCount": 10
               },
               {
                 "date": "2025-04-07",
-                "contributionCount": 0
+                "contributionCount": 1
               },
               {
                 "date": "2025-04-08",
@@ -483,11 +483,11 @@
               },
               {
                 "date": "2025-04-11",
-                "contributionCount": 0
+                "contributionCount": 1
               },
               {
                 "date": "2025-04-12",
-                "contributionCount": 0
+                "contributionCount": 2
               }
             ]
           },
@@ -495,15 +495,15 @@
             "contributionDays": [
               {
                 "date": "2025-04-13",
-                "contributionCount": 0
+                "contributionCount": 1
               },
               {
                 "date": "2025-04-14",
-                "contributionCount": 0
+                "contributionCount": 3
               },
               {
                 "date": "2025-04-15",
-                "contributionCount": 0
+                "contributionCount": 1
               },
               {
                 "date": "2025-04-16",
@@ -511,15 +511,15 @@
               },
               {
                 "date": "2025-04-17",
-                "contributionCount": 0
+                "contributionCount": 1
               },
               {
                 "date": "2025-04-18",
-                "contributionCount": 0
+                "contributionCount": 2
               },
               {
                 "date": "2025-04-19",
-                "contributionCount": 0
+                "contributionCount": 2
               }
             ]
           },
@@ -527,7 +527,7 @@
             "contributionDays": [
               {
                 "date": "2025-04-20",
-                "contributionCount": 0
+                "contributionCount": 1
               },
               {
                 "date": "2025-04-21",
@@ -535,11 +535,11 @@
               },
               {
                 "date": "2025-04-22",
-                "contributionCount": 0
+                "contributionCount": 1
               },
               {
                 "date": "2025-04-23",
-                "contributionCount": 0
+                "contributionCount": 2
               },
               {
                 "date": "2025-04-24",
@@ -571,7 +571,7 @@
               },
               {
                 "date": "2025-04-30",
-                "contributionCount": 0
+                "contributionCount": 2
               },
               {
                 "date": "2025-05-01",
@@ -599,7 +599,7 @@
               },
               {
                 "date": "2025-05-06",
-                "contributionCount": 0
+                "contributionCount": 2
               },
               {
                 "date": "2025-05-07",
@@ -615,7 +615,7 @@
               },
               {
                 "date": "2025-05-10",
-                "contributionCount": 0
+                "contributionCount": 1
               }
             ]
           },
@@ -623,15 +623,15 @@
             "contributionDays": [
               {
                 "date": "2025-05-11",
-                "contributionCount": 0
+                "contributionCount": 1
               },
               {
                 "date": "2025-05-12",
-                "contributionCount": 0
+                "contributionCount": 13
               },
               {
                 "date": "2025-05-13",
-                "contributionCount": 0
+                "contributionCount": 2
               },
               {
                 "date": "2025-05-14",
@@ -879,15 +879,15 @@
             "contributionDays": [
               {
                 "date": "2025-07-06",
-                "contributionCount": 0
-              },
-              {
-                "date": "2025-07-07",
                 "contributionCount": 2
               },
               {
+                "date": "2025-07-07",
+                "contributionCount": 3
+              },
+              {
                 "date": "2025-07-08",
-                "contributionCount": 0
+                "contributionCount": 2
               },
               {
                 "date": "2025-07-09",
@@ -895,15 +895,15 @@
               },
               {
                 "date": "2025-07-10",
-                "contributionCount": 0
+                "contributionCount": 1
               },
               {
                 "date": "2025-07-11",
-                "contributionCount": 0
+                "contributionCount": 2
               },
               {
                 "date": "2025-07-12",
-                "contributionCount": 1
+                "contributionCount": 2
               }
             ]
           },
@@ -915,27 +915,27 @@
               },
               {
                 "date": "2025-07-14",
-                "contributionCount": 0
+                "contributionCount": 2
               },
               {
                 "date": "2025-07-15",
-                "contributionCount": 0
+                "contributionCount": 2
               },
               {
                 "date": "2025-07-16",
-                "contributionCount": 0
+                "contributionCount": 2
               },
               {
                 "date": "2025-07-17",
-                "contributionCount": 1
+                "contributionCount": 4
               },
               {
                 "date": "2025-07-18",
-                "contributionCount": 0
+                "contributionCount": 3
               },
               {
                 "date": "2025-07-19",
-                "contributionCount": 0
+                "contributionCount": 2
               }
             ]
           },
@@ -943,11 +943,11 @@
             "contributionDays": [
               {
                 "date": "2025-07-20",
-                "contributionCount": 0
+                "contributionCount": 4
               },
               {
                 "date": "2025-07-21",
-                "contributionCount": 0
+                "contributionCount": 5
               },
               {
                 "date": "2025-07-22",
@@ -975,31 +975,31 @@
             "contributionDays": [
               {
                 "date": "2025-07-27",
-                "contributionCount": 0
+                "contributionCount": 1
               },
               {
                 "date": "2025-07-28",
-                "contributionCount": 0
+                "contributionCount": 2
               },
               {
                 "date": "2025-07-29",
-                "contributionCount": 0
+                "contributionCount": 3
               },
               {
                 "date": "2025-07-30",
-                "contributionCount": 0
+                "contributionCount": 1
               },
               {
                 "date": "2025-07-31",
-                "contributionCount": 0
+                "contributionCount": 3
               },
               {
                 "date": "2025-08-01",
-                "contributionCount": 0
+                "contributionCount": 2
               },
               {
                 "date": "2025-08-02",
-                "contributionCount": 0
+                "contributionCount": 3
               }
             ]
           },
@@ -1007,31 +1007,31 @@
             "contributionDays": [
               {
                 "date": "2025-08-03",
-                "contributionCount": 0
+                "contributionCount": 1
               },
               {
                 "date": "2025-08-04",
-                "contributionCount": 0
+                "contributionCount": 2
               },
               {
                 "date": "2025-08-05",
-                "contributionCount": 0
+                "contributionCount": 5
               },
               {
                 "date": "2025-08-06",
-                "contributionCount": 0
+                "contributionCount": 3
               },
               {
                 "date": "2025-08-07",
-                "contributionCount": 0
+                "contributionCount": 2
               },
               {
                 "date": "2025-08-08",
-                "contributionCount": 0
+                "contributionCount": 2
               },
               {
                 "date": "2025-08-09",
-                "contributionCount": 0
+                "contributionCount": 4
               }
             ]
           },
@@ -1039,15 +1039,15 @@
             "contributionDays": [
               {
                 "date": "2025-08-10",
-                "contributionCount": 0
+                "contributionCount": 2
               },
               {
                 "date": "2025-08-11",
-                "contributionCount": 0
+                "contributionCount": 2
               },
               {
                 "date": "2025-08-12",
-                "contributionCount": 0
+                "contributionCount": 4
               },
               {
                 "date": "2025-08-13",
@@ -1055,7 +1055,7 @@
               },
               {
                 "date": "2025-08-14",
-                "contributionCount": 0
+                "contributionCount": 2
               },
               {
                 "date": "2025-08-15",
@@ -1071,15 +1071,15 @@
             "contributionDays": [
               {
                 "date": "2025-08-17",
-                "contributionCount": 0
+                "contributionCount": 8
               },
               {
                 "date": "2025-08-18",
-                "contributionCount": 0
+                "contributionCount": 6
               },
               {
                 "date": "2025-08-19",
-                "contributionCount": 0
+                "contributionCount": 2
               },
               {
                 "date": "2025-08-20",
@@ -1087,15 +1087,15 @@
               },
               {
                 "date": "2025-08-21",
-                "contributionCount": 0
+                "contributionCount": 3
               },
               {
                 "date": "2025-08-22",
-                "contributionCount": 0
+                "contributionCount": 5
               },
               {
                 "date": "2025-08-23",
-                "contributionCount": 4
+                "contributionCount": 5
               }
             ]
           },
@@ -1103,7 +1103,7 @@
             "contributionDays": [
               {
                 "date": "2025-08-24",
-                "contributionCount": 0
+                "contributionCount": 3
               },
               {
                 "date": "2025-08-25",
@@ -1111,11 +1111,11 @@
               },
               {
                 "date": "2025-08-26",
-                "contributionCount": 0
+                "contributionCount": 1
               },
               {
                 "date": "2025-08-27",
-                "contributionCount": 0
+                "contributionCount": 1
               },
               {
                 "date": "2025-08-28",
@@ -1123,11 +1123,11 @@
               },
               {
                 "date": "2025-08-29",
-                "contributionCount": 1
+                "contributionCount": 2
               },
               {
                 "date": "2025-08-30",
-                "contributionCount": 0
+                "contributionCount": 3
               }
             ]
           },
@@ -1135,7 +1135,7 @@
             "contributionDays": [
               {
                 "date": "2025-08-31",
-                "contributionCount": 3
+                "contributionCount": 5
               },
               {
                 "date": "2025-09-01",
@@ -1187,7 +1187,7 @@
               },
               {
                 "date": "2025-09-12",
-                "contributionCount": 0
+                "contributionCount": 1
               },
               {
                 "date": "2025-09-13",
@@ -1207,23 +1207,23 @@
               },
               {
                 "date": "2025-09-16",
-                "contributionCount": 0
+                "contributionCount": 1
               },
               {
                 "date": "2025-09-17",
-                "contributionCount": 0
+                "contributionCount": 1
               },
               {
                 "date": "2025-09-18",
-                "contributionCount": 0
+                "contributionCount": 2
               },
               {
                 "date": "2025-09-19",
-                "contributionCount": 0
+                "contributionCount": 3
               },
               {
                 "date": "2025-09-20",
-                "contributionCount": 0
+                "contributionCount": 3
               }
             ]
           },
@@ -1235,7 +1235,7 @@
               },
               {
                 "date": "2025-09-22",
-                "contributionCount": 0
+                "contributionCount": 2
               },
               {
                 "date": "2025-09-23",
@@ -1243,7 +1243,7 @@
               },
               {
                 "date": "2025-09-24",
-                "contributionCount": 0
+                "contributionCount": 2
               },
               {
                 "date": "2025-09-25",
@@ -1251,7 +1251,7 @@
               },
               {
                 "date": "2025-09-26",
-                "contributionCount": 0
+                "contributionCount": 3
               },
               {
                 "date": "2025-09-27",
@@ -1267,7 +1267,7 @@
               },
               {
                 "date": "2025-09-29",
-                "contributionCount": 0
+                "contributionCount": 3
               },
               {
                 "date": "2025-09-30",
@@ -1275,19 +1275,19 @@
               },
               {
                 "date": "2025-10-01",
-                "contributionCount": 2
+                "contributionCount": 7
               },
               {
                 "date": "2025-10-02",
-                "contributionCount": 0
+                "contributionCount": 1
               },
               {
                 "date": "2025-10-03",
-                "contributionCount": 0
+                "contributionCount": 3
               },
               {
                 "date": "2025-10-04",
-                "contributionCount": 0
+                "contributionCount": 5
               }
             ]
           },
@@ -1295,23 +1295,23 @@
             "contributionDays": [
               {
                 "date": "2025-10-05",
-                "contributionCount": 0
+                "contributionCount": 3
               },
               {
                 "date": "2025-10-06",
-                "contributionCount": 0
+                "contributionCount": 2
               },
               {
                 "date": "2025-10-07",
-                "contributionCount": 0
+                "contributionCount": 7
               },
               {
                 "date": "2025-10-08",
-                "contributionCount": 0
+                "contributionCount": 12
               },
               {
                 "date": "2025-10-09",
-                "contributionCount": 0
+                "contributionCount": 8
               },
               {
                 "date": "2025-10-10",
@@ -1319,7 +1319,7 @@
               },
               {
                 "date": "2025-10-11",
-                "contributionCount": 0
+                "contributionCount": 5
               }
             ]
           },
@@ -1327,15 +1327,15 @@
             "contributionDays": [
               {
                 "date": "2025-10-12",
-                "contributionCount": 0
+                "contributionCount": 8
               },
               {
                 "date": "2025-10-13",
-                "contributionCount": 0
+                "contributionCount": 6
               },
               {
                 "date": "2025-10-14",
-                "contributionCount": 0
+                "contributionCount": 5
               },
               {
                 "date": "2025-10-15",
@@ -1343,7 +1343,7 @@
               },
               {
                 "date": "2025-10-16",
-                "contributionCount": 0
+                "contributionCount": 6
               },
               {
                 "date": "2025-10-17",
@@ -1351,7 +1351,7 @@
               },
               {
                 "date": "2025-10-18",
-                "contributionCount": 0
+                "contributionCount": 1
               }
             ]
           },
@@ -1359,31 +1359,31 @@
             "contributionDays": [
               {
                 "date": "2025-10-19",
-                "contributionCount": 2
+                "contributionCount": 4
               },
               {
                 "date": "2025-10-20",
-                "contributionCount": 0
+                "contributionCount": 3
               },
               {
                 "date": "2025-10-21",
-                "contributionCount": 0
+                "contributionCount": 3
               },
               {
                 "date": "2025-10-22",
-                "contributionCount": 0
+                "contributionCount": 2
               },
               {
                 "date": "2025-10-23",
-                "contributionCount": 0
+                "contributionCount": 4
               },
               {
                 "date": "2025-10-24",
-                "contributionCount": 0
+                "contributionCount": 3
               },
               {
                 "date": "2025-10-25",
-                "contributionCount": 0
+                "contributionCount": 5
               }
             ]
           },
@@ -1391,31 +1391,31 @@
             "contributionDays": [
               {
                 "date": "2025-10-26",
-                "contributionCount": 0
+                "contributionCount": 2
               },
               {
                 "date": "2025-10-27",
-                "contributionCount": 0
+                "contributionCount": 6
               },
               {
                 "date": "2025-10-28",
-                "contributionCount": 0
+                "contributionCount": 4
               },
               {
                 "date": "2025-10-29",
-                "contributionCount": 0
+                "contributionCount": 6
               },
               {
                 "date": "2025-10-30",
-                "contributionCount": 0
+                "contributionCount": 2
               },
               {
                 "date": "2025-10-31",
-                "contributionCount": 0
+                "contributionCount": 2
               },
               {
                 "date": "2025-11-01",
-                "contributionCount": 0
+                "contributionCount": 2
               }
             ]
           },
@@ -1423,23 +1423,23 @@
             "contributionDays": [
               {
                 "date": "2025-11-02",
-                "contributionCount": 0
+                "contributionCount": 5
               },
               {
                 "date": "2025-11-03",
-                "contributionCount": 0
+                "contributionCount": 4
               },
               {
                 "date": "2025-11-04",
-                "contributionCount": 0
+                "contributionCount": 1
               },
               {
                 "date": "2025-11-05",
-                "contributionCount": 0
+                "contributionCount": 2
               },
               {
                 "date": "2025-11-06",
-                "contributionCount": 0
+                "contributionCount": 1
               },
               {
                 "date": "2025-11-07",
@@ -1455,7 +1455,7 @@
             "contributionDays": [
               {
                 "date": "2025-11-09",
-                "contributionCount": 0
+                "contributionCount": 4
               },
               {
                 "date": "2025-11-10",
@@ -1463,7 +1463,7 @@
               },
               {
                 "date": "2025-11-11",
-                "contributionCount": 2
+                "contributionCount": 5
               },
               {
                 "date": "2025-11-12",
@@ -1471,7 +1471,7 @@
               },
               {
                 "date": "2025-11-13",
-                "contributionCount": 0
+                "contributionCount": 3
               },
               {
                 "date": "2025-11-14",
@@ -1499,19 +1499,19 @@
               },
               {
                 "date": "2025-11-19",
-                "contributionCount": 0
+                "contributionCount": 1
               },
               {
                 "date": "2025-11-20",
-                "contributionCount": 0
+                "contributionCount": 2
               },
               {
                 "date": "2025-11-21",
-                "contributionCount": 0
+                "contributionCount": 2
               },
               {
                 "date": "2025-11-22",
-                "contributionCount": 0
+                "contributionCount": 1
               }
             ]
           },
@@ -1519,7 +1519,7 @@
             "contributionDays": [
               {
                 "date": "2025-11-23",
-                "contributionCount": 0
+                "contributionCount": 1
               },
               {
                 "date": "2025-11-24",
@@ -1527,7 +1527,7 @@
               },
               {
                 "date": "2025-11-25",
-                "contributionCount": 0
+                "contributionCount": 1
               },
               {
                 "date": "2025-11-26",
@@ -1535,11 +1535,11 @@
               },
               {
                 "date": "2025-11-27",
-                "contributionCount": 0
+                "contributionCount": 1
               },
               {
                 "date": "2025-11-28",
-                "contributionCount": 0
+                "contributionCount": 1
               },
               {
                 "date": "2025-11-29",
@@ -1555,19 +1555,19 @@
               },
               {
                 "date": "2025-12-01",
-                "contributionCount": 0
+                "contributionCount": 2
               },
               {
                 "date": "2025-12-02",
-                "contributionCount": 0
+                "contributionCount": 1
               },
               {
                 "date": "2025-12-03",
-                "contributionCount": 0
+                "contributionCount": 2
               },
               {
                 "date": "2025-12-04",
-                "contributionCount": 0
+                "contributionCount": 1
               },
               {
                 "date": "2025-12-05",
@@ -1587,11 +1587,11 @@
               },
               {
                 "date": "2025-12-08",
-                "contributionCount": 0
+                "contributionCount": 1
               },
               {
                 "date": "2025-12-09",
-                "contributionCount": 0
+                "contributionCount": 3
               },
               {
                 "date": "2025-12-10",
@@ -1603,7 +1603,7 @@
               },
               {
                 "date": "2025-12-12",
-                "contributionCount": 0
+                "contributionCount": 2
               },
               {
                 "date": "2025-12-13",
@@ -1615,7 +1615,7 @@
             "contributionDays": [
               {
                 "date": "2025-12-14",
-                "contributionCount": 2
+                "contributionCount": 7
               },
               {
                 "date": "2025-12-15",
@@ -1623,7 +1623,7 @@
               },
               {
                 "date": "2025-12-16",
-                "contributionCount": 0
+                "contributionCount": 15
               },
               {
                 "date": "2025-12-17",
@@ -1631,15 +1631,15 @@
               },
               {
                 "date": "2025-12-18",
-                "contributionCount": 0
+                "contributionCount": 1
               },
               {
                 "date": "2025-12-19",
-                "contributionCount": 0
+                "contributionCount": 5
               },
               {
                 "date": "2025-12-20",
-                "contributionCount": 0
+                "contributionCount": 10
               }
             ]
           },
@@ -1647,7 +1647,7 @@
             "contributionDays": [
               {
                 "date": "2025-12-21",
-                "contributionCount": 0
+                "contributionCount": 2
               },
               {
                 "date": "2025-12-22",
@@ -1659,11 +1659,11 @@
               },
               {
                 "date": "2025-12-24",
-                "contributionCount": 0
+                "contributionCount": 6
               },
               {
                 "date": "2025-12-25",
-                "contributionCount": 0
+                "contributionCount": 13
               },
               {
                 "date": "2025-12-26",
@@ -1671,7 +1671,7 @@
               },
               {
                 "date": "2025-12-27",
-                "contributionCount": 0
+                "contributionCount": 2
               }
             ]
           },
@@ -1679,15 +1679,15 @@
             "contributionDays": [
               {
                 "date": "2025-12-28",
-                "contributionCount": 2
+                "contributionCount": 4
               },
               {
                 "date": "2025-12-29",
-                "contributionCount": 0
+                "contributionCount": 1
               },
               {
                 "date": "2025-12-30",
-                "contributionCount": 0
+                "contributionCount": 5
               },
               {
                 "date": "2025-12-31",
@@ -1781,7 +1781,7 @@
         }
       ]
     },
-    "previousTotal": 4,
+    "previousTotal": 136,
     "stars": [
       {
         "nameWithOwner": "fixture-user/repo-3",
