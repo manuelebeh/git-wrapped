@@ -1,0 +1,53 @@
+# Contributing
+
+Thanks for your interest in Dev Wrapped! Issues and pull requests are welcome.
+
+## Before you start
+
+Every issue starts from a form: **Bug**, **Feature**, **Copy** (wording, translations, personas), **Task**, **Spike**, **Decision** or **Docs**. Each one ends with a Definition of Done that is checked before closing.
+
+- **Features**: open an issue first to discuss the idea before writing code.
+- **Looking for something to do?** Pick an issue labeled [`good first issue`](../../labels/good%20first%20issue) or [`help wanted`](../../labels/help%20wanted).
+- **Security issues**: do **not** open a public issue, see [SECURITY.md](SECURITY.md).
+
+Labels follow `type:`, `area:`, `priority:` (P0 to P2), `severity:` (S0 to S3) and `status:`. They are defined in [`.github/labels.json`](.github/labels.json), and the Area, Priority and Severity answers of the forms are applied automatically.
+
+## Setup
+
+Requirements: Node.js 24 (see `.node-version`) and pnpm (the version is pinned in `package.json`, `corepack enable` picks it up).
+
+```bash
+pnpm install
+cp .env.example .env.local   # fill in the values you need
+pnpm dev
+```
+
+`GITHUB_TOKEN` is enough for the public mode. The OAuth variables are only needed to work on sign-in.
+
+`pnpm install` also installs git hooks ([lefthook](https://lefthook.dev/)): Biome fixes staged files before each commit, and commitlint checks the commit message.
+
+Dependencies published less than 3 days ago are refused (`minimumReleaseAge` in `pnpm-workspace.yaml`). If an install fails for that reason, use the previous version.
+
+## Workflow
+
+1. Fork the repo and create a branch from `main` (`feat/heatmap-slide`, `fix/streak-timezone`…).
+2. Make your change, with tests when you touch logic (`src/lib/stats`, `src/lib/persona.ts`…).
+3. Make sure everything passes, as in CI:
+
+   ```bash
+   pnpm check       # Biome, typecheck, tests and build
+   pnpm lint:fix    # auto-fix lint and format issues
+   ```
+
+4. Open a pull request against `main` and describe what changes and why. Add a screenshot or a short video for visual changes.
+
+## Conventions
+
+- **Commits and PR titles** follow [Conventional Commits](https://www.conventionalcommits.org/): `type(scope): subject`, e.g. `feat(story): add languages slide`. The scope is optional; allowed types and scopes are in [`commitlint.config.mjs`](commitlint.config.mjs).
+- **Code style** is enforced by [Biome](https://biomejs.dev/) (lint + format). Install the Biome extension in your editor.
+- **Translations**: every user-facing string goes in `src/messages/` and must exist in **both** `en.json` and `fr.json`.
+- **Privacy**: data from a signed-in user (their token, private stats) must never be cached across users, logged, or exposed on a public URL.
+
+## License
+
+By contributing, you agree that your contributions will be licensed under the [MIT License](LICENSE).

@@ -19,7 +19,7 @@ pnpm install
 pnpm dev
 ```
 
-Scripts: `pnpm dev` · `pnpm build` · `pnpm lint` (Biome) · `pnpm lint:fix` · `pnpm format` · `pnpm typecheck` · `pnpm test`
+Scripts: `pnpm dev` · `pnpm build` · `pnpm check` (everything CI runs) · `pnpm lint` (Biome) · `pnpm lint:fix` · `pnpm format` · `pnpm typecheck` · `pnpm test`
 
 ## Structure
 
@@ -42,3 +42,11 @@ src/
     year.ts                         year helpers
   components/story/                 story engine + one component per slide
 ```
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md). Security issues: see [SECURITY.md](SECURITY.md).
+
+## License
+
+[MIT](LICENSE)
