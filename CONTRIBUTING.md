@@ -45,6 +45,7 @@ Dependencies published less than 3 days ago are refused (`minimumReleaseAge` in 
 
 - **Commits and PR titles** follow [Conventional Commits](https://www.conventionalcommits.org/): `type(scope): subject`, e.g. `feat(story): add languages slide`. The scope is optional; allowed types and scopes are in [`commitlint.config.mjs`](commitlint.config.mjs).
 - **Code style** is enforced by [Biome](https://biomejs.dev/) (lint + format). Install the Biome extension in your editor.
+- **Docs**: [`docs/stats.md`](docs/stats.md) defines every number; a change to a stat or a persona rule updates it in the same PR. A new architecture decision gets an [ADR](docs/adr/README.md).
 - **Translations**: every user-facing string goes in `src/messages/` and must exist in **both** `en.json` and `fr.json`.
 - **Privacy**: data from a signed-in user (their token, private stats) must never be cached across users, logged, or exposed on a public URL.
 

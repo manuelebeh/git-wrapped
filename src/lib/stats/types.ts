@@ -30,7 +30,7 @@ export interface WrappedStats {
     daysOff: number;
     busiestMonth: number; // 0-11
     busiestWeekday: number; // 0 = Sunday
-    /** Commit counts by hour (0-23) in the viewer's time zone; null if not enough data. */
+    /** Commits per hour (0-23) in the author's local time; null if not enough data (docs/stats.md S-15). */
     hours: number[] | null;
     weekendShare: number; // 0-1
   };

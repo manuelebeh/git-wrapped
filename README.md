@@ -11,6 +11,10 @@ One URL per Wrapped: `/{locale}/{username}/{year}`.
 
 Next.js 16 (App Router, Cache Components) · Hand-rolled GitHub OAuth (PKCE) + encrypted cookie session (jose) · Tailwind 4 · next-intl (fr/en) · Motion · Biome · Vitest · pnpm · Vercel
 
+## Documentation
+
+Product scope, stat definitions, architecture and decision records are in [`docs/`](docs/README.md).
+
 ## Getting started
 
 ```bash
