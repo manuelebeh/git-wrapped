@@ -1,12 +1,12 @@
 name: Bug
-description: Something in the Wrapped, the sign-in, the share card or the tooling does not work as expected.
+description: Something in the Wrapped, the share card or the tooling does not work as expected.
 title: '[Bug] '
 labels: ['type:bug', 'status:triage']
 body:
   - type: markdown
     attributes:
       value: |
-        Never paste a token, a `.env` file or the private stats of a signed-in user.
+        Never paste a token or a `.env` file.
         For a security vulnerability, use [private reporting](https://github.com/manuelebeh/github-wrapped/security/advisories/new) instead (see `SECURITY.md`).
         For a typo or a translation, use the **Copy** form instead.
 
@@ -57,22 +57,9 @@ body:
         - 'ui: landing page, layout, styles, accessibility'
         - 'data: GitHub queries, fetching, cache'
         - 'stats: stats computation, persona rules'
-        - 'auth: GitHub sign-in, session'
         - 'share: share card, OG image, share links'
         - 'i18n: locales, routing, FR/EN messages'
         - 'ci: workflows, tooling, dependencies, deployment'
-    validations:
-      required: true
-
-  - type: dropdown
-    id: mode
-    attributes:
-      label: Mode
-      options:
-        - Public (not signed in)
-        - Signed in, viewing my own Wrapped
-        - Signed in, viewing someone else's Wrapped
-        - Not related to a Wrapped
     validations:
       required: true
 
@@ -91,7 +78,7 @@ body:
     id: wrapped
     attributes:
       label: Wrapped URL, browser and device
-      description: The public URL is enough, never the content of a signed-in Wrapped.
+      description: The URL of the Wrapped, and the browser and device.
       placeholder: /en/octocat/2025, Safari 19 / iPhone 17
     validations:
       required: false
@@ -123,6 +110,6 @@ body:
         - [ ] Root cause identified and described in the PR
         - [ ] Regression test added when practical (always for `src/lib/stats` and persona rules)
         - [ ] `pnpm lint`, `pnpm typecheck` and `pnpm test` green
-        - [ ] Fix verified on a preview deployment, in both modes if data or auth is involved
+        - [ ] Fix verified on a preview deployment
     validations:
       required: true

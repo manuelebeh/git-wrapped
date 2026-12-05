@@ -2,14 +2,11 @@
 
 Your year in code, Spotify Wrapped–style, built from GitHub activity.
 
-One URL per Wrapped: `/{locale}/{username}/{year}`.
-
-- **Public version**: what everyone sees. Public activity, read with a server token, cached.
-- **Full version**: shown only to the owner when signed in with GitHub (`read:user` scope). Fetched with their token, never cached across users.
+One URL per Wrapped: `/{locale}/{username}/{year}`, built from public GitHub data with a server token and cached. No sign-in: private activity is counted when the user enables "Include private contributions on my profile" on GitHub.
 
 ## Stack
 
-Next.js 16 (App Router, Cache Components) · Hand-rolled GitHub OAuth (PKCE) + encrypted cookie session (jose) · Tailwind 4 · next-intl (fr/en) · Motion · Biome · Vitest · pnpm · Vercel
+Next.js 16 (App Router, Cache Components) · Tailwind 4 · next-intl (fr/en) · Motion · Biome · Vitest · pnpm · Vercel
 
 ## Documentation
 
@@ -18,7 +15,7 @@ Product scope, stat definitions, architecture and decision records are in [`docs
 ## Getting started
 
 ```bash
-cp .env.example .env.local   # fill in the tokens
+cp .env.example .env.local   # add a GitHub token
 pnpm install
 pnpm dev
 ```
@@ -34,12 +31,10 @@ src/
   messages/{fr,en}.json             translations
   app/
     [locale]/layout.tsx             root layout
-    [locale]/page.tsx               landing (username input + sign in)
-    [locale]/[username]/[year]/     Wrapped (public, or full for the signed-in owner)
-    api/auth/{login,callback,logout}/  GitHub OAuth
+    [locale]/page.tsx               landing (username and year)
+    [locale]/[username]/[year]/     the Wrapped
     api/og/[username]/[year]/       share card image
   lib/
-    auth/                           OAuth flow + stateless session
     github/                         GraphQL client, queries, data fetching
     stats/                          raw data → WrappedStats (pure, tested)
     persona.ts                      persona rules

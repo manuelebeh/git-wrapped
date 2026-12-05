@@ -1,6 +1,6 @@
 # ADR-0003: GitHub OAuth App with the `read:user` scope only
 
-- Status: Accepted
+- Status: Superseded by [ADR-0011](0011-no-sign-in-in-v1.md)
 - Date: 2026-12-05
 
 ## Context

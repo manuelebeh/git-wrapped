@@ -6,7 +6,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        Anything that needs more than `read:user`, stores user data or adds a database needs a **Decision** first.
+        Anything that needs sign-in, private data, stored user data or a database needs a **Decision** first.
 
   - type: textarea
     id: problem
@@ -28,8 +28,8 @@ body:
     id: data
     attributes:
       label: Data needed
-      description: Which GitHub data it relies on, and whether it is available in public mode, signed-in mode or both.
-      placeholder: contributionsCollection.pullRequestReviewContributions, both modes
+      description: Which public GitHub data it relies on, and its cost in GraphQL points if known.
+      placeholder: contributionsCollection.totalPullRequestReviewContributions, no extra query
     validations:
       required: false
 
@@ -73,7 +73,6 @@ body:
         - 'ui: landing page, layout, styles, accessibility'
         - 'data: GitHub queries, fetching, cache'
         - 'stats: stats computation, persona rules'
-        - 'auth: GitHub sign-in, session'
         - 'share: share card, OG image, share links'
         - 'i18n: locales, routing, FR/EN messages'
         - 'ci: workflows, tooling, dependencies, deployment'
@@ -86,8 +85,8 @@ body:
       label: Product constraints
       description: Tick what holds. Anything left unticked needs a decision first.
       options:
-        - label: Works with the `read:user` scope only (and in public mode, or degrades gracefully)
-        - label: Private data stays private (no shared cache, no logs, not on a public URL or the share card)
+        - label: Uses public GitHub data only, read with the server token (no sign-in)
+        - label: The server token never reaches the client, a log or a cache key
         - label: Fits the GitHub API rate limit (cost of the queries checked)
         - label: No user data stored server-side
 

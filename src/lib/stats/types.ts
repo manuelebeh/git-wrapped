@@ -1,14 +1,11 @@
 // Everything the story needs, computed once on the server.
 // Plain serializable data: it is passed to client components as-is.
 
-export type WrappedMode = "public" | "connected";
-
 export interface WrappedStats {
   username: string;
   name: string | null;
   avatarUrl: string;
   year: number;
-  mode: WrappedMode;
 
   totals: {
     contributions: number;
@@ -17,7 +14,7 @@ export interface WrappedStats {
     issues: number;
     reviews: number;
     newRepositories: number;
-    /** Private contributions, as an aggregate count only. */
+    /** Private contributions shown on the profile, already included in `contributions` (S-07). */
     restricted: number;
   };
   /** Year-over-year change of total contributions, in % (null if no data for previous year). */

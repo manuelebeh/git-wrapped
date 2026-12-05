@@ -22,7 +22,7 @@ cp .env.example .env.local   # fill in the values you need
 pnpm dev
 ```
 
-`GITHUB_TOKEN` is enough for the public mode. The OAuth variables are only needed to work on sign-in.
+`GITHUB_TOKEN` is a [fine-grained token](https://github.com/settings/personal-access-tokens/new) with no permission: it only reads public data.
 
 `pnpm install` also installs git hooks ([lefthook](https://lefthook.dev/)): Biome fixes staged files before each commit, and commitlint checks the commit message.
 
@@ -47,7 +47,7 @@ Dependencies published less than 3 days ago are refused (`minimumReleaseAge` in 
 - **Code style** is enforced by [Biome](https://biomejs.dev/) (lint + format). Install the Biome extension in your editor.
 - **Docs**: [`docs/stats.md`](docs/stats.md) defines every number; a change to a stat or a persona rule updates it in the same PR. A new architecture decision gets an [ADR](docs/adr/README.md).
 - **Translations**: every user-facing string goes in `src/messages/` and must exist in **both** `en.json` and `fr.json`.
-- **Privacy**: data from a signed-in user (their token, private stats) must never be cached across users, logged, or exposed on a public URL.
+- **Secrets**: the server token never reaches the client, a log or a cache key.
 
 ## License
 
