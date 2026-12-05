@@ -1,3 +1,14 @@
+# Supply-chain hardening
+engineStrict: true
+minimumReleaseAge: 4320 # minutes (3 days): skip versions published too recently
+blockExoticSubdeps: true # no git or tarball URLs in transitive dependencies
+trustPolicy: no-downgrade # refuse a version whose publishing trust level dropped
+trustPolicyIgnoreAfter: 525600 # minutes (1 year): older releases predate npm provenance
+
+# Dependency build scripts are blocked unless reviewed here
 ignoredBuiltDependencies:
-  - sharp
-  - unrs-resolver
+  - '@parcel/watcher' # optional native file watcher, falls back without it
+  - '@swc/core' # prebuilt binaries are installed as optional dependencies
+  - lefthook # hooks are installed by the "prepare" script instead
+  - sharp # prebuilt binaries are installed as optional dependencies
+  - unrs-resolver # prebuilt binaries are installed as optional dependencies
