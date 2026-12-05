@@ -86,16 +86,16 @@ Every Wrapped with at least one contribution gets exactly one persona. Each rule
 
 A rule whose value is `null` is skipped (P-01 and P-02 when S-15 is `null`).
 
-**Thresholds are provisional** until the calibration spike (#15). Target, on active accounts (S-01 ≥ 50): each persona wins for 3 to 15% of them, Metronome for at most 25%.
+**Thresholds are calibrated** on 180 public accounts with at least 50 contributions in 2025, spread over four follower ranges (#15). Target: each persona wins for 3 to 15% of active accounts, Metronome for at most 25%. Measured: 3 to 15% each, Metronome 22%. Guardian, Collaborator and Explorer sit near 3%: few accounts have enough reviews, pull requests or repositories. Accounts with few followers get Metronome more often (47% under 10 followers): they have fewer signals.
 
 | ID   | Persona (EN / FR)                      | Value                                                                                               | Threshold | Other conditions                                                   |
 | ---- | -------------------------------------- | --------------------------------------------------------------------------------------------------- | --------- | ------------------------------------------------------------------ |
-| P-01 | Night owl / Oiseau de nuit             | Share of the S-15 commits between 22:00 and 03:59                                                   | 35%       | —                                                                  |
-| P-02 | Early bird / Lève-tôt                  | Share of the S-15 commits between 05:00 and 08:59                                                   | 30%       | —                                                                  |
+| P-01 | Night owl / Oiseau de nuit             | Share of the S-15 commits between 22:00 and 03:59                                                   | 30%       | —                                                                  |
+| P-02 | Early bird / Lève-tôt                  | Share of the S-15 commits between 05:00 and 08:59                                                   | 10%       | —                                                                  |
 | P-03 | Marathoner / Marathonien               | Longest streak (S-10), in days                                                                      | 30        | —                                                                  |
 | P-04 | Weekend warrior / Guerrier du week-end | Weekend share (S-14)                                                                                | 35%       | —                                                                  |
 | P-05 | Guardian / Gardien                     | Reviews per pull request: S-05 / max(S-03, 1)                                                       | above 1   | At least 20 reviews (S-05)                                         |
-| P-06 | Polyglot / Polyglotte                  | Languages with at least 3% share (S-16, before the top 5 cut)                                       | 6         | —                                                                  |
+| P-06 | Polyglot / Polyglotte                  | Languages with at least 3% share (S-16, before the top 5 cut)                                       | 3         | —                                                                  |
 | P-07 | Builder / Bâtisseur                    | Repositories created (S-06)                                                                         | 10        | —                                                                  |
 | P-08 | Metronome / Métronome                  | Active days: days of the period with at least one contribution                                      | —         | Default when no other rule matches                                 |
 | P-09 | Sprinter / Sprinteur                   | Share of S-01 made in the busiest month (S-12)                                                      | 40%       | The period lasts at least 90 days                                  |
