@@ -8,5 +8,25 @@
   "Story": {
     "comingSoon": "{username}'s {year} Wrapped — coming soon",
     "loading": "Rewinding your year…"
+  },
+  "Errors": {
+    "backHome": "Back to the home page",
+    "notFound": {
+      "title": "User not found",
+      "message": "We could not find this GitHub user. Check the username and try again."
+    },
+    "organization": {
+      "title": "Organizations are not supported",
+      "message": "{username} is a GitHub organization. Dev Wrapped is made for personal accounts."
+    },
+    "rateLimited": {
+      "title": "GitHub is busy",
+      "message": "GitHub is limiting our requests right now. Try again later, after {time}."
+    },
+    "error": {
+      "title": "Something went wrong",
+      "message": "We could not reach GitHub. Give it another go in a moment.",
+      "retry": "Try again"
+    }
   }
 }

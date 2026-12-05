@@ -1,0 +1,59 @@
+import { describe, expect, it } from "vitest";
+import { checkYear, resolveYear } from "./year";
+
+const now = new Date("2026-12-05T10:00:00Z");
+const createdAt = "2015-06-01T00:00:00Z";
+
+describe("checkYear", () => {
+  it("accepts years between 2008 and now", () => {
+    expect(checkYear("2008", now)).toEqual({ year: 2008 });
+    expect(checkYear("2026", now)).toEqual({ year: 2026 });
+  });
+  it("sends the future and garbage to the current year", () => {
+    expect(checkYear("2027", now)).toEqual({ redirectTo: 2026 });
+    expect(checkYear("abc", now)).toEqual({ redirectTo: 2026 });
+    expect(checkYear("2020.5", now)).toEqual({ redirectTo: 2026 });
+    expect(checkYear("-1", now)).toEqual({ redirectTo: 2026 });
+    expect(checkYear("", now)).toEqual({ redirectTo: 2026 });
+  });
+  it("sends years before 2008 to 2008", () => {
+    expect(checkYear("2007", now)).toEqual({ redirectTo: 2008 });
+    expect(checkYear("0", now)).toEqual({ redirectTo: 2008 });
+  });
+  it("uses the UTC year at the turn of the year", () => {
+    expect(checkYear("2027", new Date("2026-12-31T23:59:59Z"))).toEqual({
+      redirectTo: 2026,
+    });
+    expect(checkYear("2027", new Date("2027-01-01T00:00:00Z"))).toEqual({
+      year: 2027,
+    });
+  });
+});
+
+describe("resolveYear", () => {
+  it("accepts the creation year up to the current year", () => {
+    expect(resolveYear("2015", { createdAt, now })).toEqual({ year: 2015 });
+    expect(resolveYear("2026", { createdAt, now })).toEqual({ year: 2026 });
+  });
+  it("redirects years before the creation to the creation year", () => {
+    expect(resolveYear("2010", { createdAt, now })).toEqual({
+      redirectTo: 2015,
+    });
+    expect(resolveYear("1999", { createdAt, now })).toEqual({
+      redirectTo: 2015,
+    });
+  });
+  it("redirects the future and garbage to the current year", () => {
+    expect(resolveYear("3000", { createdAt, now })).toEqual({
+      redirectTo: 2026,
+    });
+    expect(resolveYear("nope", { createdAt, now })).toEqual({
+      redirectTo: 2026,
+    });
+  });
+  it("never goes below 2008", () => {
+    expect(
+      resolveYear("2007", { createdAt: "2005-01-01T00:00:00Z", now }),
+    ).toEqual({ redirectTo: 2008 });
+  });
+});

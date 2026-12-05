@@ -1,12 +1,38 @@
 export const FIRST_YEAR = 2008; // GitHub launch
 
-export function currentYear(): number {
-  return new Date().getUTCFullYear();
+export type YearResolution = { year: number } | { redirectTo: number };
+
+/** The current year in UTC. The only place of this module that reads the clock. */
+export function currentYear(now: Date = new Date()): number {
+  return now.getUTCFullYear();
 }
 
-export function parseYear(value: string): number | null {
-  const year = Number(value);
-  if (!Number.isInteger(year) || year < FIRST_YEAR || year > currentYear())
-    return null;
-  return year;
+function parseInteger(value: string): number | null {
+  if (!/^\d{1,9}$/.test(value)) return null;
+  return Number(value);
+}
+
+/**
+ * Cheap check usable before any query: the creation year is not known yet, so only the
+ * bounds 2008 and the current year apply. Garbage and future years go to the current year.
+ */
+export function checkYear(value: string, now: Date): YearResolution {
+  const current = currentYear(now);
+  const year = parseInteger(value);
+  if (year === null || year > current) return { redirectTo: current };
+  if (year < FIRST_YEAR) return { redirectTo: FIRST_YEAR };
+  return { year };
+}
+
+/** Full check, once the account creation date is known: valid years are creation year to now. */
+export function resolveYear(
+  value: string,
+  { createdAt, now }: { createdAt: string; now: Date },
+): YearResolution {
+  const first = Math.max(FIRST_YEAR, new Date(createdAt).getUTCFullYear());
+  const current = currentYear(now);
+  const year = parseInteger(value);
+  if (year === null || year > current) return { redirectTo: current };
+  if (year < first) return { redirectTo: Math.min(first, current) };
+  return { year };
 }
