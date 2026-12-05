@@ -8,10 +8,10 @@
     "start": "next start",
     "lint": "biome check",
     "test": "vitest run",
-    "typecheck": "tsc --noEmit",
+    "typecheck": "next typegen && tsc --noEmit",
     "lint:fix": "biome check --write",
     "format": "biome format --write",
-    "check": "biome ci . && tsc --noEmit && vitest run && next build",
+    "check": "biome ci . && pnpm typecheck && vitest run && next build",
     "prepare": "lefthook install"
   },
   "dependencies": {
