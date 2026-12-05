@@ -21,7 +21,7 @@
     },
     "rateLimited": {
       "title": "GitHub est très sollicité",
-      "message": "GitHub limite nos requêtes en ce moment. Réessaie plus tard, après {time}."
+      "message": "GitHub limite nos requêtes en ce moment. Réessaie {time}."
     },
     "error": {
       "title": "Quelque chose s'est mal passé",

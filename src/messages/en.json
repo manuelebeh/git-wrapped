@@ -21,7 +21,7 @@
     },
     "rateLimited": {
       "title": "GitHub is busy",
-      "message": "GitHub is limiting our requests right now. Try again later, after {time}."
+      "message": "GitHub is limiting our requests right now. Try again {time}."
     },
     "error": {
       "title": "Something went wrong",

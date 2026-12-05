@@ -1,4 +1,5 @@
 import { notFound } from "next/navigation";
+import { connection } from "next/server";
 import { getFormatter, getLocale, getTranslations } from "next-intl/server";
 import { ErrorPage } from "@/components/ErrorPage";
 import { Link, redirect } from "@/i18n/navigation";
@@ -15,6 +16,8 @@ export default async function WrappedPage({
 
   // Cheap checks first: no GitHub call for an invalid login or an impossible year.
   if (!isValidUsername(username)) notFound();
+  // The valid years depend on the request time: read it at request time (Cache Components).
+  await connection();
   const now = new Date();
   const quick = checkYear(yearParam, now);
   if ("redirectTo" in quick) {
@@ -39,10 +42,8 @@ export default async function WrappedPage({
     return (
       <ErrorPage title={t("rateLimited.title")} action={home}>
         {t("rateLimited.message", {
-          time: format.dateTime(new Date(result.resetAt), {
-            hour: "numeric",
-            minute: "2-digit",
-          }),
+          // Relative ("in 12 minutes"): the server's time zone is not the reader's.
+          time: format.relativeTime(new Date(result.resetAt), now),
         })}
       </ErrorPage>
     );
