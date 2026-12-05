@@ -56,11 +56,11 @@ Measured on active public accounts: `fetchWrapped` 1.3 to 3.8 s, `fetchCommitSam
 
 ## 6. Errors
 
-| Case                             | Behavior                                                              |
-| -------------------------------- | --------------------------------------------------------------------- |
-| Unknown user                     | 404 page with a link back to the landing                              |
-| Organization                     | "Organizations are not supported" page                                |
-| Invalid year                     | Redirect to the closest valid year                                    |
-| Server token rate limited        | "Try again later" page, with the reset time                           |
-| Server token missing or rejected | Error page; logged as `unauthorized`                                  |
-| GitHub API error                 | Error page with a retry button; the error is logged without the token |
+| Case                             | Behavior                                                                                                                             |
+| -------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
+| Unknown user or invalid login    | 404 page with a link back to the landing (login checked before any query)                                                            |
+| Organization                     | "Organizations are not supported" page                                                                                               |
+| Invalid year                     | Redirect, keeping the locale: future or garbage to the current year, before 2008 or before the account creation to the creation year |
+| Server token rate limited        | "Try again later" page, with the reset time                                                                                          |
+| Server token missing or rejected | Error page; logged as `unauthorized`                                                                                                 |
+| GitHub API error                 | Error page with a retry link; the error is logged without the token                                                                  |
