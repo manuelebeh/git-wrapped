@@ -1,0 +1,12 @@
+{
+  "Home": {
+    "title": "Ton année en code",
+    "usernamePlaceholder": "Pseudo GitHub",
+    "submit": "Voir mon Wrapped",
+    "signIn": "Se connecter avec GitHub"
+  },
+  "Story": {
+    "comingSoon": "Wrapped {year} de {username} — bientôt",
+    "loading": "On rembobine ton année…"
+  }
+}
