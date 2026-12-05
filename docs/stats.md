@@ -74,20 +74,33 @@ All rhythm stats use the days of the period (§1).
 
 ## 6. Persona
 
-Rules are checked in order; the **first match wins**. Every rule needs S-01 ≥ 50; below that, see [OQ-04](#7-open-questions). Rules based on S-15 are skipped when S-15 is `null`.
+Every Wrapped with at least one contribution gets exactly one persona. Each rule has a **value**, the user's own number: it decides the match and is shown on the persona slide ("41% of your commits after 10 pm"). Names and texts are in the message files, in English and French, in a fun and kind tone that never mocks.
 
-| ID   | Persona         | Rule                                                                         |
-| ---- | --------------- | ---------------------------------------------------------------------------- |
-| P-01 | Night owl       | At least 35% of the S-15 commits between 22:00 and 03:59                     |
-| P-02 | Early bird      | At least 30% of the S-15 commits between 05:00 and 08:59                     |
-| P-03 | Marathoner      | Longest streak (S-10) of 30 days or more                                     |
-| P-04 | Weekend warrior | Weekend share (S-14) of 35% or more                                          |
-| P-05 | Guardian        | Reviews (S-05) above pull requests (S-03), and at least 20 reviews           |
-| P-06 | Polyglot        | 6 or more languages with at least 3% share each (S-16, before the top 5 cut) |
-| P-07 | Builder         | 10 or more repositories created (S-06)                                       |
-| P-08 | Metronome       | Default: no other rule matched                                               |
+**Choice:**
 
-Each persona slide explains the match with the user's own number ("41% of your commits after 10 pm").
+1. S-01 = 0: no persona, the empty-year story is shown (US-14).
+2. S-01 from 1 to 49: P-13 Minimalist.
+3. S-01 of 50 or more: every rule P-01 to P-12 except P-08 is checked. A rule matches when its value reaches the threshold and its other conditions hold. Its **score** is value / threshold, capped at 3: how far beyond the threshold the user is. The highest score wins; ties go to the lower P number. No match: P-08 Metronome.
+
+A rule whose value is `null` is skipped (P-01 and P-02 when S-15 is `null`).
+
+**Thresholds are provisional** until the calibration spike (#15). Target, on active accounts (S-01 ≥ 50): each persona wins for 3 to 15% of them, Metronome for at most 25%.
+
+| ID   | Persona (EN / FR)                      | Value                                                                                               | Threshold | Other conditions                                                   |
+| ---- | -------------------------------------- | --------------------------------------------------------------------------------------------------- | --------- | ------------------------------------------------------------------ |
+| P-01 | Night owl / Oiseau de nuit             | Share of the S-15 commits between 22:00 and 03:59                                                   | 35%       | —                                                                  |
+| P-02 | Early bird / Lève-tôt                  | Share of the S-15 commits between 05:00 and 08:59                                                   | 30%       | —                                                                  |
+| P-03 | Marathoner / Marathonien               | Longest streak (S-10), in days                                                                      | 30        | —                                                                  |
+| P-04 | Weekend warrior / Guerrier du week-end | Weekend share (S-14)                                                                                | 35%       | —                                                                  |
+| P-05 | Guardian / Gardien                     | Reviews per pull request: S-05 / max(S-03, 1)                                                       | above 1   | At least 20 reviews (S-05)                                         |
+| P-06 | Polyglot / Polyglotte                  | Languages with at least 3% share (S-16, before the top 5 cut)                                       | 6         | —                                                                  |
+| P-07 | Builder / Bâtisseur                    | Repositories created (S-06)                                                                         | 10        | —                                                                  |
+| P-08 | Metronome / Métronome                  | Active days: days of the period with at least one contribution                                      | —         | Default when no other rule matches                                 |
+| P-09 | Sprinter / Sprinteur                   | Share of S-01 made in the busiest month (S-12)                                                      | 40%       | The period lasts at least 90 days                                  |
+| P-10 | Comeback / Grand retour                | S-01(Y) / S-01(Y−1), same dates as S-08; shown as the S-08 change                                   | 2 (+100%) | S-01(Y−1) of 50 or more                                            |
+| P-11 | Collaborator / Collaborateur           | Pull requests and issues per commit: (S-03 + S-04) / max(S-02, 1)                                   | 0.5       | At least 30 pull requests and issues (S-03 + S-04)                 |
+| P-12 | Explorer / Explorateur                 | Repositories with at least one commit contribution (`commitContributionsByRepository`, 100 at most) | 15        | The top repository holds less than 30% of the commit contributions |
+| P-13 | Minimalist / Minimaliste               | Total contributions (S-01)                                                                          | —         | S-01 from 1 to 49                                                  |
 
 ## 7. Open questions
 
@@ -98,6 +111,6 @@ Answered in the data spike (#5) unless marked open.
 | OQ-01 | Does `contributionCalendar.totalContributions` include restricted (private) contributions?               | **Yes.** On an account sharing private counts: 386 detailed + 838 restricted = 1,224, the calendar total. S-07 is shown as part of S-01, never added to it                                                                                                                                                                                                                                                                                             |
 | OQ-02 | Does `author { date }` keep the author's UTC offset?                                                     | **Yes**, as long as `authoredDate`/`committedDate` are not selected in the same query (see §2). Offsets `-07:00`, `-08:00` and `+12:00` seen on one public account                                                                                                                                                                                                                                                                                     |
 | OQ-03 | Cost of a full Wrapped, maximum of `maxRepositories`?                                                    | **About 3 to 5 points** (1 per query); **100 repositories** maximum                                                                                                                                                                                                                                                                                                                                                                                    |
-| OQ-04 | What persona for a year with 1 to 49 contributions?                                                      | **Open.** Proposed: a dedicated persona for quiet years, name and text to choose in review                                                                                                                                                                                                                                                                                                                                                             |
+| OQ-04 | What persona for a year with 1 to 49 contributions?                                                      | A dedicated persona, P-13 Minimalist: every contribution counts (§6)                                                                                                                                                                                                                                                                                                                                                                                   |
 | OQ-05 | With `read:user` only, which private details are returned (repository names, languages, commit history)? | **None, and nothing more than a visitor sees.** When the profile shows private contributions, the owner gets the calendar total and the private count, like any visitor, but no private repository, language or commit history. When the profile hides them, a `read:user` token returns no private activity at all, even to the owner. Sign-in with `read:user` adds nothing: sign-in dropped from v1 ([ADR-0011](adr/0011-no-sign-in-in-v1.md), #14) |
 | OQ-06 | Organization, bot or renamed account as username?                                                        | `user(login)` returns `null` for organizations, bots and unknown logins; `repositoryOwner(login) { __typename }` identifies organizations. Organization → "organizations are not supported" page; anything else → 404. Renamed accounts were not tested: their old login is treated as unknown                                                                                                                                                         |
