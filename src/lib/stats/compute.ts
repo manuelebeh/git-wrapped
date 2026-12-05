@@ -1,4 +1,14 @@
 import type { RawGitHubData } from "@/lib/github/types";
+import { pickPersona } from "@/lib/persona";
+import {
+  computeLanguages,
+  computeStarsGained,
+  computeTopRepositories,
+} from "./languages";
+import { isInProgress, periodYear } from "./period";
+import { computeRhythm } from "./rhythm";
+import { personaSignals } from "./signals";
+import { computeTotals, previousYearDelta } from "./totals";
 import type { WrappedStats } from "./types";
 
 /**
@@ -6,8 +16,21 @@ import type { WrappedStats } from "./types";
  * `commitDates` is the S-15 sample, null when it could not be fetched.
  */
 export function computeStats(
-  _raw: RawGitHubData,
-  _commitDates: string[] | null,
+  raw: RawGitHubData,
+  commitDates: string[] | null,
 ): WrappedStats {
-  throw new Error("Not implemented");
+  return {
+    username: raw.login,
+    name: raw.name,
+    avatarUrl: raw.avatarUrl,
+    year: periodYear(raw),
+    inProgress: isInProgress(raw),
+    totals: computeTotals(raw),
+    previousYearDelta: previousYearDelta(raw),
+    rhythm: computeRhythm(raw, commitDates),
+    languages: computeLanguages(raw),
+    topRepositories: computeTopRepositories(raw),
+    starsGained: computeStarsGained(raw),
+    persona: pickPersona(personaSignals(raw, commitDates)),
+  };
 }
