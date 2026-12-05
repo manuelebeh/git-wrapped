@@ -27,7 +27,7 @@ src/components/story/  story engine (client) and one component per slide
 Rules:
 
 - `lib/github` imports `server-only`: it can never end up in the client bundle, and neither can the server token.
-- All GitHub calls go through `githubGraphQL()` (`lib/github/client.ts`). It throws typed errors (`lib/github/errors.ts`): not found, rate limited (with the reset time), unauthorized (server token missing or rejected), API error (network, timeout after 15 s, HTTP or GraphQL error). Pages turn them into the cases of §6. No automatic retry.
+- All GitHub calls go through `githubGraphQL()` or `githubREST()` (`lib/github/client.ts`). It throws typed errors (`lib/github/errors.ts`): not found, rate limited (with the reset time), unauthorized (server token missing or rejected), API error (network, timeout after 15 s, HTTP or GraphQL error). Pages turn them into the cases of §6. No automatic retry.
 - `lib/stats` and `persona.ts` are pure: no fetch, no clock, no time zone of the machine. Everything they need is passed in, so they are tested with fixtures.
 - Slides receive a `WrappedStats` object (`src/lib/stats/types.ts`): plain, serializable data, already computed on the server.
 
@@ -36,16 +36,21 @@ Rules:
 ```
 request /fr/octocat/2025
   └─ page (server)
-       ├─ fetchWrapped("octocat", 2025)   "use cache", keyed by username + year, server token
-       ├─ computeStats(raw) → pickPersona(stats)
-       └─ <Story stats={…}/> (client) streams in, behind the loading screen
+       ├─ fetchWrapped("octocat", 2025)        "use cache": main GraphQL query, then the star history (REST)
+       │    → not-found / organization / rate-limited / error → error pages (§6)
+       ├─ computeStats(data, null) → first slides stream in, behind the loading screen
+       └─ fetchCommitSample(data)              "use cache": pull request and repository commits (S-15)
+            → streamed: the rhythm hours and the persona complete when it arrives
 ```
 
-The share card (`/api/og/…`) reads the same cached data.
+The commit sample is the slowest part (2 to 5 s measured), so the first slides never wait for it. If it fails, S-15 is `null` and the Wrapped still shows. The share card (`/api/og/…`) reads the same cached data.
+
+Measured on active public accounts: `fetchWrapped` 1.3 to 3.8 s, `fetchCommitSample` 2.4 to 4.6 s, uncached.
 
 ## 5. Cache and secrets
 
-- All data is public. GitHub responses are cached with `"use cache"` and `cacheLife` (a few hours), keyed by username and year; the shell of the page is prerendered.
+- All data is public. GitHub responses are cached with `"use cache"`, keyed by the lowercased login and the year: `cacheLife("hours")` for users, `"minutes"` for unknown logins and organizations, `"seconds"` for rate limits and GitHub errors. The shell of the page is prerendered.
+- Expected outcomes (not found, organization, rate limited, error) are returned as values, not thrown: an error thrown inside `"use cache"` loses its class and, in production, its message.
 - The server token (`GITHUB_TOKEN`, a fine-grained token with no permission) is only read in `lib/github`. It is never passed to a client component, logged, or put in a cache key.
 - Logs contain the query name, its cost and the status, never a token or a GitHub response body.
 

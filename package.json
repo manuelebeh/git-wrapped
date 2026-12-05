@@ -8,6 +8,7 @@
     "start": "next start",
     "lint": "biome check",
     "test": "vitest run",
+    "fixtures:record": "RECORD_FIXTURES=1 vitest run scripts/record-fixtures.test.ts",
     "typecheck": "next typegen && tsc --noEmit",
     "lint:fix": "biome check --write",
     "format": "biome format --write",

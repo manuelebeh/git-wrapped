@@ -7,7 +7,7 @@ import {
   GitHubUnauthorizedError,
 } from "./errors";
 
-const GITHUB_GRAPHQL_URL = "https://api.github.com/graphql";
+const GITHUB_API_URL = "https://api.github.com";
 /** GitHub stops a query after 10 s; we give up a little later. */
 const TIMEOUT_MS = 15_000;
 /** Wait advised by GitHub when a secondary rate limit gives no reset time. */
@@ -19,6 +19,13 @@ export interface GraphQLRequest {
   /** Select `rateLimit { cost }` at the root to have the cost logged. */
   query: string;
   variables?: Record<string, unknown>;
+}
+
+export interface RestRequest {
+  /** Short name of the request, used in logs. */
+  name: string;
+  /** Path and query string, e.g. /repos/octocat/hello/stargazers/history?page=2 */
+  path: string;
 }
 
 interface GraphQLErrorEntry {
@@ -40,14 +47,66 @@ interface ResponseBody {
  * Throws a typed error (./errors.ts). Logs the query name, status, cost and remaining points,
  * never the token, the variables or a response body.
  */
-export async function githubGraphQL<T>({
+export function githubGraphQL<T>({
   name,
   query,
   variables = {},
 }: GraphQLRequest): Promise<T> {
+  return call(
+    { api: "graphql", name },
+    "/graphql",
+    {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ query, variables }),
+    },
+    (response, body) => {
+      if (!body)
+        throw new GitHubApiError(response.status, "Invalid GitHub response");
+      if (body.errors?.length) throw graphQLError(response, body);
+      if (body.data == null)
+        throw new GitHubApiError(response.status, "Empty GitHub response");
+      return { value: body.data as T, cost: readCost(body.data) };
+    },
+  );
+}
+
+/**
+ * GET a REST endpoint with the server token, for data the GraphQL API does not expose.
+ * Same errors and logs as githubGraphQL; a 404 is a not-found error.
+ */
+export function githubREST<T>({ name, path }: RestRequest): Promise<T> {
+  return call(
+    { api: "rest", name },
+    path,
+    {
+      method: "GET",
+      headers: {
+        Accept: "application/vnd.github+json",
+        "X-GitHub-Api-Version": "2022-11-28",
+      },
+    },
+    (response, body) => {
+      if (!body)
+        throw new GitHubApiError(response.status, "Invalid GitHub response");
+      return { value: body as T, cost: null };
+    },
+  );
+}
+
+async function call<T>(
+  request: { api: "graphql" | "rest"; name: string },
+  path: string,
+  init: RequestInit & { headers: Record<string, string> },
+  parse: (
+    response: Response,
+    body: ResponseBody | null,
+  ) => { value: T; cost: number | null },
+): Promise<T> {
   const start = performance.now();
   const log: LogEntry = {
-    query: name,
+    api: request.api,
+    query: request.name,
     status: null,
     cost: null,
     remaining: null,
@@ -59,14 +118,13 @@ export async function githubGraphQL<T>({
 
     let response: Response;
     try {
-      response = await fetch(GITHUB_GRAPHQL_URL, {
-        method: "POST",
+      response = await fetch(`${GITHUB_API_URL}${path}`, {
+        ...init,
         headers: {
+          ...init.headers,
           Authorization: `bearer ${token}`,
-          "Content-Type": "application/json",
           "User-Agent": "dev-wrapped",
         },
-        body: JSON.stringify({ query, variables }),
         signal: AbortSignal.timeout(TIMEOUT_MS),
       });
     } catch (cause) {
@@ -76,17 +134,12 @@ export async function githubGraphQL<T>({
     log.status = response.status;
     log.remaining = intHeader(response, "x-ratelimit-remaining");
     const body = await readBody(response);
-
     if (!response.ok) throw httpError(response, body);
-    if (!body)
-      throw new GitHubApiError(response.status, "Invalid GitHub response");
-    if (body.errors?.length) throw graphQLError(response, body);
-    if (body.data == null)
-      throw new GitHubApiError(response.status, "Empty GitHub response");
 
-    log.cost = readCost(body.data);
+    const { value, cost } = parse(response, body);
+    log.cost = cost;
     writeLog(log, start);
-    return body.data as T;
+    return value;
   } catch (error) {
     log.error = error instanceof GitHubError ? error.kind : "unexpected";
     writeLog(log, start);
@@ -96,6 +149,7 @@ export async function githubGraphQL<T>({
 
 function httpError(response: Response, body: ResponseBody | null): GitHubError {
   if (response.status === 401) return new GitHubUnauthorizedError();
+  if (response.status === 404) return new GitHubNotFoundError([]);
   if (
     (response.status === 403 || response.status === 429) &&
     isRateLimited(response, body)
@@ -170,6 +224,7 @@ function intHeader(response: Response, name: string): number | null {
 }
 
 interface LogEntry {
+  api: "graphql" | "rest";
   query: string;
   status: number | null;
   cost: number | null;
@@ -179,7 +234,7 @@ interface LogEntry {
 
 function writeLog(entry: LogEntry, start: number): void {
   const line = JSON.stringify({
-    event: "github.graphql",
+    event: "github.api",
     ...entry,
     ms: Math.round(performance.now() - start),
   });

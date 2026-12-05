@@ -28,6 +28,18 @@ pnpm dev
 
 Dependencies published less than 3 days ago are refused (`minimumReleaseAge` in `pnpm-workspace.yaml`). If an install fails for that reason, use the previous version.
 
+### Test fixtures
+
+The stats tests use anonymized GitHub responses in `src/lib/github/__fixtures__/`. To record them again (for example after a query change), with the server token in your environment:
+
+```sh
+FIXTURE_LOGIN=your-login \
+FIXTURE_YEARS=active-year:2025,current-year:2026,quiet-year:2022,empty-year:2020 \
+pnpm fixtures:record
+```
+
+Use your own account, or one whose owner agreed, and a token with no permission: fixtures must only contain public data. Logins, names, avatars and repository names are replaced. Review the diff before committing.
+
 ## Workflow
 
 1. Fork the repo and create a branch from `main` (`feat/heatmap-slide`, `fix/streak-timezone`…).
