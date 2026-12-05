@@ -1,0 +1,122 @@
+# Design
+
+The look and motion of the story and the share card. Values here are the source of the design tokens (`src/app/globals.css`); change them here first.
+
+The principles are inspired by an unofficial frame-by-frame study of a music recap ([Wrapped ’26 Study](https://github.com/Dhaiwat10/spotify-wrapped-design-language)). No code, token, value, typeface, artwork or copy is taken from it or from the product it studies: it has no licence, and Dev Wrapped keeps its own identity.
+
+## 1. Five rules
+
+1. **One dark ground.** Every slide sits on `ground`. Text is never set on anything lighter.
+2. **One key colour per chapter.** Headlines, numbers, body and charts of a slide take the chapter's `key`. A chapter keeps its key until it ends (§2).
+3. **White is for the frame.** White is for controls, the progress bar and hints, never for a headline.
+4. **Colour lives in the art, at the edges.** The background art stays in the top band, the bottom band or the corners. The middle third is ground, and text goes there (§5).
+5. **Things arrive, then hold still.** Text fades and rises once, with no bounce, then does not move. Only the art and the grain keep moving (§6).
+
+## 2. Colour
+
+A "syntax highlighting" palette on a near-black ground. Every key passes WCAG AAA (7:1) on `ground`.
+
+| Token    | Value     | Contrast on ground | Chapter                                    |
+| -------- | --------- | ------------------ | ------------------------------------------ |
+| `ground` | `#141414` |                    | Every slide                                |
+| `white`  | `#FFFFFF` | 18.4:1             | Controls, progress bar, hints              |
+| `green`  | `#7CF29A` | 13.2:1             | Activity: intro, total, breakdown, heatmap |
+| `cyan`   | `#6FD3FF` | 10.9:1             | Rhythm: streak, rhythm                     |
+| `amber`  | `#FFC861` | 12.0:1             | Code: languages, repositories              |
+| `pink`   | `#FF8AC2` | 8.5:1              | You: persona, summary                      |
+
+- Text on a `key` fill (a pill, a bar) is `ground`.
+- Each key has a `ramp` of 6 to 8 colours used only by the background art (§5). A ramp never runs through its key's hue only: a green chapter glows with blue and gold at its cores, so slides do not look monochrome.
+- The persona slide and the share card take the persona's own key (US-12): one of the four keys, or an extra key defined with the persona, at 7:1 or more on `ground`. It is the only slide whose colour depends on the data.
+- Two keys never share a slide. Data charts (heatmap, hours, languages) use shades of the slide's key, from 20% to 100%.
+
+## 3. Type
+
+| Role          | Family                                      | Settings                        | Used for                                        |
+| ------------- | ------------------------------------------- | ------------------------------- | ----------------------------------------------- |
+| Display       | Archivo (variable, width axis), `next/font` | width 125%, weight 900          | Headlines, numbers, list rows                   |
+| Display light | Archivo                                     | width 125%, weight 400          | The non-data words of a stat headline, eyebrows |
+| Hero numeral  | Archivo                                     | width 100%, weight 900, tabular | The giant count of a slide                      |
+| Text          | Geist                                       | weight 400, 700 for data        | Body, hints, captions                           |
+
+- Sizes scale with the frame width (§4): hero numeral about 50% of the width, headline about 6%, body 4%.
+- In a sentence headline, the data is weight 900 and the rest is display light: same colour, same size.
+- Bold in body text marks data only: a number, a name, a date.
+- Sentence case everywhere. Centred on slides; left-aligned only in ranked lists and cards.
+
+## 4. Layout
+
+- The story is a 9:16 frame, as wide as the phone in portrait and centred at most 430 px wide on larger screens, with the ground around it. Content is laid out in the frame and scales with it; it never reflows into columns.
+- Safe areas are respected (`env(safe-area-inset-*)`).
+- **Top:** the progress bar, one segment per slide (US-03), then a row with the avatar and login on the left, pause and close on the right. A sound button has a reserved place for later (§8).
+- **Middle third:** the text block, centred.
+- **Bottom:** the share pill on the summary slide only, and hints.
+- Tap zones: the left half goes back, the right half goes forward (US-03). The controls are real buttons, reachable by keyboard.
+
+## 5. Background art and grain
+
+Background art is drawn in code (canvas or SVG): a soft, blurred field mapped through the chapter's ramp, darkest at its edge so it melts into the ground. No image files.
+
+| Kind      | What it looks like                                                 | Used on                         |
+| --------- | ------------------------------------------------------------------ | ------------------------------- |
+| `ripples` | Concentric waves born at the top and bottom edges, drifting inward | Intro, chapter openers          |
+| `rings`   | A large ring across the top and a disc rising from a bottom corner | Stat slides                     |
+| `blobs`   | Soft contour shapes along a diagonal, slowly undulating            | Lists (languages, repositories) |
+| `cells`   | Rounded squares of a contribution grid, blurred, pulsing in waves  | Heatmap, streak                 |
+
+- One kind per slide. Slides of one chapter may share a running field, so the art carries across the change.
+- The band from 35% to 65% of the height stays ground. If the art must pass behind text, it is dimmed to about 12% first.
+- The art loops on its own clock (about 5 to 6 s) and does not react to touch.
+- **Grain:** fine monochrome noise over the art, re-rolled about 12 times a second, overlay blend, low strength. Never over the avatar.
+- With `prefers-reduced-motion`, the art and the grain are drawn once and do not move.
+- The persona's pop shapes (US-12) are a separate layer: SVG shapes animated with Motion, in the persona's key.
+
+## 6. Motion
+
+Motion uses the `motion` package. Every slide plays in the same order:
+
+1. **Slide change** (0 ms): a short vertical push, 380 ms, fast start and long settle. The top bar does not move.
+2. **Hero enters:** fade and rise 40 px, 650 ms, ease-out without overshoot.
+3. **Siblings follow** 100 ms apart, in reading order.
+4. **Body fades in** 800 ms after the hero, opacity only, 750 ms.
+5. **The progress segment fills** linearly for the slide's reading time, ending on its last beat.
+
+| Token          | Value                              | Use              |
+| -------------- | ---------------------------------- | ---------------- |
+| `ease-out`     | `cubic-bezier(0.25, 0.9, 0.35, 1)` | Every entrance   |
+| `ease-push`    | `cubic-bezier(0.2, 0.6, 0.35, 1)`  | Slide change     |
+| `ease-count`   | `cubic-bezier(0.45, 0, 0.4, 1)`    | Number count     |
+| `dur-enter`    | 650 ms                             | Fade and rise    |
+| `dur-push`     | 380 ms                             | Slide change     |
+| `dur-count`    | 1,900 ms                           | Count from 0     |
+| `stagger`      | 100 ms                             | Between siblings |
+| `stagger-body` | 800 ms                             | Hero to body     |
+
+- **Counts:** a hero number counts from 0 on `ease-count`, whole numbers only, tabular figures so it does not jitter. The body fades in at about 75% of the count.
+- **Reading time:** 3 to 7 s per slide, set per slide; a slide with a count lasts at least the count plus 2 s. Pausing stops the segment and the counts.
+- No bounce, no spring wobble, no overshoot.
+- **`prefers-reduced-motion`:** no auto-advance (NFR-05), no push, no rise, no count: content appears at once, with at most a 150 ms opacity fade.
+
+## 7. Slides
+
+| #   | Slide        | Story | Chapter  | Template                                    |
+| --- | ------------ | ----- | -------- | ------------------------------------------- |
+| 1   | Intro        | US-04 | Activity | Teaser: avatar, name, year                  |
+| 2   | Total        | US-05 | Activity | Hero count, then the change vs last year    |
+| 3   | Breakdown    | US-06 | Activity | Stat grid of four numbers                   |
+| 4   | Heatmap      | US-07 | Activity | Chart: the contribution grid, busiest month |
+| 5   | Streak       | US-08 | Rhythm   | Hero count (days), dates, days off          |
+| 6   | Rhythm       | US-09 | Rhythm   | Stat + chart: weekday, weekend, hours       |
+| 7   | Languages    | US-10 | Code     | Ranked list of 5 with shares                |
+| 8   | Repositories | US-11 | Code     | Ranked list, repositories created, stars    |
+| 9   | Persona      | US-12 | You      | Reveal: name, pop shapes, one line          |
+| 10  | Summary      | US-13 | You      | Share card and share buttons                |
+
+The empty year (US-14) is intro, a "quiet year" slide and the summary, in the Activity chapter.
+
+## 8. Voice and sound
+
+- Second person, short: one headline of 5 to 8 words and one line that gives the number its meaning. French uses "tu".
+- Fun and kind; never mock a small number (US-12).
+- No exclamation mark in headlines: the humour comes from the wording.
+- **No sound in v1.** Sound may come later: the top bar keeps a place for a sound button, and nothing in the story depends on audio.
