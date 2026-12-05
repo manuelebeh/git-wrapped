@@ -33,6 +33,7 @@ Dev Wrapped turns a developer's GitHub activity for one year into a short animat
 - Accounts, history, leaderboards, global stats: anything that needs storing user data ([ADR-0005](adr/0005-no-database.md)).
 - Lines of code added or removed (too expensive to compute reliably).
 - Comparing two users.
+- Sound and music: may come later, the story keeps a place for a sound button ([design §8](design.md#8-voice-and-sound)).
 - Sign-in and private details (private repositories, languages, hours): `read:user` does not expose them ([ADR-0011](adr/0011-no-sign-in-in-v1.md)).
 
 ## 4. User stories
