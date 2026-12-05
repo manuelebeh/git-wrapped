@@ -1,0 +1,70 @@
+name: Copy
+description: A typo, a wrong or missing translation, or a persona text to fix or add.
+title: '[Copy] '
+labels: ['type:copy', 'area:i18n', 'status:triage']
+body:
+  - type: markdown
+    attributes:
+      value: |
+        All user-facing strings live in `src/messages/en.json` and `src/messages/fr.json`, and must exist in both.
+
+  - type: dropdown
+    id: request
+    attributes:
+      label: Request
+      options:
+        - 'Fix: typo or grammar'
+        - 'Fix: translation (EN and FR say different things)'
+        - 'Fix: tone (too long, unclear, not fun enough)'
+        - 'New: persona name or description'
+        - 'New: locale'
+    validations:
+      required: true
+
+  - type: dropdown
+    id: locale
+    attributes:
+      label: Locale
+      multiple: true
+      options:
+        - EN
+        - FR
+        - Other (say which below)
+    validations:
+      required: true
+
+  - type: input
+    id: where
+    attributes:
+      label: Where
+      description: Message key, or the slide or page where the text appears.
+      placeholder: Story.loading, or the persona slide
+    validations:
+      required: false
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed text
+      description: EN and FR, keeping ICU placeholders like `{username}` and `{year}`.
+      render: text
+    validations:
+      required: false
+
+  - type: textarea
+    id: done
+    attributes:
+      label: Definition of Done
+      description: Keep this list; it is checked before closing.
+      value: |
+        - [ ] Both `en.json` and `fr.json` updated, same keys and placeholders
+        - [ ] Read in context on the slide, on mobile (no overflow)
+    validations:
+      required: true

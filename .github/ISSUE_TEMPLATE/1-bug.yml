@@ -1,0 +1,128 @@
+name: Bug
+description: Something in the Wrapped, the sign-in, the share card or the tooling does not work as expected.
+title: '[Bug] '
+labels: ['type:bug', 'status:triage']
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Never paste a token, a `.env` file or the private stats of a signed-in user.
+        For a security vulnerability, use [private reporting](https://github.com/manuelebeh/github-wrapped/security/advisories/new) instead (see `SECURITY.md`).
+        For a typo or a translation, use the **Copy** form instead.
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open /fr/octocat/2025
+        2. Go to the streak slide
+        3. ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior
+    validations:
+      required: true
+
+  - type: dropdown
+    id: severity
+    attributes:
+      label: Severity
+      options:
+        - "S0: blocker (private data or token leak, another user's data shown, site down)"
+        - 'S1: major (a core flow is broken, no workaround)'
+        - 'S2: moderate (a workaround exists)'
+        - 'S3: minor (visual, wording, edge case)'
+    validations:
+      required: true
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      multiple: true
+      options:
+        - 'story: story engine, slides, animations'
+        - 'ui: landing page, layout, styles, accessibility'
+        - 'data: GitHub queries, fetching, cache'
+        - 'stats: stats computation, persona rules'
+        - 'auth: GitHub sign-in, session'
+        - 'share: share card, OG image, share links'
+        - 'i18n: locales, routing, FR/EN messages'
+        - 'ci: workflows, tooling, dependencies, deployment'
+    validations:
+      required: true
+
+  - type: dropdown
+    id: mode
+    attributes:
+      label: Mode
+      options:
+        - Public (not signed in)
+        - Signed in, viewing my own Wrapped
+        - Signed in, viewing someone else's Wrapped
+        - Not related to a Wrapped
+    validations:
+      required: true
+
+  - type: dropdown
+    id: environment
+    attributes:
+      label: Environment
+      options:
+        - Local
+        - Preview deployment
+        - Production
+    validations:
+      required: true
+
+  - type: input
+    id: wrapped
+    attributes:
+      label: Wrapped URL, browser and device
+      description: The public URL is enough, never the content of a signed-in Wrapped.
+      placeholder: /en/octocat/2025, Safari 19 / iPhone 17
+    validations:
+      required: false
+
+  - type: dropdown
+    id: regression
+    attributes:
+      label: Regression?
+      options:
+        - 'No, or not known'
+        - 'Yes, it worked before (say when below)'
+    validations:
+      required: true
+
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Logs, screenshots or recording
+      description: Redact tokens, cookies and private stats.
+    validations:
+      required: false
+
+  - type: textarea
+    id: done
+    attributes:
+      label: Definition of Done
+      description: Keep this list; it is checked before closing.
+      value: |
+        - [ ] Root cause identified and described in the PR
+        - [ ] Regression test added when practical (always for `src/lib/stats` and persona rules)
+        - [ ] `pnpm lint`, `pnpm typecheck` and `pnpm test` green
+        - [ ] Fix verified on a preview deployment, in both modes if data or auth is involved
+    validations:
+      required: true

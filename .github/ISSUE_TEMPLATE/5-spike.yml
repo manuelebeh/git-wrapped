@@ -1,0 +1,85 @@
+name: Spike
+description: A time-boxed investigation that answers one technical or product question.
+title: '[Spike] '
+labels: ['type:spike', 'status:triage']
+body:
+  - type: markdown
+    attributes:
+      value: |
+        A spike produces an answer, not shippable code. Its outcome is a decision, an answered question or new tasks.
+
+  - type: textarea
+    id: question
+    attributes:
+      label: Question
+      placeholder: Does the read:user scope return the private contributions count in contributionsCollection?
+    validations:
+      required: true
+
+  - type: textarea
+    id: context
+    attributes:
+      label: Why now
+      description: What it blocks, and the related issue.
+      placeholder: Blocks the signed-in mode (#8)
+    validations:
+      required: true
+
+  - type: textarea
+    id: approach
+    attributes:
+      label: Approach
+      description: Prototype, query in the GraphQL explorer, reading docs, test on real accounts...
+    validations:
+      required: true
+
+  - type: textarea
+    id: success
+    attributes:
+      label: Success criteria
+      description: Measurable when possible.
+      placeholder: Full Wrapped under 3 s and under 50 GraphQL points for an account with 100 repos
+    validations:
+      required: true
+
+  - type: dropdown
+    id: timebox
+    attributes:
+      label: Time box
+      options:
+        - Half a day
+        - 1 day
+        - 2 days
+        - 3 days or more (split it if possible)
+    validations:
+      required: true
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      multiple: true
+      options:
+        - 'story: story engine, slides, animations'
+        - 'ui: landing page, layout, styles, accessibility'
+        - 'data: GitHub queries, fetching, cache'
+        - 'stats: stats computation, persona rules'
+        - 'auth: GitHub sign-in, session'
+        - 'share: share card, OG image, share links'
+        - 'i18n: locales, routing, FR/EN messages'
+        - 'ci: workflows, tooling, dependencies, deployment'
+    validations:
+      required: true
+
+  - type: textarea
+    id: done
+    attributes:
+      label: Definition of Done
+      description: Keep this list; it is checked before closing.
+      value: |
+        - [ ] Findings written in this issue (numbers, links, versions)
+        - [ ] Recommendation: go, no-go or follow-up
+        - [ ] Decision recorded or follow-up tasks created
+        - [ ] Prototype code deleted or kept on a branch, never merged as is
+    validations:
+      required: true

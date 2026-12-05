@@ -1,0 +1,106 @@
+name: Feature
+description: A new slide, stat or feature, or a change to an existing one.
+title: '[Feature] '
+labels: ['type:feature', 'status:triage']
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Anything that needs more than `read:user`, stores user data or adds a database needs a **Decision** first.
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What a developer cannot see or do today, and why it matters. Not the solution.
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposal
+      description: The behavior, from the user's point of view. A sketch or mockup is welcome for a slide.
+    validations:
+      required: true
+
+  - type: textarea
+    id: data
+    attributes:
+      label: Data needed
+      description: Which GitHub data it relies on, and whether it is available in public mode, signed-in mode or both.
+      placeholder: contributionsCollection.pullRequestReviewContributions, both modes
+    validations:
+      required: false
+
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria
+      description: Given/When/Then scenarios.
+      placeholder: |
+        Given a user with at least 3 languages in the year
+        When they reach the languages slide
+        Then their top 5 languages are shown with their share, in their locale
+    validations:
+      required: true
+
+  - type: textarea
+    id: non_goals
+    attributes:
+      label: Out of scope
+    validations:
+      required: false
+
+  - type: dropdown
+    id: priority
+    attributes:
+      label: Priority
+      options:
+        - 'P0: required for the launch'
+        - 'P1: should be in the launch'
+        - 'P2: can come after the launch'
+    validations:
+      required: true
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      multiple: true
+      options:
+        - 'story: story engine, slides, animations'
+        - 'ui: landing page, layout, styles, accessibility'
+        - 'data: GitHub queries, fetching, cache'
+        - 'stats: stats computation, persona rules'
+        - 'auth: GitHub sign-in, session'
+        - 'share: share card, OG image, share links'
+        - 'i18n: locales, routing, FR/EN messages'
+        - 'ci: workflows, tooling, dependencies, deployment'
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: constraints
+    attributes:
+      label: Product constraints
+      description: Tick what holds. Anything left unticked needs a decision first.
+      options:
+        - label: Works with the `read:user` scope only (and in public mode, or degrades gracefully)
+        - label: Private data stays private (no shared cache, no logs, not on a public URL or the share card)
+        - label: Fits the GitHub API rate limit (cost of the queries checked)
+        - label: No user data stored server-side
+
+  - type: textarea
+    id: done
+    attributes:
+      label: Definition of Done
+      description: Keep this list; it is checked before closing.
+      value: |
+        - [ ] Acceptance criteria checked on a preview deployment, not only locally
+        - [ ] Tests for new logic in `src/lib/stats` or persona rules
+        - [ ] FR/EN strings, keyboard and screen reader support, `prefers-reduced-motion` respected
+        - [ ] Checked on mobile and desktop
+        - [ ] Docs updated if behavior or a decision changes
+    validations:
+      required: true
