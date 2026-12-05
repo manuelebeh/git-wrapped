@@ -1,0 +1,19 @@
+# Sensitive paths: a pull request touching them needs a review from one of the owners
+# (enforced by the "Protect main" ruleset). Owners must have write access to the repository.
+
+# GitHub sign-in, session and access token handling
+/src/lib/auth/ @manuelebeh @The-darknova
+/src/app/api/auth/ @manuelebeh @The-darknova
+
+# CI, issue automation and Dependabot
+/.github/workflows/ @manuelebeh @The-darknova
+/.github/dependabot.yml @manuelebeh @The-darknova
+
+# Dependencies and supply-chain settings
+/package.json @manuelebeh @The-darknova
+/pnpm-lock.yaml @manuelebeh @The-darknova
+/pnpm-workspace.yaml @manuelebeh @The-darknova
+
+# Security policy and this file
+/SECURITY.md @manuelebeh @The-darknova
+/.github/CODEOWNERS @manuelebeh @The-darknova
