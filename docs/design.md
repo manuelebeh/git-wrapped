@@ -46,7 +46,7 @@ A "syntax highlighting" palette on a near-black ground. Every key passes WCAG AA
 
 ## 4. Layout
 
-- The story is a 9:16 frame, as wide as the phone in portrait and centred at most 430 px wide on larger screens, with the ground around it. Content is laid out in the frame and scales with it; it never reflows into columns.
+- The story fills the screen of a phone in portrait. Elsewhere it is a 9:16 frame, centred, at most 430 px wide and never taller than the screen, with the ground around it. Content is laid out in the frame and scales with its width (`cqw`); it never reflows into columns. Heights are fractions of the frame, so a taller phone gets more ground, not a different layout.
 - Safe areas are respected (`env(safe-area-inset-*)`).
 - **Top:** the progress bar, one segment per slide (US-03), then a row with the avatar and login on the left, pause and close on the right. A sound button has a reserved place for later (§8).
 - **Middle third:** the text block, centred.

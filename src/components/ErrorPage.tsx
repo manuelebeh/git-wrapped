@@ -12,7 +12,7 @@ export function ErrorPage({
 }) {
   return (
     <main className="flex flex-1 flex-col items-center justify-center gap-4 p-6 text-center">
-      <h1 className="text-3xl font-bold">{title}</h1>
+      <h1 className="type-display text-3xl text-key">{title}</h1>
       {children ? <p className="max-w-prose">{children}</p> : null}
       <div className="underline underline-offset-4">{action}</div>
     </main>

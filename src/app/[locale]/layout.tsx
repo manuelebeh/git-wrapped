@@ -1,5 +1,5 @@
-import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Archivo, Geist, Geist_Mono } from "next/font/google";
 import { locale } from "next/root-params";
 import { NextIntlClientProvider } from "next-intl";
 import { routing } from "@/i18n/routing";
@@ -10,10 +10,22 @@ const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
   subsets: ["latin"],
 });
+// Display face (docs/design.md §3): variable weight and width (62% to 125%).
+const archivo = Archivo({
+  variable: "--font-archivo",
+  subsets: ["latin", "latin-ext"],
+  axes: ["wdth"],
+});
 
 export const metadata: Metadata = {
   title: "Dev Wrapped",
   description: "Your year in code, from your GitHub activity.",
+};
+
+export const viewport: Viewport = {
+  themeColor: "#141414",
+  colorScheme: "dark",
+  viewportFit: "cover",
 };
 
 export function generateStaticParams() {
@@ -26,7 +38,7 @@ export default async function RootLayout({
   return (
     <html
       lang={await locale()}
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${geistSans.variable} ${geistMono.variable} ${archivo.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
         <NextIntlClientProvider>{children}</NextIntlClientProvider>

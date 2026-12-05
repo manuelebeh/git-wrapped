@@ -5,7 +5,7 @@ export default async function HomePage() {
   const t = await getTranslations("Home");
   return (
     <main className="flex flex-1 items-center justify-center">
-      <h1 className="text-5xl font-bold">{t("title")}</h1>
+      <h1 className="type-display text-5xl text-key">{t("title")}</h1>
     </main>
   );
 }
