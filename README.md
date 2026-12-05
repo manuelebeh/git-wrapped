@@ -9,7 +9,7 @@ One URL per Wrapped: `/{locale}/{username}/{year}`.
 
 ## Stack
 
-Next.js 16 (App Router, Cache Components) · Hand-rolled GitHub OAuth (PKCE) + encrypted cookie session (jose) · Tailwind 4 · next-intl (fr/en) · Motion · Vitest · pnpm · Vercel
+Next.js 16 (App Router, Cache Components) · Hand-rolled GitHub OAuth (PKCE) + encrypted cookie session (jose) · Tailwind 4 · next-intl (fr/en) · Motion · Biome · Vitest · pnpm · Vercel
 
 ## Getting started
 
@@ -19,7 +19,7 @@ pnpm install
 pnpm dev
 ```
 
-Scripts: `pnpm dev` · `pnpm build` · `pnpm lint` · `pnpm typecheck` · `pnpm test`
+Scripts: `pnpm dev` · `pnpm build` · `pnpm lint` (Biome) · `pnpm lint:fix` · `pnpm format` · `pnpm typecheck` · `pnpm test`
 
 ## Structure
 

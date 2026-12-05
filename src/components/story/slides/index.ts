@@ -1,13 +1,13 @@
-import { IntroSlide } from "./IntroSlide";
-import { TotalSlide } from "./TotalSlide";
 import { BreakdownSlide } from "./BreakdownSlide";
 import { HeatmapSlide } from "./HeatmapSlide";
-import { StreakSlide } from "./StreakSlide";
-import { RhythmSlide } from "./RhythmSlide";
+import { IntroSlide } from "./IntroSlide";
 import { LanguagesSlide } from "./LanguagesSlide";
-import { RepositoriesSlide } from "./RepositoriesSlide";
 import { PersonaSlide } from "./PersonaSlide";
+import { RepositoriesSlide } from "./RepositoriesSlide";
+import { RhythmSlide } from "./RhythmSlide";
+import { StreakSlide } from "./StreakSlide";
 import { SummarySlide } from "./SummarySlide";
+import { TotalSlide } from "./TotalSlide";
 
 /** Story order. */
 export const slides = [

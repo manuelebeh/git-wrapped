@@ -6,6 +6,7 @@ export function currentYear(): number {
 
 export function parseYear(value: string): number | null {
   const year = Number(value);
-  if (!Number.isInteger(year) || year < FIRST_YEAR || year > currentYear()) return null;
+  if (!Number.isInteger(year) || year < FIRST_YEAR || year > currentYear())
+    return null;
   return year;
 }
