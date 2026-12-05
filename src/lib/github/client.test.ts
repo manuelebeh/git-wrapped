@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { githubGraphQL } from "./client";
+import { githubGraphQL, githubREST } from "./client";
 import {
   GitHubApiError,
   GitHubNotFoundError,
@@ -93,7 +93,8 @@ describe("githubGraphQL", () => {
 
     expect(info).toHaveBeenCalledOnce();
     expect(JSON.parse(String(info.mock.calls[0][0]))).toEqual({
-      event: "github.graphql",
+      event: "github.api",
+      api: "graphql",
       query: "wrapped",
       status: 200,
       cost: 1,
@@ -236,5 +237,51 @@ describe("githubGraphQL", () => {
 
     respond({ data: null });
     await expect(request()).rejects.toThrow(GitHubApiError);
+  });
+});
+
+describe("githubREST", () => {
+  const history = () =>
+    githubREST<{ week: number }[]>({
+      name: "star-history",
+      path: "/repos/octocat/hello/stargazers/history?per_page=30&page=1",
+    });
+
+  it("gets the path with the server token and logs it as a REST call", async () => {
+    respond([{ week: 1 }], { headers: { "x-ratelimit-remaining": "4999" } });
+
+    await expect(history()).resolves.toEqual([{ week: 1 }]);
+    const [url, init] = fetchMock.mock.calls[0];
+    expect(url).toBe(
+      "https://api.github.com/repos/octocat/hello/stargazers/history?per_page=30&page=1",
+    );
+    expect(init?.method).toBe("GET");
+    expect(new Headers(init?.headers).get("authorization")).toBe(
+      `bearer ${TOKEN}`,
+    );
+    expect(JSON.parse(String(info.mock.calls[0][0]))).toMatchObject({
+      api: "rest",
+      query: "star-history",
+      status: 200,
+      cost: null,
+      remaining: 4999,
+    });
+  });
+
+  it("maps a 404 to a not-found error and a primary rate limit to a rate limit error", async () => {
+    respond({ message: "Not Found" }, { status: 404 });
+    await expect(history()).rejects.toThrow(GitHubNotFoundError);
+
+    respond(
+      { message: "API rate limit exceeded" },
+      {
+        status: 403,
+        headers: {
+          "x-ratelimit-remaining": "0",
+          "x-ratelimit-reset": "1796513054",
+        },
+      },
+    );
+    await expect(history()).rejects.toThrow(GitHubRateLimitError);
   });
 });

@@ -1,0 +1,431 @@
+import "server-only";
+import { githubGraphQL, githubREST } from "./client";
+import {
+  GitHubApiError,
+  GitHubError,
+  GitHubNotFoundError,
+  GitHubRateLimitError,
+} from "./errors";
+import {
+  GITHUB_COMMITTER_EMAIL,
+  HOURS_REPOSITORIES,
+  OWNER_TYPE_QUERY,
+  PULL_REQUEST_COMMITS_QUERY,
+  repositoryCommitsQuery,
+  repositoryRef,
+  type TimeRange,
+  WRAPPED_QUERY,
+} from "./queries";
+import type {
+  CommitSampleResult,
+  RawContributions,
+  RawGitHubData,
+  RawRepositoryContribution,
+  RawRepositoryStars,
+  WrappedResult,
+} from "./types";
+
+export interface Period {
+  from: string;
+  to: string;
+}
+
+interface OwnedRepository {
+  nameWithOwner: string;
+  stargazerCount: number;
+  createdAt: string;
+}
+
+interface WrappedResponse {
+  user: {
+    id: string;
+    login: string;
+    name: string | null;
+    avatarUrl: string;
+    createdAt: string;
+    repositories: { nodes: OwnedRepository[] };
+    year: RawContributions;
+    previous: { contributionCalendar: { totalContributions: number } };
+  } | null;
+}
+
+interface SampledCommit {
+  oid: string;
+  author: { date: string | null; user: { login: string } | null } | null;
+  committer: { email: string | null } | null;
+}
+
+interface PullRequestCommitsResponse {
+  user: {
+    contributionsCollection: {
+      pullRequestContributions: {
+        nodes: {
+          pullRequest: {
+            commits: { nodes: { commit: SampledCommit }[] };
+          } | null;
+        }[];
+      };
+    };
+  } | null;
+}
+
+/** r{i}: one repository each. */
+type RepositoryCommitsResponse = Record<
+  string,
+  {
+    defaultBranchRef: {
+      target: Record<string, { nodes: SampledCommit[] }> | null;
+    } | null;
+  } | null
+>;
+
+/** One week of GET /repos/{owner}/{repo}/stargazers/history; `days` start on Sunday. */
+export interface StarHistoryWeek {
+  week: number;
+  total: number;
+  days: number[];
+}
+
+/** Weeks per page of the star history, and the most pages read per repository (S-18). */
+const STAR_HISTORY_WEEKS_PER_PAGE = 30;
+export const STAR_HISTORY_MAX_PAGES = 6;
+const DAY_MS = 86_400_000;
+
+/**
+ * Fetches the raw data of a Wrapped, without cache (fetch-wrapped.ts adds it).
+ * GitHub errors become a status; anything else (a bug) is thrown.
+ *
+ * The main query, then the star history of the owned repositories in parallel.
+ * The commit sample of S-15 is loaded apart: loadCommitSample.
+ */
+export async function loadWrapped(
+  login: string,
+  year: number,
+  now: Date,
+): Promise<WrappedResult> {
+  try {
+    return await load(login, year, now);
+  } catch (error) {
+    return failure(error);
+  }
+}
+
+/**
+ * S-15 sample, in parallel: commits of the user's pull requests of the period, and commits on
+ * the default branch of the repositories with the most commit contributions (S-17).
+ */
+export async function loadCommitSample(
+  login: string,
+  authorId: string,
+  period: Period,
+  repositories: string[],
+): Promise<CommitSampleResult> {
+  try {
+    const [pullRequestCommits, repositoryCommits] = await Promise.all([
+      loadPullRequestCommits(login, period),
+      loadRepositoryCommits(
+        authorId,
+        repositories.slice(0, HOURS_REPOSITORIES),
+        period,
+      ),
+    ]);
+    return {
+      status: "ok",
+      commitDates: sampleCommitDates(
+        login,
+        period,
+        repositoryCommits,
+        pullRequestCommits,
+      ),
+    };
+  } catch (error) {
+    return failure(error);
+  }
+}
+
+function failure(
+  error: unknown,
+): { status: "rate-limited"; resetAt: string } | { status: "error" } {
+  if (error instanceof GitHubRateLimitError) {
+    return { status: "rate-limited", resetAt: error.resetAt.toISOString() };
+  }
+  if (error instanceof GitHubError) return { status: "error" };
+  throw error;
+}
+
+async function load(
+  login: string,
+  year: number,
+  now: Date,
+): Promise<WrappedResult> {
+  const period = periodOf(year, now);
+  const previousPeriod = previousPeriodOf(period);
+
+  let response: WrappedResponse;
+  try {
+    response = await githubGraphQL<WrappedResponse>({
+      name: "wrapped",
+      query: WRAPPED_QUERY,
+      variables: {
+        login,
+        from: period.from,
+        to: period.to,
+        previousFrom: previousPeriod.from,
+        previousTo: previousPeriod.to,
+      },
+    });
+  } catch (error) {
+    if (error instanceof GitHubNotFoundError) return ownerStatus(login);
+    throw error;
+  }
+  const user = response.user;
+  if (!user) return ownerStatus(login);
+
+  const stars = await loadStars(user.repositories.nodes, period, now);
+
+  const data: RawGitHubData = {
+    id: user.id,
+    login: user.login,
+    name: user.name,
+    avatarUrl: user.avatarUrl,
+    createdAt: user.createdAt,
+    period,
+    previousPeriod,
+    contributions: user.year,
+    previousTotal: user.previous.contributionCalendar.totalContributions,
+    stars,
+  };
+  return { status: "ok", data };
+}
+
+/** Year Y up to its end, or up to now for the current year (stats §1). */
+export function periodOf(year: number, now: Date): Period {
+  const end = new Date(Date.UTC(year, 11, 31, 23, 59, 59));
+  const to = now < end ? now : end;
+  return { from: iso(new Date(Date.UTC(year, 0, 1))), to: iso(to) };
+}
+
+/** The same dates one year earlier; February 29 becomes February 28 (S-08). */
+export function previousPeriodOf(period: Period): Period {
+  return { from: shiftYearBack(period.from), to: shiftYearBack(period.to) };
+}
+
+/** One range per month of the period, the last one cut at the end of the period (S-15). */
+export function monthsOf(period: Period): TimeRange[] {
+  const from = new Date(period.from);
+  const to = new Date(period.to);
+  const months: TimeRange[] = [];
+  for (let month = from.getUTCMonth(); ; month++) {
+    const since = new Date(Date.UTC(from.getUTCFullYear(), month, 1));
+    if (since > to) break;
+    const monthEnd = new Date(
+      Date.UTC(from.getUTCFullYear(), month + 1, 1) - 1000,
+    );
+    months.push({
+      since: iso(since),
+      until: iso(monthEnd < to ? monthEnd : to),
+    });
+  }
+  return months;
+}
+
+/** The repositories with the most commit contributions; ties in `owner/name` order (S-17). */
+export function topRepositories(
+  repositories: RawRepositoryContribution[],
+  count: number,
+): RawRepositoryContribution[] {
+  return [...repositories]
+    .sort(
+      (a, b) =>
+        b.contributions.totalCount - a.contributions.totalCount ||
+        a.repository.nameWithOwner.localeCompare(
+          b.repository.nameWithOwner,
+          "en",
+        ),
+    )
+    .slice(0, count);
+}
+
+/**
+ * S-15 sample: commits of the period, deduplicated by id, sorted. Left out: commits created by
+ * GitHub (squash and merge on the web), whose date is the merge time in UTC, and pull request
+ * commits authored by someone else.
+ */
+export function sampleCommitDates(
+  login: string,
+  period: Period,
+  repositoryCommits: SampledCommit[],
+  pullRequestCommits: SampledCommit[],
+): string[] {
+  const from = Date.parse(period.from);
+  const to = Date.parse(period.to);
+  const author = login.toLowerCase();
+  const dates = new Map<string, string>();
+  const keep = (commit: SampledCommit, checkAuthor: boolean) => {
+    const date = commit.author?.date;
+    if (!date || commit.committer?.email === GITHUB_COMMITTER_EMAIL) return;
+    if (checkAuthor && commit.author?.user?.login.toLowerCase() !== author)
+      return;
+    const time = Date.parse(date);
+    if (time >= from && time <= to) dates.set(commit.oid, date);
+  };
+  for (const commit of repositoryCommits) keep(commit, false);
+  for (const commit of pullRequestCommits) keep(commit, true);
+  return [...dates.values()].sort();
+}
+
+async function ownerStatus(login: string): Promise<WrappedResult> {
+  try {
+    const { repositoryOwner } = await githubGraphQL<{
+      repositoryOwner: { __typename: string } | null;
+    }>({ name: "owner-type", query: OWNER_TYPE_QUERY, variables: { login } });
+    return repositoryOwner?.__typename === "Organization"
+      ? { status: "organization" }
+      : { status: "not-found" };
+  } catch (error) {
+    if (error instanceof GitHubNotFoundError) return { status: "not-found" };
+    throw error;
+  }
+}
+
+async function loadPullRequestCommits(
+  login: string,
+  period: Period,
+): Promise<SampledCommit[]> {
+  const response = await githubGraphQL<PullRequestCommitsResponse>({
+    name: "pull-request-commits",
+    query: PULL_REQUEST_COMMITS_QUERY,
+    variables: { login, from: period.from, to: period.to },
+  });
+  const nodes =
+    response.user?.contributionsCollection.pullRequestContributions.nodes ?? [];
+  return nodes.flatMap(({ pullRequest }) =>
+    (pullRequest?.commits.nodes ?? []).map(({ commit }) => commit),
+  );
+}
+
+async function loadRepositoryCommits(
+  authorId: string,
+  repositories: string[],
+  period: Period,
+): Promise<SampledCommit[]> {
+  if (repositories.length === 0) return [];
+  const months = monthsOf(period);
+  const { query, variables } = repositoryCommitsQuery({
+    repositories: repositories.map(repositoryRef),
+    months,
+    authorId,
+  });
+  const response = await githubGraphQL<RepositoryCommitsResponse>({
+    name: "repository-commits",
+    query,
+    variables,
+  });
+  return repositories.flatMap((_repository, i) => {
+    const target = response[`r${i}`]?.defaultBranchRef?.target;
+    return months.flatMap((_month, j) => target?.[`m${j}`]?.nodes ?? []);
+  });
+}
+
+/**
+ * S-18: stars received in the period by the most starred owned public repositories, from the
+ * weekly star history (the list of stargazers is restricted to repository admins). Only
+ * repositories with stars that existed during the period are read; pages are fetched in parallel.
+ * A failure here leaves S-18 out instead of failing the Wrapped; rate limits still fail it.
+ */
+async function loadStars(
+  repositories: OwnedRepository[],
+  period: Period,
+  now: Date,
+): Promise<RawRepositoryStars[] | null> {
+  if (repositories.length === 0) return null;
+  const pages = starHistoryPages(period, now);
+  if (pages === null) return null;
+
+  try {
+    return await Promise.all(
+      repositories.map(async (repository) => {
+        const read =
+          repository.stargazerCount > 0 &&
+          Date.parse(repository.createdAt) <= Date.parse(period.to);
+        return {
+          nameWithOwner: repository.nameWithOwner,
+          gained: read
+            ? await starsGained(repository.nameWithOwner, pages, period)
+            : 0,
+        };
+      }),
+    );
+  } catch (error) {
+    if (error instanceof GitHubNotFoundError || error instanceof GitHubApiError)
+      return null;
+    throw error;
+  }
+}
+
+/** Pages of 30 weeks, newest first, needed to reach the start of the period; null beyond the limit. */
+export function starHistoryPages(period: Period, now: Date): number | null {
+  const weeks =
+    Math.ceil((now.getTime() - Date.parse(period.from)) / (7 * DAY_MS)) + 1;
+  const pages = Math.ceil(weeks / STAR_HISTORY_WEEKS_PER_PAGE);
+  return pages <= STAR_HISTORY_MAX_PAGES ? pages : null;
+}
+
+async function starsGained(
+  nameWithOwner: string,
+  pages: number,
+  period: Period,
+): Promise<number> {
+  const { owner, name } = repositoryRef(nameWithOwner);
+  const path = `/repos/${encodeURIComponent(owner)}/${encodeURIComponent(name)}/stargazers/history`;
+  const responses = await Promise.all(
+    Array.from({ length: pages }, (_, i) =>
+      githubREST<StarHistoryWeek[]>({
+        name: "star-history",
+        path: `${path}?per_page=${STAR_HISTORY_WEEKS_PER_PAGE}&page=${i + 1}`,
+      }),
+    ),
+  );
+  return countStarsInPeriod(responses.flat(), period);
+}
+
+/** Sums the stars of the days of the period; GitHub's days are taken as UTC days. */
+export function countStarsInPeriod(
+  weeks: StarHistoryWeek[],
+  period: Period,
+): number {
+  const first = period.from.slice(0, 10);
+  const last = period.to.slice(0, 10);
+  let total = 0;
+  for (const { week, days } of weeks) {
+    days.forEach((count, i) => {
+      const day = new Date(week * 1000 + i * DAY_MS).toISOString().slice(0, 10);
+      if (day >= first && day <= last) total += count;
+    });
+  }
+  return total;
+}
+
+function shiftYearBack(value: string): string {
+  const date = new Date(value);
+  const year = date.getUTCFullYear() - 1;
+  const month = date.getUTCMonth();
+  const lastDay = new Date(Date.UTC(year, month + 1, 0)).getUTCDate();
+  return iso(
+    new Date(
+      Date.UTC(
+        year,
+        month,
+        Math.min(date.getUTCDate(), lastDay),
+        date.getUTCHours(),
+        date.getUTCMinutes(),
+        date.getUTCSeconds(),
+      ),
+    ),
+  );
+}
+
+/** ISO 8601 in UTC without milliseconds, as GitHub expects. */
+function iso(date: Date): string {
+  return `${date.toISOString().slice(0, 19)}Z`;
+}
