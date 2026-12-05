@@ -1,0 +1,2268 @@
+{
+  "data": {
+    "id": "U_fixture",
+    "login": "fixture-user",
+    "name": "Fixture User",
+    "avatarUrl": "https://avatars.githubusercontent.com/u/0",
+    "createdAt": "2015-06-01T00:00:00Z",
+    "period": {
+      "from": "2026-01-01T00:00:00Z",
+      "to": "2026-12-05T23:03:10Z"
+    },
+    "previousPeriod": {
+      "from": "2025-01-01T00:00:00Z",
+      "to": "2025-12-05T23:03:10Z"
+    },
+    "contributions": {
+      "totalCommitContributions": 1409,
+      "totalPullRequestContributions": 210,
+      "totalIssueContributions": 5,
+      "totalPullRequestReviewContributions": 0,
+      "totalRepositoryContributions": 16,
+      "restrictedContributionsCount": 0,
+      "contributionCalendar": {
+        "totalContributions": 1640,
+        "weeks": [
+          {
+            "contributionDays": [
+              {
+                "date": "2026-01-01",
+                "contributionCount": 0
+              },
+              {
+                "date": "2026-01-02",
+                "contributionCount": 1
+              },
+              {
+                "date": "2026-01-03",
+                "contributionCount": 0
+              }
+            ]
+          },
+          {
+            "contributionDays": [
+              {
+                "date": "2026-01-04",
+                "contributionCount": 0
+              },
+              {
+                "date": "2026-01-05",
+                "contributionCount": 0
+              },
+              {
+                "date": "2026-01-06",
+                "contributionCount": 1
+              },
+              {
+                "date": "2026-01-07",
+                "contributionCount": 0
+              },
+              {
+                "date": "2026-01-08",
+                "contributionCount": 0
+              },
+              {
+                "date": "2026-01-09",
+                "contributionCount": 0
+              },
+              {
+                "date": "2026-01-10",
+                "contributionCount": 0
+              }
+            ]
+          },
+          {
+            "contributionDays": [
+              {
+                "date": "2026-01-11",
+                "contributionCount": 1
+              },
+              {
+                "date": "2026-01-12",
+                "contributionCount": 0
+              },
+              {
+                "date": "2026-01-13",
+                "contributionCount": 0
+              },
+              {
+                "date": "2026-01-14",
+                "contributionCount": 0
+              },
+              {
+                "date": "2026-01-15",
+                "contributionCount": 0
+              },
+              {
+                "date": "2026-01-16",
+                "contributionCount": 0
+              },
+              {
+                "date": "2026-01-17",
+                "contributionCount": 0
+              }
+            ]
+          },
+          {
+            "contributionDays": [
+              {
+                "date": "2026-01-18",
+                "contributionCount": 0
+              },
+              {
+                "date": "2026-01-19",
+                "contributionCount": 11
+              },
+              {
+                "date": "2026-01-20",
+                "contributionCount": 75
+              },
+              {
+                "date": "2026-01-21",
+                "contributionCount": 0
+              },
+              {
+                "date": "2026-01-22",
+                "contributionCount": 0
+              },
+              {
+                "date": "2026-01-23",
+                "contributionCount": 0
+              },
+              {
+                "date": "2026-01-24",
+                "contributionCount": 0
+              }
+            ]
+          },
+          {
+            "contributionDays": [
+              {
+                "date": "2026-01-25",
+                "contributionCount": 0
+              },
+              {
+                "date": "2026-01-26",
+                "contributionCount": 0
+              },
+              {
+                "date": "2026-01-27",
+                "contributionCount": 0
+              },
+              {
+                "date": "2026-01-28",
+                "contributionCount": 0
+              },
+              {
+                "date": "2026-01-29",
+                "contributionCount": 0
+              },
+              {
+                "date": "2026-01-30",
+                "contributionCount": 0
+              },
+              {
+                "date": "2026-01-31",
+                "contributionCount": 0
+              }
+            ]
+          },
+          {
+            "contributionDays": [
+              {
+                "date": "2026-02-01",
+                "contributionCount": 0
+              },
+              {
+                "date": "2026-02-02",
+                "contributionCount": 0
+              },
+              {
+                "date": "2026-02-03",
+                "contributionCount": 0
+              },
+              {
+                "date": "2026-02-04",
+                "contributionCount": 0
+              },
+              {
+                "date": "2026-02-05",
+                "contributionCount": 0
+              },
+              {
+                "date": "2026-02-06",
+                "contributionCount": 0
+              },
+              {
+                "date": "2026-02-07",
+                "contributionCount": 0
+              }
+            ]
+          },
+          {
+            "contributionDays": [
+              {
+                "date": "2026-02-08",
+                "contributionCount": 0
+              },
+              {
+                "date": "2026-02-09",
+                "contributionCount": 0
+              },
+              {
+                "date": "2026-02-10",
+                "contributionCount": 0
+              },
+              {
+                "date": "2026-02-11",
+                "contributionCount": 0
+              },
+              {
+                "date": "2026-02-12",
+                "contributionCount": 0
+              },
+              {
+                "date": "2026-02-13",
+                "contributionCount": 0
+              },
+              {
+                "date": "2026-02-14",
+                "contributionCount": 0
+              }
+            ]
+          },
+          {
+            "contributionDays": [
+              {
+                "date": "2026-02-15",
+                "contributionCount": 0
+              },
+              {
+                "date": "2026-02-16",
+                "contributionCount": 0
+              },
+              {
+                "date": "2026-02-17",
+                "contributionCount": 0
+              },
+              {
+                "date": "2026-02-18",
+                "contributionCount": 0
+              },
+              {
+                "date": "2026-02-19",
+                "contributionCount": 0
+              },
+              {
+                "date": "2026-02-20",
+                "contributionCount": 0
+              },
+              {
+                "date": "2026-02-21",
+                "contributionCount": 0
+              }
+            ]
+          },
+          {
+            "contributionDays": [
+              {
+                "date": "2026-02-22",
+                "contributionCount": 0
+              },
+              {
+                "date": "2026-02-23",
+                "contributionCount": 0
+              },
+              {
+                "date": "2026-02-24",
+                "contributionCount": 4
+              },
+              {
+                "date": "2026-02-25",
+                "contributionCount": 2
+              },
+              {
+                "date": "2026-02-26",
+                "contributionCount": 3
+              },
+              {
+                "date": "2026-02-27",
+                "contributionCount": 0
+              },
+              {
+                "date": "2026-02-28",
+                "contributionCount": 0
+              }
+            ]
+          },
+          {
+            "contributionDays": [
+              {
+                "date": "2026-03-01",
+                "contributionCount": 2
+              },
+              {
+                "date": "2026-03-02",
+                "contributionCount": 0
+              },
+              {
+                "date": "2026-03-03",
+                "contributionCount": 1
+              },
+              {
+                "date": "2026-03-04",
+                "contributionCount": 2
+              },
+              {
+                "date": "2026-03-05",
+                "contributionCount": 0
+              },
+              {
+                "date": "2026-03-06",
+                "contributionCount": 0
+              },
+              {
+                "date": "2026-03-07",
+                "contributionCount": 0
+              }
+            ]
+          },
+          {
+            "contributionDays": [
+              {
+                "date": "2026-03-08",
+                "contributionCount": 0
+              },
+              {
+                "date": "2026-03-09",
+                "contributionCount": 0
+              },
+              {
+                "date": "2026-03-10",
+                "contributionCount": 0
+              },
+              {
+                "date": "2026-03-11",
+                "contributionCount": 0
+              },
+              {
+                "date": "2026-03-12",
+                "contributionCount": 0
+              },
+              {
+                "date": "2026-03-13",
+                "contributionCount": 0
+              },
+              {
+                "date": "2026-03-14",
+                "contributionCount": 0
+              }
+            ]
+          },
+          {
+            "contributionDays": [
+              {
+                "date": "2026-03-15",
+                "contributionCount": 0
+              },
+              {
+                "date": "2026-03-16",
+                "contributionCount": 0
+              },
+              {
+                "date": "2026-03-17",
+                "contributionCount": 0
+              },
+              {
+                "date": "2026-03-18",
+                "contributionCount": 0
+              },
+              {
+                "date": "2026-03-19",
+                "contributionCount": 0
+              },
+              {
+                "date": "2026-03-20",
+                "contributionCount": 6
+              },
+              {
+                "date": "2026-03-21",
+                "contributionCount": 26
+              }
+            ]
+          },
+          {
+            "contributionDays": [
+              {
+                "date": "2026-03-22",
+                "contributionCount": 8
+              },
+              {
+                "date": "2026-03-23",
+                "contributionCount": 2
+              },
+              {
+                "date": "2026-03-24",
+                "contributionCount": 0
+              },
+              {
+                "date": "2026-03-25",
+                "contributionCount": 0
+              },
+              {
+                "date": "2026-03-26",
+                "contributionCount": 0
+              },
+              {
+                "date": "2026-03-27",
+                "contributionCount": 0
+              },
+              {
+                "date": "2026-03-28",
+                "contributionCount": 1
+              }
+            ]
+          },
+          {
+            "contributionDays": [
+              {
+                "date": "2026-03-29",
+                "contributionCount": 0
+              },
+              {
+                "date": "2026-03-30",
+                "contributionCount": 0
+              },
+              {
+                "date": "2026-03-31",
+                "contributionCount": 0
+              },
+              {
+                "date": "2026-04-01",
+                "contributionCount": 0
+              },
+              {
+                "date": "2026-04-02",
+                "contributionCount": 0
+              },
+              {
+                "date": "2026-04-03",
+                "contributionCount": 0
+              },
+              {
+                "date": "2026-04-04",
+                "contributionCount": 0
+              }
+            ]
+          },
+          {
+            "contributionDays": [
+              {
+                "date": "2026-04-05",
+                "contributionCount": 0
+              },
+              {
+                "date": "2026-04-06",
+                "contributionCount": 0
+              },
+              {
+                "date": "2026-04-07",
+                "contributionCount": 0
+              },
+              {
+                "date": "2026-04-08",
+                "contributionCount": 0
+              },
+              {
+                "date": "2026-04-09",
+                "contributionCount": 0
+              },
+              {
+                "date": "2026-04-10",
+                "contributionCount": 0
+              },
+              {
+                "date": "2026-04-11",
+                "contributionCount": 0
+              }
+            ]
+          },
+          {
+            "contributionDays": [
+              {
+                "date": "2026-04-12",
+                "contributionCount": 0
+              },
+              {
+                "date": "2026-04-13",
+                "contributionCount": 0
+              },
+              {
+                "date": "2026-04-14",
+                "contributionCount": 0
+              },
+              {
+                "date": "2026-04-15",
+                "contributionCount": 0
+              },
+              {
+                "date": "2026-04-16",
+                "contributionCount": 0
+              },
+              {
+                "date": "2026-04-17",
+                "contributionCount": 1
+              },
+              {
+                "date": "2026-04-18",
+                "contributionCount": 0
+              }
+            ]
+          },
+          {
+            "contributionDays": [
+              {
+                "date": "2026-04-19",
+                "contributionCount": 0
+              },
+              {
+                "date": "2026-04-20",
+                "contributionCount": 0
+              },
+              {
+                "date": "2026-04-21",
+                "contributionCount": 0
+              },
+              {
+                "date": "2026-04-22",
+                "contributionCount": 0
+              },
+              {
+                "date": "2026-04-23",
+                "contributionCount": 0
+              },
+              {
+                "date": "2026-04-24",
+                "contributionCount": 0
+              },
+              {
+                "date": "2026-04-25",
+                "contributionCount": 0
+              }
+            ]
+          },
+          {
+            "contributionDays": [
+              {
+                "date": "2026-04-26",
+                "contributionCount": 0
+              },
+              {
+                "date": "2026-04-27",
+                "contributionCount": 0
+              },
+              {
+                "date": "2026-04-28",
+                "contributionCount": 0
+              },
+              {
+                "date": "2026-04-29",
+                "contributionCount": 1
+              },
+              {
+                "date": "2026-04-30",
+                "contributionCount": 0
+              },
+              {
+                "date": "2026-05-01",
+                "contributionCount": 0
+              },
+              {
+                "date": "2026-05-02",
+                "contributionCount": 1
+              }
+            ]
+          },
+          {
+            "contributionDays": [
+              {
+                "date": "2026-05-03",
+                "contributionCount": 0
+              },
+              {
+                "date": "2026-05-04",
+                "contributionCount": 0
+              },
+              {
+                "date": "2026-05-05",
+                "contributionCount": 0
+              },
+              {
+                "date": "2026-05-06",
+                "contributionCount": 0
+              },
+              {
+                "date": "2026-05-07",
+                "contributionCount": 0
+              },
+              {
+                "date": "2026-05-08",
+                "contributionCount": 0
+              },
+              {
+                "date": "2026-05-09",
+                "contributionCount": 0
+              }
+            ]
+          },
+          {
+            "contributionDays": [
+              {
+                "date": "2026-05-10",
+                "contributionCount": 12
+              },
+              {
+                "date": "2026-05-11",
+                "contributionCount": 8
+              },
+              {
+                "date": "2026-05-12",
+                "contributionCount": 2
+              },
+              {
+                "date": "2026-05-13",
+                "contributionCount": 0
+              },
+              {
+                "date": "2026-05-14",
+                "contributionCount": 0
+              },
+              {
+                "date": "2026-05-15",
+                "contributionCount": 5
+              },
+              {
+                "date": "2026-05-16",
+                "contributionCount": 0
+              }
+            ]
+          },
+          {
+            "contributionDays": [
+              {
+                "date": "2026-05-17",
+                "contributionCount": 1
+              },
+              {
+                "date": "2026-05-18",
+                "contributionCount": 0
+              },
+              {
+                "date": "2026-05-19",
+                "contributionCount": 1
+              },
+              {
+                "date": "2026-05-20",
+                "contributionCount": 0
+              },
+              {
+                "date": "2026-05-21",
+                "contributionCount": 0
+              },
+              {
+                "date": "2026-05-22",
+                "contributionCount": 0
+              },
+              {
+                "date": "2026-05-23",
+                "contributionCount": 0
+              }
+            ]
+          },
+          {
+            "contributionDays": [
+              {
+                "date": "2026-05-24",
+                "contributionCount": 0
+              },
+              {
+                "date": "2026-05-25",
+                "contributionCount": 0
+              },
+              {
+                "date": "2026-05-26",
+                "contributionCount": 0
+              },
+              {
+                "date": "2026-05-27",
+                "contributionCount": 0
+              },
+              {
+                "date": "2026-05-28",
+                "contributionCount": 0
+              },
+              {
+                "date": "2026-05-29",
+                "contributionCount": 106
+              },
+              {
+                "date": "2026-05-30",
+                "contributionCount": 6
+              }
+            ]
+          },
+          {
+            "contributionDays": [
+              {
+                "date": "2026-05-31",
+                "contributionCount": 3
+              },
+              {
+                "date": "2026-06-01",
+                "contributionCount": 0
+              },
+              {
+                "date": "2026-06-02",
+                "contributionCount": 0
+              },
+              {
+                "date": "2026-06-03",
+                "contributionCount": 3
+              },
+              {
+                "date": "2026-06-04",
+                "contributionCount": 1
+              },
+              {
+                "date": "2026-06-05",
+                "contributionCount": 0
+              },
+              {
+                "date": "2026-06-06",
+                "contributionCount": 0
+              }
+            ]
+          },
+          {
+            "contributionDays": [
+              {
+                "date": "2026-06-07",
+                "contributionCount": 0
+              },
+              {
+                "date": "2026-06-08",
+                "contributionCount": 0
+              },
+              {
+                "date": "2026-06-09",
+                "contributionCount": 0
+              },
+              {
+                "date": "2026-06-10",
+                "contributionCount": 0
+              },
+              {
+                "date": "2026-06-11",
+                "contributionCount": 0
+              },
+              {
+                "date": "2026-06-12",
+                "contributionCount": 0
+              },
+              {
+                "date": "2026-06-13",
+                "contributionCount": 0
+              }
+            ]
+          },
+          {
+            "contributionDays": [
+              {
+                "date": "2026-06-14",
+                "contributionCount": 0
+              },
+              {
+                "date": "2026-06-15",
+                "contributionCount": 7
+              },
+              {
+                "date": "2026-06-16",
+                "contributionCount": 39
+              },
+              {
+                "date": "2026-06-17",
+                "contributionCount": 3
+              },
+              {
+                "date": "2026-06-18",
+                "contributionCount": 3
+              },
+              {
+                "date": "2026-06-19",
+                "contributionCount": 0
+              },
+              {
+                "date": "2026-06-20",
+                "contributionCount": 36
+              }
+            ]
+          },
+          {
+            "contributionDays": [
+              {
+                "date": "2026-06-21",
+                "contributionCount": 6
+              },
+              {
+                "date": "2026-06-22",
+                "contributionCount": 3
+              },
+              {
+                "date": "2026-06-23",
+                "contributionCount": 0
+              },
+              {
+                "date": "2026-06-24",
+                "contributionCount": 0
+              },
+              {
+                "date": "2026-06-25",
+                "contributionCount": 0
+              },
+              {
+                "date": "2026-06-26",
+                "contributionCount": 0
+              },
+              {
+                "date": "2026-06-27",
+                "contributionCount": 23
+              }
+            ]
+          },
+          {
+            "contributionDays": [
+              {
+                "date": "2026-06-28",
+                "contributionCount": 0
+              },
+              {
+                "date": "2026-06-29",
+                "contributionCount": 0
+              },
+              {
+                "date": "2026-06-30",
+                "contributionCount": 0
+              },
+              {
+                "date": "2026-07-01",
+                "contributionCount": 0
+              },
+              {
+                "date": "2026-07-02",
+                "contributionCount": 0
+              },
+              {
+                "date": "2026-07-03",
+                "contributionCount": 0
+              },
+              {
+                "date": "2026-07-04",
+                "contributionCount": 0
+              }
+            ]
+          },
+          {
+            "contributionDays": [
+              {
+                "date": "2026-07-05",
+                "contributionCount": 0
+              },
+              {
+                "date": "2026-07-06",
+                "contributionCount": 0
+              },
+              {
+                "date": "2026-07-07",
+                "contributionCount": 0
+              },
+              {
+                "date": "2026-07-08",
+                "contributionCount": 0
+              },
+              {
+                "date": "2026-07-09",
+                "contributionCount": 0
+              },
+              {
+                "date": "2026-07-10",
+                "contributionCount": 0
+              },
+              {
+                "date": "2026-07-11",
+                "contributionCount": 0
+              }
+            ]
+          },
+          {
+            "contributionDays": [
+              {
+                "date": "2026-07-12",
+                "contributionCount": 0
+              },
+              {
+                "date": "2026-07-13",
+                "contributionCount": 0
+              },
+              {
+                "date": "2026-07-14",
+                "contributionCount": 0
+              },
+              {
+                "date": "2026-07-15",
+                "contributionCount": 0
+              },
+              {
+                "date": "2026-07-16",
+                "contributionCount": 0
+              },
+              {
+                "date": "2026-07-17",
+                "contributionCount": 0
+              },
+              {
+                "date": "2026-07-18",
+                "contributionCount": 0
+              }
+            ]
+          },
+          {
+            "contributionDays": [
+              {
+                "date": "2026-07-19",
+                "contributionCount": 0
+              },
+              {
+                "date": "2026-07-20",
+                "contributionCount": 0
+              },
+              {
+                "date": "2026-07-21",
+                "contributionCount": 0
+              },
+              {
+                "date": "2026-07-22",
+                "contributionCount": 8
+              },
+              {
+                "date": "2026-07-23",
+                "contributionCount": 17
+              },
+              {
+                "date": "2026-07-24",
+                "contributionCount": 0
+              },
+              {
+                "date": "2026-07-25",
+                "contributionCount": 0
+              }
+            ]
+          },
+          {
+            "contributionDays": [
+              {
+                "date": "2026-07-26",
+                "contributionCount": 0
+              },
+              {
+                "date": "2026-07-27",
+                "contributionCount": 0
+              },
+              {
+                "date": "2026-07-28",
+                "contributionCount": 0
+              },
+              {
+                "date": "2026-07-29",
+                "contributionCount": 0
+              },
+              {
+                "date": "2026-07-30",
+                "contributionCount": 0
+              },
+              {
+                "date": "2026-07-31",
+                "contributionCount": 0
+              },
+              {
+                "date": "2026-08-01",
+                "contributionCount": 0
+              }
+            ]
+          },
+          {
+            "contributionDays": [
+              {
+                "date": "2026-08-02",
+                "contributionCount": 0
+              },
+              {
+                "date": "2026-08-03",
+                "contributionCount": 0
+              },
+              {
+                "date": "2026-08-04",
+                "contributionCount": 0
+              },
+              {
+                "date": "2026-08-05",
+                "contributionCount": 0
+              },
+              {
+                "date": "2026-08-06",
+                "contributionCount": 0
+              },
+              {
+                "date": "2026-08-07",
+                "contributionCount": 0
+              },
+              {
+                "date": "2026-08-08",
+                "contributionCount": 0
+              }
+            ]
+          },
+          {
+            "contributionDays": [
+              {
+                "date": "2026-08-09",
+                "contributionCount": 0
+              },
+              {
+                "date": "2026-08-10",
+                "contributionCount": 0
+              },
+              {
+                "date": "2026-08-11",
+                "contributionCount": 0
+              },
+              {
+                "date": "2026-08-12",
+                "contributionCount": 0
+              },
+              {
+                "date": "2026-08-13",
+                "contributionCount": 0
+              },
+              {
+                "date": "2026-08-14",
+                "contributionCount": 0
+              },
+              {
+                "date": "2026-08-15",
+                "contributionCount": 0
+              }
+            ]
+          },
+          {
+            "contributionDays": [
+              {
+                "date": "2026-08-16",
+                "contributionCount": 0
+              },
+              {
+                "date": "2026-08-17",
+                "contributionCount": 0
+              },
+              {
+                "date": "2026-08-18",
+                "contributionCount": 0
+              },
+              {
+                "date": "2026-08-19",
+                "contributionCount": 0
+              },
+              {
+                "date": "2026-08-20",
+                "contributionCount": 0
+              },
+              {
+                "date": "2026-08-21",
+                "contributionCount": 0
+              },
+              {
+                "date": "2026-08-22",
+                "contributionCount": 0
+              }
+            ]
+          },
+          {
+            "contributionDays": [
+              {
+                "date": "2026-08-23",
+                "contributionCount": 0
+              },
+              {
+                "date": "2026-08-24",
+                "contributionCount": 0
+              },
+              {
+                "date": "2026-08-25",
+                "contributionCount": 0
+              },
+              {
+                "date": "2026-08-26",
+                "contributionCount": 0
+              },
+              {
+                "date": "2026-08-27",
+                "contributionCount": 0
+              },
+              {
+                "date": "2026-08-28",
+                "contributionCount": 0
+              },
+              {
+                "date": "2026-08-29",
+                "contributionCount": 0
+              }
+            ]
+          },
+          {
+            "contributionDays": [
+              {
+                "date": "2026-08-30",
+                "contributionCount": 0
+              },
+              {
+                "date": "2026-08-31",
+                "contributionCount": 0
+              },
+              {
+                "date": "2026-09-01",
+                "contributionCount": 0
+              },
+              {
+                "date": "2026-09-02",
+                "contributionCount": 0
+              },
+              {
+                "date": "2026-09-03",
+                "contributionCount": 0
+              },
+              {
+                "date": "2026-09-04",
+                "contributionCount": 0
+              },
+              {
+                "date": "2026-09-05",
+                "contributionCount": 0
+              }
+            ]
+          },
+          {
+            "contributionDays": [
+              {
+                "date": "2026-09-06",
+                "contributionCount": 0
+              },
+              {
+                "date": "2026-09-07",
+                "contributionCount": 0
+              },
+              {
+                "date": "2026-09-08",
+                "contributionCount": 0
+              },
+              {
+                "date": "2026-09-09",
+                "contributionCount": 0
+              },
+              {
+                "date": "2026-09-10",
+                "contributionCount": 0
+              },
+              {
+                "date": "2026-09-11",
+                "contributionCount": 0
+              },
+              {
+                "date": "2026-09-12",
+                "contributionCount": 0
+              }
+            ]
+          },
+          {
+            "contributionDays": [
+              {
+                "date": "2026-09-13",
+                "contributionCount": 0
+              },
+              {
+                "date": "2026-09-14",
+                "contributionCount": 0
+              },
+              {
+                "date": "2026-09-15",
+                "contributionCount": 0
+              },
+              {
+                "date": "2026-09-16",
+                "contributionCount": 0
+              },
+              {
+                "date": "2026-09-17",
+                "contributionCount": 0
+              },
+              {
+                "date": "2026-09-18",
+                "contributionCount": 0
+              },
+              {
+                "date": "2026-09-19",
+                "contributionCount": 0
+              }
+            ]
+          },
+          {
+            "contributionDays": [
+              {
+                "date": "2026-09-20",
+                "contributionCount": 0
+              },
+              {
+                "date": "2026-09-21",
+                "contributionCount": 18
+              },
+              {
+                "date": "2026-09-22",
+                "contributionCount": 0
+              },
+              {
+                "date": "2026-09-23",
+                "contributionCount": 0
+              },
+              {
+                "date": "2026-09-24",
+                "contributionCount": 6
+              },
+              {
+                "date": "2026-09-25",
+                "contributionCount": 0
+              },
+              {
+                "date": "2026-09-26",
+                "contributionCount": 3
+              }
+            ]
+          },
+          {
+            "contributionDays": [
+              {
+                "date": "2026-09-27",
+                "contributionCount": 0
+              },
+              {
+                "date": "2026-09-28",
+                "contributionCount": 0
+              },
+              {
+                "date": "2026-09-29",
+                "contributionCount": 0
+              },
+              {
+                "date": "2026-09-30",
+                "contributionCount": 21
+              },
+              {
+                "date": "2026-10-01",
+                "contributionCount": 0
+              },
+              {
+                "date": "2026-10-02",
+                "contributionCount": 0
+              },
+              {
+                "date": "2026-10-03",
+                "contributionCount": 0
+              }
+            ]
+          },
+          {
+            "contributionDays": [
+              {
+                "date": "2026-10-04",
+                "contributionCount": 1
+              },
+              {
+                "date": "2026-10-05",
+                "contributionCount": 10
+              },
+              {
+                "date": "2026-10-06",
+                "contributionCount": 0
+              },
+              {
+                "date": "2026-10-07",
+                "contributionCount": 0
+              },
+              {
+                "date": "2026-10-08",
+                "contributionCount": 3
+              },
+              {
+                "date": "2026-10-09",
+                "contributionCount": 10
+              },
+              {
+                "date": "2026-10-10",
+                "contributionCount": 9
+              }
+            ]
+          },
+          {
+            "contributionDays": [
+              {
+                "date": "2026-10-11",
+                "contributionCount": 0
+              },
+              {
+                "date": "2026-10-12",
+                "contributionCount": 0
+              },
+              {
+                "date": "2026-10-13",
+                "contributionCount": 134
+              },
+              {
+                "date": "2026-10-14",
+                "contributionCount": 36
+              },
+              {
+                "date": "2026-10-15",
+                "contributionCount": 0
+              },
+              {
+                "date": "2026-10-16",
+                "contributionCount": 0
+              },
+              {
+                "date": "2026-10-17",
+                "contributionCount": 0
+              }
+            ]
+          },
+          {
+            "contributionDays": [
+              {
+                "date": "2026-10-18",
+                "contributionCount": 0
+              },
+              {
+                "date": "2026-10-19",
+                "contributionCount": 0
+              },
+              {
+                "date": "2026-10-20",
+                "contributionCount": 0
+              },
+              {
+                "date": "2026-10-21",
+                "contributionCount": 0
+              },
+              {
+                "date": "2026-10-22",
+                "contributionCount": 0
+              },
+              {
+                "date": "2026-10-23",
+                "contributionCount": 12
+              },
+              {
+                "date": "2026-10-24",
+                "contributionCount": 108
+              }
+            ]
+          },
+          {
+            "contributionDays": [
+              {
+                "date": "2026-10-25",
+                "contributionCount": 57
+              },
+              {
+                "date": "2026-10-26",
+                "contributionCount": 17
+              },
+              {
+                "date": "2026-10-27",
+                "contributionCount": 44
+              },
+              {
+                "date": "2026-10-28",
+                "contributionCount": 0
+              },
+              {
+                "date": "2026-10-29",
+                "contributionCount": 0
+              },
+              {
+                "date": "2026-10-30",
+                "contributionCount": 2
+              },
+              {
+                "date": "2026-10-31",
+                "contributionCount": 0
+              }
+            ]
+          },
+          {
+            "contributionDays": [
+              {
+                "date": "2026-11-01",
+                "contributionCount": 47
+              },
+              {
+                "date": "2026-11-02",
+                "contributionCount": 0
+              },
+              {
+                "date": "2026-11-03",
+                "contributionCount": 0
+              },
+              {
+                "date": "2026-11-04",
+                "contributionCount": 0
+              },
+              {
+                "date": "2026-11-05",
+                "contributionCount": 0
+              },
+              {
+                "date": "2026-11-06",
+                "contributionCount": 48
+              },
+              {
+                "date": "2026-11-07",
+                "contributionCount": 0
+              }
+            ]
+          },
+          {
+            "contributionDays": [
+              {
+                "date": "2026-11-08",
+                "contributionCount": 0
+              },
+              {
+                "date": "2026-11-09",
+                "contributionCount": 0
+              },
+              {
+                "date": "2026-11-10",
+                "contributionCount": 0
+              },
+              {
+                "date": "2026-11-11",
+                "contributionCount": 0
+              },
+              {
+                "date": "2026-11-12",
+                "contributionCount": 0
+              },
+              {
+                "date": "2026-11-13",
+                "contributionCount": 0
+              },
+              {
+                "date": "2026-11-14",
+                "contributionCount": 39
+              }
+            ]
+          },
+          {
+            "contributionDays": [
+              {
+                "date": "2026-11-15",
+                "contributionCount": 3
+              },
+              {
+                "date": "2026-11-16",
+                "contributionCount": 3
+              },
+              {
+                "date": "2026-11-17",
+                "contributionCount": 24
+              },
+              {
+                "date": "2026-11-18",
+                "contributionCount": 0
+              },
+              {
+                "date": "2026-11-19",
+                "contributionCount": 8
+              },
+              {
+                "date": "2026-11-20",
+                "contributionCount": 0
+              },
+              {
+                "date": "2026-11-21",
+                "contributionCount": 0
+              }
+            ]
+          },
+          {
+            "contributionDays": [
+              {
+                "date": "2026-11-22",
+                "contributionCount": 17
+              },
+              {
+                "date": "2026-11-23",
+                "contributionCount": 13
+              },
+              {
+                "date": "2026-11-24",
+                "contributionCount": 58
+              },
+              {
+                "date": "2026-11-25",
+                "contributionCount": 58
+              },
+              {
+                "date": "2026-11-26",
+                "contributionCount": 0
+              },
+              {
+                "date": "2026-11-27",
+                "contributionCount": 0
+              },
+              {
+                "date": "2026-11-28",
+                "contributionCount": 12
+              }
+            ]
+          },
+          {
+            "contributionDays": [
+              {
+                "date": "2026-11-29",
+                "contributionCount": 0
+              },
+              {
+                "date": "2026-11-30",
+                "contributionCount": 0
+              },
+              {
+                "date": "2026-12-01",
+                "contributionCount": 86
+              },
+              {
+                "date": "2026-12-02",
+                "contributionCount": 165
+              },
+              {
+                "date": "2026-12-03",
+                "contributionCount": 18
+              },
+              {
+                "date": "2026-12-04",
+                "contributionCount": 7
+              },
+              {
+                "date": "2026-12-05",
+                "contributionCount": 101
+              }
+            ]
+          }
+        ]
+      },
+      "commitContributionsByRepository": [
+        {
+          "contributions": {
+            "totalCount": 483
+          },
+          "repository": {
+            "nameWithOwner": "fixture-user/repo-1",
+            "url": "https://github.com/fixture-user/repo-1",
+            "isPrivate": false,
+            "primaryLanguage": {
+              "name": "TypeScript",
+              "color": "#3178c6"
+            }
+          }
+        },
+        {
+          "contributions": {
+            "totalCount": 300
+          },
+          "repository": {
+            "nameWithOwner": "fixture-user/repo-2",
+            "url": "https://github.com/fixture-user/repo-2",
+            "isPrivate": false,
+            "primaryLanguage": {
+              "name": "TypeScript",
+              "color": "#3178c6"
+            }
+          }
+        },
+        {
+          "contributions": {
+            "totalCount": 270
+          },
+          "repository": {
+            "nameWithOwner": "fixture-user/repo-3",
+            "url": "https://github.com/fixture-user/repo-3",
+            "isPrivate": false,
+            "primaryLanguage": {
+              "name": "Swift",
+              "color": "#F05138"
+            }
+          }
+        },
+        {
+          "contributions": {
+            "totalCount": 128
+          },
+          "repository": {
+            "nameWithOwner": "fixture-user/repo-4",
+            "url": "https://github.com/fixture-user/repo-4",
+            "isPrivate": false,
+            "primaryLanguage": {
+              "name": "JavaScript",
+              "color": "#f1e05a"
+            }
+          }
+        },
+        {
+          "contributions": {
+            "totalCount": 62
+          },
+          "repository": {
+            "nameWithOwner": "fixture-user/repo-5",
+            "url": "https://github.com/fixture-user/repo-5",
+            "isPrivate": false,
+            "primaryLanguage": {
+              "name": "PHP",
+              "color": "#4F5D95"
+            }
+          }
+        },
+        {
+          "contributions": {
+            "totalCount": 48
+          },
+          "repository": {
+            "nameWithOwner": "owner-1/repo-6",
+            "url": "https://github.com/owner-1/repo-6",
+            "isPrivate": false,
+            "primaryLanguage": {
+              "name": "TypeScript",
+              "color": "#3178c6"
+            }
+          }
+        },
+        {
+          "contributions": {
+            "totalCount": 33
+          },
+          "repository": {
+            "nameWithOwner": "owner-2/repo-7",
+            "url": "https://github.com/owner-2/repo-7",
+            "isPrivate": false,
+            "primaryLanguage": {
+              "name": "Dart",
+              "color": "#00B4AB"
+            }
+          }
+        },
+        {
+          "contributions": {
+            "totalCount": 25
+          },
+          "repository": {
+            "nameWithOwner": "fixture-user/repo-8",
+            "url": "https://github.com/fixture-user/repo-8",
+            "isPrivate": false,
+            "primaryLanguage": {
+              "name": "Python",
+              "color": "#3572A5"
+            }
+          }
+        },
+        {
+          "contributions": {
+            "totalCount": 24
+          },
+          "repository": {
+            "nameWithOwner": "fixture-user/repo-9",
+            "url": "https://github.com/fixture-user/repo-9",
+            "isPrivate": false,
+            "primaryLanguage": {
+              "name": "TypeScript",
+              "color": "#3178c6"
+            }
+          }
+        },
+        {
+          "contributions": {
+            "totalCount": 17
+          },
+          "repository": {
+            "nameWithOwner": "fixture-user/repo-10",
+            "url": "https://github.com/fixture-user/repo-10",
+            "isPrivate": false,
+            "primaryLanguage": {
+              "name": "HTML",
+              "color": "#e34c26"
+            }
+          }
+        },
+        {
+          "contributions": {
+            "totalCount": 12
+          },
+          "repository": {
+            "nameWithOwner": "fixture-user/repo-11",
+            "url": "https://github.com/fixture-user/repo-11",
+            "isPrivate": false,
+            "primaryLanguage": {
+              "name": "TypeScript",
+              "color": "#3178c6"
+            }
+          }
+        },
+        {
+          "contributions": {
+            "totalCount": 2
+          },
+          "repository": {
+            "nameWithOwner": "fixture-user/repo-12",
+            "url": "https://github.com/fixture-user/repo-12",
+            "isPrivate": false,
+            "primaryLanguage": null
+          }
+        },
+        {
+          "contributions": {
+            "totalCount": 2
+          },
+          "repository": {
+            "nameWithOwner": "fixture-user/repo-13",
+            "url": "https://github.com/fixture-user/repo-13",
+            "isPrivate": false,
+            "primaryLanguage": null
+          }
+        },
+        {
+          "contributions": {
+            "totalCount": 1
+          },
+          "repository": {
+            "nameWithOwner": "owner-3/repo-14",
+            "url": "https://github.com/owner-3/repo-14",
+            "isPrivate": false,
+            "primaryLanguage": {
+              "name": "Rust",
+              "color": "#dea584"
+            }
+          }
+        },
+        {
+          "contributions": {
+            "totalCount": 1
+          },
+          "repository": {
+            "nameWithOwner": "owner-4/repo-15",
+            "url": "https://github.com/owner-4/repo-15",
+            "isPrivate": false,
+            "primaryLanguage": {
+              "name": "Markdown",
+              "color": "#083fa1"
+            }
+          }
+        },
+        {
+          "contributions": {
+            "totalCount": 1
+          },
+          "repository": {
+            "nameWithOwner": "owner-5/repo-16",
+            "url": "https://github.com/owner-5/repo-16",
+            "isPrivate": false,
+            "primaryLanguage": {
+              "name": "Svelte",
+              "color": "#ff3e00"
+            }
+          }
+        }
+      ]
+    },
+    "previousTotal": 46,
+    "stars": [
+      {
+        "nameWithOwner": "fixture-user/repo-12",
+        "gained": 1
+      },
+      {
+        "nameWithOwner": "fixture-user/repo-2",
+        "gained": 4
+      },
+      {
+        "nameWithOwner": "fixture-user/repo-3",
+        "gained": 4
+      },
+      {
+        "nameWithOwner": "fixture-user/repo-11",
+        "gained": 4
+      },
+      {
+        "nameWithOwner": "fixture-user/repo-1",
+        "gained": 4
+      }
+    ]
+  },
+  "commitDates": [
+    "2026-01-02T21:50:49Z",
+    "2026-01-20T03:00:33Z",
+    "2026-01-20T03:59:12Z",
+    "2026-01-20T09:48:33Z",
+    "2026-01-20T10:25:31Z",
+    "2026-01-20T10:25:46Z",
+    "2026-01-20T10:54:34Z",
+    "2026-01-20T11:01:21Z",
+    "2026-01-20T11:11:05Z",
+    "2026-01-20T11:15:07Z",
+    "2026-01-20T11:33:55Z",
+    "2026-01-20T11:47:12Z",
+    "2026-01-20T11:53:09Z",
+    "2026-01-20T11:56:09Z",
+    "2026-01-20T11:57:12Z",
+    "2026-01-20T11:57:45Z",
+    "2026-02-24T03:16:22Z",
+    "2026-02-26T01:02:11Z",
+    "2026-02-26T01:13:50Z",
+    "2026-03-20T23:21:48Z",
+    "2026-03-21T08:20:39Z",
+    "2026-03-21T08:25:11Z",
+    "2026-03-21T08:30:20Z",
+    "2026-03-21T08:40:07Z",
+    "2026-03-21T08:47:41Z",
+    "2026-03-21T08:51:16Z",
+    "2026-03-21T10:48:50Z",
+    "2026-03-21T10:53:11Z",
+    "2026-03-21T10:59:25Z",
+    "2026-03-21T11:50:05Z",
+    "2026-03-21T16:14:57Z",
+    "2026-03-21T16:27:44Z",
+    "2026-03-21T18:00:51Z",
+    "2026-03-21T19:07:45Z",
+    "2026-03-21T19:11:37Z",
+    "2026-03-21T23:37:55Z",
+    "2026-03-21T23:46:22Z",
+    "2026-03-22T04:06:21Z",
+    "2026-03-22T04:37:32Z",
+    "2026-03-22T05:04:49Z",
+    "2026-03-22T08:42:53Z",
+    "2026-03-22T09:16:14Z",
+    "2026-03-22T09:29:00Z",
+    "2026-05-10T16:54:46Z",
+    "2026-05-10T17:22:49Z",
+    "2026-05-10T17:40:40Z",
+    "2026-05-10T18:50:56Z",
+    "2026-05-10T22:42:12Z",
+    "2026-05-10T22:52:05Z",
+    "2026-05-10T22:55:37Z",
+    "2026-05-10T22:57:05Z",
+    "2026-05-10T23:39:35Z",
+    "2026-05-10T23:59:34Z",
+    "2026-05-11T00:09:41Z",
+    "2026-05-11T00:48:27Z",
+    "2026-05-11T00:57:06Z",
+    "2026-05-11T12:23:07Z",
+    "2026-05-11T12:51:04Z",
+    "2026-05-11T12:53:50Z",
+    "2026-05-11T13:47:17Z",
+    "2026-05-11T16:02:49Z",
+    "2026-05-11T16:31:34Z",
+    "2026-05-12T10:01:27Z",
+    "2026-05-12T11:31:35Z",
+    "2026-05-15T10:46:50Z",
+    "2026-05-15T10:56:53Z",
+    "2026-05-15T12:34:28Z",
+    "2026-05-15T13:08:50Z",
+    "2026-05-29T14:27:22Z",
+    "2026-05-29T14:36:17Z",
+    "2026-05-29T15:02:15Z",
+    "2026-05-29T15:14:57Z",
+    "2026-05-29T15:31:14Z",
+    "2026-05-29T15:37:26Z",
+    "2026-05-29T15:57:34Z",
+    "2026-05-29T16:17:11Z",
+    "2026-05-29T16:20:04Z",
+    "2026-05-29T16:23:08Z",
+    "2026-05-29T16:41:38Z",
+    "2026-05-29T16:48:32Z",
+    "2026-05-29T16:50:19Z",
+    "2026-05-29T16:54:28Z",
+    "2026-05-29T16:58:33Z",
+    "2026-05-29T17:18:48Z",
+    "2026-05-29T17:34:39Z",
+    "2026-05-29T18:14:34Z",
+    "2026-05-29T18:25:39Z",
+    "2026-05-29T18:31:11Z",
+    "2026-05-29T18:33:48Z",
+    "2026-05-29T19:11:54Z",
+    "2026-05-30T20:45:05Z",
+    "2026-05-30T21:15:41Z",
+    "2026-05-31T14:31:01Z",
+    "2026-06-03T12:58:45Z",
+    "2026-06-16T22:13:14Z",
+    "2026-06-17T19:25:49+02:00",
+    "2026-06-18T00:20:41+02:00",
+    "2026-06-20T12:41:18Z",
+    "2026-06-20T12:56:37Z",
+    "2026-06-20T13:07:28Z",
+    "2026-06-20T13:20:07Z",
+    "2026-06-20T13:35:22Z",
+    "2026-06-20T13:42:36Z",
+    "2026-06-20T16:17:21Z",
+    "2026-06-20T17:27:19Z",
+    "2026-06-20T18:57:01Z",
+    "2026-06-20T19:57:50Z",
+    "2026-06-20T20:33:33Z",
+    "2026-06-20T23:42:26Z",
+    "2026-06-21T14:41:49Z",
+    "2026-06-21T15:30:31Z",
+    "2026-06-22T19:44:15+02:00",
+    "2026-06-27T17:48:14Z",
+    "2026-06-27T18:21:33Z",
+    "2026-06-27T20:01:35Z",
+    "2026-06-27T20:26:55Z",
+    "2026-06-27T20:55:29Z",
+    "2026-06-27T22:06:02Z",
+    "2026-06-27T22:36:43Z",
+    "2026-07-22T01:41:56Z",
+    "2026-07-22T16:50:09Z",
+    "2026-07-22T17:17:04Z",
+    "2026-07-22T17:25:36Z",
+    "2026-07-22T17:40:52Z",
+    "2026-07-22T20:17:36Z",
+    "2026-07-22T20:27:17Z",
+    "2026-07-23T00:17:44Z",
+    "2026-07-23T01:17:46Z",
+    "2026-07-23T10:50:19Z",
+    "2026-07-23T11:23:24Z",
+    "2026-07-23T11:45:23Z",
+    "2026-07-23T13:20:01Z",
+    "2026-07-23T13:25:15Z",
+    "2026-07-23T13:30:41Z",
+    "2026-07-23T15:28:31Z",
+    "2026-07-23T15:43:27Z",
+    "2026-07-23T16:15:14Z",
+    "2026-07-23T16:51:36Z",
+    "2026-07-23T17:32:28Z",
+    "2026-07-23T17:40:11Z",
+    "2026-07-23T20:20:10Z",
+    "2026-07-23T20:28:35Z",
+    "2026-07-23T20:54:32Z",
+    "2026-09-21T14:56:14Z",
+    "2026-09-21T14:56:16Z",
+    "2026-09-21T14:56:18Z",
+    "2026-09-21T14:56:21Z",
+    "2026-09-21T14:56:23Z",
+    "2026-09-21T14:56:25Z",
+    "2026-09-21T14:56:27Z",
+    "2026-09-21T14:56:29Z",
+    "2026-09-21T14:56:31Z",
+    "2026-09-21T14:56:33Z",
+    "2026-09-21T14:56:34Z",
+    "2026-09-21T14:56:36Z",
+    "2026-09-21T14:56:38Z",
+    "2026-09-21T14:56:40Z",
+    "2026-09-21T14:56:52Z",
+    "2026-09-21T14:56:56Z",
+    "2026-09-21T15:03:31Z",
+    "2026-09-24T10:21:30Z",
+    "2026-09-24T10:30:49Z",
+    "2026-09-24T10:33:36Z",
+    "2026-09-26T14:01:04Z",
+    "2026-09-26T14:33:52Z",
+    "2026-09-30T13:23:43Z",
+    "2026-09-30T13:34:06Z",
+    "2026-09-30T14:31:51Z",
+    "2026-09-30T14:58:42Z",
+    "2026-09-30T15:13:26Z",
+    "2026-09-30T15:33:38Z",
+    "2026-09-30T15:50:05Z",
+    "2026-09-30T16:12:59Z",
+    "2026-10-09T12:30:28Z",
+    "2026-10-09T12:33:57Z",
+    "2026-10-10T13:58:53Z",
+    "2026-10-10T13:59:10Z",
+    "2026-10-10T13:59:30Z",
+    "2026-10-10T13:59:30Z",
+    "2026-10-10T13:59:40Z",
+    "2026-10-10T13:59:45Z",
+    "2026-10-10T13:59:49Z",
+    "2026-10-10T14:00:53Z",
+    "2026-10-14T16:02:08Z",
+    "2026-10-14T16:02:08Z",
+    "2026-10-14T16:02:16Z",
+    "2026-10-14T16:02:16Z",
+    "2026-10-14T16:02:16Z",
+    "2026-10-14T16:02:16Z",
+    "2026-10-14T16:02:16Z",
+    "2026-10-14T16:02:16Z",
+    "2026-10-14T16:02:16Z",
+    "2026-10-14T16:06:15Z",
+    "2026-10-14T18:34:57Z",
+    "2026-10-14T18:34:57Z",
+    "2026-10-14T18:34:57Z",
+    "2026-10-14T18:55:06Z",
+    "2026-10-14T19:06:27Z",
+    "2026-10-25T13:59:05Z",
+    "2026-10-25T13:59:42Z",
+    "2026-10-25T14:25:05Z",
+    "2026-10-25T14:35:37Z",
+    "2026-10-25T22:55:11Z",
+    "2026-10-25T22:55:11Z",
+    "2026-10-25T23:45:19Z",
+    "2026-10-25T23:45:19Z",
+    "2026-10-26T00:12:44Z",
+    "2026-10-26T00:29:30Z",
+    "2026-10-26T00:29:30Z",
+    "2026-10-26T00:47:32Z",
+    "2026-10-26T01:09:41Z",
+    "2026-10-26T08:08:33Z",
+    "2026-10-26T08:25:35Z",
+    "2026-10-26T09:23:47Z",
+    "2026-10-26T10:08:58Z",
+    "2026-10-26T10:43:27Z",
+    "2026-10-26T12:04:10Z",
+    "2026-10-26T12:25:00Z",
+    "2026-10-26T12:42:52Z",
+    "2026-10-26T12:59:37Z",
+    "2026-10-26T13:35:17Z",
+    "2026-10-26T13:39:54Z",
+    "2026-10-26T13:50:26Z",
+    "2026-10-27T12:22:24Z",
+    "2026-10-27T12:22:24Z",
+    "2026-10-27T12:22:24Z",
+    "2026-10-27T12:22:24Z",
+    "2026-10-27T12:22:24Z",
+    "2026-10-27T12:22:24Z",
+    "2026-10-27T12:22:24Z",
+    "2026-10-27T12:22:24Z",
+    "2026-10-27T12:22:25Z",
+    "2026-10-27T12:22:25Z",
+    "2026-10-27T12:22:25Z",
+    "2026-10-27T12:22:25Z",
+    "2026-10-27T12:22:25Z",
+    "2026-10-27T12:25:51Z",
+    "2026-10-27T12:27:30Z",
+    "2026-10-27T12:28:25Z",
+    "2026-11-17T15:29:23Z",
+    "2026-11-17T17:27:28Z",
+    "2026-11-17T17:55:12Z",
+    "2026-11-17T18:04:45Z",
+    "2026-11-17T18:08:05Z",
+    "2026-11-17T19:07:35Z",
+    "2026-11-17T19:13:56Z",
+    "2026-11-17T19:16:11Z",
+    "2026-11-17T19:37:28Z",
+    "2026-11-17T19:37:28Z",
+    "2026-11-19T16:09:06Z",
+    "2026-11-19T16:22:01Z",
+    "2026-11-23T16:27:39Z",
+    "2026-11-23T16:43:59Z",
+    "2026-11-23T16:47:03Z",
+    "2026-11-23T17:09:05Z",
+    "2026-11-23T17:17:38Z",
+    "2026-11-23T17:37:15Z",
+    "2026-11-24T22:17:55Z",
+    "2026-11-25T12:34:10Z",
+    "2026-11-25T12:34:11Z",
+    "2026-11-25T12:34:11Z",
+    "2026-11-25T13:07:49Z",
+    "2026-11-25T13:07:50Z",
+    "2026-11-25T13:27:13Z",
+    "2026-11-25T13:27:13Z",
+    "2026-11-25T13:27:13Z",
+    "2026-11-25T13:33:41Z",
+    "2026-11-25T13:38:05Z",
+    "2026-11-25T14:26:44Z",
+    "2026-11-25T14:26:44Z",
+    "2026-11-28T15:58:33Z",
+    "2026-11-28T16:03:15Z",
+    "2026-11-28T16:04:52Z",
+    "2026-11-28T16:05:44Z",
+    "2026-11-28T16:07:43Z",
+    "2026-11-28T16:07:48Z",
+    "2026-11-28T16:08:36Z",
+    "2026-11-28T21:24:49Z",
+    "2026-11-28T21:24:49Z",
+    "2026-11-28T21:24:49Z",
+    "2026-12-01T16:23:29Z",
+    "2026-12-01T16:23:29Z",
+    "2026-12-01T16:23:29Z",
+    "2026-12-01T16:23:30Z",
+    "2026-12-01T16:44:23Z",
+    "2026-12-01T16:44:23Z",
+    "2026-12-01T16:44:23Z",
+    "2026-12-01T18:37:52Z",
+    "2026-12-01T18:38:19Z",
+    "2026-12-01T18:38:19Z",
+    "2026-12-01T18:58:22Z",
+    "2026-12-01T18:58:22Z",
+    "2026-12-01T19:00:09Z",
+    "2026-12-01T19:00:09Z",
+    "2026-12-01T19:05:17Z",
+    "2026-12-01T19:05:40Z",
+    "2026-12-01T19:05:40Z",
+    "2026-12-01T19:08:45Z",
+    "2026-12-01T19:10:08Z",
+    "2026-12-01T19:10:08Z",
+    "2026-12-01T19:12:10Z",
+    "2026-12-01T19:13:28Z",
+    "2026-12-01T19:13:28Z",
+    "2026-12-01T19:17:12Z",
+    "2026-12-01T19:23:25Z",
+    "2026-12-01T19:27:22Z",
+    "2026-12-01T19:29:35Z",
+    "2026-12-01T19:33:56Z",
+    "2026-12-01T19:53:58Z",
+    "2026-12-01T20:33:31Z",
+    "2026-12-01T20:33:31Z",
+    "2026-12-01T20:50:11Z",
+    "2026-12-01T20:50:11Z",
+    "2026-12-01T21:52:08Z",
+    "2026-12-01T21:56:02Z",
+    "2026-12-01T22:31:18Z",
+    "2026-12-02T00:09:48Z",
+    "2026-12-02T00:21:17Z",
+    "2026-12-02T00:28:02Z",
+    "2026-12-02T00:54:47Z",
+    "2026-12-02T01:18:08Z",
+    "2026-12-02T01:18:13Z",
+    "2026-12-02T01:19:38Z",
+    "2026-12-02T01:24:49Z",
+    "2026-12-02T01:25:54Z",
+    "2026-12-02T01:29:45Z",
+    "2026-12-02T01:30:18Z",
+    "2026-12-02T01:31:04Z",
+    "2026-12-02T01:34:11Z",
+    "2026-12-02T01:37:31Z",
+    "2026-12-02T01:40:12Z",
+    "2026-12-02T01:44:54Z",
+    "2026-12-02T01:45:29Z",
+    "2026-12-02T01:50:52Z",
+    "2026-12-02T03:14:09Z",
+    "2026-12-02T03:35:08Z",
+    "2026-12-02T03:56:51Z",
+    "2026-12-02T10:56:46Z",
+    "2026-12-02T10:58:54Z",
+    "2026-12-02T11:01:36Z",
+    "2026-12-02T11:03:41Z",
+    "2026-12-02T11:08:43Z",
+    "2026-12-02T12:49:55Z",
+    "2026-12-02T12:53:18Z",
+    "2026-12-02T13:01:48Z",
+    "2026-12-02T13:08:36Z",
+    "2026-12-02T13:16:36Z",
+    "2026-12-02T13:21:40Z",
+    "2026-12-02T13:22:14Z",
+    "2026-12-02T13:25:36Z",
+    "2026-12-02T13:26:02Z",
+    "2026-12-02T13:33:24Z",
+    "2026-12-02T13:33:43Z",
+    "2026-12-02T13:44:03Z",
+    "2026-12-02T13:49:01Z",
+    "2026-12-02T13:56:25Z",
+    "2026-12-02T14:11:59Z",
+    "2026-12-02T14:33:33Z",
+    "2026-12-02T14:43:33Z",
+    "2026-12-02T15:54:14Z",
+    "2026-12-02T16:16:10Z",
+    "2026-12-02T16:53:11Z",
+    "2026-12-02T17:12:45Z",
+    "2026-12-02T17:27:55Z",
+    "2026-12-02T17:33:51Z",
+    "2026-12-02T17:59:01Z",
+    "2026-12-02T18:00:48Z",
+    "2026-12-02T18:13:38Z",
+    "2026-12-02T18:18:09Z",
+    "2026-12-02T18:23:33Z",
+    "2026-12-02T18:31:46Z",
+    "2026-12-02T18:42:03Z",
+    "2026-12-02T18:48:35Z",
+    "2026-12-02T18:59:24Z",
+    "2026-12-02T19:03:41Z",
+    "2026-12-02T19:05:51Z",
+    "2026-12-02T19:07:24Z",
+    "2026-12-02T19:11:53Z",
+    "2026-12-02T20:26:38Z",
+    "2026-12-02T20:52:23Z",
+    "2026-12-02T21:00:43Z",
+    "2026-12-02T21:04:58Z",
+    "2026-12-02T21:06:17Z",
+    "2026-12-02T22:32:40Z",
+    "2026-12-02T23:20:45Z",
+    "2026-12-02T23:46:04Z",
+    "2026-12-02T23:54:00Z",
+    "2026-12-03T00:03:51Z",
+    "2026-12-03T00:07:10Z",
+    "2026-12-03T00:41:06Z",
+    "2026-12-03T00:59:39Z",
+    "2026-12-03T01:08:52Z",
+    "2026-12-03T01:37:13Z",
+    "2026-12-04T23:26:21Z",
+    "2026-12-04T23:43:45Z",
+    "2026-12-04T23:46:42Z",
+    "2026-12-05T00:03:02Z",
+    "2026-12-05T00:16:43Z",
+    "2026-12-05T00:19:22Z",
+    "2026-12-05T00:36:00Z",
+    "2026-12-05T00:36:25Z",
+    "2026-12-05T00:36:50Z",
+    "2026-12-05T00:48:17Z",
+    "2026-12-05T01:03:45Z",
+    "2026-12-05T01:14:39Z",
+    "2026-12-05T01:27:06Z",
+    "2026-12-05T01:36:18Z",
+    "2026-12-05T01:52:27Z",
+    "2026-12-05T01:54:57Z",
+    "2026-12-05T10:32:11Z",
+    "2026-12-05T10:45:38Z",
+    "2026-12-05T10:52:12Z",
+    "2026-12-05T10:54:26Z",
+    "2026-12-05T11:28:33Z",
+    "2026-12-05T11:53:20Z",
+    "2026-12-05T11:56:44Z",
+    "2026-12-05T13:26:06Z",
+    "2026-12-05T13:32:16Z",
+    "2026-12-05T13:36:45Z",
+    "2026-12-05T13:51:36Z",
+    "2026-12-05T13:53:27Z",
+    "2026-12-05T14:01:35Z",
+    "2026-12-05T14:10:55Z",
+    "2026-12-05T14:11:05Z",
+    "2026-12-05T14:20:17Z",
+    "2026-12-05T15:56:00Z",
+    "2026-12-05T15:57:03Z",
+    "2026-12-05T15:59:15Z",
+    "2026-12-05T16:00:22Z",
+    "2026-12-05T16:19:01Z",
+    "2026-12-05T16:24:54Z",
+    "2026-12-05T16:33:24Z",
+    "2026-12-05T16:54:47Z",
+    "2026-12-05T17:04:15Z",
+    "2026-12-05T17:07:54Z",
+    "2026-12-05T17:40:31Z",
+    "2026-12-05T17:49:28Z",
+    "2026-12-05T17:52:12Z",
+    "2026-12-05T18:10:27Z",
+    "2026-12-05T18:29:27Z",
+    "2026-12-05T18:36:30Z"
+  ]
+}
