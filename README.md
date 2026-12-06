@@ -2,7 +2,7 @@
 
 Your year in code, Spotify Wrapped–style, built from GitHub activity.
 
-One URL per Wrapped: `/{locale}/{username}/{year}`, built from public GitHub data with a server token and cached. No sign-in: private activity is counted when the user enables "Include private contributions on my profile" on GitHub.
+One URL per Wrapped: `/{username}/{year}` in English, `/fr/{username}/{year}` in French, built from public GitHub data with a server token and cached. No sign-in: private activity is counted when the user enables "Include private contributions on my profile" on GitHub.
 
 ## Stack
 
@@ -26,7 +26,7 @@ Scripts: `pnpm dev` · `pnpm build` · `pnpm check` (everything CI runs) · `pnp
 
 ```
 src/
-  proxy.ts                          locale detection / redirect (next-intl)
+  proxy.ts                          locale routing: unprefixed English, /en redirect (next-intl)
   i18n/                             routing, request config, navigation helpers
   messages/{fr,en}.json             translations
   app/

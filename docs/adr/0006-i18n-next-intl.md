@@ -1,6 +1,6 @@
 # ADR-0006: next-intl, English and French
 
-- Status: Accepted
+- Status: Accepted. The URL scheme (a prefix on every locale, detection on `/`) is superseded by [ADR-0013](0013-english-without-locale-prefix.md); the rest stands.
 - Date: 2026-12-05
 
 ## Context

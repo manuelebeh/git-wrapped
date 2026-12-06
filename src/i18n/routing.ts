@@ -3,9 +3,13 @@ import { defineRouting } from "next-intl/routing";
 export const routing = defineRouting({
   locales: ["fr", "en"],
   defaultLocale: "en",
-  // No cookie (NFR-02): the locale comes from the URL, and "/" picks it from the browser's
-  // languages each time instead of remembering the last one.
+  // English has no prefix (`/octocat/2025`), French does (`/fr/octocat/2025`). `/en/…` redirects
+  // to the unprefixed URL, so each page has one canonical URL per language (ADR-0013).
+  localePrefix: "as-needed",
+  // No cookie (NFR-02) and no Accept-Language redirect: the locale comes from the URL alone, so
+  // `/` is always English, the `x-default` of the hreflang set, and a shared link never changes.
   localeCookie: false,
+  localeDetection: false,
 });
 
 export type Locale = (typeof routing.locales)[number];

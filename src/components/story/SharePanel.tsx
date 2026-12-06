@@ -2,6 +2,8 @@
 
 import { useLocale, useTranslations } from "next-intl";
 import { useEffect, useState, useSyncExternalStore } from "react";
+import type { Locale } from "@/i18n/routing";
+import { localizedPath } from "@/i18n/seo";
 import type { Key } from "@/lib/design/chapters";
 import { Reveal } from "./primitives";
 
@@ -71,7 +73,10 @@ export function SharePanel({
   }, [copied]);
 
   const link = () =>
-    new URL(`/${locale}/${login}/${year}`, window.location.origin).toString();
+    new URL(
+      localizedPath(locale as Locale, `/${login}/${year}`),
+      window.location.origin,
+    ).toString();
 
   async function share() {
     try {
