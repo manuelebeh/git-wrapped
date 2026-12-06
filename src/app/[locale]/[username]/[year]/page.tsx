@@ -2,9 +2,12 @@ import { notFound } from "next/navigation";
 import { connection } from "next/server";
 import { getFormatter, getLocale, getTranslations } from "next-intl/server";
 import { ErrorPage } from "@/components/ErrorPage";
+import { previewSlides } from "@/components/story/preview-slides";
+import { Story } from "@/components/story/Story";
 import { StoryFrame } from "@/components/story/StoryFrame";
 import { Link, redirect } from "@/i18n/navigation";
 import { fetchWrapped } from "@/lib/github/fetch-wrapped";
+import { computeStats } from "@/lib/stats/compute";
 import { isValidUsername } from "@/lib/username";
 import { checkYear, resolveYear } from "@/lib/year";
 
@@ -67,14 +70,16 @@ export default async function WrappedPage({
   if ("redirectTo" in resolved) {
     return redirect({ href: `/${username}/${resolved.redirectTo}`, locale });
   }
+  const stats = computeStats(result.data, null);
   const story = await getTranslations("Story");
   return (
     <StoryFrame>
-      <main className="flex h-full items-center justify-center p-[6cqw]">
-        <p className="type-display text-headline text-center">
-          {story("comingSoon", { username, year })}
-        </p>
-      </main>
+      <Story
+        slides={await previewSlides(stats)}
+        login={stats.username}
+        avatarUrl={stats.avatarUrl}
+        title={story("title", { username: stats.username, year })}
+      />
     </StoryFrame>
   );
 }

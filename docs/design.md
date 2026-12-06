@@ -51,7 +51,8 @@ A "syntax highlighting" palette on a near-black ground. Every key passes WCAG AA
 - **Top:** the progress bar, one segment per slide (US-03), then a row with the avatar and login on the left, pause and close on the right. A sound button has a reserved place for later (§8).
 - **Middle third:** the text block, centred.
 - **Bottom:** the share pill on the summary slide only, and hints.
-- Tap zones: the left half goes back, the right half goes forward (US-03). The controls are real buttons, reachable by keyboard.
+- Tap zones: the left half goes back, the right half goes forward (US-03). A press longer than 250 ms is a hold: it pauses while held and does not move. The tab being hidden also pauses.
+- ← and → move, Space pauses. Previous and next are also real buttons, visible on keyboard focus, for screen readers. The current slide is announced ("Slide 2 of 10" and one sentence about it).
 
 ## 5. Background art and grain
 

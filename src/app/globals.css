@@ -189,6 +189,16 @@
   }
 }
 
+/* The current segment of the story's progress bar (Story.tsx). */
+@keyframes story-fill {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
 body {
   background: var(--ground);
   color: var(--white);

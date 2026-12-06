@@ -6,8 +6,30 @@
     "privateContributionsTip": "Want your private activity counted? Enable “Include private contributions on my profile” in your GitHub settings."
   },
   "Story": {
-    "comingSoon": "{username}'s {year} Wrapped — coming soon",
-    "loading": "Rewinding your year…"
+    "loading": "Rewinding your year…",
+    "controls": {
+      "story": "story",
+      "slide": "slide",
+      "position": "Slide {current} of {total}",
+      "previous": "Previous slide",
+      "next": "Next slide",
+      "pause": "Pause",
+      "play": "Play",
+      "close": "Close the story"
+    },
+    "title": "{username}'s {year} Wrapped",
+    "preview": {
+      "intro": "{year}, the year in code of",
+      "total": "contributions in {year}",
+      "totalLabel": "{count, number} contributions in {year}",
+      "streak": "days in a row: your longest streak",
+      "streakLabel": "Longest streak: {count, number} days",
+      "language": "Your top language",
+      "languageLabel": "Top language: {language}",
+      "persona": "Your developer persona",
+      "personaLabel": "Persona: {persona}",
+      "soon": "The full story is coming soon"
+    }
   },
   "Errors": {
     "backHome": "Back to the home page",
