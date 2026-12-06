@@ -19,9 +19,6 @@
     },
     "title": "Wrapped {year} de {username}",
     "preview": {
-      "intro": "{year}, l'année code de",
-      "total": "contributions en {year}",
-      "totalLabel": "{count, number} contributions en {year}",
       "streak": "jours d'affilée : ta plus longue série",
       "streakLabel": "Plus longue série : {count, number} jours",
       "language": "Ton langage préféré",
@@ -52,6 +49,31 @@
       "title": "Quelque chose s'est mal passé",
       "message": "On n'a pas réussi à joindre GitHub. Réessaie dans un instant.",
       "retry": "Réessayer"
+    }
+  },
+  "Slides": {
+    "intro": {
+      "eyebrow": "{progress, select, yes {{year} en code, jusqu'ici} other {{year} en code}}",
+      "body": "On rembobine ton année sur GitHub.",
+      "label": "{progress, select, yes {{year} en code jusqu'ici} other {{year} en code}} : {name}."
+    },
+    "total": {
+      "body": "{progress, select, yes {{count, plural, one {contribution} other {contributions}} depuis le 1er janvier} other {{count, plural, one {contribution} other {contributions}} en {year}}}",
+      "up": "C'est <data>{pct} de plus</data> {progress, select, yes {qu'à la même date en {previous}} other {qu'en {previous}}}.",
+      "down": "<data>{pct} de moins</data> {progress, select, yes {qu'à la même date en {previous}} other {qu'en {previous}}} : une année plus posée.",
+      "same": "<data>Pile autant</data> {progress, select, yes {qu'à la même date en {previous}} other {qu'en {previous}}}."
+    },
+    "breakdown": {
+      "title": "Ton année en quatre chiffres",
+      "commits": "{count, plural, one {commit} other {commits}}",
+      "pullRequests": "{count, plural, one {pull request} other {pull requests}}",
+      "issues": "{count, plural, one {issue} other {issues}}",
+      "reviews": "{count, plural, one {revue de code} other {revues de code}}",
+      "private": "Sur tes {total} contributions, <data>{count, plural, one {# est privée} other {# sont privées}}</data> : on en voit le nombre, pas le détail."
+    },
+    "heatmap": {
+      "title": "Ton mois le plus chargé : <data>{month}</data>",
+      "body": "{count, plural, one {# contribution} other {# contributions}} ce mois-là"
     }
   }
 }

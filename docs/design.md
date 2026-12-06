@@ -58,12 +58,12 @@ A "syntax highlighting" palette on a near-black ground. Every key passes WCAG AA
 
 Background art is drawn in code (canvas or SVG): a soft, blurred field mapped through the chapter's ramp, darkest at its edge so it melts into the ground. No image files.
 
-| Kind      | What it looks like                                                 | Used on                         |
-| --------- | ------------------------------------------------------------------ | ------------------------------- |
-| `ripples` | Concentric waves born at the top and bottom edges, drifting inward | Intro, chapter openers          |
-| `rings`   | A large ring across the top and a disc rising from a bottom corner | Stat slides                     |
-| `blobs`   | Soft contour shapes along a diagonal, slowly undulating            | Lists (languages, repositories) |
-| `cells`   | Rounded squares of a contribution grid, blurred, pulsing in waves  | Heatmap, streak                 |
+| Kind      | What it looks like                                                 | Used on                                                   |
+| --------- | ------------------------------------------------------------------ | --------------------------------------------------------- |
+| `ripples` | Concentric waves born at the top and bottom edges, drifting inward | Intro, chapter openers                                    |
+| `rings`   | A large ring across the top and a disc rising from a bottom corner | Stat slides                                               |
+| `blobs`   | Soft contour shapes along a diagonal, slowly undulating            | Lists (languages, repositories)                           |
+| `cells`   | Rounded squares of a contribution grid, blurred, pulsing in waves  | Streak (not the heatmap: it would compete with the chart) |
 
 - One kind per slide. Slides of one chapter may share a running field, so the art carries across the change.
 - The band from 35% to 65% of the height stays ground. If the art must pass behind text, it is dimmed to about 12% first.
