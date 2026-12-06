@@ -6,7 +6,7 @@ One URL per Wrapped: `/{locale}/{username}/{year}`, built from public GitHub dat
 
 ## Stack
 
-Next.js 16 (App Router, Cache Components) · Tailwind 4 · next-intl (fr/en) · Motion · Biome · Vitest · pnpm · Vercel
+Next.js 16 (App Router, Cache Components) · Tailwind 4 · next-intl (fr/en) · Motion · Biome · Vitest · pnpm · Docker on a VPS · Vercel previews
 
 ## Documentation
 
