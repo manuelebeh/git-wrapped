@@ -2,9 +2,12 @@
 //
 // The Content-Security-Policy has no nonce: a nonce makes every page render at request time,
 // which would turn off the static landing and the prerendered shells of Cache Components
-// (node_modules/next/dist/docs/app/guides/content-security-policy.md). So scripts keep
-// 'unsafe-inline', needed by Next's inline bootstrap scripts. The risk stays low: the app
-// loads no third-party script, and GitHub data is only rendered as text by React.
+// (node_modules/next/dist/docs/app/guides/content-security-policy.md). So <script> tags keep
+// 'unsafe-inline', needed by Next's inline bootstrap and streamed page data. Subresource
+// Integrity (experimental.sri) does not help: it only covers the external script files, and
+// without 'unsafe-inline' the inline scripts are blocked and the page never hydrates (#58).
+// The risk stays low: the app loads no third-party script, GitHub data is only rendered as
+// text by React, and inline event handlers are blocked (script-src-attr 'none').
 
 export interface Header {
   key: string;
@@ -17,6 +20,9 @@ export function contentSecurityPolicy(dev: boolean): string[] {
     "default-src 'self'",
     // 'unsafe-eval' only in development, for React's debugging and fast refresh.
     `script-src 'self' 'unsafe-inline'${dev ? " 'unsafe-eval'" : ""}`,
+    // No inline event handlers (onerror=, onclick=…), the usual way an injected tag runs code.
+    // React never renders them, so this holds even though <script> tags stay inline.
+    "script-src-attr 'none'",
     // Motion and next/font set inline styles.
     "style-src 'self' 'unsafe-inline'",
     // Avatars come through next/image (same origin); the share card is a same-origin PNG.

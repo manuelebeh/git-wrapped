@@ -11,6 +11,7 @@ describe("securityHeaders", () => {
     expect(csp).toContain("object-src 'none'");
     expect(csp).toContain("base-uri 'self'");
     expect(csp).toContain("script-src 'self' 'unsafe-inline'");
+    expect(csp).toContain("script-src-attr 'none'");
     expect(csp.join(" ")).not.toMatch(/\*/);
     expect(header(false, "X-Frame-Options")).toBe("DENY");
   });
