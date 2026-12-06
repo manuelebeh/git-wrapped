@@ -4,6 +4,7 @@ import { hasLocale } from "next-intl";
 import { getTranslations } from "next-intl/server";
 import { WrappedForm } from "@/components/landing/WrappedForm";
 import { routing } from "@/i18n/routing";
+import { localizedAlternates, localizedPath } from "@/i18n/seo";
 import { currentYear, FIRST_YEAR } from "@/lib/year";
 
 const GITHUB_PROFILE_SETTINGS = "https://github.com/settings/profile";
@@ -28,19 +29,14 @@ export async function generateMetadata({
   return {
     title,
     description,
-    alternates: {
-      canonical: `/${locale}`,
-      languages: Object.fromEntries(
-        routing.locales.map((other) => [other, `/${other}`]),
-      ),
-    },
+    alternates: localizedAlternates(locale, "/"),
     // The preview image comes with the landing design (#53).
     openGraph: {
       type: "website",
       siteName: t("siteName"),
       title,
       description,
-      url: `/${locale}`,
+      url: localizedPath(locale, "/"),
     },
     twitter: { card: "summary", title, description },
   };

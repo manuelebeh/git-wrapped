@@ -18,6 +18,7 @@ A new decision starts as a **Decision** issue for the discussion, then lands her
 | [0010](0010-typescript-7.md)                   | TypeScript 7                                           | Accepted               |
 | [0011](0011-no-sign-in-in-v1.md)               | No GitHub sign-in in v1                                | Accepted               |
 | [0012](0012-vps-production-vercel-previews.md) | Production on a VPS, pull request previews on Vercel   | Accepted               |
+| [0013](0013-english-without-locale-prefix.md)  | English without a locale prefix                        | Accepted               |
 
 ## Template
 

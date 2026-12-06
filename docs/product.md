@@ -21,7 +21,7 @@ Dev Wrapped turns a developer's GitHub activity for one year into a short animat
 ### 3.1 In v1
 
 - Wrapped for one year, chosen by the user: the current year (so far) and past years since the account was created.
-- One URL per Wrapped, `/{locale}/{username}/{year}`, built from public data with a server token and cached. No sign-in ([ADR-0011](adr/0011-no-sign-in-in-v1.md)).
+- One URL per Wrapped, `/{username}/{year}` (English) or `/fr/{username}/{year}`, built from public data with a server token and cached. No sign-in ([ADR-0011](adr/0011-no-sign-in-in-v1.md)).
 - Private activity counted when the user shows private contributions on their profile, in the total, the calendar and the rhythm stats (see [stats §2](stats.md#2-sources)).
 - A 10-slide story (§4) and a share card (image).
 - English and French ([ADR-0006](adr/0006-i18n-next-intl.md)).

@@ -9,6 +9,7 @@ import { StoryFrame } from "@/components/story/StoryFrame";
 import { buildSlides } from "@/components/story/slides";
 import { Link, redirect } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
+import { localizedAlternates, localizedPath } from "@/i18n/seo";
 import { fetchWrapped } from "@/lib/github/fetch-wrapped";
 import { computeStats } from "@/lib/stats/compute";
 import { isValidUsername } from "@/lib/username";
@@ -55,7 +56,7 @@ export async function generateMetadata({
     stats.totals.contributions === 0
       ? t("quietDescription", values)
       : t("description", values);
-  const path = (to: string) => `/${to}/${login}/${stats.year}`;
+  const href = `/${login}/${stats.year}`;
   const image = {
     url: `/api/og/${locale}/${login}/${stats.year}/link`,
     width: 1200,
@@ -67,18 +68,13 @@ export async function generateMetadata({
     description,
     // Out of search results: a Wrapped is shared by link, not found by a search for a name.
     robots: { index: false, follow: true },
-    alternates: {
-      canonical: path(locale),
-      languages: Object.fromEntries(
-        routing.locales.map((other) => [other, path(other)]),
-      ),
-    },
+    alternates: localizedAlternates(locale, href),
     openGraph: {
       type: "website",
       siteName: t("siteName"),
       title,
       description,
-      url: path(locale),
+      url: localizedPath(locale, href),
       locale: OG_LOCALES[locale],
       alternateLocale: routing.locales
         .filter((other) => other !== locale)

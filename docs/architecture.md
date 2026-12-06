@@ -10,9 +10,9 @@ Next.js 16 App Router with Cache Components and partial prerendering ([ADR-0001]
 
 | Route                                         | Role                                                                                         |
 | --------------------------------------------- | -------------------------------------------------------------------------------------------- |
-| `src/proxy.ts`                                | Locale detection and redirect (next-intl)                                                    |
-| `/[locale]`                                   | Landing: username and year, how to include private contributions                             |
-| `/[locale]/[username]/[year]`                 | The Wrapped                                                                                  |
+| `src/proxy.ts`                                | Locale routing: unprefixed English rewrite, `/en/…` redirect (next-intl, ADR-0013)           |
+| `/[locale]` (`/`, `/fr`)                      | Landing: username and year, how to include private contributions                             |
+| `/[locale]/[username]/[year]`                 | The Wrapped (`/octocat/2025`, `/fr/octocat/2025`)                                            |
 | `/api/og/[locale]/[username]/[year]/[format]` | Share card image (PNG): `story` 1080 × 1920 to download, `link` 1200 × 630 for link previews |
 
 ## 3. Modules
@@ -38,7 +38,7 @@ Rules:
 ## 4. Data flow
 
 ```
-request /fr/octocat/2025
+request /fr/octocat/2025   (English: /octocat/2025, rewritten to /en/octocat/2025 by the proxy)
   └─ page (server)
        ├─ fetchWrapped("octocat", 2025)        "use cache": main GraphQL query, then the star history (REST)
        │    → not-found / organization / rate-limited / error → error pages (§6)
@@ -59,7 +59,7 @@ Measured on active public accounts: `fetchWrapped` 1.3 to 3.8 s, `fetchCommitSam
 - Logs contain the query name, its cost and the status, never a token or a GitHub response body.
 - Every route validates the login (GitHub's login format) and the year before any GitHub request or cache key: the Wrapped page, its metadata and the share card route.
 - Security headers on every response (`src/lib/security/headers.ts`, set in `next.config.ts`): a Content-Security-Policy, `frame-ancestors 'none'` and `X-Frame-Options`, `nosniff`, a referrer policy, a permissions policy and, in production, HSTS. The policy has no nonce, because a nonce makes every page render at request time and turns off prerendering. Script tags therefore keep `'unsafe-inline'`, which Next's inline bootstrap and streamed page data need. Next's experimental Subresource Integrity was tried (#58): it hashes only the external script files, so without `'unsafe-inline'` the inline scripts are blocked and the page never hydrates. What the policy does block: inline event handlers (`script-src-attr 'none'`, the usual way an injected tag runs code), plugins, `<base>`, framing and other origins. The app loads no third-party script and renders GitHub data only as text.
-- No cookie (NFR-02): next-intl's locale cookie is off (`localeCookie: false`). The locale comes from the URL, and `/` picks it from the browser's languages.
+- No cookie (NFR-02): next-intl's locale cookie is off (`localeCookie: false`). The locale comes from the URL alone: English has no prefix, French is under `/fr`, `/en/…` redirects to the unprefixed URL, and `/` is always English, with no browser detection ([ADR-0013](adr/0013-english-without-locale-prefix.md)). Pages carry `canonical`, hreflang alternates and `x-default`, and `/sitemap.xml` lists the landing in each locale.
 - A Wrapped whose star history is rate limited still shows, without S-18, and is cached for minutes instead of hours so the stars come back.
 
 ### Cost and capacity
