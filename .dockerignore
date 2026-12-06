@@ -1,0 +1,10 @@
+# No env file in the build: `next build` would copy it into the standalone output (NFR-01).
+**/.env*
+.git
+.github
+.next
+.vercel
+node_modules
+coverage
+docs
+infra

@@ -3,6 +3,8 @@ import createNextIntlPlugin from "next-intl/plugin";
 import { securityHeaders } from "./src/lib/security/headers";
 
 const nextConfig: NextConfig = {
+  // A self-contained server for the Docker image (ADR-0012).
+  output: "standalone",
   cacheComponents: true,
   partialPrefetching: true,
   async headers() {

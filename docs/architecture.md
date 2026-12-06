@@ -92,3 +92,40 @@ Measured on the dev server from the `github.api` log events (#49), December 2026
 | Server token rate limited        | "Try again later" page, with the reset time                                                                                          |
 | Server token missing or rejected | Error page; logged as `unauthorized`                                                                                                 |
 | GitHub API error                 | Error page with a retry link; the error is logged without the token                                                                  |
+
+## 7. Deployment
+
+Production is `https://gitwrapped.link` on a VPS; pull requests get a Vercel preview ([ADR-0012](adr/0012-vps-production-vercel-previews.md)).
+
+### Production
+
+- **Image:** `Dockerfile` builds the Next.js standalone server. `SITE_URL` is a build argument, because the landing page, `robots.txt` and the sitemap are prerendered with absolute URLs. No secret goes into the image.
+- **Pipeline:** `.github/workflows/deploy.yml` runs after CI passes on `main`. It pushes the image to GHCR, reaches the server over Tailscale and SSH (pinned host key) and runs `infra/deploy.sh`, which starts the image by digest and waits for its health check. If the check fails, the previous image comes back and the job stays red.
+- **Server:** `/srv/apps/git-wrapped/` holds `docker-compose.yml` (copied from `infra/compose.prod.yml` on each deploy), `docker-compose.override.yml` (the deployed digest) and `.env` (`GITHUB_TOKEN`, written by hand). The shared Traefik terminates HTTPS and only accepts Cloudflare.
+- **Cloudflare:** proxied records for the apex and `www`, SSL/TLS "Full (strict)", Authenticated Origin Pulls on, and a cache rule that makes `/api/og/*` eligible for cache with the origin's TTL. No HSTS (the app sends it) and no feature that injects scripts, which the Content-Security-Policy would block.
+
+Repository secrets: `SSH_PRIVATE_KEY`, `TAILSCALE_AUTHKEY` (expires: renew it when the "Connect" step fails) and `SERVER_HOST`.
+
+First-time setup on the server, before the first deploy:
+
+```bash
+install -d -m 2775 -g srv-admins /srv/apps/git-wrapped
+read -rs TOKEN   # the production token: fine-grained, no permission
+(umask 027 && printf 'GITHUB_TOKEN=%s\n' "$TOKEN" > /srv/apps/git-wrapped/.env); unset TOKEN
+```
+
+Then add both hostnames to the origin certificate check and to the uptime monitoring.
+
+### Roll back
+
+A failed health check rolls back by itself. To undo a version that starts but misbehaves, revert the commit on `main`: CI and the deploy run again. Faster, on the server:
+
+```bash
+cd /srv/apps/git-wrapped
+cp docker-compose.override.yml.previous docker-compose.override.yml
+docker compose up -d --wait
+```
+
+### Previews
+
+Vercel builds one preview per pull request; `vercel.json` turns off deployments of `main`. Previews use their own `GITHUB_TOKEN`, set in Vercel for the Preview environment only.
