@@ -1,125 +1,33 @@
-import { getFormatter, getTranslations } from "next-intl/server";
+import { getTranslations } from "next-intl/server";
 import type { RawGitHubData } from "@/lib/github/types";
 import type { WrappedStats } from "@/lib/stats/types";
-import { Body, CountUp, Data, Headline, Reveal } from "./primitives";
+import { Body, Headline, Reveal, Waiting } from "./primitives";
 import type { StorySlide } from "./Story";
 import { WithCommitSample } from "./WithCommitSample";
 
-// Temporary slides for the parts of the story not built yet. The real slides replace
-// them (#32, #33); delete this file then.
+// Temporary persona slide until the real one exists (#33); delete this file then.
 export async function previewSlides(
   stats: WrappedStats,
   data: RawGitHubData,
 ): Promise<StorySlide[]> {
+  if (!stats.persona) return [];
   const t = await getTranslations("Story.preview");
-  const format = await getFormatter();
-  const waiting = (
-    <p className="type-display-light text-headline animate-pulse text-center">
-      {t("waiting")}
-    </p>
-  );
-  const streak = stats.rhythm.longestStreak?.days ?? 0;
-  const language = stats.languages.top[0]?.name;
-  const persona = stats.persona?.id;
-
-  const slides: StorySlide[] = [
+  return [
     {
-      id: "streak",
-      art: "cells",
-      chapter: "rhythm",
-      duration: 4500,
-      label: t("streakLabel", { count: streak }),
-      content: (
-        <>
-          <CountUp value={streak} />
-          <Body delay={1400}>{t("streak")}</Body>
-        </>
-      ),
-    },
-    {
-      id: "hours",
-      art: "cells",
-      chapter: "rhythm",
-      duration: 4000,
-      label: t("hoursLabel"),
-      content: (
-        <WithCommitSample data={data} fallback={waiting}>
-          {(sampled) => {
-            const hours = sampled.rhythm.hours;
-            if (hours) {
-              const peak = hours.indexOf(Math.max(...hours));
-              return (
-                <Reveal>
-                  <Headline>
-                    {t.rich("peakHour", {
-                      hour: peak,
-                      data: (chunks) => <Data>{chunks}</Data>,
-                    })}
-                  </Headline>
-                </Reveal>
-              );
-            }
-            const weekday = sampled.rhythm.busiestWeekday;
-            if (weekday === null) return null;
-            const name = format.dateTime(
-              new Date(Date.UTC(2023, 0, 1 + weekday)),
-              {
-                weekday: "long",
-                timeZone: "UTC",
-              },
-            );
-            return (
-              <Reveal>
-                <Headline>
-                  {t.rich("busiestWeekday", {
-                    weekday: name,
-                    data: (chunks) => <Data>{chunks}</Data>,
-                  })}
-                </Headline>
-              </Reveal>
-            );
-          }}
-        </WithCommitSample>
-      ),
-    },
-  ];
-  if (language) {
-    slides.push({
-      id: "language",
-      art: "blobs",
-      chapter: "code",
-      duration: 3500,
-      label: t("languageLabel", { language }),
-      content: (
-        <>
-          <Reveal>
-            <Headline>{t("language")}</Headline>
-          </Reveal>
-          <Reveal order={1}>
-            <p className="type-display text-[14cqw] mt-[4cqw] text-center">
-              <Data>{language}</Data>
-            </p>
-          </Reveal>
-        </>
-      ),
-    });
-  }
-  if (persona) {
-    slides.push({
       id: "persona",
       art: "ripples",
       chapter: "you",
       duration: 4000,
       label: t("persona"),
       content: (
-        <WithCommitSample data={data} fallback={waiting}>
+        <WithCommitSample data={data} fallback={<Waiting />}>
           {(sampled) => (
             <>
               <Reveal>
                 <Headline>{t("persona")}</Headline>
               </Reveal>
               <Reveal order={1}>
-                <p className="type-display text-[11cqw] mt-[4cqw] text-center">
+                <p className="type-display mt-[4cqw] text-[11cqw] text-center">
                   {sampled.persona?.id}
                 </p>
               </Reveal>
@@ -128,7 +36,6 @@ export async function previewSlides(
           )}
         </WithCommitSample>
       ),
-    });
-  }
-  return slides;
+    },
+  ];
 }

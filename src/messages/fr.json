@@ -19,17 +19,10 @@
     },
     "title": "Wrapped {year} de {username}",
     "preview": {
-      "streak": "jours d'affilée : ta plus longue série",
-      "streakLabel": "Plus longue série : {count, number} jours",
-      "language": "Ton langage préféré",
-      "languageLabel": "Langage préféré : {language}",
       "persona": "Ta persona de dev",
-      "soon": "La story complète arrive bientôt",
-      "waiting": "Encore un instant…",
-      "hoursLabel": "Quand tu codes",
-      "peakHour": "Tu commites le plus à <data>{hour} h</data>",
-      "busiestWeekday": "Ton jour le plus actif : le <data>{weekday}</data>"
-    }
+      "soon": "La story complète arrive bientôt"
+    },
+    "waiting": "Encore un instant…"
   },
   "Errors": {
     "backHome": "Retour à l'accueil",
@@ -74,6 +67,27 @@
     "heatmap": {
       "title": "Ton mois le plus chargé : <data>{month}</data>",
       "body": "{count, plural, one {# contribution} other {# contributions}} ce mois-là"
+    },
+    "streak": {
+      "body": "{count, plural, one {jour d'affilée : ta plus longue série} other {jours d'affilée : ta plus longue série}}",
+      "range": "Du {start} au {end}",
+      "oneDay": "Le {date}",
+      "daysOff": "{count, plural, =0 {Et <data>pas un seul jour off</data>.} one {Et <data># jour off</data> pour souffler.} other {Et <data># jours off</data> pour souffler.}}"
+    },
+    "rhythm": {
+      "title": "Ton jour : le <data>{weekday}</data>",
+      "weekend": "<data>{weekend}</data> de tes contributions le week-end.",
+      "peak": "Tu commites le plus vers <data>{hour}</data>."
+    },
+    "languages": {
+      "title": "Ton numéro un : <data>{name}</data>",
+      "other": "Autres langages : {share}"
+    },
+    "repositories": {
+      "title": "Là où tu as le plus commité",
+      "commits": "{count, plural, one {# commit} other {# commits}}",
+      "created": "{count, plural, one {<data># nouveau repo</data> créé.} other {<data># nouveaux repos</data> créés.}}",
+      "stars": "{count, plural, one {<data># étoile</data> gagnée sur tes repos.} other {<data># étoiles</data> gagnées sur tes repos.}}"
     }
   }
 }

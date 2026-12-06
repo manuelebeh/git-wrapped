@@ -19,17 +19,10 @@
     },
     "title": "{username}'s {year} Wrapped",
     "preview": {
-      "streak": "days in a row: your longest streak",
-      "streakLabel": "Longest streak: {count, number} days",
-      "language": "Your top language",
-      "languageLabel": "Top language: {language}",
       "persona": "Your developer persona",
-      "soon": "The full story is coming soon",
-      "waiting": "One moment…",
-      "hoursLabel": "When you code",
-      "peakHour": "You commit most at <data>{hour}:00</data>",
-      "busiestWeekday": "Your busiest day: <data>{weekday}</data>"
-    }
+      "soon": "The full story is coming soon"
+    },
+    "waiting": "One moment…"
   },
   "Errors": {
     "backHome": "Back to the home page",
@@ -74,6 +67,27 @@
     "heatmap": {
       "title": "Your busiest month: <data>{month}</data>",
       "body": "{count, plural, one {# contribution} other {# contributions}} that month"
+    },
+    "streak": {
+      "body": "{count, plural, one {day in a row: your longest streak} other {days in a row: your longest streak}}",
+      "range": "From {start} to {end}",
+      "oneDay": "On {date}",
+      "daysOff": "{count, plural, =0 {And <data>not a single day off</data>.} one {And <data># day off</data> to recharge.} other {And <data># days off</data> to recharge.}}"
+    },
+    "rhythm": {
+      "title": "Your day: <data>{weekday}</data>",
+      "weekend": "<data>{weekend}</data> of your contributions on weekends.",
+      "peak": "You commit most around <data>{hour}</data>."
+    },
+    "languages": {
+      "title": "Your number one: <data>{name}</data>",
+      "other": "Other languages: {share}"
+    },
+    "repositories": {
+      "title": "Where you committed the most",
+      "commits": "{count, plural, one {# commit} other {# commits}}",
+      "created": "{count, plural, one {<data># new repository</data> created.} other {<data># new repositories</data> created.}}",
+      "stars": "{count, plural, one {<data># star</data> gained on your repositories.} other {<data># stars</data> gained on your repositories.}}"
     }
   }
 }
