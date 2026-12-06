@@ -27,7 +27,7 @@ export function WrappedForm({ years }: { years: number[] }) {
 
   return (
     <form onSubmit={onSubmit} noValidate className="flex w-full flex-col">
-      <div className="flex flex-col gap-2 rounded-3xl border border-white/20 bg-ground/60 p-2 backdrop-blur transition-colors focus-within:border-key sm:flex-row sm:items-center sm:rounded-full">
+      <div className="flex flex-col gap-2 rounded-3xl border border-white/15 bg-white/[0.04] p-2 shadow-[0_20px_60px_-30px_rgb(0_0_0/0.8)] backdrop-blur-md transition-colors hover:border-white/30 focus-within:border-key sm:flex-row sm:items-center sm:rounded-full">
         <label htmlFor={`${id}-username`} className="sr-only">
           {t("usernameLabel")}
         </label>
@@ -85,7 +85,7 @@ export function WrappedForm({ years }: { years: number[] }) {
         </div>
         <button
           type="submit"
-          className="type-text group inline-flex cursor-pointer items-center justify-center gap-2 rounded-full bg-key px-6 py-3.5 text-lg font-bold text-ground focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-key/40"
+          className="type-text group inline-flex cursor-pointer items-center justify-center gap-2 rounded-full bg-key px-6 py-3.5 text-lg font-bold text-ground shadow-[0_8px_30px_-10px_var(--key)] transition hover:-translate-y-px hover:brightness-105 active:translate-y-0 active:scale-[0.98] motion-reduce:transition-none focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-key/40"
         >
           {t("submit")}
           <svg

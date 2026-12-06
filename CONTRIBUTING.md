@@ -58,7 +58,7 @@ Use your own account, or one whose owner agreed, and a token with no permission:
 - **Commits and PR titles** follow [Conventional Commits](https://www.conventionalcommits.org/): `type(scope): subject`, e.g. `feat(story): add languages slide`. The scope is optional; allowed types and scopes are in [`commitlint.config.mjs`](commitlint.config.mjs).
 - **Code style** is enforced by [Biome](https://biomejs.dev/) (lint + format). Install the Biome extension in your editor.
 - **Docs**: [`docs/stats.md`](docs/stats.md) defines every number; a change to a stat or a persona rule updates it in the same PR. A new architecture decision gets an [ADR](docs/adr/README.md).
-- **Translations**: every user-facing string goes in `src/messages/` and must exist in **both** `en.json` and `fr.json`.
+- **Translations**: every user-facing string goes in `src/messages/` and must exist in **every** locale file (`en`, `fr`, `de`, `es`, `it`, `pt-BR`), with the same `{arguments}` and `<tags>` as English; `src/messages/messages.test.ts` checks it. A new language is a messages file and an entry in `src/i18n/routing.ts`.
 - **Secrets**: the server token never reaches the client, a log or a cache key.
 
 ## License

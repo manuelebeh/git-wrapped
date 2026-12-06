@@ -1,0 +1,172 @@
+{
+  "Home": {
+    "eyebrow": "Git Wrapped {year}",
+    "title": "Il tuo anno in codice",
+    "subtitle": "Il tuo anno su GitHub in una breve storia, in pochi secondi.",
+    "usernameLabel": "Nome utente GitHub",
+    "usernamePlaceholder": "octocat",
+    "yearLabel": "Anno",
+    "submit": "Vedi il mio Wrapped",
+    "invalidUsername": "Questo non è un nome utente GitHub: lettere, numeri e trattini singoli, al massimo 39 caratteri.",
+    "privateTipShort": "Anche la tua attività privata conta, se la attivi nelle <link>impostazioni di GitHub</link>.",
+    "privateContributionsTip": "Vuoi che conti anche la tua attività privata? Attiva “Include private contributions on my profile” nelle <link>impostazioni del tuo profilo GitHub</link>. Il tuo Wrapped si aggiorna nel giro di qualche ora.",
+    "aboutClose": "Chiudi",
+    "aboutTitle": "Informazioni e privacy",
+    "about": "Git Wrapped usa solo dati pubblici di GitHub, letti sul nostro server. Non viene salvato nulla: niente account, niente database, niente cookie. I dati di GitHub restano in cache per qualche ora. Git Wrapped non è affiliato a GitHub.",
+    "trustPublic": "Solo dati pubblici",
+    "trustAccount": "Nessun account",
+    "trustCookie": "Nessun cookie",
+    "previewLabel": "Un Wrapped di esempio, su un anno inventato",
+    "languageLabel": "Lingua: {name}",
+    "star": "Stella su GitHub",
+    "madeBy": "Fatto dal team",
+    "contributors": "+{count, plural, one {# contributore} other {# contributori}}"
+  },
+  "Story": {
+    "loading": "Riavvolgiamo il tuo anno…",
+    "controls": {
+      "story": "storia",
+      "slide": "slide",
+      "position": "Slide {current} di {total}",
+      "previous": "Slide precedente",
+      "next": "Slide successiva",
+      "pause": "Pausa",
+      "play": "Riproduci",
+      "close": "Chiudi la storia"
+    },
+    "title": "Wrapped {year} di {username}",
+    "waiting": "Un attimo…"
+  },
+  "Errors": {
+    "backHome": "Torna alla home",
+    "notFound": {
+      "title": "Utente non trovato",
+      "message": "Non abbiamo trovato questo utente GitHub. Controlla il nome e riprova."
+    },
+    "organization": {
+      "title": "Le organizzazioni non sono supportate",
+      "message": "{username} è un'organizzazione GitHub. Git Wrapped è pensato per gli account personali."
+    },
+    "rateLimited": {
+      "title": "GitHub è sotto pressione",
+      "message": "GitHub sta limitando le nostre richieste in questo momento. Riprova {time}."
+    },
+    "error": {
+      "title": "Qualcosa è andato storto",
+      "message": "Non siamo riusciti a raggiungere GitHub. Riprova tra un attimo.",
+      "retry": "Riprova"
+    },
+    "pageNotFound": {
+      "title": "Pagina non trovata",
+      "message": "Questa pagina non esiste. L'indirizzo di un Wrapped è /it/nomeutente/anno."
+    }
+  },
+  "Slides": {
+    "intro": {
+      "eyebrow": "{progress, select, yes {{year} in codice, finora} other {{year} in codice}}",
+      "body": "Riavvolgiamo il tuo anno su GitHub.",
+      "label": "{progress, select, yes {{year} in codice finora} other {{year} in codice}}: {name}."
+    },
+    "total": {
+      "body": "{progress, select, yes {{count, plural, one {contributo} other {contributi}} dal 1° gennaio} other {{count, plural, one {contributo} other {contributi}} nel {year}}}",
+      "up": "Sono <data>il {pct} in più</data> {progress, select, yes {rispetto alla stessa data del {previous}} other {rispetto al {previous}}}.",
+      "down": "<data>Il {pct} in meno</data> {progress, select, yes {rispetto alla stessa data del {previous}} other {rispetto al {previous}}}: un anno più tranquillo.",
+      "same": "<data>Esattamente quanti</data> {progress, select, yes {alla stessa data del {previous}} other {nel {previous}}}."
+    },
+    "breakdown": {
+      "title": "Il tuo anno in quattro numeri",
+      "commits": "{count, plural, one {commit} other {commit}}",
+      "pullRequests": "{count, plural, one {pull request} other {pull request}}",
+      "issues": "{count, plural, one {issue} other {issue}}",
+      "reviews": "{count, plural, one {revisione} other {revisioni}}",
+      "private": "Dei tuoi {total} contributi, <data>{count, plural, one {# è privato} other {# sono privati}}</data>: vediamo quanti, non quali."
+    },
+    "heatmap": {
+      "title": "Il tuo mese più intenso: <data>{month}</data>",
+      "body": "{count, plural, one {# contributo} other {# contributi}} in quel mese"
+    },
+    "streak": {
+      "body": "{count, plural, one {giorno di fila: la tua serie più lunga} other {giorni di fila: la tua serie più lunga}}",
+      "range": "{start} – {end}",
+      "oneDay": "{date}",
+      "daysOff": "{count, plural, =0 {E <data>nemmeno un giorno libero</data>.} one {E <data># giorno libero</data> per ricaricarti.} other {E <data># giorni liberi</data> per ricaricarti.}}"
+    },
+    "rhythm": {
+      "title": "Il tuo giorno: <data>{weekday}</data>",
+      "weekend": "<data>{weekend}</data> dei tuoi contributi nel weekend.",
+      "peak": "Fai più commit verso le <data>{hour}</data>."
+    },
+    "languages": {
+      "title": "Il tuo numero uno: <data>{name}</data>",
+      "other": "Altri linguaggi: {share}"
+    },
+    "repositories": {
+      "title": "Dove hai fatto più commit",
+      "commits": "{count, plural, one {# commit} other {# commit}}",
+      "created": "{count, plural, one {<data># nuovo repository</data> creato.} other {<data># nuovi repository</data> creati.}}",
+      "stars": "{count, plural, one {<data># stella</data> guadagnata sui tuoi repository.} other {<data># stelle</data> guadagnate sui tuoi repository.}}"
+    },
+    "persona": {
+      "intro": "{progress, select, yes {E per ora, la tua persona da dev è…} other {E la tua persona da dev è…}}",
+      "names": {
+        "night-owl": "Gufo notturno",
+        "early-bird": "Mattiniero",
+        "marathoner": "Maratoneta",
+        "weekend-warrior": "Guerriero del weekend",
+        "guardian": "Guardiano",
+        "polyglot": "Poliglotta",
+        "builder": "Costruttore",
+        "metronome": "Metronomo",
+        "sprinter": "Velocista",
+        "comeback": "Grande ritorno",
+        "collaborator": "Collaboratore",
+        "explorer": "Esploratore",
+        "minimalist": "Minimalista"
+      },
+      "lines": {
+        "night-owl": "<data>{value}</data> dei tuoi commit tra le 22 e le 4. Le idee migliori arrivano di notte.",
+        "early-bird": "<data>{value}</data> dei tuoi commit tra le 5 e le 9. Prima il caffè, poi il commit.",
+        "marathoner": "<data>{count, plural, one {# giorno} other {# giorni}} di fila</data>. Un ritmo che regge la distanza.",
+        "weekend-warrior": "<data>{value}</data> dei tuoi contributi nel weekend. I tuoi progetti personali ringraziano.",
+        "guardian": "<data>{value} revisioni</data> per ogni pull request che hai aperto. Niente viene unito senza il tuo sguardo.",
+        "polyglot": "<data>{count} linguaggi</data> quest'anno. Parli il codice con tutti gli accenti.",
+        "builder": "<data>{count, plural, one {# nuovo repository} other {# nuovi repository}}</data>. Le idee non ti mancano mai.",
+        "metronome": "<data>{count, plural, one {# giorno attivo} other {# giorni attivi}}</data>. Regolare come un orologio.",
+        "sprinter": "<data>{value}</data> del tuo anno a {month}. Quando parti, parti a tutta.",
+        "comeback": "<data>{value} in più</data> {progress, select, yes {rispetto alla stessa data del {previous}} other {rispetto al {previous}}}. Che ritorno.",
+        "collaborator": "<data>{count, plural, one {# pull request o issue} other {# pull request e issue}}</data>. Per te il codice è uno sport di squadra.",
+        "explorer": "Commit in <data>{count} repository</data>. Sempre un angolo nuovo da esplorare.",
+        "minimalist": "<data>{count, plural, one {# contributo} other {# contributi}}</data>, ognuno scelto. Meno, ma meglio."
+      }
+    },
+    "quiet": {
+      "headline": "{progress, select, yes {Il <data>{year}</data> inizia con calma} other {Il <data>{year}</data> è stato un anno tranquillo}}",
+      "body": "{progress, select, yes {Ancora nessun contributo pubblico. L'anno non è finito.} other {Nessun contributo pubblico quest'anno. Anche il riposo conta.}}",
+      "private": "Programmi in repository privati? Attiva “Include private contributions on my profile” nelle impostazioni di GitHub per contarli."
+    },
+    "summary": {
+      "headline": "{progress, select, yes {Il tuo {year} finora, in una card} other {Il tuo {year}, in una card}}",
+      "label": "{progress, select, yes {Il tuo {year} finora, in una card da condividere.} other {Il tuo {year}, in una card da condividere.}}",
+      "share": "Condividi",
+      "copy": "Copia link",
+      "copied": "Link copiato",
+      "download": "Scarica immagine"
+    }
+  },
+  "Card": {
+    "brand": "Git Wrapped",
+    "persona": "Persona da dev",
+    "contributions": "{count, plural, one {contributo} other {contributi}}",
+    "streak": "{count, plural, one {giorno di fila} other {giorni di fila}}",
+    "language": "linguaggio preferito"
+  },
+  "Metadata": {
+    "siteName": "Git Wrapped",
+    "title": "Wrapped {year} di {username}",
+    "description": "{count, plural, one {# contributo} other {# contributi}} nel {year}{progress, select, yes { finora} other {}}. Scopri la persona da dev di {username} e altro ancora, in una storia.",
+    "quietDescription": "Un {year} tranquillo su GitHub per {username}, in una breve storia.",
+    "imageAlt": "Card di condivisione del {year} di {username} su GitHub",
+    "homeTitle": "Git Wrapped · Il tuo anno in codice",
+    "siteDescription": "Il tuo anno su GitHub in una breve storia: contributi, serie, linguaggi e la tua persona da dev."
+  }
+}

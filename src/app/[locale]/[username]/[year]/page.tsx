@@ -8,7 +8,7 @@ import { Story } from "@/components/story/Story";
 import { StoryFrame } from "@/components/story/StoryFrame";
 import { buildSlides } from "@/components/story/slides";
 import { Link, redirect } from "@/i18n/navigation";
-import { routing } from "@/i18n/routing";
+import { type Locale, routing } from "@/i18n/routing";
 import { localizedAlternates, localizedPath } from "@/i18n/seo";
 import { fetchWrapped } from "@/lib/github/fetch-wrapped";
 import { computeStats } from "@/lib/stats/compute";
@@ -16,7 +16,14 @@ import { isValidUsername } from "@/lib/username";
 import { checkYear, resolveYear } from "@/lib/year";
 
 /** Open Graph locale names of the site's locales. */
-const OG_LOCALES = { en: "en_US", fr: "fr_FR" } as const;
+const OG_LOCALES = {
+  en: "en_US",
+  fr: "fr_FR",
+  de: "de_DE",
+  es: "es_ES",
+  it: "it_IT",
+  "pt-BR": "pt_BR",
+} as const satisfies Record<Locale, string>;
 
 /**
  * Link preview of a shared Wrapped (US-13): title, description and the 1.91:1 share card, in

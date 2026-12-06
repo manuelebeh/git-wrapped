@@ -1,51 +1,112 @@
 # Git Wrapped
 
-Your year in code, Spotify Wrapped–style, built from GitHub activity.
+[![CI](https://github.com/manuelebeh/git-wrapped/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/manuelebeh/git-wrapped/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-7cf29a)](LICENSE)
+[![Next.js 16](https://img.shields.io/badge/Next.js-16-141414?logo=nextdotjs)](https://nextjs.org/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-7-3178c6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+[![Conventional Commits](https://img.shields.io/badge/Conventional%20Commits-1.0.0-ffc861)](https://www.conventionalcommits.org/)
 
-One URL per Wrapped: `/{username}/{year}` in English, `/fr/{username}/{year}` in French, built from public GitHub data with a server token and cached. No sign-in: private activity is counted when the user enables "Include private contributions on my profile" on GitHub.
+**Your year on GitHub, told as a short animated story.**
 
-## Stack
+Type a GitHub username, pick a year, and Git Wrapped plays back that year in code: contributions, busiest month, longest streak, daily rhythm, top languages and repositories, then a developer persona and a card to share. No sign-in, nothing stored.
 
-Next.js 16 (App Router, Cache Components) · Tailwind 4 · next-intl (fr/en) · Motion · Biome · Vitest · pnpm · Docker on a VPS · Vercel previews
+![The Git Wrapped landing page: a username form beside a live preview of the story](docs/assets/landing.jpg)
 
-## Documentation
+## Features
 
-Product scope, stat definitions, architecture and decision records are in [`docs/`](docs/README.md).
+- **A story, not a dashboard.** Ten full-screen slides with counts, a contribution heatmap and charts, playing like a social story: tap to move, hold to pause, keyboard and screen reader support, `prefers-reduced-motion` respected.
+- **A developer persona.** One of 13 personas (night owl, marathoner, polyglot…), each chosen by an explicit rule and explained with the user's own number ([stats §6](docs/stats.md)).
+- **Made to share.** One stable URL per Wrapped (`/octocat/2025`), a link preview card and a story-sized image to download.
+- **Private by design.** Public GitHub data only, read on the server with a token that has no permission. No account, no database, no cookie ([ADR-0005](docs/adr/0005-no-database.md), [ADR-0011](docs/adr/0011-no-sign-in-in-v1.md)). Private activity counts when the user shows it on their GitHub profile.
+- **Six languages.** English, French, German, Spanish, Italian and Brazilian Portuguese, each with its own URL ([ADR-0013](docs/adr/0013-english-without-locale-prefix.md)).
+
+| Language           | URL                        |
+| ------------------ | -------------------------- |
+| English            | `/{username}/{year}`       |
+| Français           | `/fr/{username}/{year}`    |
+| Deutsch            | `/de/{username}/{year}`    |
+| Español            | `/es/{username}/{year}`    |
+| Italiano           | `/it/{username}/{year}`    |
+| Português (Brasil) | `/pt-BR/{username}/{year}` |
+
+## How it works
+
+1. The landing sends the visitor to `/{username}/{year}`.
+2. The server reads the user's public activity from the GitHub GraphQL API with its own token, and caches the answer for a few hours.
+3. Pure functions in `src/lib/stats` turn the raw data into every number of the story; each one is defined in [`docs/stats.md`](docs/stats.md).
+4. The story plays in the browser; the share cards are drawn on the server as PNG images.
+
+Details: [architecture](docs/architecture.md), [design](docs/design.md), [product scope](docs/product.md).
+
+## Tech stack
+
+| Area      | Choice                                                                                                           |
+| --------- | ---------------------------------------------------------------------------------------------------------------- |
+| Framework | [Next.js 16](https://nextjs.org/) (App Router, Cache Components), React 19, TypeScript 7                         |
+| Styling   | [Tailwind CSS 4](https://tailwindcss.com/), design tokens in `src/app/globals.css`                               |
+| Motion    | [Motion](https://motion.dev/)                                                                                    |
+| i18n      | [next-intl](https://next-intl.dev/)                                                                              |
+| Quality   | [Biome](https://biomejs.dev/), [Vitest](https://vitest.dev/), commitlint, lefthook                               |
+| Hosting   | Docker on a VPS in production, Vercel for previews ([ADR-0012](docs/adr/0012-vps-production-vercel-previews.md)) |
 
 ## Getting started
 
+Requirements: Node.js 24 (see `.node-version`) and pnpm (`corepack enable` picks the pinned version).
+
 ```bash
-cp .env.example .env.local   # add a GitHub token
 pnpm install
+cp .env.example .env.local
 pnpm dev
 ```
 
-Scripts: `pnpm dev` · `pnpm build` · `pnpm check` (everything CI runs) · `pnpm lint` (Biome) · `pnpm lint:fix` · `pnpm format` · `pnpm typecheck` · `pnpm test`
+Then open <http://localhost:3000>.
 
-## Structure
+| Variable       | Required | Description                                                                                                                  |
+| -------------- | -------- | ---------------------------------------------------------------------------------------------------------------------------- |
+| `GITHUB_TOKEN` | Yes      | A [fine-grained token](https://github.com/settings/personal-access-tokens/new) with no permission: it only reads public data |
+| `SITE_URL`     | No       | Public origin for link previews; defaults to the Vercel address, or `http://localhost:3000`                                  |
+
+### Scripts
+
+| Command          | What it does                                    |
+| ---------------- | ----------------------------------------------- |
+| `pnpm dev`       | Development server                              |
+| `pnpm build`     | Production build                                |
+| `pnpm start`     | Serve the production build                      |
+| `pnpm test`      | Unit tests (Vitest)                             |
+| `pnpm typecheck` | Route types and TypeScript                      |
+| `pnpm lint`      | Lint and format check (Biome); `lint:fix` fixes |
+| `pnpm check`     | Everything CI runs: Biome, types, tests, build  |
+
+## Project structure
 
 ```
 src/
-  proxy.ts                          locale routing: unprefixed English, /en redirect (next-intl)
-  i18n/                             routing, request config, navigation helpers
-  messages/{fr,en}.json             translations
   app/
-    [locale]/layout.tsx             root layout
-    [locale]/page.tsx               landing (username and year)
-    [locale]/[username]/[year]/     the Wrapped
-    api/og/[username]/[year]/       share card image
+    [locale]/page.tsx                    landing
+    [locale]/[username]/[year]/          the Wrapped
+    api/og/[locale]/[username]/[year]/   share card images
+  components/
+    landing/                             form, story preview, language menu
+    story/                               story engine and one file per slide
+    card/                                share card
+    persona/                             persona reveal and shapes
   lib/
-    github/                         GraphQL client, queries, data fetching
-    stats/                          raw data → WrappedStats (pure, tested)
-    persona.ts                      persona rules
-    year.ts                         year helpers
-  components/story/                 story engine + one component per slide
+    github/                              GraphQL client, queries, fetching
+    stats/                               raw data → WrappedStats (pure, tested)
+    persona.ts                           persona rules
+  i18n/                                  routing, request config, SEO helpers
+  messages/{locale}.json                 translations, one file per language
+  proxy.ts                               locale routing
+docs/                                    product, stats, design, architecture, ADRs
 ```
 
 ## Contributing
 
-See [CONTRIBUTING.md](CONTRIBUTING.md). Security issues: see [SECURITY.md](SECURITY.md).
+Issues and pull requests are welcome: start with [CONTRIBUTING.md](CONTRIBUTING.md). Commits follow [Conventional Commits](https://www.conventionalcommits.org/), and every translation must exist in all six message files (checked by `src/messages/messages.test.ts`).
+
+To report a vulnerability, see [SECURITY.md](SECURITY.md).
 
 ## License
 
-[MIT](LICENSE)
+[MIT](LICENSE). Git Wrapped is not affiliated with GitHub.

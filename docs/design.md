@@ -120,7 +120,7 @@ The empty year (US-14) is intro, a "quiet year" slide and the summary, in the Ac
 
 ## 8. Voice and sound
 
-- Second person, short: one headline of 5 to 8 words and one line that gives the number its meaning. French uses "tu".
+- Second person, short: one headline of 5 to 8 words and one line that gives the number its meaning. French uses "tu", German "du", Spanish "tú", Italian "tu", Brazilian Portuguese "você".
 - Fun and kind; never mock a small number (US-12).
 - No exclamation mark in headlines: the humour comes from the wording.
 - **No sound in v1.** Sound may come later: the top bar keeps a place for a sound button, and nothing in the story depends on audio.
