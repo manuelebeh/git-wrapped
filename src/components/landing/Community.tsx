@@ -20,6 +20,7 @@ export async function Community() {
       {stats && (
         <a
           href={REPO_URL}
+          target="_blank"
           rel="noreferrer"
           className={`${pill} cursor-pointer px-4`}
         >
@@ -42,6 +43,7 @@ export async function Community() {
             <li key={login}>
               <a
                 href={`https://github.com/${login}`}
+                target="_blank"
                 rel="noreferrer"
                 title={login}
                 className="block cursor-pointer"

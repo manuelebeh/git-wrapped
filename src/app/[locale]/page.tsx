@@ -86,6 +86,7 @@ export default async function HomePage() {
                 <a
                   href={GITHUB_PROFILE_SETTINGS}
                   className="text-key underline underline-offset-4 hover:opacity-80"
+                  target="_blank"
                   rel="noreferrer"
                 >
                   {chunks}
