@@ -18,10 +18,6 @@
       "close": "Close the story"
     },
     "title": "{username}'s {year} Wrapped",
-    "preview": {
-      "persona": "Your developer persona",
-      "soon": "The full story is coming soon"
-    },
     "waiting": "One moment…"
   },
   "Errors": {
@@ -88,6 +84,39 @@
       "commits": "{count, plural, one {# commit} other {# commits}}",
       "created": "{count, plural, one {<data># new repository</data> created.} other {<data># new repositories</data> created.}}",
       "stars": "{count, plural, one {<data># star</data> gained on your repositories.} other {<data># stars</data> gained on your repositories.}}"
+    },
+    "persona": {
+      "intro": "{progress, select, yes {And so far, your developer persona is…} other {And your developer persona is…}}",
+      "names": {
+        "night-owl": "Night owl",
+        "early-bird": "Early bird",
+        "marathoner": "Marathoner",
+        "weekend-warrior": "Weekend warrior",
+        "guardian": "Guardian",
+        "polyglot": "Polyglot",
+        "builder": "Builder",
+        "metronome": "Metronome",
+        "sprinter": "Sprinter",
+        "comeback": "Comeback",
+        "collaborator": "Collaborator",
+        "explorer": "Explorer",
+        "minimalist": "Minimalist"
+      },
+      "lines": {
+        "night-owl": "<data>{value}</data> of your commits between 10 PM and 4 AM. The best ideas come at night.",
+        "early-bird": "<data>{value}</data> of your commits between 5 and 9 AM. Coffee, then commit.",
+        "marathoner": "<data>{count, plural, one {# day} other {# days}} in a row</data>. A pace that goes the distance.",
+        "weekend-warrior": "<data>{value}</data> of your contributions on weekends. Your side projects say thanks.",
+        "guardian": "<data>{value} reviews</data> for each pull request you opened. Nothing gets merged without your eyes on it.",
+        "polyglot": "<data>{count} languages</data> this year. You speak code with every accent.",
+        "builder": "<data>{count, plural, one {# new repository} other {# new repositories}}</data>. You never run out of ideas.",
+        "metronome": "<data>{count, plural, one {# active day} other {# active days}}</data>. Regular as clockwork.",
+        "sprinter": "<data>{value}</data> of your year in {month}. When you go, you go all in.",
+        "comeback": "<data>{value} more</data> than {progress, select, yes {by this date in {previous}} other {in {previous}}}. What a comeback.",
+        "collaborator": "<data>{count, plural, one {# pull request or issue} other {# pull requests and issues}}</data>. For you, code is a team sport.",
+        "explorer": "Commits in <data>{count} repositories</data>. Always a new corner to explore.",
+        "minimalist": "<data>{count, plural, one {# contribution} other {# contributions}}</data>, each one chosen. Less, but better."
+      }
     }
   }
 }

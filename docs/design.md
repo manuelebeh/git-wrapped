@@ -24,10 +24,12 @@ A "syntax highlighting" palette on a near-black ground. Every key passes WCAG AA
 | `cyan`   | `#6FD3FF` | 10.9:1             | Rhythm: streak, rhythm                     |
 | `amber`  | `#FFC861` | 12.0:1             | Code: languages, repositories              |
 | `pink`   | `#FF8AC2` | 8.5:1              | You: persona, summary                      |
+| `lilac`  | `#B8A6FF` | 8.7:1              | Persona only (US-12)                       |
+| `coral`  | `#FF9F6B` | 9.1:1              | Persona only (US-12)                       |
 
 - Text on a `key` fill (a pill, a bar) is `ground`.
 - Each key has a `ramp` of 6 to 8 colours used only by the background art (§5). A ramp never runs through its key's hue only: a green chapter glows with blue and gold at its cores, so slides do not look monochrome.
-- The persona slide and the share card take the persona's own key (US-12): one of the four keys, or an extra key defined with the persona, at 7:1 or more on `ground`. It is the only slide whose colour depends on the data.
+- The persona slide and the share card take the persona's own key (US-12): one of the four chapter keys, or `lilac` or `coral`, which are never a chapter's key. It is set with `data-key` and listed in `src/components/persona/personas.ts`. It is the only slide whose colour depends on the data.
 - Two keys never share a slide. Data charts (heatmap, hours, languages) use shades of the slide's key, from 20% to 100%.
 
 ## 3. Type

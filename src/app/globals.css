@@ -12,6 +12,9 @@
   --key-cyan: #6fd3ff;
   --key-amber: #ffc861;
   --key-pink: #ff8ac2;
+  /* Extra keys for the personas (US-12), never a chapter key. */
+  --key-lilac: #b8a6ff;
+  --key-coral: #ff9f6b;
 
   /* Background art ramps (§5): dark halo at the edge (1) to the hot core (6). Art only, never text. */
   --ramp-green-1: #1d3a29;
@@ -97,6 +100,26 @@
   --ramp-4: var(--ramp-green-4);
   --ramp-5: var(--ramp-green-5);
   --ramp-6: var(--ramp-green-6);
+}
+
+/* A persona's own key (US-12): overrides the chapter's key inside the persona slide and card. */
+[data-key="green"] {
+  --key: var(--key-green);
+}
+[data-key="cyan"] {
+  --key: var(--key-cyan);
+}
+[data-key="amber"] {
+  --key: var(--key-amber);
+}
+[data-key="pink"] {
+  --key: var(--key-pink);
+}
+[data-key="lilac"] {
+  --key: var(--key-lilac);
+}
+[data-key="coral"] {
+  --key: var(--key-coral);
 }
 
 @theme inline {

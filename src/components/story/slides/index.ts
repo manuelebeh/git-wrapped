@@ -1,11 +1,11 @@
 import type { RawGitHubData } from "@/lib/github/types";
 import type { WrappedStats } from "@/lib/stats/types";
-import { previewSlides } from "../preview-slides";
 import type { StorySlide } from "../Story";
 import { breakdownSlide } from "./BreakdownSlide";
 import { heatmapSlide } from "./HeatmapSlide";
 import { introSlide } from "./IntroSlide";
 import { languagesSlide } from "./LanguagesSlide";
+import { personaSlide } from "./PersonaSlide";
 import { repositoriesSlide } from "./RepositoriesSlide";
 import { rhythmSlide } from "./RhythmSlide";
 import { streakSlide } from "./StreakSlide";
@@ -25,8 +25,7 @@ export async function buildSlides(
     rhythmSlide(stats, data),
     languagesSlide(stats),
     repositoriesSlide(stats),
-    // Until the persona slide exists (#33).
-    previewSlides(stats, data),
+    personaSlide(stats, data),
   ]);
   return slides.flat().filter((slide): slide is StorySlide => slide !== null);
 }
