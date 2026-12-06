@@ -1,24 +1,24 @@
-import { BreakdownSlide } from "./BreakdownSlide";
-import { HeatmapSlide } from "./HeatmapSlide";
-import { IntroSlide } from "./IntroSlide";
-import { LanguagesSlide } from "./LanguagesSlide";
-import { PersonaSlide } from "./PersonaSlide";
-import { RepositoriesSlide } from "./RepositoriesSlide";
-import { RhythmSlide } from "./RhythmSlide";
-import { StreakSlide } from "./StreakSlide";
-import { SummarySlide } from "./SummarySlide";
-import { TotalSlide } from "./TotalSlide";
+import type { RawGitHubData } from "@/lib/github/types";
+import type { WrappedStats } from "@/lib/stats/types";
+import { previewSlides } from "../preview-slides";
+import type { StorySlide } from "../Story";
+import { breakdownSlide } from "./BreakdownSlide";
+import { heatmapSlide } from "./HeatmapSlide";
+import { introSlide } from "./IntroSlide";
+import { totalSlide } from "./TotalSlide";
 
-/** Story order. */
-export const slides = [
-  IntroSlide,
-  TotalSlide,
-  BreakdownSlide,
-  HeatmapSlide,
-  StreakSlide,
-  RhythmSlide,
-  LanguagesSlide,
-  RepositoriesSlide,
-  PersonaSlide,
-  SummarySlide,
-];
+/** The story, in order (docs/design.md §7). Slides with nothing to show are left out. */
+export async function buildSlides(
+  stats: WrappedStats,
+  data: RawGitHubData,
+): Promise<StorySlide[]> {
+  const slides = await Promise.all([
+    introSlide(stats),
+    totalSlide(stats),
+    breakdownSlide(stats),
+    heatmapSlide(stats),
+    // Until the rhythm, code and persona slides exist (#32, #33).
+    previewSlides(stats, data),
+  ]);
+  return slides.flat().filter((slide): slide is StorySlide => slide !== null);
+}

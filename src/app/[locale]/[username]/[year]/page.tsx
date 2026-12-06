@@ -2,9 +2,9 @@ import { notFound } from "next/navigation";
 import { connection } from "next/server";
 import { getFormatter, getLocale, getTranslations } from "next-intl/server";
 import { ErrorPage } from "@/components/ErrorPage";
-import { previewSlides } from "@/components/story/preview-slides";
 import { Story } from "@/components/story/Story";
 import { StoryFrame } from "@/components/story/StoryFrame";
+import { buildSlides } from "@/components/story/slides";
 import { Link, redirect } from "@/i18n/navigation";
 import { fetchWrapped } from "@/lib/github/fetch-wrapped";
 import { computeStats } from "@/lib/stats/compute";
@@ -75,7 +75,7 @@ export default async function WrappedPage({
   return (
     <StoryFrame>
       <Story
-        slides={await previewSlides(stats, result.data)}
+        slides={await buildSlides(stats, result.data)}
         login={stats.username}
         avatarUrl={stats.avatarUrl}
         title={story("title", { username: stats.username, year })}

@@ -3,6 +3,7 @@
 import { animate, motion, useMotionValue, useTransform } from "motion/react";
 import { useFormatter } from "next-intl";
 import { type ReactNode, useEffect, useRef } from "react";
+import { heroSize } from "@/lib/design/fit";
 import { DURATION, EASE, RISE } from "@/lib/design/motion";
 import { useStoryPlayback } from "./StoryContext";
 
@@ -122,11 +123,4 @@ export function CountUp({
       <span className="sr-only">{final}</span>
     </span>
   );
-}
-
-/** Hero numeral size (design §3): half the frame width, smaller so the final number fits. */
-export function heroSize(characters: number): string {
-  // An Archivo figure at weight 900 and width 100% is about 0.64 em wide.
-  const fit = 88 / (Math.max(characters, 1) * 0.64);
-  return `${Math.min(50, Math.floor(fit))}cqw`;
 }

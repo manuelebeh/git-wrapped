@@ -47,9 +47,10 @@ describe("storyReducer", () => {
     expect(hidden.index).toBe(0);
   });
 
-  it("keeps the user's pause when moving to another slide", () => {
+  it("resumes when moving to another slide, and stays paused otherwise", () => {
     const paused = storyReducer(start, { type: "toggle-pause" });
-    expect(storyReducer(paused, { type: "next" }).paused).toBe(true);
+    expect(isPlaying(storyReducer(paused, { type: "next" }))).toBe(true);
+    expect(storyReducer(paused, { type: "previous" })).toBe(paused);
   });
 
   it("returns the same state when nothing changes, so React skips the render", () => {

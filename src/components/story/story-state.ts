@@ -37,7 +37,8 @@ export function initialStoryState(total: number): StoryState {
 function goTo(state: StoryState, index: number): StoryState {
   const clamped = Math.min(Math.max(index, 0), state.total - 1);
   if (clamped === state.index) return state;
-  return { ...state, index: clamped, finished: false };
+  // Moving resumes the story, like tapping through stories: a paused count would stay at 0.
+  return { ...state, index: clamped, finished: false, paused: false };
 }
 
 export function storyReducer(

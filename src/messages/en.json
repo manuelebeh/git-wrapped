@@ -19,9 +19,6 @@
     },
     "title": "{username}'s {year} Wrapped",
     "preview": {
-      "intro": "{year}, the year in code of",
-      "total": "contributions in {year}",
-      "totalLabel": "{count, number} contributions in {year}",
       "streak": "days in a row: your longest streak",
       "streakLabel": "Longest streak: {count, number} days",
       "language": "Your top language",
@@ -52,6 +49,31 @@
       "title": "Something went wrong",
       "message": "We could not reach GitHub. Give it another go in a moment.",
       "retry": "Try again"
+    }
+  },
+  "Slides": {
+    "intro": {
+      "eyebrow": "{progress, select, yes {{year} in code, so far} other {{year} in code}}",
+      "body": "Let's rewind your year on GitHub.",
+      "label": "{progress, select, yes {{year} in code so far} other {{year} in code}}: {name}."
+    },
+    "total": {
+      "body": "{progress, select, yes {{count, plural, one {contribution} other {contributions}} since January 1} other {{count, plural, one {contribution} other {contributions}} in {year}}}",
+      "up": "That's <data>{pct} more</data> than {progress, select, yes {by this date in {previous}} other {in {previous}}}.",
+      "down": "<data>{pct} fewer</data> than {progress, select, yes {by this date in {previous}} other {in {previous}}}: a calmer year.",
+      "same": "<data>Exactly as many</data> as {progress, select, yes {by this date in {previous}} other {in {previous}}}."
+    },
+    "breakdown": {
+      "title": "Your year in four numbers",
+      "commits": "{count, plural, one {commit} other {commits}}",
+      "pullRequests": "{count, plural, one {pull request} other {pull requests}}",
+      "issues": "{count, plural, one {issue} other {issues}}",
+      "reviews": "{count, plural, one {review} other {reviews}}",
+      "private": "Of your {total} contributions, <data>{count, plural, one {# is private} other {# are private}}</data>: we see how many, not what they are."
+    },
+    "heatmap": {
+      "title": "Your busiest month: <data>{month}</data>",
+      "body": "{count, plural, one {# contribution} other {# contributions}} that month"
     }
   }
 }

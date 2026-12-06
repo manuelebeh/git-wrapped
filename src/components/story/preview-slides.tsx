@@ -5,8 +5,8 @@ import { Body, CountUp, Data, Headline, Reveal } from "./primitives";
 import type { StorySlide } from "./Story";
 import { WithCommitSample } from "./WithCommitSample";
 
-// Temporary slides to exercise the story engine on real data. The real slides replace
-// them (#31 to #33); delete this file then.
+// Temporary slides for the parts of the story not built yet. The real slides replace
+// them (#32, #33); delete this file then.
 export async function previewSlides(
   stats: WrappedStats,
   data: RawGitHubData,
@@ -18,47 +18,11 @@ export async function previewSlides(
       {t("waiting")}
     </p>
   );
-  const year = stats.year;
-  const count = stats.totals.contributions;
   const streak = stats.rhythm.longestStreak?.days ?? 0;
   const language = stats.languages.top[0]?.name;
   const persona = stats.persona?.id;
 
   const slides: StorySlide[] = [
-    {
-      id: "intro",
-      art: "ripples",
-      chapter: "activity",
-      duration: 3500,
-      label: `${t("intro", { year })} ${stats.name ?? stats.username}`,
-      content: (
-        <>
-          <Reveal>
-            <p className="type-display-light text-headline text-center">
-              {t("intro", { year })}
-            </p>
-          </Reveal>
-          <Reveal order={1}>
-            <p className="type-display text-[12cqw] text-center">
-              {stats.name ?? stats.username}
-            </p>
-          </Reveal>
-        </>
-      ),
-    },
-    {
-      id: "total",
-      art: "rings",
-      chapter: "activity",
-      duration: 4500,
-      label: t("totalLabel", { count, year }),
-      content: (
-        <>
-          <CountUp value={count} />
-          <Body delay={1400}>{t("total", { year })}</Body>
-        </>
-      ),
-    },
     {
       id: "streak",
       art: "cells",
