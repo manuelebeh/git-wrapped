@@ -123,5 +123,12 @@
       "body": "{progress, select, yes {Pas encore de contribution publique. L'année n'est pas finie.} other {Aucune contribution publique cette année. Le repos, ça compte aussi.}}",
       "private": "Tu codes dans des repos privés ? Active « Include private contributions on my profile » dans tes réglages GitHub pour les compter."
     }
+  },
+  "Card": {
+    "brand": "Dev Wrapped",
+    "persona": "Persona de dev",
+    "contributions": "{count, plural, one {contribution} other {contributions}}",
+    "streak": "{count, plural, one {jour d'affilée} other {jours d'affilée}}",
+    "language": "langage préféré"
   }
 }

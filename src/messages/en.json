@@ -123,5 +123,12 @@
       "body": "{progress, select, yes {No public contributions yet. The year isn't over.} other {No public contributions this year. Rest counts too.}}",
       "private": "Coding in private repositories? Enable “Include private contributions on my profile” in your GitHub settings to count them."
     }
+  },
+  "Card": {
+    "brand": "Dev Wrapped",
+    "persona": "Developer persona",
+    "contributions": "{count, plural, one {contribution} other {contributions}}",
+    "streak": "{count, plural, one {day in a row} other {days in a row}}",
+    "language": "top language"
   }
 }

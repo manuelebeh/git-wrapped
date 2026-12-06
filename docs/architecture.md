@@ -8,12 +8,12 @@ Next.js 16 App Router with Cache Components and partial prerendering ([ADR-0001]
 
 ## 2. Routes
 
-| Route                         | Role                                                             |
-| ----------------------------- | ---------------------------------------------------------------- |
-| `src/proxy.ts`                | Locale detection and redirect (next-intl)                        |
-| `/[locale]`                   | Landing: username and year, how to include private contributions |
-| `/[locale]/[username]/[year]` | The Wrapped                                                      |
-| `/api/og/[username]/[year]`   | Share card image                                                 |
+| Route                                         | Role                                                                                         |
+| --------------------------------------------- | -------------------------------------------------------------------------------------------- |
+| `src/proxy.ts`                                | Locale detection and redirect (next-intl)                                                    |
+| `/[locale]`                                   | Landing: username and year, how to include private contributions                             |
+| `/[locale]/[username]/[year]`                 | The Wrapped                                                                                  |
+| `/api/og/[locale]/[username]/[year]/[format]` | Share card image (PNG): `story` 1080 × 1920 to download, `link` 1200 × 630 for link previews |
 
 ## 3. Modules
 
@@ -22,6 +22,8 @@ src/lib/github/      GraphQL client, queries, fetching (server only)
 src/lib/stats/       raw GitHub data → WrappedStats: pure functions, unit tested
 src/lib/persona.ts   persona rules (stats §6)
 src/components/story/  story engine (client) and one component per slide
+src/components/persona/  persona names, keys and pop shapes, shared by the slide and the card
+src/components/card/   share card: content, layout for next/og, static fonts
 ```
 
 Rules:
@@ -29,6 +31,7 @@ Rules:
 - `lib/github` imports `server-only`: it can never end up in the client bundle, and neither can the server token.
 - All GitHub calls go through `githubGraphQL()` or `githubREST()` (`lib/github/client.ts`). It throws typed errors (`lib/github/errors.ts`): not found, rate limited (with the reset time), unauthorized (server token missing or rejected), API error (network, timeout after 15 s, HTTP or GraphQL error). Pages turn them into the cases of §6. No automatic retry.
 - `lib/stats` and `persona.ts` are pure: no fetch, no clock, no time zone of the machine. Everything they need is passed in, so they are tested with fixtures.
+- The share card is drawn by `next/og` (Satori): flexbox and inline styles only, no CSS variables (colours come from `COLOURS` in `src/lib/design/chapters.ts`), only SVG elements inside `<svg>` (the persona shapes are unfolded first), and static fonts: Satori cannot read the variable Archivo of the story, so the card ships static instances of it (OFL, `src/components/card/fonts/`).
 - Slides receive a `WrappedStats` object (`src/lib/stats/types.ts`): plain, serializable data, already computed on the server.
 
 ## 4. Data flow

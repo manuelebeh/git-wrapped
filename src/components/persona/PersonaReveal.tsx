@@ -4,7 +4,6 @@ import type { ReactNode } from "react";
 import type { Key } from "@/lib/design/chapters";
 import type { PersonaId } from "@/lib/stats/types";
 import { Body, Reveal } from "../story/primitives";
-import { useStoryPlayback } from "../story/StoryContext";
 import { PersonaShapes } from "./PersonaShapes";
 
 // The persona reveal (slide 9, US-12): a short build-up, then the shapes, the name and one
@@ -24,7 +23,6 @@ export function PersonaReveal({
   nameSize: string;
   line: ReactNode;
 }) {
-  const { reduced } = useStoryPlayback();
   return (
     <div
       data-key={colour}
@@ -34,11 +32,7 @@ export function PersonaReveal({
         <p className="type-display-light text-headline text-center">{intro}</p>
       </Reveal>
       <Reveal order={4}>
-        <PersonaShapes
-          id={id}
-          reduced={reduced}
-          className="mt-[6cqw] size-[46cqw]"
-        />
+        <PersonaShapes id={id} className="mt-[6cqw] size-[46cqw]" />
       </Reveal>
       <Reveal order={8}>
         <h2
