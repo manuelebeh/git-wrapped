@@ -3,7 +3,7 @@ import { cacheLife } from "next/cache";
 import { githubREST } from "./client";
 
 /** The project's own repository, for the landing's star count and contributors. */
-export const REPO = "manuelebeh/github-wrapped";
+export const REPO = "manuelebeh/git-wrapped";
 export const REPO_URL = `https://github.com/${REPO}`;
 
 /** The people who made it, always shown on the landing. */
