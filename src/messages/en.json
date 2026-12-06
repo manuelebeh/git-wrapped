@@ -27,8 +27,11 @@
       "language": "Your top language",
       "languageLabel": "Top language: {language}",
       "persona": "Your developer persona",
-      "personaLabel": "Persona: {persona}",
-      "soon": "The full story is coming soon"
+      "soon": "The full story is coming soon",
+      "waiting": "One moment…",
+      "hoursLabel": "When you code",
+      "peakHour": "You commit most at <data>{hour}:00</data>",
+      "busiestWeekday": "Your busiest day: <data>{weekday}</data>"
     }
   },
   "Errors": {

@@ -27,8 +27,11 @@
       "language": "Ton langage préféré",
       "languageLabel": "Langage préféré : {language}",
       "persona": "Ta persona de dev",
-      "personaLabel": "Persona : {persona}",
-      "soon": "La story complète arrive bientôt"
+      "soon": "La story complète arrive bientôt",
+      "waiting": "Encore un instant…",
+      "hoursLabel": "Quand tu codes",
+      "peakHour": "Tu commites le plus à <data>{hour} h</data>",
+      "busiestWeekday": "Ton jour le plus actif : le <data>{weekday}</data>"
     }
   },
   "Errors": {

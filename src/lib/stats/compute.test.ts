@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { loadFixture } from "@/lib/github/__fixtures__";
-import { computeStats } from "./compute";
+import { computeStats, computeStatsWithSample } from "./compute";
 
 describe("computeStats", () => {
   it("assembles the stats of a past year with the commit sample", () => {
@@ -58,5 +58,29 @@ describe("computeStats", () => {
     expect(stats.totals.contributions).toBe(0);
     expect(stats.persona).toBeNull();
     expect(stats.rhythm.longestStreak).toBeNull();
+  });
+});
+
+describe("computeStatsWithSample", () => {
+  const { data, commitDates } = loadFixture("current-year");
+
+  it("uses the sample when it arrived", () => {
+    expect(computeStatsWithSample(data, { status: "ok", commitDates })).toEqual(
+      computeStats(data, commitDates),
+    );
+    expect(
+      computeStatsWithSample(data, { status: "ok", commitDates }).rhythm.hours,
+    ).not.toBeNull();
+  });
+
+  it("gives the stats without hours when the sample failed", () => {
+    for (const sample of [
+      { status: "error" } as const,
+      { status: "rate-limited", resetAt: "2026-01-01T00:00:00Z" } as const,
+    ]) {
+      const stats = computeStatsWithSample(data, sample);
+      expect(stats).toEqual(computeStats(data, null));
+      expect(stats.rhythm.hours).toBeNull();
+    }
   });
 });

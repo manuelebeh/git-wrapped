@@ -75,7 +75,7 @@ export default async function WrappedPage({
   return (
     <StoryFrame>
       <Story
-        slides={await previewSlides(stats)}
+        slides={await previewSlides(stats, result.data)}
         login={stats.username}
         avatarUrl={stats.avatarUrl}
         title={story("title", { username: stats.username, year })}
