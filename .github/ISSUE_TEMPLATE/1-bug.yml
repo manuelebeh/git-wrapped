@@ -7,7 +7,7 @@ body:
     attributes:
       value: |
         Never paste a token or a `.env` file.
-        For a security vulnerability, use [private reporting](https://github.com/manuelebeh/github-wrapped/security/advisories/new) instead (see `SECURITY.md`).
+        For a security vulnerability, use [private reporting](https://github.com/manuelebeh/git-wrapped/security/advisories/new) instead (see `SECURITY.md`).
         For a typo or a translation, use the **Copy** form instead.
 
   - type: textarea
