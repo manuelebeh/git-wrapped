@@ -4,7 +4,14 @@ import { type Locale, routing } from "@/i18n/routing";
 import { LocaleMenu } from "./LocaleMenu";
 
 /** Each language named in itself, so a visitor finds theirs whatever the page's language. */
-const NAMES: Record<Locale, string> = { en: "English", fr: "Français" };
+const NAMES: Record<Locale, string> = {
+  en: "English",
+  fr: "Français",
+  de: "Deutsch",
+  es: "Español",
+  it: "Italiano",
+  "pt-BR": "Português (Brasil)",
+};
 
 // The landing's language switcher (ADR-0013): plain links to the same page in each locale,
 // no cookie and no detection, so the URL alone keeps the choice. English links to `/`, not

@@ -6,6 +6,7 @@ import {
 } from "next-intl";
 import { isValidElement, type ReactElement, type ReactNode } from "react";
 import { describe, expect, it } from "vitest";
+import { routing } from "@/i18n/routing";
 import { COLOURS } from "@/lib/design/chapters";
 import { type FixtureName, loadFixture } from "@/lib/github/__fixtures__";
 import { computeStats } from "@/lib/stats/compute";
@@ -101,6 +102,30 @@ describe("ShareCard", () => {
       }
     }, 60_000);
   }
+
+  it("draws the longest persona name of every locale", async () => {
+    for (const locale of routing.locales) {
+      const messages: AbstractIntlMessages = (
+        await import(`@/messages/${locale}.json`)
+      ).default;
+      const t = createTranslator({ locale, messages });
+      const name = (id: PersonaId) =>
+        t.raw(`Slides.persona.names.${id}` as never) as string;
+      const id = PERSONAS.reduce((longest, next) =>
+        name(next).length > name(longest).length ? next : longest,
+      );
+      const card = cardContent(
+        { ...base, persona: { id, value: 1 } },
+        t,
+        createFormatter({ locale }),
+      );
+      const png = await render(
+        <ShareCard content={card} avatar={null} format="story" />,
+        "story",
+      );
+      expect([...png.slice(0, 4)], locale).toEqual([0x89, 0x50, 0x4e, 0x47]);
+    }
+  }, 60_000);
 
   it("draws the empty year and the fallback card", async () => {
     const empty = content(stats("empty-year"));

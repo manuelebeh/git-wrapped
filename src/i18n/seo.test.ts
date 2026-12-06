@@ -18,6 +18,10 @@ describe("localizedAlternates", () => {
     expect(fromEn.languages).toEqual({
       en: "/octocat/2025",
       fr: "/fr/octocat/2025",
+      de: "/de/octocat/2025",
+      es: "/es/octocat/2025",
+      it: "/it/octocat/2025",
+      "pt-BR": "/pt-BR/octocat/2025",
       "x-default": "/octocat/2025",
     });
     expect(fromFr.languages).toEqual(fromEn.languages);

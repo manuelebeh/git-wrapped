@@ -11,7 +11,7 @@ Next.js 16 App Router with Cache Components and partial prerendering ([ADR-0001]
 | Route                                         | Role                                                                                         |
 | --------------------------------------------- | -------------------------------------------------------------------------------------------- |
 | `src/proxy.ts`                                | Locale routing: unprefixed English rewrite, `/en/…` redirect (next-intl, ADR-0013)           |
-| `/[locale]` (`/`, `/fr`)                      | Landing: username and year, how to include private contributions                             |
+| `/[locale]` (`/`, `/fr`, `/de`…)              | Landing: username and year, a story preview, how to include private contributions            |
 | `/[locale]/[username]/[year]`                 | The Wrapped (`/octocat/2025`, `/fr/octocat/2025`)                                            |
 | `/api/og/[locale]/[username]/[year]/[format]` | Share card image (PNG): `story` 1080 × 1920 to download, `link` 1200 × 630 for link previews |
 

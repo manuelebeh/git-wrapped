@@ -76,7 +76,7 @@ All rhythm stats use the days of the period (§1).
 
 ## 6. Persona
 
-Every Wrapped with at least one contribution gets exactly one persona. Each rule has a **value**, the user's own number: it decides the match and is shown on the persona slide ("41% of your commits after 10 pm"). Names and texts are in the message files, in English and French, in a fun and kind tone that never mocks.
+Every Wrapped with at least one contribution gets exactly one persona. Each rule has a **value**, the user's own number: it decides the match and is shown on the persona slide ("41% of your commits after 10 pm"). Names and texts are in the message files, in every locale, in a fun and kind tone that never mocks.
 
 **Choice:**
 
