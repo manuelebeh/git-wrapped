@@ -11,6 +11,8 @@ vi.mock("next-intl/server", () => {
   });
   return {
     getTranslations: async () => t,
+    getLocale: async () => "en",
+    getMessages: async () => ({}),
     getFormatter: async () => ({
       number: String,
       dateTime: () => "",
@@ -26,8 +28,8 @@ async function slideIds(name: FixtureName) {
 }
 
 describe("buildSlides", () => {
-  it("tells a year without contributions in two slides (US-14)", async () => {
-    expect(await slideIds("empty-year")).toEqual(["intro", "quiet"]);
+  it("tells a year without contributions in three slides (US-14)", async () => {
+    expect(await slideIds("empty-year")).toEqual(["intro", "quiet", "summary"]);
   });
 
   it("tells an active year in full, without the quiet slide", async () => {
@@ -35,6 +37,7 @@ describe("buildSlides", () => {
     expect(ids[0]).toBe("intro");
     expect(ids).toContain("total");
     expect(ids).toContain("persona");
+    expect(ids.at(-1)).toBe("summary");
     expect(ids).not.toContain("quiet");
   });
 });

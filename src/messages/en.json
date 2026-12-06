@@ -122,6 +122,14 @@
       "headline": "{progress, select, yes {<data>{year}</data> is off to a quiet start} other {<data>{year}</data> was a quiet year}}",
       "body": "{progress, select, yes {No public contributions yet. The year isn't over.} other {No public contributions this year. Rest counts too.}}",
       "private": "Coding in private repositories? Enable “Include private contributions on my profile” in your GitHub settings to count them."
+    },
+    "summary": {
+      "headline": "{progress, select, yes {Your {year} so far, in one card} other {Your {year}, in one card}}",
+      "label": "{progress, select, yes {Your {year} so far, in one card, to share.} other {Your {year}, in one card, to share.}}",
+      "share": "Share",
+      "copy": "Copy link",
+      "copied": "Link copied",
+      "download": "Download image"
     }
   },
   "Card": {
