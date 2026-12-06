@@ -4,7 +4,7 @@ How the app is built: routes, modules, how data flows, and what must never leak.
 
 ## 1. Stack
 
-Next.js 16 App Router with Cache Components and partial prerendering ([ADR-0001](adr/0001-nextjs-cache-components.md)), TypeScript 7, Tailwind 4, next-intl ([ADR-0006](adr/0006-i18n-next-intl.md)), Motion for animations, `next/og` for the share image, Vitest, Biome ([ADR-0007](adr/0007-biome.md)), pnpm ([ADR-0008](adr/0008-pnpm-supply-chain.md)). Deployed on Vercel. No database ([ADR-0005](adr/0005-no-database.md)) and no sign-in ([ADR-0011](adr/0011-no-sign-in-in-v1.md)).
+Next.js 16 App Router with Cache Components and partial prerendering ([ADR-0001](adr/0001-nextjs-cache-components.md)), TypeScript 7, Tailwind 4, next-intl ([ADR-0006](adr/0006-i18n-next-intl.md)), Motion for animations, `next/og` for the share image, Vitest, Biome ([ADR-0007](adr/0007-biome.md)), pnpm ([ADR-0008](adr/0008-pnpm-supply-chain.md)). Production on a VPS, pull request previews on Vercel ([ADR-0012](adr/0012-vps-production-vercel-previews.md)). No database ([ADR-0005](adr/0005-no-database.md)) and no sign-in ([ADR-0011](adr/0011-no-sign-in-in-v1.md)).
 
 ## 2. Routes
 
