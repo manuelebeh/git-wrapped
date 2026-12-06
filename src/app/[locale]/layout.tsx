@@ -4,6 +4,7 @@ import { locale } from "next/root-params";
 import { NextIntlClientProvider } from "next-intl";
 import { routing } from "@/i18n/routing";
 import "../globals.css";
+import { siteUrl } from "@/lib/site";
 
 const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
 const geistMono = Geist_Mono({
@@ -18,6 +19,8 @@ const archivo = Archivo({
 });
 
 export const metadata: Metadata = {
+  // Absolute URLs for link previews (og:image).
+  metadataBase: new URL(siteUrl()),
   title: "Dev Wrapped",
   description: "Your year in code, from your GitHub activity.",
 };

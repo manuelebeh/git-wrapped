@@ -1,15 +1,96 @@
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { connection } from "next/server";
+import { hasLocale } from "next-intl";
 import { getFormatter, getLocale, getTranslations } from "next-intl/server";
 import { ErrorPage } from "@/components/ErrorPage";
 import { Story } from "@/components/story/Story";
 import { StoryFrame } from "@/components/story/StoryFrame";
 import { buildSlides } from "@/components/story/slides";
 import { Link, redirect } from "@/i18n/navigation";
+import { routing } from "@/i18n/routing";
 import { fetchWrapped } from "@/lib/github/fetch-wrapped";
 import { computeStats } from "@/lib/stats/compute";
 import { isValidUsername } from "@/lib/username";
 import { checkYear, resolveYear } from "@/lib/year";
+
+/** Open Graph locale names of the site's locales. */
+const OG_LOCALES = { en: "en_US", fr: "fr_FR" } as const;
+
+/**
+ * Link preview of a shared Wrapped (US-13): title, description and the 1.91:1 share card, in
+ * the link's locale. Link preview bots get it in the head (Next's blocking metadata for bots).
+ * A Wrapped that cannot be shown keeps the site's metadata.
+ */
+export async function generateMetadata({
+  params,
+}: PageProps<"/[locale]/[username]/[year]">): Promise<Metadata> {
+  const { locale, username, year: yearParam } = await params;
+  if (!isValidUsername(username) || !hasLocale(routing.locales, locale)) {
+    return {};
+  }
+  await connection();
+  const now = new Date();
+  const quick = checkYear(yearParam, now);
+  if ("redirectTo" in quick) return {};
+  const result = await fetchWrapped(username, quick.year);
+  if (result.status !== "ok") return {};
+  const resolved = resolveYear(yearParam, {
+    createdAt: result.data.createdAt,
+    now,
+  });
+  if ("redirectTo" in resolved) return {};
+
+  const stats = computeStats(result.data, null);
+  const t = await getTranslations({ locale, namespace: "Metadata" });
+  const login = stats.username;
+  const values = {
+    username: login,
+    year: stats.year,
+    count: stats.totals.contributions,
+    progress: stats.inProgress ? "yes" : "no",
+  };
+  const title = t("title", values);
+  const description =
+    stats.totals.contributions === 0
+      ? t("quietDescription", values)
+      : t("description", values);
+  const path = (to: string) => `/${to}/${login}/${stats.year}`;
+  const image = {
+    url: `/api/og/${locale}/${login}/${stats.year}/link`,
+    width: 1200,
+    height: 630,
+    alt: t("imageAlt", values),
+  };
+  return {
+    title,
+    description,
+    alternates: {
+      canonical: path(locale),
+      languages: Object.fromEntries(
+        routing.locales.map((other) => [other, path(other)]),
+      ),
+    },
+    openGraph: {
+      type: "website",
+      siteName: t("siteName"),
+      title,
+      description,
+      url: path(locale),
+      locale: OG_LOCALES[locale],
+      alternateLocale: routing.locales
+        .filter((other) => other !== locale)
+        .map((other) => OG_LOCALES[other]),
+      images: [image],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+      images: [image],
+    },
+  };
+}
 
 // The Wrapped: public GitHub data, read with the server token and cached (docs/architecture.md §4).
 export default async function WrappedPage({
