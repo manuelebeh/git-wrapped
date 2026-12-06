@@ -16,6 +16,7 @@ import type { ArtKind } from "@/lib/design/art";
 import type { Chapter } from "@/lib/design/chapters";
 import { DURATION, EASE } from "@/lib/design/motion";
 import { Grain } from "./Grain";
+import { StoryAmbient } from "./StoryAmbient";
 import { StoryArt } from "./StoryArt";
 import { StoryContext } from "./StoryContext";
 import { initialStoryState, isPlaying, storyReducer } from "./story-state";
@@ -61,6 +62,8 @@ export function Story({
   );
   const playing = isPlaying(state);
   const slide = slides[state.index];
+  const opensChapter =
+    state.index > 0 && slides[state.index - 1].chapter !== slide.chapter;
 
   // Direction of the last move, for the push: 1 forward, -1 back.
   const previous = useRef(state.index);
@@ -128,6 +131,14 @@ export function Story({
   return (
     <StoryContext.Provider value={{ playing, reduced }}>
       <MotionConfig reducedMotion="user">
+        <StoryAmbient
+          chapter={slide.chapter}
+          reduced={reduced}
+          index={state.index}
+          total={slides.length}
+          onPrevious={() => dispatch({ type: "previous" })}
+          onNext={() => dispatch({ type: "next" })}
+        />
         {/* biome-ignore lint/a11y/useKeyWithClickEvents: arrow keys and the buttons below do the same */}
         <section
           ref={root}
@@ -159,6 +170,18 @@ export function Story({
               </motion.div>
             ) : null}
           </AnimatePresence>
+
+          {/* A line of light across the middle when a new chapter starts (design §6). */}
+          {!reduced && opensChapter ? (
+            <motion.div
+              key={slide.id}
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-x-0 top-1/2 h-[0.7cqw] bg-white shadow-[0_0_6cqw_1cqw_var(--key)]"
+              initial={{ opacity: 0, scaleX: 0.1 }}
+              animate={{ opacity: [1, 0], scaleX: [0.1, 1.3] }}
+              transition={{ duration: 0.8, ease: EASE.enter }}
+            />
+          ) : null}
 
           <AnimatePresence initial={false} custom={direction}>
             <motion.div

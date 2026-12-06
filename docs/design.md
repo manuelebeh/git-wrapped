@@ -49,6 +49,7 @@ A "syntax highlighting" palette on a near-black ground. Every key passes WCAG AA
 ## 4. Layout
 
 - The story fills the screen of a phone in portrait. Elsewhere it is a 9:16 frame, centred, at most 430 px wide and never taller than the screen, with the ground around it. Content is laid out in the frame and scales with its width (`cqw`); it never reflows into columns. Heights are fractions of the frame, so a taller phone gets more ground, not a different layout.
+- **Desktop** (at least 900 px wide, landscape): the frame is larger (at most 560 px wide, the screen height minus 4 rem), with square corners (4 px) and a thin ring. The ground around it carries ambient light: the chapter's own ripples blown up to the whole screen, a halo in its key behind the frame, and grain; it cross-fades when the chapter changes and leans a few percent away from the pointer. Round, high-contrast arrow buttons (64 px, white 2 px border) sit right beside the frame, and the keys (← → space) are drawn underneath in white. The frame itself does not change: same layout, same cqw sizes. A phone sees none of this. Provisional look, for JP to review.
 - Safe areas are respected (`env(safe-area-inset-*)`).
 - **Top:** the progress bar, one segment per slide (US-03), then a row with the avatar and login on the left, pause and close on the right. A sound button has a reserved place for later (§8).
 - **Middle third:** the text block, centred.
@@ -98,6 +99,7 @@ Motion uses the `motion` package. Every slide plays in the same order:
 
 - **Counts:** a hero number counts from 0 on `ease-count`, whole numbers only, tabular figures so it does not jitter. The body fades in at about 75% of the count.
 - **Reading time:** 3 to 7 s per slide, set per slide; a slide with a count lasts at least the count plus 2 s. Pausing stops the segment and the counts.
+- **Chapter line:** on the first slide of a chapter after the first, a thin line of light crosses the middle of the frame once (800 ms, `ease-out`), in the new key, and fades. It is the only motion that is not an entrance.
 - No bounce, no spring wobble, no overshoot.
 - **`prefers-reduced-motion`:** no auto-advance (NFR-05), no push, no rise, no count: content appears at once, with at most a 150 ms opacity fade.
 
@@ -124,3 +126,17 @@ The empty year (US-14) is intro, a "quiet year" slide and the summary, in the Ac
 - Fun and kind; never mock a small number (US-12).
 - No exclamation mark in headlines: the humour comes from the wording.
 - **No sound in v1.** Sound may come later: the top bar keeps a place for a sound button, and nothing in the story depends on audio.
+
+## 9. Opening sequence
+
+Between the landing form and the story, a short full-screen sequence (`src/components/intro/`). Provisional look and timing, for JP to review.
+
+1. **Cruise to jump (0 to 1.6 s):** a starfield on `ground` accelerates on a cubic curve; the stars are `white`, the key and the top of the ramp, drawn as streaks. The login is a quiet, wide-spaced label that the stars overtake.
+2. **Jump (1.6 s):** a flash in the key, five ribbons of the ramp sweeping across, and the stars stop.
+3. **Title card (1.7 s):** a soft shape of light in the ramp, blurred, and the login large in the key with "Wrapped" and the year, sharpening from a blur.
+4. **Lift (at least 3.4 s):** the sequence stays until the story is ready (the route has changed and the loading screen is gone), at most 12 s, then fades and zooms away over 800 ms as the first slide enters. The GitHub data loads while it plays, so it hides the wait instead of adding to it.
+
+- A click or Escape skips the minimum time; the sequence still waits for the page.
+- With `prefers-reduced-motion` there is no sequence: the story opens directly.
+- The loading screen keeps the starfield at its slow cruise, so a slow request looks like a continuation.
+- No sound.

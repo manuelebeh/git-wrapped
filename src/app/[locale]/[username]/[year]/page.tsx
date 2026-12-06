@@ -4,6 +4,7 @@ import { connection } from "next/server";
 import { hasLocale } from "next-intl";
 import { getFormatter, getLocale, getTranslations } from "next-intl/server";
 import { ErrorPage } from "@/components/ErrorPage";
+import { IntroGate } from "@/components/intro/IntroProvider";
 import { Story } from "@/components/story/Story";
 import { StoryFrame } from "@/components/story/StoryFrame";
 import { buildSlides } from "@/components/story/slides";
@@ -160,12 +161,14 @@ export default async function WrappedPage({
   const story = await getTranslations("Story");
   return (
     <StoryFrame>
-      <Story
-        slides={await buildSlides(stats, result.data)}
-        login={stats.username}
-        avatarUrl={stats.avatarUrl}
-        title={story("title", { username: stats.username, year })}
-      />
+      <IntroGate>
+        <Story
+          slides={await buildSlides(stats, result.data)}
+          login={stats.username}
+          avatarUrl={stats.avatarUrl}
+          title={story("title", { username: stats.username, year })}
+        />
+      </IntroGate>
     </StoryFrame>
   );
 }

@@ -2,14 +2,14 @@
 
 import { useTranslations } from "next-intl";
 import { type FormEvent, useId, useState } from "react";
-import { useRouter } from "@/i18n/navigation";
+import { useIntro } from "@/components/intro/IntroProvider";
 import { isValidUsername, normalizeUsername } from "@/lib/username";
 
 // The landing form (US-01): a GitHub login and a year, current year first. The Wrapped
 // route checks the rest (unknown user, year before the account). Provisional look (#62).
 export function WrappedForm({ years }: { years: number[] }) {
   const t = useTranslations("Home");
-  const router = useRouter();
+  const intro = useIntro();
   const id = useId();
   const [invalid, setInvalid] = useState(false);
 
@@ -22,7 +22,8 @@ export function WrappedForm({ years }: { years: number[] }) {
       return;
     }
     setInvalid(false);
-    router.push(`/${login}/${form.get("year")}`);
+    const year = String(form.get("year"));
+    intro.start({ login, year, href: `/${login}/${year}` });
   }
 
   return (
