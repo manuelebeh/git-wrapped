@@ -3,6 +3,7 @@ import { Archivo, Geist, Geist_Mono } from "next/font/google";
 import { locale } from "next/root-params";
 import { NextIntlClientProvider } from "next-intl";
 import { getTranslations } from "next-intl/server";
+import { IntroProvider } from "@/components/intro/IntroProvider";
 import { routing } from "@/i18n/routing";
 import "../globals.css";
 import { siteUrl } from "@/lib/site";
@@ -51,7 +52,9 @@ export default async function RootLayout({
       className={`${geistSans.variable} ${geistMono.variable} ${archivo.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
-        <NextIntlClientProvider>{children}</NextIntlClientProvider>
+        <NextIntlClientProvider>
+          <IntroProvider>{children}</IntroProvider>
+        </NextIntlClientProvider>
       </body>
     </html>
   );

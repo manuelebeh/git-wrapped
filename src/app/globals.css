@@ -195,13 +195,39 @@
 @utility story-frame {
   position: relative;
   container-type: inline-size;
-  width: min(100vw, 430px, calc(100dvh * 9 / 16));
+  width: var(--story-w);
   aspect-ratio: 9 / 16;
   overflow: hidden;
   background: var(--ground);
   color: var(--key);
   padding: env(safe-area-inset-top) env(safe-area-inset-right)
     env(safe-area-inset-bottom) env(safe-area-inset-left);
+}
+
+:root {
+  --story-w: min(100vw, 430px, calc(100dvh * 9 / 16));
+}
+
+.story-ambient {
+  display: none;
+}
+
+/* A desktop screen (design §4): a larger, rounded frame, with the ambient light around it. */
+@media (min-width: 900px) and (orientation: landscape) {
+  :root {
+    --story-w: min(560px, calc((100dvh - 4rem) * 9 / 16));
+  }
+
+  .story-frame {
+    border-radius: 4px;
+    box-shadow:
+      0 0 0 1px rgb(255 255 255 / 0.1),
+      0 40px 120px -30px rgb(0 0 0 / 0.9);
+  }
+
+  .story-ambient {
+    display: block;
+  }
 }
 
 @media (max-width: 430px) and (max-aspect-ratio: 9 / 16) {
