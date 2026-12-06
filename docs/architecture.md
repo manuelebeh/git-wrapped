@@ -31,6 +31,7 @@ Rules:
 - `lib/github` imports `server-only`: it can never end up in the client bundle, and neither can the server token.
 - All GitHub calls go through `githubGraphQL()` or `githubREST()` (`lib/github/client.ts`). It throws typed errors (`lib/github/errors.ts`): not found, rate limited (with the reset time), unauthorized (server token missing or rejected), API error (network, timeout after 15 s, HTTP or GraphQL error). Pages turn them into the cases of §6. No automatic retry.
 - `lib/stats` and `persona.ts` are pure: no fetch, no clock, no time zone of the machine. Everything they need is passed in, so they are tested with fixtures.
+- A Wrapped's link preview comes from `generateMetadata` on its page: title, description, `og:image` and `twitter:image` (the `link` card), canonical and language alternates. Link preview bots get it in the head (Next's blocking metadata for bots). Absolute URLs use `siteUrl()` (`src/lib/site.ts`): `SITE_URL`, else the Vercel deployment's address, else localhost.
 - The share card is drawn by `next/og` (Satori): flexbox and inline styles only, no CSS variables (colours come from `COLOURS` in `src/lib/design/chapters.ts`), only SVG elements inside `<svg>` (the persona shapes are unfolded first), and static fonts: Satori cannot read the variable Archivo of the story, so the card ships static instances of it (OFL, `src/components/card/fonts/`).
 - Slides receive a `WrappedStats` object (`src/lib/stats/types.ts`): plain, serializable data, already computed on the server.
 

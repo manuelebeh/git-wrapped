@@ -138,5 +138,12 @@
     "contributions": "{count, plural, one {contribution} other {contributions}}",
     "streak": "{count, plural, one {jour d'affilée} other {jours d'affilée}}",
     "language": "langage préféré"
+  },
+  "Metadata": {
+    "siteName": "Dev Wrapped",
+    "title": "Wrapped {year} de {username}",
+    "description": "{count, plural, one {# contribution} other {# contributions}} en {year}{progress, select, yes { jusqu'ici} other {}}. Découvre la persona de dev de {username} et plus encore, en story.",
+    "quietDescription": "{year}, une année au calme sur GitHub pour {username}, en courte story.",
+    "imageAlt": "Carte de partage de l'année {year} de {username} sur GitHub"
   }
 }
