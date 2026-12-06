@@ -65,6 +65,8 @@ export async function generateMetadata({
   return {
     title,
     description,
+    // Out of search results: a Wrapped is shared by link, not found by a search for a name.
+    robots: { index: false, follow: true },
     alternates: {
       canonical: path(locale),
       languages: Object.fromEntries(

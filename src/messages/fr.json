@@ -1,9 +1,15 @@
 {
   "Home": {
     "title": "Ton année en code",
-    "usernamePlaceholder": "Pseudo GitHub",
+    "subtitle": "Ton année GitHub en courte story, en quelques secondes.",
+    "usernameLabel": "Pseudo GitHub",
+    "usernamePlaceholder": "octocat",
+    "yearLabel": "Année",
     "submit": "Voir mon Wrapped",
-    "privateContributionsTip": "Tu veux que ton activité privée soit comptée ? Active « Include private contributions on my profile » dans tes réglages GitHub."
+    "invalidUsername": "Ce n'est pas un pseudo GitHub : lettres, chiffres et tirets simples, 39 caractères au plus.",
+    "privateContributionsTip": "Tu veux que ton activité privée soit comptée ? Active « Include private contributions on my profile » dans <link>les réglages de ton profil GitHub</link>. Ton Wrapped se met à jour en quelques heures.",
+    "aboutTitle": "À propos et confidentialité",
+    "about": "Dev Wrapped n'utilise que des données GitHub publiques, lues sur notre serveur. Rien n'est stocké : pas de compte, pas de base de données, pas de cookie. Les données GitHub sont gardées en cache quelques heures. Dev Wrapped n'est pas affilié à GitHub."
   },
   "Story": {
     "loading": "On rembobine ton année…",
@@ -38,6 +44,10 @@
       "title": "Quelque chose s'est mal passé",
       "message": "On n'a pas réussi à joindre GitHub. Réessaie dans un instant.",
       "retry": "Réessayer"
+    },
+    "pageNotFound": {
+      "title": "Page introuvable",
+      "message": "Cette page n'existe pas. L'adresse d'un Wrapped est de la forme /fr/pseudo/année."
     }
   },
   "Slides": {
@@ -144,6 +154,8 @@
     "title": "Wrapped {year} de {username}",
     "description": "{count, plural, one {# contribution} other {# contributions}} en {year}{progress, select, yes { jusqu'ici} other {}}. Découvre la persona de dev de {username} et plus encore, en story.",
     "quietDescription": "{year}, une année au calme sur GitHub pour {username}, en courte story.",
-    "imageAlt": "Carte de partage de l'année {year} de {username} sur GitHub"
+    "imageAlt": "Carte de partage de l'année {year} de {username} sur GitHub",
+    "homeTitle": "Dev Wrapped · Ton année en code",
+    "siteDescription": "Ton année GitHub en courte story : contributions, séries, langages et ta persona de dev."
   }
 }

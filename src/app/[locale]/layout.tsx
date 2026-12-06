@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Archivo, Geist, Geist_Mono } from "next/font/google";
 import { locale } from "next/root-params";
 import { NextIntlClientProvider } from "next-intl";
+import { getTranslations } from "next-intl/server";
 import { routing } from "@/i18n/routing";
 import "../globals.css";
 import { siteUrl } from "@/lib/site";
@@ -18,12 +19,18 @@ const archivo = Archivo({
   axes: ["wdth"],
 });
 
-export const metadata: Metadata = {
-  // Absolute URLs for link previews (og:image).
-  metadataBase: new URL(siteUrl()),
-  title: "Dev Wrapped",
-  description: "Your year in code, from your GitHub activity.",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getTranslations({
+    locale: await locale(),
+    namespace: "Metadata",
+  });
+  return {
+    // Absolute URLs for link previews (og:image).
+    metadataBase: new URL(siteUrl()),
+    title: t("siteName"),
+    description: t("siteDescription"),
+  };
+}
 
 export const viewport: Viewport = {
   themeColor: "#141414",

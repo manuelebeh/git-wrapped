@@ -1,9 +1,15 @@
 {
   "Home": {
     "title": "Your year in code",
-    "usernamePlaceholder": "GitHub username",
+    "subtitle": "Your GitHub year as a short story, in a few seconds.",
+    "usernameLabel": "GitHub username",
+    "usernamePlaceholder": "octocat",
+    "yearLabel": "Year",
     "submit": "See my Wrapped",
-    "privateContributionsTip": "Want your private activity counted? Enable “Include private contributions on my profile” in your GitHub settings."
+    "invalidUsername": "This is not a GitHub username: letters, numbers and single hyphens, 39 characters at most.",
+    "privateContributionsTip": "Want your private activity counted? Enable “Include private contributions on my profile” in <link>your GitHub profile settings</link>. Your Wrapped updates within a few hours.",
+    "aboutTitle": "About and privacy",
+    "about": "Dev Wrapped only uses public GitHub data, read on our server. Nothing is stored: no account, no database, no cookie. GitHub data is kept in a cache for a few hours. Dev Wrapped is not affiliated with GitHub."
   },
   "Story": {
     "loading": "Rewinding your year…",
@@ -38,6 +44,10 @@
       "title": "Something went wrong",
       "message": "We could not reach GitHub. Give it another go in a moment.",
       "retry": "Try again"
+    },
+    "pageNotFound": {
+      "title": "Page not found",
+      "message": "This page does not exist. A Wrapped's address is /en/username/year."
     }
   },
   "Slides": {
@@ -144,6 +154,8 @@
     "title": "{username}'s {year} Wrapped",
     "description": "{count, plural, one {# contribution} other {# contributions}} in {year}{progress, select, yes { so far} other {}}. See {username}'s developer persona and more, as a story.",
     "quietDescription": "A quiet {year} on GitHub for {username}, as a short story.",
-    "imageAlt": "Share card of {username}'s {year} on GitHub"
+    "imageAlt": "Share card of {username}'s {year} on GitHub",
+    "homeTitle": "Dev Wrapped · Your year in code",
+    "siteDescription": "Your GitHub year as a short story: contributions, streaks, languages and your developer persona."
   }
 }
