@@ -18,10 +18,6 @@
       "close": "Fermer la story"
     },
     "title": "Wrapped {year} de {username}",
-    "preview": {
-      "persona": "Ta persona de dev",
-      "soon": "La story complète arrive bientôt"
-    },
     "waiting": "Encore un instant…"
   },
   "Errors": {
@@ -88,6 +84,39 @@
       "commits": "{count, plural, one {# commit} other {# commits}}",
       "created": "{count, plural, one {<data># nouveau repo</data> créé.} other {<data># nouveaux repos</data> créés.}}",
       "stars": "{count, plural, one {<data># étoile</data> gagnée sur tes repos.} other {<data># étoiles</data> gagnées sur tes repos.}}"
+    },
+    "persona": {
+      "intro": "{progress, select, yes {Et pour l'instant, ta persona de dev est…} other {Et ta persona de dev est…}}",
+      "names": {
+        "night-owl": "Oiseau de nuit",
+        "early-bird": "Lève-tôt",
+        "marathoner": "Marathonien",
+        "weekend-warrior": "Guerrier du week-end",
+        "guardian": "Gardien",
+        "polyglot": "Polyglotte",
+        "builder": "Bâtisseur",
+        "metronome": "Métronome",
+        "sprinter": "Sprinteur",
+        "comeback": "Grand retour",
+        "collaborator": "Collaborateur",
+        "explorer": "Explorateur",
+        "minimalist": "Minimaliste"
+      },
+      "lines": {
+        "night-owl": "<data>{value}</data> de tes commits entre 22 h et 4 h. Les meilleures idées arrivent la nuit.",
+        "early-bird": "<data>{value}</data> de tes commits entre 5 h et 9 h. Un café, puis un commit.",
+        "marathoner": "<data>{count, plural, one {# jour} other {# jours}} d'affilée</data>. Un rythme qui tient la distance.",
+        "weekend-warrior": "<data>{value}</data> de tes contributions le week-end. Tes projets perso te disent merci.",
+        "guardian": "<data>{value} revues de code</data> pour chaque pull request ouverte. Rien n'est mergé sans ton œil.",
+        "polyglot": "<data>{count} langages</data> cette année. Tu parles code avec tous les accents.",
+        "builder": "<data>{count, plural, one {# nouveau repo} other {# nouveaux repos}}</data>. Les idées ne manquent pas.",
+        "metronome": "<data>{count, plural, one {# jour actif} other {# jours actifs}}</data>. Une régularité d'horloge.",
+        "sprinter": "<data>{value}</data> de ton année en {month}. Quand tu t'y mets, tu t'y mets.",
+        "comeback": "<data>{value} de plus</data> {progress, select, yes {qu'à la même date en {previous}} other {qu'en {previous}}}. Quel retour.",
+        "collaborator": "<data>{count, plural, one {# pull request ou issue} other {# pull requests et issues}}</data>. Pour toi, le code se joue en équipe.",
+        "explorer": "Des commits dans <data>{count} repos</data>. Toujours un nouveau coin à explorer.",
+        "minimalist": "<data>{count, plural, one {# contribution} other {# contributions}}</data>, chacune choisie. Moins, mais mieux."
+      }
     }
   }
 }
