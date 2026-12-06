@@ -18,6 +18,7 @@ export async function previewSlides(
   const slides: StorySlide[] = [
     {
       id: "intro",
+      art: "ripples",
       chapter: "activity",
       duration: 3500,
       label: `${t("intro", { year })} ${stats.name ?? stats.username}`,
@@ -38,6 +39,7 @@ export async function previewSlides(
     },
     {
       id: "total",
+      art: "rings",
       chapter: "activity",
       duration: 4500,
       label: t("totalLabel", { count, year }),
@@ -50,6 +52,7 @@ export async function previewSlides(
     },
     {
       id: "streak",
+      art: "cells",
       chapter: "rhythm",
       duration: 4500,
       label: t("streakLabel", { count: streak }),
@@ -64,6 +67,7 @@ export async function previewSlides(
   if (language) {
     slides.push({
       id: "language",
+      art: "blobs",
       chapter: "code",
       duration: 3500,
       label: t("languageLabel", { language }),
@@ -84,6 +88,7 @@ export async function previewSlides(
   if (persona) {
     slides.push({
       id: "persona",
+      art: "ripples",
       chapter: "you",
       duration: 4000,
       label: t("personaLabel", { persona }),

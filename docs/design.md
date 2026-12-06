@@ -70,6 +70,7 @@ Background art is drawn in code (canvas or SVG): a soft, blurred field mapped th
 - The art loops on its own clock (about 5 to 6 s) and does not react to touch.
 - **Grain:** fine monochrome noise over the art, re-rolled about 12 times a second, overlay blend, low strength. Never over the avatar.
 - With `prefers-reduced-motion`, the art and the grain are drawn once and do not move.
+- **Rendering:** the field is computed at 80 px wide and redrawn at most 30 times a second (`src/lib/design/art.ts`, `StoryArt.tsx`); the browser scales it up and a light blur smooths it. A slide chooses its kind with `art`; consecutive slides with the same chapter and kind share the running field, otherwise the art cross-fades during the push.
 - The persona's pop shapes (US-12) are a separate layer: SVG shapes animated with Motion, in the persona's key.
 
 ## 6. Motion
