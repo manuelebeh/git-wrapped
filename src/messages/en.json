@@ -117,6 +117,11 @@
         "explorer": "Commits in <data>{count} repositories</data>. Always a new corner to explore.",
         "minimalist": "<data>{count, plural, one {# contribution} other {# contributions}}</data>, each one chosen. Less, but better."
       }
+    },
+    "quiet": {
+      "headline": "{progress, select, yes {<data>{year}</data> is off to a quiet start} other {<data>{year}</data> was a quiet year}}",
+      "body": "{progress, select, yes {No public contributions yet. The year isn't over.} other {No public contributions this year. Rest counts too.}}",
+      "private": "Coding in private repositories? Enable “Include private contributions on my profile” in your GitHub settings to count them."
     }
   }
 }

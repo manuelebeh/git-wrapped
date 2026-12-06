@@ -3,7 +3,7 @@
     "title": "Ton année en code",
     "usernamePlaceholder": "Pseudo GitHub",
     "submit": "Voir mon Wrapped",
-    "privateContributionsTip": "Tu veux que ton activité privée soit comptée ? Active « Include private contributions on my profile » dans tes réglages GitHub."
+    "privateContributionsTip": "Tu veux que ton activité privée soit comptée ? Active « Include private contributions on my profile » dans tes réglages GitHub."
   },
   "Story": {
     "loading": "On rembobine ton année…",
@@ -117,6 +117,11 @@
         "explorer": "Des commits dans <data>{count} repos</data>. Toujours un nouveau coin à explorer.",
         "minimalist": "<data>{count, plural, one {# contribution} other {# contributions}}</data>, chacune choisie. Moins, mais mieux."
       }
+    },
+    "quiet": {
+      "headline": "{progress, select, yes {<data>{year}</data> démarre en douceur} other {<data>{year}</data>, une année au calme}}",
+      "body": "{progress, select, yes {Pas encore de contribution publique. L'année n'est pas finie.} other {Aucune contribution publique cette année. Le repos, ça compte aussi.}}",
+      "private": "Tu codes dans des repos privés ? Active « Include private contributions on my profile » dans tes réglages GitHub pour les compter."
     }
   }
 }

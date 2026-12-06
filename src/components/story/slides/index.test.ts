@@ -1,0 +1,40 @@
+import { describe, expect, it, vi } from "vitest";
+import { type FixtureName, loadFixture } from "@/lib/github/__fixtures__";
+import { computeStats } from "@/lib/stats/compute";
+import { buildSlides } from ".";
+
+// Slides only need translations to build: return the key, which is enough to route.
+vi.mock("next-intl/server", () => {
+  const t = Object.assign((key: string) => key, {
+    rich: (key: string) => key,
+    markup: (key: string) => key,
+  });
+  return {
+    getTranslations: async () => t,
+    getFormatter: async () => ({
+      number: String,
+      dateTime: () => "",
+      relativeTime: () => "",
+    }),
+  };
+});
+
+async function slideIds(name: FixtureName) {
+  const data = loadFixture(name).data;
+  const slides = await buildSlides(computeStats(data, null), data);
+  return slides.map((slide) => slide.id);
+}
+
+describe("buildSlides", () => {
+  it("tells a year without contributions in two slides (US-14)", async () => {
+    expect(await slideIds("empty-year")).toEqual(["intro", "quiet"]);
+  });
+
+  it("tells an active year in full, without the quiet slide", async () => {
+    const ids = await slideIds("active-year");
+    expect(ids[0]).toBe("intro");
+    expect(ids).toContain("total");
+    expect(ids).toContain("persona");
+    expect(ids).not.toContain("quiet");
+  });
+});
