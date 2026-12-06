@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { CHAPTERS, KEYS } from "./chapters";
+import { CHAPTERS, COLOURS, KEYS } from "./chapters";
 import { DURATION, EASE } from "./motion";
 import { contrast, css, readToken as token } from "./tokens.test-helpers";
 
@@ -34,6 +34,14 @@ describe("design tokens (docs/design.md)", () => {
           `\\[data-key="${key}"\\]\\s*\\{\\s*--key: var\\(--key-${key}\\);`,
         ),
       );
+    }
+  });
+
+  it("the colour values for the share card match the CSS", () => {
+    expect(COLOURS.ground).toBe(token("ground"));
+    expect(COLOURS.white).toBe(token("white"));
+    for (const key of KEYS) {
+      expect(COLOURS[key], key).toBe(token(`key-${key}`));
     }
   });
 
