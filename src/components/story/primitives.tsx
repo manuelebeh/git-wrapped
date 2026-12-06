@@ -1,7 +1,7 @@
 "use client";
 
 import { animate, motion, useMotionValue, useTransform } from "motion/react";
-import { useFormatter } from "next-intl";
+import { useFormatter, useTranslations } from "next-intl";
 import { type ReactNode, useEffect, useRef } from "react";
 import { heroSize } from "@/lib/design/fit";
 import { DURATION, EASE, RISE } from "@/lib/design/motion";
@@ -122,5 +122,44 @@ export function CountUp({
       <motion.span aria-hidden="true">{text}</motion.span>
       <span className="sr-only">{final}</span>
     </span>
+  );
+}
+
+/** Shown where a slide waits for the commit sample (WithCommitSample). */
+export function Waiting() {
+  const t = useTranslations("Story");
+  return (
+    <p className="type-text text-body mt-[6cqw] animate-pulse text-center">
+      {t("waiting")}
+    </p>
+  );
+}
+
+/** A ranked row (design §3: left-aligned inside lists): rank, name, then a value. */
+export function RankRow({
+  rank,
+  name,
+  value,
+  detail,
+}: {
+  rank: number;
+  name: string;
+  value: string;
+  /** Under the name: a bar or a second line. */
+  detail?: ReactNode;
+}) {
+  return (
+    <li className="grid grid-cols-[7cqw_1fr_auto] items-baseline gap-x-[3cqw] border-key/25 border-b py-[2.6cqw] last:border-0">
+      <span className="type-display text-body tabular-nums">{rank}</span>
+      <span className="min-w-0">
+        <span className="type-display block truncate text-[5.2cqw]">
+          {name}
+        </span>
+        {detail}
+      </span>
+      <span className="type-text text-body font-bold tabular-nums">
+        {value}
+      </span>
+    </li>
   );
 }
