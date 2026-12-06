@@ -276,6 +276,32 @@ describe("loadWrapped", () => {
     expect(result.status === "ok" && result.data.stars).toBeNull();
   });
 
+  it("shows the Wrapped without stars when the star history is rate limited", async () => {
+    graphQL.mockResolvedValueOnce(
+      wrappedResponse([
+        {
+          nameWithOwner: "octocat/hello",
+          stargazerCount: 10,
+          createdAt: "2020-01-01T00:00:00Z",
+        },
+      ]),
+    );
+    rest.mockRejectedValue(
+      new GitHubRateLimitError(new Date("2026-12-05T13:00:00Z")),
+    );
+
+    const result = await loadWrapped("octocat", 2025, NOW);
+    expect(result.status).toBe("ok");
+    expect(result.status === "ok" && result.data.stars).toBeNull();
+    expect(result.status === "ok" && result.partial).toBe(true);
+  });
+
+  it("is not partial when the star history is read", async () => {
+    graphQL.mockResolvedValueOnce(wrappedResponse());
+    const result = await loadWrapped("octocat", 2025, NOW);
+    expect(result.status === "ok" && result.partial).toBeUndefined();
+  });
+
   it.each([
     ["Organization", "organization"],
     ["Bot", "not-found"],

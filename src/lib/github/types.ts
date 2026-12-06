@@ -63,7 +63,15 @@ export interface RawGitHubData {
  * loses its class and, in production, its message (Next.js docs, use cache).
  */
 export type WrappedResult =
-  | { status: "ok"; data: RawGitHubData }
+  | {
+      status: "ok";
+      data: RawGitHubData;
+      /**
+       * The star history was rate limited: S-18 is missing (`stars` is null). The rest
+       * of the Wrapped shows; it is cached briefly so the stars come back (architecture §5).
+       */
+      partial?: true;
+    }
   | { status: "not-found" }
   | { status: "organization" }
   /** Server token rate limited; ISO time when requests can resume. */
