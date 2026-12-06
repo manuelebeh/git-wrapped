@@ -43,7 +43,7 @@ request /fr/octocat/2025
             → streamed: the rhythm hours and the persona complete when it arrives
 ```
 
-The commit sample is the slowest part (2 to 5 s measured), so the first slides never wait for it. If it fails, S-15 is `null` and the Wrapped still shows. The share card (`/api/og/…`) reads the same cached data.
+The commit sample is the slowest part (2 to 5 s measured), so the first slides never wait for it. A slide that needs it (rhythm hours, persona) wraps that part in `WithCommitSample` (`src/components/story/`): a Suspense boundary around a server component that awaits the sample and calls `computeStatsWithSample`. The story starts at once; that part arrives later in the same response, and shows a short "one moment" state if the slide is reached first. If it fails, S-15 is `null` and the Wrapped still shows. The share card (`/api/og/…`) reads the same cached data.
 
 Measured on active public accounts: `fetchWrapped` 1.3 to 3.8 s, `fetchCommitSample` 2.4 to 4.6 s, uncached.
 

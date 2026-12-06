@@ -1,4 +1,4 @@
-import type { RawGitHubData } from "@/lib/github/types";
+import type { CommitSampleResult, RawGitHubData } from "@/lib/github/types";
 import { pickPersona } from "@/lib/persona";
 import {
   computeLanguages,
@@ -33,4 +33,15 @@ export function computeStats(
     starsGained: computeStarsGained(raw),
     persona: pickPersona(personaSignals(raw, commitDates)),
   };
+}
+
+/**
+ * The stats once the commit sample (S-15) has arrived: the hours and the persona use it.
+ * A failed sample (rate limited or error) gives the same stats as without it.
+ */
+export function computeStatsWithSample(
+  raw: RawGitHubData,
+  sample: CommitSampleResult,
+): WrappedStats {
+  return computeStats(raw, sample.status === "ok" ? sample.commitDates : null);
 }
