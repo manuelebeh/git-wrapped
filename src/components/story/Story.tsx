@@ -12,8 +12,11 @@ import {
   useRef,
 } from "react";
 import { Link } from "@/i18n/navigation";
+import type { ArtKind } from "@/lib/design/art";
 import type { Chapter } from "@/lib/design/chapters";
 import { DURATION, EASE } from "@/lib/design/motion";
+import { Grain } from "./Grain";
+import { StoryArt } from "./StoryArt";
 import { StoryContext } from "./StoryContext";
 import { initialStoryState, isPlaying, storyReducer } from "./story-state";
 import { usePrefersReducedMotion } from "./use-prefers-reduced-motion";
@@ -23,6 +26,8 @@ export interface StorySlide {
   chapter: Chapter;
   /** Reading time in ms (design §6): 3 to 7 s; a count slide lasts at least the count plus 2 s. */
   duration: number;
+  /** Background art (design §5). Consecutive slides with the same chapter and art share it. */
+  art?: ArtKind;
   /** One sentence read by screen readers when the slide shows. */
   label: string;
   content: ReactNode;
@@ -138,6 +143,23 @@ export function Story({
           onContextMenu={(event) => event.preventDefault()}
           onClick={onClick}
         >
+          <AnimatePresence initial={false}>
+            {slide.art ? (
+              <motion.div
+                key={`${slide.chapter}-${slide.art}`}
+                data-chapter={slide.chapter}
+                className="absolute inset-0 overflow-hidden"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: reduced ? 0 : DURATION.push / 1000 }}
+              >
+                <StoryArt kind={slide.art} reduced={reduced} />
+                <Grain />
+              </motion.div>
+            ) : null}
+          </AnimatePresence>
+
           <AnimatePresence initial={false} custom={direction}>
             <motion.div
               key={slide.id}

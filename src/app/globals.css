@@ -199,6 +199,41 @@
   }
 }
 
+/* Grain over the background art (Grain.tsx): the noise tile jumps about 12 times a second. */
+.story-grain {
+  background-size: 128px 128px;
+  mix-blend-mode: overlay;
+  opacity: 0.18;
+  animation: story-grain 0.5s steps(1) infinite;
+}
+
+@keyframes story-grain {
+  0% {
+    transform: translate(0, 0);
+  }
+  17% {
+    transform: translate(-7%, 4%);
+  }
+  33% {
+    transform: translate(5%, -9%);
+  }
+  50% {
+    transform: translate(-11%, -3%);
+  }
+  67% {
+    transform: translate(9%, 8%);
+  }
+  83% {
+    transform: translate(-2%, 11%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .story-grain {
+    animation: none;
+  }
+}
+
 body {
   background: var(--ground);
   color: var(--white);
