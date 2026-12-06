@@ -10,6 +10,7 @@ import { quietSlide } from "./QuietSlide";
 import { repositoriesSlide } from "./RepositoriesSlide";
 import { rhythmSlide } from "./RhythmSlide";
 import { streakSlide } from "./StreakSlide";
+import { summarySlide } from "./SummarySlide";
 import { totalSlide } from "./TotalSlide";
 
 /**
@@ -21,8 +22,11 @@ export async function buildSlides(
   data: RawGitHubData,
 ): Promise<StorySlide[]> {
   if (stats.totals.contributions === 0) {
-    // The summary slide joins both stories with the share card (US-13).
-    return Promise.all([introSlide(stats), quietSlide(stats)]);
+    return Promise.all([
+      introSlide(stats),
+      quietSlide(stats),
+      summarySlide(stats, data),
+    ]);
   }
   const slides = await Promise.all([
     introSlide(stats),
@@ -34,6 +38,7 @@ export async function buildSlides(
     languagesSlide(stats),
     repositoriesSlide(stats),
     personaSlide(stats, data),
+    summarySlide(stats, data),
   ]);
   return slides.flat().filter((slide): slide is StorySlide => slide !== null);
 }

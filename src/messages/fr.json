@@ -122,6 +122,14 @@
       "headline": "{progress, select, yes {<data>{year}</data> démarre en douceur} other {<data>{year}</data>, une année au calme}}",
       "body": "{progress, select, yes {Pas encore de contribution publique. L'année n'est pas finie.} other {Aucune contribution publique cette année. Le repos, ça compte aussi.}}",
       "private": "Tu codes dans des repos privés ? Active « Include private contributions on my profile » dans tes réglages GitHub pour les compter."
+    },
+    "summary": {
+      "headline": "{progress, select, yes {Ton {year} jusqu'ici, en une carte} other {Ton {year} en une carte}}",
+      "label": "{progress, select, yes {Ton {year} jusqu'ici en une carte, à partager.} other {Ton {year} en une carte, à partager.}}",
+      "share": "Partager",
+      "copy": "Copier le lien",
+      "copied": "Lien copié",
+      "download": "Télécharger l'image"
     }
   },
   "Card": {
