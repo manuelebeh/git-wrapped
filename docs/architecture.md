@@ -57,6 +57,9 @@ Measured on active public accounts: `fetchWrapped` 1.3 to 3.8 s, `fetchCommitSam
 - Expected outcomes (not found, organization, rate limited, error) are returned as values, not thrown: an error thrown inside `"use cache"` loses its class and, in production, its message.
 - The server token (`GITHUB_TOKEN`, a fine-grained token with no permission) is only read in `lib/github`. It is never passed to a client component, logged, or put in a cache key.
 - Logs contain the query name, its cost and the status, never a token or a GitHub response body.
+- Every route validates the login (GitHub's login format) and the year before any GitHub request or cache key: the Wrapped page, its metadata and the share card route.
+- Security headers on every response (`src/lib/security/headers.ts`, set in `next.config.ts`): a Content-Security-Policy, `frame-ancestors 'none'` and `X-Frame-Options`, `nosniff`, a referrer policy, a permissions policy and, in production, HSTS. The policy has no nonce, because a nonce makes every page render at request time and turns off prerendering. Scripts therefore keep `'unsafe-inline'`, which Next's inline bootstrap needs; the app loads no third-party script and renders GitHub data only as text.
+- No cookie (NFR-02): next-intl's locale cookie is off (`localeCookie: false`). The locale comes from the URL, and `/` picks it from the browser's languages.
 
 ## 6. Errors
 
