@@ -1,6 +1,6 @@
 # Contributing
 
-Thanks for your interest in Dev Wrapped! Issues and pull requests are welcome.
+Thanks for your interest in Git Wrapped! Issues and pull requests are welcome.
 
 ## Before you start
 

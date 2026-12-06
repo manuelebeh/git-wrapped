@@ -46,7 +46,7 @@ export async function summarySlide(
         year={sampled.year}
         imageUrl={`/api/og/${locale}/${sampled.username}/${sampled.year}/story`}
         alt={`${alt}.`}
-        fileName={`dev-wrapped-${sampled.username}-${sampled.year}.png`}
+        fileName={`git-wrapped-${sampled.username}-${sampled.year}.png`}
         title={story("title", {
           username: sampled.username,
           year: sampled.year,

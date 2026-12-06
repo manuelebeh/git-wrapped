@@ -123,7 +123,7 @@ async function call<T>(
         headers: {
           ...init.headers,
           Authorization: `bearer ${token}`,
-          "User-Agent": "dev-wrapped",
+          "User-Agent": "git-wrapped",
         },
         signal: AbortSignal.timeout(TIMEOUT_MS),
       });

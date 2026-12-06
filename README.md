@@ -1,4 +1,4 @@
-# Dev Wrapped
+# Git Wrapped
 
 Your year in code, Spotify Wrapped–style, built from GitHub activity.
 

@@ -25,61 +25,90 @@ export function WrappedForm({ years }: { years: number[] }) {
     router.push(`/${login}/${form.get("year")}`);
   }
 
-  const field =
-    "type-text rounded-full border-2 border-key bg-transparent px-5 py-3 text-lg text-white outline-none focus-visible:ring-4 focus-visible:ring-key/40";
-
   return (
-    <form onSubmit={onSubmit} noValidate className="flex w-full flex-col gap-4">
-      <div className="flex flex-col gap-2">
-        <label htmlFor={`${id}-username`} className="type-text font-bold">
+    <form onSubmit={onSubmit} noValidate className="flex w-full flex-col">
+      <div className="flex flex-col gap-2 rounded-3xl border border-white/20 bg-ground/60 p-2 backdrop-blur transition-colors focus-within:border-key sm:flex-row sm:items-center sm:rounded-full">
+        <label htmlFor={`${id}-username`} className="sr-only">
           {t("usernameLabel")}
         </label>
-        <input
-          id={`${id}-username`}
-          name="username"
-          required
-          autoComplete="off"
-          autoCapitalize="none"
-          autoCorrect="off"
-          spellCheck={false}
-          enterKeyHint="go"
-          placeholder={t("usernamePlaceholder")}
-          aria-invalid={invalid || undefined}
-          aria-describedby={invalid ? `${id}-error` : undefined}
-          onChange={() => setInvalid(false)}
-          className={field}
-        />
-        <p
-          id={`${id}-error`}
-          aria-live="polite"
-          className="type-text text-sm text-key"
-        >
-          {invalid ? t("invalidUsername") : ""}
-        </p>
-      </div>
-      <div className="flex flex-col gap-2">
-        <label htmlFor={`${id}-year`} className="type-text font-bold">
+        <div className="flex min-w-0 flex-1 items-center gap-1 pl-5">
+          <span
+            aria-hidden="true"
+            className="type-text shrink-0 text-lg text-white/40"
+          >
+            github.com/
+          </span>
+          <input
+            id={`${id}-username`}
+            name="username"
+            required
+            autoComplete="off"
+            autoCapitalize="none"
+            autoCorrect="off"
+            spellCheck={false}
+            enterKeyHint="go"
+            placeholder={t("usernamePlaceholder")}
+            aria-invalid={invalid || undefined}
+            aria-describedby={invalid ? `${id}-error` : undefined}
+            onChange={() => setInvalid(false)}
+            className="type-text min-w-[9ch] flex-1 bg-transparent py-3 text-lg text-white outline-none placeholder:text-white/30"
+          />
+        </div>
+        <label htmlFor={`${id}-year`} className="sr-only">
           {t("yearLabel")}
         </label>
-        <select
-          id={`${id}-year`}
-          name="year"
-          defaultValue={years[0]}
-          className={field}
+        <div className="relative sm:border-l sm:border-white/15">
+          <select
+            id={`${id}-year`}
+            name="year"
+            defaultValue={years[0]}
+            className="type-text w-full cursor-pointer appearance-none bg-transparent py-3 pr-10 pl-5 text-lg text-white outline-none sm:w-auto"
+          >
+            {years.map((year) => (
+              <option key={year} value={year} className="bg-ground">
+                {year}
+              </option>
+            ))}
+          </select>
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 20 20"
+            className="pointer-events-none absolute top-1/2 right-4 size-4 -translate-y-1/2 text-white/60"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          >
+            <path d="m5 8 5 5 5-5" />
+          </svg>
+        </div>
+        <button
+          type="submit"
+          className="type-text group inline-flex cursor-pointer items-center justify-center gap-2 rounded-full bg-key px-6 py-3.5 text-lg font-bold text-ground focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-key/40"
         >
-          {years.map((year) => (
-            <option key={year} value={year} className="bg-ground">
-              {year}
-            </option>
-          ))}
-        </select>
+          {t("submit")}
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 20 20"
+            className="size-5 transition-transform duration-300 group-hover:translate-x-1 motion-reduce:transition-none"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2.25"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          >
+            <path d="M4 10h12m-5-5 5 5-5 5" />
+          </svg>
+        </button>
       </div>
-      <button
-        type="submit"
-        className="type-text mt-2 rounded-full bg-key px-6 py-3 text-lg font-bold text-ground focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-key/40"
+      <p
+        id={`${id}-error`}
+        aria-live="polite"
+        className={invalid ? "type-text mt-4 px-5 text-sm text-key" : undefined}
       >
-        {t("submit")}
-      </button>
+        {invalid ? t("invalidUsername") : ""}
+      </p>
     </form>
   );
 }
