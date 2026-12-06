@@ -181,7 +181,16 @@ async function load(
   const user = response.user;
   if (!user) return ownerStatus(login);
 
-  const stars = await loadStars(user.repositories.nodes, period, now);
+  // The REST limit runs out before the GraphQL one (architecture §5): without the star
+  // history the Wrapped still shows, with S-18 missing.
+  let stars: RawRepositoryStars[] | null = null;
+  let partial = false;
+  try {
+    stars = await loadStars(user.repositories.nodes, period, now);
+  } catch (error) {
+    if (!(error instanceof GitHubRateLimitError)) throw error;
+    partial = true;
+  }
 
   const data: RawGitHubData = {
     id: user.id,
@@ -195,7 +204,9 @@ async function load(
     previousTotal: user.previous.contributionCalendar.totalContributions,
     stars,
   };
-  return { status: "ok", data };
+  return partial
+    ? { status: "ok", data, partial: true }
+    : { status: "ok", data };
 }
 
 /** Year Y up to its end, or up to now for the current year (stats §1). */
