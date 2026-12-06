@@ -57,6 +57,27 @@ Measured on active public accounts: `fetchWrapped` 1.3 to 3.8 s, `fetchCommitSam
 - Expected outcomes (not found, organization, rate limited, error) are returned as values, not thrown: an error thrown inside `"use cache"` loses its class and, in production, its message.
 - The server token (`GITHUB_TOKEN`, a fine-grained token with no permission) is only read in `lib/github`. It is never passed to a client component, logged, or put in a cache key.
 - Logs contain the query name, its cost and the status, never a token or a GitHub response body.
+- A Wrapped whose star history is rate limited still shows, without S-18, and is cached for minutes instead of hours so the stars come back.
+
+### Cost and capacity
+
+Measured on the dev server from the `github.api` log events (#49), December 2026:
+
+| Wrapped                                         | GraphQL (points) | REST (star history) |
+| ----------------------------------------------- | ---------------- | ------------------- |
+| Very active, 5 starred repos (2025)             | 3                | 20                  |
+| Very active, 4 starred repos (2025)             | 3                | 16                  |
+| Current year, 3 starred repos (2026)            | 3                | 6                   |
+| Average or small, 1 starred repo (2025)         | 3                | 4                   |
+| Empty year                                      | 2                | 0                   |
+| Unknown login or organization                   | 2                | 0                   |
+| Same Wrapped again, its cards, its link preview | 0                | 0                   |
+
+- **GraphQL:** the main query, then the two commit sample queries, 1 point each. The empty year has no stat slide; its card reads the sample (1 point). An unknown login adds the owner check.
+- **REST:** starred repositories (at most 5) × pages of star history: 2 for the current year, 4 for the year before, 6 for the one before that, none for older years. So 0 to 30.
+- **One token per hour:** 5,000 GraphQL points is about 1,600 uncached Wrappeds. 5,000 REST requests is 250 Wrappeds at 20 requests, 166 at the worst case of 30. **The REST limit runs out first.** After that, Wrappeds keep showing without their stars until the GraphQL limit.
+- **Secondary limits** (GitHub's docs): at most 100 concurrent requests and 900 REST points a minute per token. A Wrapped sends up to 30 star history requests at once, so about 3 uncached Wrappeds starting at the same moment reach the concurrency limit. The star history then fails as rate limited, and the Wrappeds show without stars.
+- **Cache in production:** `"use cache"` keeps entries in the memory of each server instance. On a serverless host they are often not reused between requests (Next docs, `use cache`, runtime caching), so the measured "0 the second time" holds on one long-lived server, not necessarily on Vercel. There, each visit, card and link preview could cost a full Wrapped. `"use cache: remote"` stores the entries in the platform's shared cache instead (Vercel provides it; without a handler it falls back to memory). See the recommendation in #49 and the deploy check in #48.
 
 ## 6. Errors
 

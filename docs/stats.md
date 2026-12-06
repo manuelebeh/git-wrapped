@@ -23,7 +23,7 @@ All data comes from the GitHub API, `user(login)`, read with a server token (no 
 **Cost and query rules** (measured in the data spike #5 and in #7):
 
 - Three GraphQL queries of 1 point each: the main query (profile, both `contributionsCollection`, owned repositories), the pull request commits and the repository commits. A Wrapped costs **3 points** out of 5,000 per hour, plus 1 when the login is not a user (organization check).
-- The star history adds up to 30 REST requests (5 repositories × up to 6 pages), counted on the separate REST limit of 5,000 per hour; none for users without starred repositories.
+- The star history adds up to 30 REST requests (5 repositories × up to 6 pages), counted on the separate REST limit of 5,000 per hour; none for users without starred repositories. This limit runs out first: when the star history is rate limited, S-18 is `null` and the rest of the Wrapped shows (measured in #49, [architecture §5](architecture.md#5-cache-and-secrets)).
 - `commitContributionsByRepository` accepts at most 100 repositories.
 - Never select `authoredDate` or `committedDate` in the same query as `author { date }`: the API then returns `author.date` in UTC and the author's offset is lost.
 - The list of stargazers is restricted to repository admins since 2026: only the weekly star history is public.
