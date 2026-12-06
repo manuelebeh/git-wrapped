@@ -2,7 +2,7 @@
 
 The look and motion of the story and the share card. Values here are the source of the design tokens (`src/app/globals.css`); change them here first.
 
-The principles are inspired by an unofficial frame-by-frame study of a music recap ([Wrapped ’26 Study](https://github.com/Dhaiwat10/spotify-wrapped-design-language)). No code, token, value, typeface, artwork or copy is taken from it or from the product it studies: it has no licence, and Dev Wrapped keeps its own identity.
+The principles are inspired by an unofficial frame-by-frame study of a music recap ([Wrapped ’26 Study](https://github.com/Dhaiwat10/spotify-wrapped-design-language)). No code, token, value, typeface, artwork or copy is taken from it or from the product it studies: it has no licence, and Git Wrapped keeps its own identity.
 
 ## 1. Five rules
 

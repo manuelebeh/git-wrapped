@@ -1,5 +1,6 @@
 {
   "Home": {
+    "eyebrow": "Git Wrapped {year}",
     "title": "Ton année en code",
     "subtitle": "Ton année GitHub en courte story, en quelques secondes.",
     "usernameLabel": "Pseudo GitHub",
@@ -9,7 +10,13 @@
     "invalidUsername": "Ce n'est pas un pseudo GitHub : lettres, chiffres et tirets simples, 39 caractères au plus.",
     "privateContributionsTip": "Tu veux que ton activité privée soit comptée ? Active « Include private contributions on my profile » dans <link>les réglages de ton profil GitHub</link>. Ton Wrapped se met à jour en quelques heures.",
     "aboutTitle": "À propos et confidentialité",
-    "about": "Dev Wrapped n'utilise que des données GitHub publiques, lues sur notre serveur. Rien n'est stocké : pas de compte, pas de base de données, pas de cookie. Les données GitHub sont gardées en cache quelques heures. Dev Wrapped n'est pas affilié à GitHub."
+    "about": "Git Wrapped n'utilise que des données GitHub publiques, lues sur notre serveur. Rien n'est stocké : pas de compte, pas de base de données, pas de cookie. Les données GitHub sont gardées en cache quelques heures. Git Wrapped n'est pas affilié à GitHub.",
+    "trustPublic": "Données publiques uniquement",
+    "trustAccount": "Sans compte",
+    "trustCookie": "Sans cookie",
+    "star": "Étoile sur GitHub",
+    "madeBy": "Fait par l'équipe",
+    "contributors": "+{count, plural, one {# contributeur} other {# contributeurs}}"
   },
   "Story": {
     "loading": "On rembobine ton année…",
@@ -34,7 +41,7 @@
     },
     "organization": {
       "title": "Les organisations ne sont pas prises en charge",
-      "message": "{username} est une organisation GitHub. Dev Wrapped est fait pour les comptes personnels."
+      "message": "{username} est une organisation GitHub. Git Wrapped est fait pour les comptes personnels."
     },
     "rateLimited": {
       "title": "GitHub est très sollicité",
@@ -143,19 +150,19 @@
     }
   },
   "Card": {
-    "brand": "Dev Wrapped",
+    "brand": "Git Wrapped",
     "persona": "Persona de dev",
     "contributions": "{count, plural, one {contribution} other {contributions}}",
     "streak": "{count, plural, one {jour d'affilée} other {jours d'affilée}}",
     "language": "langage préféré"
   },
   "Metadata": {
-    "siteName": "Dev Wrapped",
+    "siteName": "Git Wrapped",
     "title": "Wrapped {year} de {username}",
     "description": "{count, plural, one {# contribution} other {# contributions}} en {year}{progress, select, yes { jusqu'ici} other {}}. Découvre la persona de dev de {username} et plus encore, en story.",
     "quietDescription": "{year}, une année au calme sur GitHub pour {username}, en courte story.",
     "imageAlt": "Carte de partage de l'année {year} de {username} sur GitHub",
-    "homeTitle": "Dev Wrapped · Ton année en code",
+    "homeTitle": "Git Wrapped · Ton année en code",
     "siteDescription": "Ton année GitHub en courte story : contributions, séries, langages et ta persona de dev."
   }
 }
