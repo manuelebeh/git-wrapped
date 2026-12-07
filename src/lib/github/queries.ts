@@ -37,6 +37,20 @@ query Wrapped($login: String!, $from: DateTime!, $to: DateTime!, $previousFrom: 
         createdAt
       }
     }
+    origin: repositories(
+      first: 1
+      ownerAffiliations: OWNER
+      isFork: false
+      privacy: PUBLIC
+      orderBy: { field: CREATED_AT, direction: ASC }
+    ) {
+      nodes {
+        nameWithOwner
+        url
+        createdAt
+        primaryLanguage { name }
+      }
+    }
     year: contributionsCollection(from: $from, to: $to) {
       totalCommitContributions
       totalPullRequestContributions

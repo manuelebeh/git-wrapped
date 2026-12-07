@@ -102,12 +102,12 @@ export function SharePanel({
   const pill =
     "type-text text-body w-[64cqw] whitespace-nowrap rounded-full py-[2.4cqw] text-center font-bold";
   const primary = `${pill} bg-key text-ground`;
-  const secondary = `${pill} border-[0.5cqw] border-key text-key`;
+  const secondary = `${pill} border-[0.5cqw] border-white/40 text-white`;
 
   return (
     <div
       data-key={colour}
-      className="flex w-full flex-col items-center text-key"
+      className="flex w-full flex-col items-center text-white"
     >
       <Reveal>
         <h2 className="type-display-light text-headline text-center text-balance">

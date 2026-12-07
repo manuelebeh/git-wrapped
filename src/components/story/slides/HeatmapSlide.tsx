@@ -1,5 +1,6 @@
 import { getFormatter, getTranslations } from "next-intl/server";
 import type { WrappedStats } from "@/lib/stats/types";
+import { ASSET_MARKUP, ASSET_TAGS, plain } from "../InlineAsset";
 import { Body, Data, Headline, Reveal } from "../primitives";
 import type { StorySlide } from "../Story";
 import { HeatmapChart } from "./HeatmapChart";
@@ -28,12 +29,13 @@ export async function heatmapSlide(
     chapter: "activity",
     // No background art: a blurred grid behind the chart would compete with it.
     duration: 6500,
-    label: `${t.markup("title", { month, data: (c) => c })}. ${t("body", { count })}.`,
+    label: `${plain(t.markup("title", { ...ASSET_MARKUP, month, data: (c) => c }))}. ${t("body", { count })}.`,
     content: (
       <>
         <Reveal>
           <Headline>
             {t.rich("title", {
+              ...ASSET_TAGS,
               month,
               data: (chunks) => <Data>{chunks}</Data>,
             })}

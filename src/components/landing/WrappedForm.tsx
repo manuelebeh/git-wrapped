@@ -86,7 +86,7 @@ export function WrappedForm({ years }: { years: number[] }) {
         </div>
         <button
           type="submit"
-          className="type-text group inline-flex cursor-pointer items-center justify-center gap-2 rounded-full bg-key px-6 py-3.5 text-lg font-bold text-ground shadow-[0_8px_30px_-10px_var(--key)] transition hover:-translate-y-px hover:brightness-105 active:translate-y-0 active:scale-[0.98] motion-reduce:transition-none focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-key/40"
+          className="type-text group inline-flex cursor-pointer items-center justify-center gap-2 rounded-full bg-white px-6 py-3.5 text-lg font-bold text-ground shadow-[0_8px_40px_-8px_var(--key)] transition hover:-translate-y-px hover:brightness-105 active:translate-y-0 active:scale-[0.98] motion-reduce:transition-none focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-key/40"
         >
           {t("submit")}
           <svg
@@ -106,7 +106,9 @@ export function WrappedForm({ years }: { years: number[] }) {
       <p
         id={`${id}-error`}
         aria-live="polite"
-        className={invalid ? "type-text mt-4 px-5 text-sm text-key" : undefined}
+        className={
+          invalid ? "type-text mt-4 px-5 text-sm text-white" : undefined
+        }
       >
         {invalid ? t("invalidUsername") : ""}
       </p>

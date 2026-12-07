@@ -8,16 +8,23 @@ import { join } from "node:path";
 
 const dir = join(process.cwd(), "src/components/card/fonts");
 
-const [archivoBlack, archivo, geist, geistBold] = await Promise.all(
-  [
-    "Archivo-ExpandedBlack.ttf",
-    "Archivo-Expanded.ttf",
-    "Geist-Regular.ttf",
-    "Geist-Bold.ttf",
-  ].map((file) => readFile(join(dir, file))),
-);
+const [archivoBlack, archivo, geist, geistBold, monaBlack, mona, monaBold] =
+  await Promise.all(
+    [
+      "Archivo-ExpandedBlack.ttf",
+      "Archivo-Expanded.ttf",
+      "Geist-Regular.ttf",
+      "Geist-Bold.ttf",
+      "MonaSans-Black.ttf",
+      "MonaSans-Regular.ttf",
+      "MonaSans-Bold.ttf",
+    ].map((file) => readFile(join(dir, file))),
+  );
 
 export const CARD_FONTS = [
+  { name: "Mona Sans", data: monaBlack, weight: 900, style: "normal" },
+  { name: "Mona Sans", data: mona, weight: 400, style: "normal" },
+  { name: "Mona Sans", data: monaBold, weight: 700, style: "normal" },
   { name: "Archivo", data: archivoBlack, weight: 900, style: "normal" },
   { name: "Archivo", data: archivo, weight: 400, style: "normal" },
   { name: "Geist", data: geist, weight: 400, style: "normal" },

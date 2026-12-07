@@ -11,15 +11,19 @@ import {
   useReducer,
   useRef,
 } from "react";
+import { CopilotSky } from "@/components/backdrop/CopilotSky";
+import {
+  SLIDE_FALLBACK as FALLBACK,
+  slideLook,
+} from "@/components/three/story-scenes";
+import { Universe3D } from "@/components/three/Universe3D";
 import { Link } from "@/i18n/navigation";
-import type { ArtKind } from "@/lib/design/art";
 import type { Chapter } from "@/lib/design/chapters";
 import { DURATION, EASE } from "@/lib/design/motion";
-import { Grain } from "./Grain";
 import { StoryAmbient } from "./StoryAmbient";
-import { StoryArt } from "./StoryArt";
 import { StoryContext } from "./StoryContext";
 import { initialStoryState, isPlaying, storyReducer } from "./story-state";
+import { UniverseField } from "./UniverseField";
 import { usePrefersReducedMotion } from "./use-prefers-reduced-motion";
 
 export interface StorySlide {
@@ -27,12 +31,15 @@ export interface StorySlide {
   chapter: Chapter;
   /** Reading time in ms (design §6): 3 to 7 s; a count slide lasts at least the count plus 2 s. */
   duration: number;
-  /** Background art (design §5). Consecutive slides with the same chapter and art share it. */
+  /** How much sky behind the slide (design §5): a slide without art gets a calmer sky. */
   art?: ArtKind;
   /** One sentence read by screen readers when the slide shows. */
   label: string;
   content: ReactNode;
 }
+
+/** Kept from the canvas fields: any art means the full sky (design §5). */
+export type ArtKind = "ripples" | "rings" | "blobs" | "cells";
 
 /** A press longer than this is a hold (pause), not a tap. */
 const HOLD_MS = 250;
@@ -46,12 +53,15 @@ export function Story({
   login,
   avatarUrl,
   title,
+  onFinished,
 }: {
   slides: StorySlide[];
   login: string;
   avatarUrl: string;
   /** Accessible name of the story, e.g. "octocat's 2025 Wrapped". */
   title: string;
+  /** Called once the last slide has played out, or the visitor steps past it. */
+  onFinished?: () => void;
 }) {
   const t = useTranslations("Story.controls");
   const reduced = usePrefersReducedMotion();
@@ -61,7 +71,12 @@ export function Story({
     initialStoryState,
   );
   const playing = isPlaying(state);
+  useEffect(() => {
+    if (state.finished) onFinished?.();
+  }, [state.finished, onFinished]);
   const slide = slides[state.index];
+  const look = slideLook(slide.id);
+  const scene = look.scene;
   const opensChapter =
     state.index > 0 && slides[state.index - 1].chapter !== slide.chapter;
 
@@ -132,10 +147,9 @@ export function Story({
     <StoryContext.Provider value={{ playing, reduced }}>
       <MotionConfig reducedMotion="user">
         <StoryAmbient
-          chapter={slide.chapter}
+          look={look}
           reduced={reduced}
           index={state.index}
-          total={slides.length}
           onPrevious={() => dispatch({ type: "previous" })}
           onNext={() => dispatch({ type: "next" })}
         />
@@ -155,26 +169,34 @@ export function Story({
           onClick={onClick}
         >
           <AnimatePresence initial={false}>
-            {slide.art ? (
-              <motion.div
-                key={`${slide.chapter}-${slide.art}`}
-                data-chapter={slide.chapter}
-                className="absolute inset-0 overflow-hidden"
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                exit={{ opacity: 0 }}
-                transition={{ duration: reduced ? 0 : DURATION.push / 1000 }}
-              >
-                <StoryArt kind={slide.art} reduced={reduced} />
-                <Grain />
-              </motion.div>
-            ) : null}
+            <motion.div
+              key={`${look.sky}-${look.hue}`}
+              className="absolute inset-0"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: reduced ? 0 : 0.7 }}
+            >
+              <CopilotSky sky={look.sky} hue={look.hue} paused={!playing} />
+            </motion.div>
           </AnimatePresence>
+
+          {scene ? (
+            <Universe3D
+              scene={scene}
+              paused={!playing}
+              reduced={reduced}
+              className="absolute inset-0 z-[1] [mask-image:linear-gradient(to_bottom,transparent_0_8%,#000_16%_88%,transparent_97%)]"
+              fallback={
+                <UniverseField key={slide.id} variant={FALLBACK[scene]} />
+              }
+            />
+          ) : null}
 
           {/* A line of light across the middle when a new chapter starts (design §6). */}
           {!reduced && opensChapter ? (
             <motion.div
-              key={slide.id}
+              key={`chapter-${slide.id}`}
               aria-hidden="true"
               className="pointer-events-none absolute inset-x-0 top-1/2 h-[0.7cqw] bg-white shadow-[0_0_6cqw_1cqw_var(--key)]"
               initial={{ opacity: 0, scaleX: 0.1 }}
@@ -191,7 +213,7 @@ export function Story({
               aria-roledescription={t("slide")}
               aria-label={position}
               data-chapter={slide.chapter}
-              className="absolute inset-0 flex flex-col items-center justify-center px-[6cqw] text-key"
+              className="absolute inset-0 z-[2] flex flex-col items-center justify-center px-[6cqw] text-white"
               variants={{
                 enter: (dir: number) => ({ y: reduced ? 0 : `${dir * 100}%` }),
                 center: { y: 0 },

@@ -1,7 +1,7 @@
 {
   "Home": {
     "eyebrow": "Git Wrapped {year}",
-    "title": "Dein Jahr in Code",
+    "title": "Dein Jahr <code></code> in Code",
     "subtitle": "Dein GitHub-Jahr als kurze Story, in wenigen Sekunden.",
     "usernameLabel": "GitHub-Benutzername",
     "usernamePlaceholder": "octocat",
@@ -64,7 +64,7 @@
   "Slides": {
     "intro": {
       "eyebrow": "{progress, select, yes {{year} in Code, bis jetzt} other {{year} in Code}}",
-      "body": "Lass uns dein GitHub-Jahr zurückspulen.",
+      "body": "Lass uns dein <globe></globe> GitHub-Jahr zurückspulen.",
       "label": "{progress, select, yes {{year} in Code bis jetzt} other {{year} in Code}}: {name}."
     },
     "total": {
@@ -74,37 +74,68 @@
       "same": "<data>Genauso viele</data> {progress, select, yes {wie zum selben Zeitpunkt {previous}} other {wie {previous}}}."
     },
     "breakdown": {
-      "title": "Dein Jahr in vier Zahlen",
-      "commits": "{count, plural, one {Commit} other {Commits}}",
-      "pullRequests": "{count, plural, one {Pull Request} other {Pull Requests}}",
-      "issues": "{count, plural, one {Issue} other {Issues}}",
-      "reviews": "{count, plural, one {Review} other {Reviews}}",
+      "title": "Dein Jahr, Zeile für Zeile <commit></commit>",
       "private": "Von deinen {total} Beiträgen <data>{count, plural, one {ist # privat} other {sind # privat}}</data>: Wir sehen, wie viele, aber nicht welche."
     },
     "heatmap": {
-      "title": "Dein aktivster Monat: <data>{month}</data>",
+      "title": "Dein aktivster Monat: <flame></flame> <data>{month}</data>",
       "body": "{count, plural, one {# Beitrag} other {# Beiträge}} in diesem Monat"
     },
     "streak": {
-      "body": "{count, plural, one {Tag am Stück: deine längste Serie} other {Tage am Stück: deine längste Serie}}",
       "range": "Vom {start} bis {end}",
-      "oneDay": "Am {date}",
-      "daysOff": "{count, plural, =0 {Und <data>kein einziger freier Tag</data>.} one {Und <data># freier Tag</data> zum Durchatmen.} other {Und <data># freie Tage</data> zum Durchatmen.}}"
+      "oneDay": "Am {date}"
     },
     "rhythm": {
-      "title": "Dein Tag: <data>{weekday}</data>",
+      "title": "Dein Tag: <pulse></pulse> <data>{weekday}</data>",
       "weekend": "<data>{weekend}</data> deiner Beiträge am Wochenende.",
       "peak": "Am meisten committest du gegen <data>{hour}</data>."
     },
     "languages": {
-      "title": "Deine Nummer eins: <data>{name}</data>",
+      "title": "Deine Nummer eins: <star></star> <data>{name}</data>",
       "other": "Andere Sprachen: {share}"
     },
     "repositories": {
-      "title": "Wo du am meisten committet hast",
+      "title": "Wo du am meisten committet hast <repo></repo>",
       "commits": "{count, plural, one {# Commit} other {# Commits}}",
       "created": "{count, plural, one {<data># neues Repository</data> erstellt.} other {<data># neue Repositorys</data> erstellt.}}",
       "stars": "{count, plural, one {<data># Stern</data> für deine Repositorys bekommen.} other {<data># Sterne</data> für deine Repositorys bekommen.}}"
+    },
+    "time": {
+      "body": "{count, plural, one {geschätzte Stunde an der Tastatur} other {geschätzte Stunden an der Tastatur}}",
+      "google": "Bei diesem Umfang ist die Frage fair: schreibst du Google neu?",
+      "bachelor": "So viel Zeit hat einen Status: single. GitHub hat deine Abende behalten.",
+      "quiet": "Wenige Stunden. Du hast ein Leben neben dem Repository behalten, und das sieht man.",
+      "steady": "Ein gehaltenes Tempo, ohne den ganzen Kalender herzugeben.",
+      "daysOffLabel": "Freie Tage"
+    },
+    "obsession": {
+      "title": "Das Projekt, das die meiste Zeit genommen hat",
+      "body": "<data>{name}</data> hat {share} deiner Commits genommen: {count, plural, one {# Commit} other {# Commits}}."
+    },
+    "kinds": {
+      "title": "Die Arten von Projekten, die du anfasst",
+      "row": "{count, plural, one {# Commit} other {# Commits}}",
+      "special": "Du bist nicht nur der übliche Stapel. <data>{names}</data> ({detail}).",
+      "classic": "Die Sprachen sind vertraut. Dazusein ist schon eine eigene Art.",
+      "unlisted": "keine Sprache gesetzt",
+      "names": {
+        "interface": "Oberflächen",
+        "mobile": "Mobil",
+        "systems": "Systeme",
+        "lab": "Labor",
+        "games": "Spiele",
+        "chain": "Chain",
+        "words": "Texte",
+        "other": "Andere"
+      }
+    },
+    "origin": {
+      "title": "Wo es angefangen hat <rocket></rocket>",
+      "body": "Dein erstes öffentliches Repository, <data>{name}</data>, am {date}."
+    },
+    "trophies": {
+      "title": "Trophäen, die du erhalten hast <trophy></trophy>",
+      "detail": "{tier, select, bronze {in Bronze} silver {in Silber} gold {in Gold} other {bereits erhalten}}{times}"
     },
     "persona": {
       "intro": "{progress, select, yes {Und bis jetzt ist deine Dev-Persona…} other {Und deine Dev-Persona ist…}}",
@@ -159,6 +190,44 @@
     "contributions": "{count, plural, one {Beitrag} other {Beiträge}}",
     "streak": "{count, plural, one {Tag am Stück} other {Tage am Stück}}",
     "language": "Lieblingssprache"
+  },
+  "Replay": {
+    "home": "Start",
+    "replay": "Story noch einmal",
+    "title": "Dein {year}",
+    "quiet": "Ein ruhiges Jahr. Die Story ist kurz, und das ist alles.",
+    "contributionsLabel": "Beiträge",
+    "contributions": "{count, plural, one {# Beitrag} other {# Beiträge}}",
+    "commitsLabel": "Commits",
+    "commits": "{count, plural, one {# Commit} other {# Commits}}",
+    "pullsLabel": "Pull Requests",
+    "pulls": "{count, plural, one {# Pull Request} other {# Pull Requests}}",
+    "reviewsLabel": "Reviews",
+    "reviews": "{count, plural, one {# Review} other {# Reviews}}",
+    "issuesLabel": "Issues",
+    "issues": "{count, plural, one {# Issue} other {# Issues}}",
+    "pushesLabel": "Öffentliche Pushes",
+    "pushes": "{count, plural, one {# noch gelisteter Push} other {# noch gelistete Pushes}}",
+    "hoursLabel": "An der Tastatur",
+    "hours": "{count, plural, one {# geschätzte Stunde} other {# geschätzte Stunden}}",
+    "streakLabel": "Längste Serie",
+    "streak": "{count, plural, one {# Tag in Folge} other {# Tage in Folge}}",
+    "monthLabel": "Stärkster Monat",
+    "weekendLabel": "Wochenenden",
+    "weekend": "{share} des Jahres",
+    "languageLabel": "Top-Sprache",
+    "language": "{share} deiner Commits",
+    "projectLabel": "Die meiste Zeit",
+    "kindsLabel": "Projektarten",
+    "uncommonLabel": "Abseits des Üblichen",
+    "originLabel": "Erstes Repository",
+    "origin": "Seit dem {date}",
+    "trophiesLabel": "Trophäen",
+    "personaLabel": "Persona",
+    "createdLabel": "Neue Repositories",
+    "created": "{count, plural, one {# Repository} other {# Repositories}}",
+    "starsLabel": "Neue Sterne",
+    "stars": "{count, plural, one {# Stern} other {# Sterne}}"
   },
   "Metadata": {
     "siteName": "Git Wrapped",

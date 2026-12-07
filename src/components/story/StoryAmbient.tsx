@@ -4,26 +4,23 @@ import { AnimatePresence, motion } from "motion/react";
 import { useTranslations } from "next-intl";
 import { type ReactNode, useEffect, useState } from "react";
 import { createPortal } from "react-dom";
-import type { Chapter } from "@/lib/design/chapters";
-import { Grain } from "./Grain";
-import { StoryArt } from "./StoryArt";
+import { CopilotSky } from "@/components/backdrop/CopilotSky";
+import type { SlideLook } from "@/components/three/story-scenes";
 import { AMBIENT_ID } from "./StoryFrame";
 
-// The light around the story on a desktop screen (docs/design.md §4): the chapter's own art,
-// blown up behind the frame and cross-faded when the chapter changes, a halo in its key,
-// arrows at the sides and the keys. Not shown on a phone. Provisional look, for JP to review.
+// The light around the story on a desktop screen (docs/design.md §4): the slide's own sky,
+// blurred and dimmed behind the frame and cross-faded when it changes, arrows at the sides and
+// the keys underneath. Not shown on a phone.
 export function StoryAmbient({
-  chapter,
+  look,
   reduced,
   index,
-  total,
   onPrevious,
   onNext,
 }: {
-  chapter: Chapter;
+  look: SlideLook;
   reduced: boolean;
   index: number;
-  total: number;
   onPrevious: () => void;
   onNext: () => void;
 }) {
@@ -56,19 +53,22 @@ export function StoryAmbient({
       >
         <AnimatePresence initial={false}>
           <motion.div
-            key={chapter}
-            data-chapter={chapter}
+            key={`${look.sky}-${look.hue}`}
             className="absolute inset-0 [container-type:inline-size]"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: reduced ? 0 : 0.9 }}
           >
-            <div className="absolute inset-0 opacity-80">
-              <StoryArt kind="ripples" reduced={reduced} />
+            {/* The slide's own sky, blurred and dimmed, so the frame stands out. */}
+            <div className="absolute inset-0 scale-110 opacity-60 blur-[48px] saturate-150">
+              <CopilotSky
+                sky={look.sky}
+                hue={look.hue}
+                paused={reduced}
+                grain={false}
+              />
             </div>
-            <Grain />
-            <div className="absolute top-1/2 left-1/2 h-[80vh] w-[min(60vw,48vh)] -translate-x-1/2 -translate-y-1/2 rounded-full bg-key/25 blur-[140px]" />
           </motion.div>
         </AnimatePresence>
       </div>
@@ -84,17 +84,13 @@ export function StoryAmbient({
           <path d="m14 5-7 7 7 7" />
         </Arrow>
         <div style={{ width: "var(--story-w)" }} />
-        <Arrow
-          label={t("next")}
-          disabled={index === total - 1}
-          onClick={onNext}
-        >
+        <Arrow label={t("next")} disabled={false} onClick={onNext}>
           <path d="m10 5 7 7-7 7" />
         </Arrow>
       </div>
       <p
         aria-hidden="true"
-        className="type-text absolute inset-x-0 bottom-4 flex items-center justify-center gap-3 text-sm font-bold text-white"
+        className="type-text absolute bottom-5 left-1/2 z-10 flex -translate-x-1/2 items-center justify-center gap-3 rounded-full bg-white/10 px-4 py-2 text-sm font-bold text-white ring-1 ring-white/15 backdrop-blur-md"
       >
         <Key>←</Key>
         <Key>→</Key>
@@ -143,7 +139,7 @@ function Arrow({
 function Key({ children, wide }: { children: ReactNode; wide?: boolean }) {
   return (
     <span
-      className={`grid h-8 place-items-center rounded-sm border-2 border-white/60 bg-black/50 ${wide ? "px-4" : "w-8"}`}
+      className={`grid h-7 place-items-center rounded-md border border-white/30 bg-white/10 ${wide ? "px-4" : "w-8"}`}
     >
       {children}
     </span>

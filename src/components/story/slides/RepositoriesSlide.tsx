@@ -1,5 +1,6 @@
 import { getTranslations } from "next-intl/server";
 import type { WrappedStats } from "@/lib/stats/types";
+import { ASSET_MARKUP, ASSET_TAGS, plain } from "../InlineAsset";
 import { Body, Data, Headline, RankRow, Reveal } from "../primitives";
 import type { StorySlide } from "../Story";
 
@@ -41,7 +42,7 @@ export async function repositoriesSlide(
     art: "blobs",
     duration: 6000,
     label: [
-      `${t("title")}.`,
+      `${plain(t.markup("title", ASSET_MARKUP))}.`,
       ...repositories.map(
         (repo, i) =>
           `${i + 1}. ${display(repo.nameWithOwner)}, ${t("commits", { count: repo.commits })}.`,
@@ -51,7 +52,7 @@ export async function repositoriesSlide(
     content: (
       <>
         <Reveal>
-          <Headline>{t("title")}</Headline>
+          <Headline>{t.rich("title", ASSET_TAGS)}</Headline>
         </Reveal>
         {repositories.length > 0 ? (
           <ol className="mt-[8cqw] w-full">

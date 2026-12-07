@@ -55,7 +55,7 @@ export function Body({
   const { reduced } = useStoryPlayback();
   return (
     <motion.p
-      className="type-text text-body mt-[6cqw] text-center"
+      className="type-text text-body mt-[6cqw] text-center text-white/50"
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       transition={
@@ -72,14 +72,14 @@ export function Body({
 /** A sentence headline: wrap the data in <Data>, the rest is set light (design §3). */
 export function Headline({ children }: { children: ReactNode }) {
   return (
-    <h2 className="type-display-light text-headline text-center text-balance">
+    <h2 className="type-display-light text-headline text-center text-balance text-white/50">
       {children}
     </h2>
   );
 }
 
 export function Data({ children }: { children: ReactNode }) {
-  return <strong className="font-black">{children}</strong>;
+  return <strong className="font-black text-white">{children}</strong>;
 }
 
 /**
@@ -149,15 +149,17 @@ export function RankRow({
   detail?: ReactNode;
 }) {
   return (
-    <li className="grid grid-cols-[7cqw_1fr_auto] items-baseline gap-x-[3cqw] border-key/25 border-b py-[2.6cqw] last:border-0">
-      <span className="type-display text-body tabular-nums">{rank}</span>
+    <li className="grid grid-cols-[7cqw_1fr_auto] items-baseline gap-x-[3cqw] border-white/10 border-b py-[2.6cqw] last:border-0">
+      <span className="type-display text-body text-white/40 tabular-nums">
+        {rank}
+      </span>
       <span className="min-w-0">
         <span className="type-display block truncate text-[5.2cqw]">
           {name}
         </span>
         {detail}
       </span>
-      <span className="type-text text-body font-bold tabular-nums">
+      <span className="type-text text-body font-bold text-white/60 tabular-nums">
         {value}
       </span>
     </li>

@@ -2,6 +2,7 @@ import Image from "next/image";
 import { getTranslations } from "next-intl/server";
 import { displaySize } from "@/lib/design/fit";
 import type { WrappedStats } from "@/lib/stats/types";
+import { ASSET_TAGS } from "../InlineAsset";
 import { Body, Reveal } from "../primitives";
 import type { StorySlide } from "../Story";
 
@@ -46,7 +47,7 @@ export async function introSlide(stats: WrappedStats): Promise<StorySlide> {
             {name}
           </h2>
         </Reveal>
-        <Body>{t("body")}</Body>
+        <Body>{t.rich("body", ASSET_TAGS)}</Body>
       </>
     ),
   };

@@ -22,12 +22,12 @@ export type Key = (typeof KEYS)[number];
  * card image (next/og). Kept equal to the CSS by design.test.ts.
  */
 export const COLOURS = {
-  ground: "#141414",
+  ground: "#0a0b1e",
   white: "#ffffff",
-  green: "#7cf29a",
-  cyan: "#6fd3ff",
-  amber: "#ffc861",
-  pink: "#ff8ac2",
-  lilac: "#b8a6ff",
-  coral: "#ff9f6b",
+  green: "#6cf0a0",
+  cyan: "#78c8ff",
+  amber: "#ffb36b",
+  pink: "#ff92c9",
+  lilac: "#b5a3ff",
+  coral: "#ff9c7d",
 } as const satisfies Record<Key | "ground" | "white", string>;

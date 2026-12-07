@@ -10,7 +10,10 @@ describe("storyReducer", () => {
     expect(storyReducer(second, { type: "previous" }).index).toBe(0);
     expect(storyReducer(start, { type: "previous" })).toBe(start);
     const last = storyReducer(start, { type: "go", index: 2 });
-    expect(storyReducer(last, { type: "next" })).toBe(last);
+    expect(storyReducer(last, { type: "next" })).toMatchObject({
+      index: 2,
+      finished: true,
+    });
     expect(storyReducer(start, { type: "go", index: 9 }).index).toBe(2);
   });
 

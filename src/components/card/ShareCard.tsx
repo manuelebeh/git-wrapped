@@ -27,9 +27,9 @@ function fitPixels(text: string, max: number, line: number): number {
   return Math.min(max, Math.floor(line / (longest * 0.8)));
 }
 
-const display = { fontFamily: "Archivo", fontWeight: 900, lineHeight: 1.05 };
-const light = { fontFamily: "Archivo", fontWeight: 400, lineHeight: 1.15 };
-const text = { fontFamily: "Geist", fontWeight: 400, lineHeight: 1.3 };
+const display = { fontFamily: "Mona Sans", fontWeight: 900, lineHeight: 1.05 };
+const light = { fontFamily: "Mona Sans", fontWeight: 400, lineHeight: 1.15 };
+const text = { fontFamily: "Mona Sans", fontWeight: 400, lineHeight: 1.3 };
 
 function StillPop({ children }: PopProps) {
   return <g>{children}</g>;
@@ -352,11 +352,11 @@ export function FallbackCard({
         padding: 64,
       }}
     >
-      <span style={{ ...display, fontSize: 120, color: COLOURS.green }}>
+      <span style={{ ...display, fontSize: 120, color: COLOURS.white }}>
         {brand}
       </span>
       <span
-        style={{ ...light, fontSize: 48, color: COLOURS.green, marginTop: 24 }}
+        style={{ ...light, fontSize: 48, color: COLOURS.white, marginTop: 24 }}
       >
         {tagline}
       </span>
