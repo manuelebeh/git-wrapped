@@ -20,6 +20,7 @@ import { StoryAmbient } from "./StoryAmbient";
 import { StoryArt } from "./StoryArt";
 import { StoryContext } from "./StoryContext";
 import { initialStoryState, isPlaying, storyReducer } from "./story-state";
+import { UniverseField, type UniverseVariant } from "./UniverseField";
 import { usePrefersReducedMotion } from "./use-prefers-reduced-motion";
 
 export interface StorySlide {
@@ -37,6 +38,24 @@ export interface StorySlide {
 /** A press longer than this is a hold (pause), not a tap. */
 const HOLD_MS = 250;
 
+const SCENE: Partial<Record<string, UniverseVariant>> = {
+  intro: "stack",
+  total: "discs",
+  breakdown: "arc",
+  commits: "stack",
+  pulls: "discs",
+  streak: "arc",
+  rhythm: "discs",
+  time: "arc",
+  languages: "stack",
+  repositories: "discs",
+  obsession: "stack",
+  kinds: "arc",
+  origin: "discs",
+  trophies: "stack",
+  persona: "arc",
+};
+
 const INTERACTIVE = "a, button, input, select, textarea, [role='button']";
 
 // Story engine (US-03, docs/design.md §4 and §6): slides, progress bar, tap / keyboard
@@ -46,12 +65,15 @@ export function Story({
   login,
   avatarUrl,
   title,
+  onFinished,
 }: {
   slides: StorySlide[];
   login: string;
   avatarUrl: string;
   /** Accessible name of the story, e.g. "octocat's 2025 Wrapped". */
   title: string;
+  /** Called once the last slide has played out, or the visitor steps past it. */
+  onFinished?: () => void;
 }) {
   const t = useTranslations("Story.controls");
   const reduced = usePrefersReducedMotion();
@@ -61,7 +83,11 @@ export function Story({
     initialStoryState,
   );
   const playing = isPlaying(state);
+  useEffect(() => {
+    if (state.finished) onFinished?.();
+  }, [state.finished, onFinished]);
   const slide = slides[state.index];
+  const scene = SCENE[slide.id];
   const opensChapter =
     state.index > 0 && slides[state.index - 1].chapter !== slide.chapter;
 
@@ -135,7 +161,6 @@ export function Story({
           chapter={slide.chapter}
           reduced={reduced}
           index={state.index}
-          total={slides.length}
           onPrevious={() => dispatch({ type: "previous" })}
           onNext={() => dispatch({ type: "next" })}
         />
@@ -171,10 +196,12 @@ export function Story({
             ) : null}
           </AnimatePresence>
 
+          {scene ? <UniverseField key={slide.id} variant={scene} /> : null}
+
           {/* A line of light across the middle when a new chapter starts (design §6). */}
           {!reduced && opensChapter ? (
             <motion.div
-              key={slide.id}
+              key={`chapter-${slide.id}`}
               aria-hidden="true"
               className="pointer-events-none absolute inset-x-0 top-1/2 h-[0.7cqw] bg-white shadow-[0_0_6cqw_1cqw_var(--key)]"
               initial={{ opacity: 0, scaleX: 0.1 }}
@@ -191,7 +218,7 @@ export function Story({
               aria-roledescription={t("slide")}
               aria-label={position}
               data-chapter={slide.chapter}
-              className="absolute inset-0 flex flex-col items-center justify-center px-[6cqw] text-key"
+              className="absolute inset-0 z-[2] flex flex-col items-center justify-center px-[6cqw] text-key"
               variants={{
                 enter: (dir: number) => ({ y: reduced ? 0 : `${dir * 100}%` }),
                 center: { y: 0 },

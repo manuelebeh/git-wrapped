@@ -34,12 +34,14 @@ A "syntax highlighting" palette on a near-black ground. Every key passes WCAG AA
 
 ## 3. Type
 
-| Role          | Family                                      | Settings                        | Used for                                        |
-| ------------- | ------------------------------------------- | ------------------------------- | ----------------------------------------------- |
-| Display       | Archivo (variable, width axis), `next/font` | width 125%, weight 900          | Headlines, numbers, list rows                   |
-| Display light | Archivo                                     | width 125%, weight 400          | The non-data words of a stat headline, eyebrows |
-| Hero numeral  | Archivo                                     | width 100%, weight 900, tabular | The giant count of a slide                      |
-| Text          | Geist                                       | weight 400, 700 for data        | Body, hints, captions                           |
+| Role          | Family                                     | Settings                        | Used for                                        |
+| ------------- | ------------------------------------------ | ------------------------------- | ----------------------------------------------- |
+| Display       | Mona Sans (variable), Archivo still loaded | width 125%, weight 800          | Headlines, numbers, list rows                   |
+| Display light | Mona Sans, Archivo as fallback             | width 125%, weight 420          | The non-data words of a stat headline, eyebrows |
+| Hero numeral  | Mona Sans, Archivo as fallback             | width 110%, weight 800, tabular | The giant count of a slide                      |
+| Text          | Mona Sans, Geist still loaded              | weight 450, 700 for data        | Body, hints, captions                           |
+
+Mona Sans is the primary face. Archivo and Geist stay on the page as fallbacks and remain registered for the share card.
 
 - Sizes scale with the frame width (§4): hero numeral about 50% of the width, headline about 6%, body 4%.
 - In a sentence headline, the data is weight 900 and the rest is display light: same colour, same size.
@@ -75,6 +77,7 @@ Background art is drawn in code (canvas or SVG): a soft, blurred field mapped th
 - With `prefers-reduced-motion`, the art and the grain are drawn once and do not move.
 - **Rendering:** the field is computed at 80 px wide and redrawn at most 30 times a second (`src/lib/design/art.ts`, `StoryArt.tsx`); the browser scales it up and a light blur smooths it. A slide chooses its kind with `art`; consecutive slides with the same chapter and kind share the running field, otherwise the art cross-fades during the push.
 - The persona's pop shapes (US-12) are a separate layer: SVG shapes animated with Motion, in the persona's key.
+- **Universe solids.** On most slides, glossy cylinders, arcs and spheres sit in the corners (the poster language of a software fair). They are drawn in CSS 3D and moved with GSAP: one entrance, then a slow drift. They stay out of the middle third. With `prefers-reduced-motion` they are still, and pausing the story pauses their drift. The existing canvas art stays underneath.
 
 ## 6. Motion
 

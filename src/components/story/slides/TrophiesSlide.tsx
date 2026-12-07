@@ -1,0 +1,50 @@
+import { getTranslations } from "next-intl/server";
+import type { WrappedStats } from "@/lib/stats/types";
+import { Headline, Reveal } from "../primitives";
+import type { StorySlide } from "../Story";
+
+// Achievements GitHub shows on the public profile.
+export async function trophiesSlide(
+  stats: WrappedStats,
+): Promise<StorySlide | null> {
+  const trophies = stats.portrait.trophies.slice(0, 6);
+  if (trophies.length === 0) return null;
+  const t = await getTranslations("Slides.trophies");
+  const detail = (tier: string, times: string | null) =>
+    t("detail", { tier, times: times ? ` ${times}` : "" });
+
+  return {
+    id: "trophies",
+    chapter: "you",
+    art: "blobs",
+    duration: 6000,
+    label: [
+      `${t("title")}.`,
+      ...trophies.map(
+        (trophy) =>
+          `${trophy.name}, ${detail(trophy.tier ?? "default", trophy.times)}.`,
+      ),
+    ].join(" "),
+    content: (
+      <>
+        <Reveal>
+          <Headline>{t("title")}</Headline>
+        </Reveal>
+        <ul className="mt-[8cqw] grid w-full grid-cols-2 gap-[4cqw]">
+          {trophies.map((trophy, i) => (
+            <Reveal key={trophy.slug} order={i + 1}>
+              <li className="flex flex-col items-center text-center">
+                <span className="type-display text-[4.4cqw] text-balance">
+                  {trophy.name}
+                </span>
+                <span className="type-text text-caption mt-[1.5cqw] opacity-80">
+                  {detail(trophy.tier ?? "default", trophy.times)}
+                </span>
+              </li>
+            </Reveal>
+          ))}
+        </ul>
+      </>
+    ),
+  };
+}

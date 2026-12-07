@@ -88,6 +88,10 @@ function commit(
 beforeEach(() => {
   graphQL.mockReset();
   rest.mockReset();
+  vi.stubGlobal(
+    "fetch",
+    vi.fn(async () => new Response("<html></html>", { status: 200 })),
+  );
 });
 
 describe("periodOf and previousPeriodOf", () => {
@@ -230,8 +234,12 @@ describe("loadWrapped", () => {
       previousTo: "2024-12-31T23:59:59Z",
     });
     // 4 pages for octocat/hello only, each mocked page holding the same week.
-    expect(rest).toHaveBeenCalledTimes(4);
-    expect(rest.mock.calls[0][0].path).toBe(
+    // Public events are a separate call and do not count here.
+    const starCalls = rest.mock.calls.filter(
+      ([request]) => request.name === "star-history",
+    );
+    expect(starCalls).toHaveLength(4);
+    expect(starCalls[0][0].path).toBe(
       "/repos/octocat/hello/stargazers/history?per_page=30&page=1",
     );
     expect(result.data.stars).toEqual([
@@ -257,7 +265,9 @@ describe("loadWrapped", () => {
     );
     const old = await loadWrapped("octocat", 2020, NOW);
     expect(old.status === "ok" && old.data.stars).toBeNull();
-    expect(rest).not.toHaveBeenCalled();
+    expect(
+      rest.mock.calls.some(([request]) => request.name === "star-history"),
+    ).toBe(false);
   });
 
   it("leaves the stars out when the star history fails", async () => {

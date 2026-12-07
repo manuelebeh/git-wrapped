@@ -56,6 +56,26 @@ export interface RawGitHubData {
   previousTotal: number;
   /** null when the user owns no public repository, or the year is too old for the star history (S-18). */
   stars: RawRepositoryStars[] | null;
+  /** Oldest public repository we can see. Absent on fixtures recorded before it. */
+  firstRepository?: RawFirstRepository | null;
+  /** Public push events still listed by GitHub. Absent when not fetched. */
+  pushes?: { count: number; complete: boolean } | null;
+  /** Profile achievements. Absent when not fetched. */
+  trophies?: RawTrophy[];
+}
+
+export interface RawFirstRepository {
+  nameWithOwner: string;
+  url: string;
+  createdAt: string;
+  language: string | null;
+}
+
+export interface RawTrophy {
+  slug: string;
+  name: string;
+  tier: "bronze" | "silver" | "gold" | null;
+  times: string | null;
 }
 
 /**

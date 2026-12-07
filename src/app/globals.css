@@ -1,5 +1,16 @@
 @import "tailwindcss";
 
+/* Mona Sans is the primary face (design §3). Archivo and Geist stay loaded as fallbacks.
+   Variable file: width and weight axes. Licence: src/fonts/OFL.txt. */
+@font-face {
+  font-family: "Mona Sans";
+  src: url("../fonts/MonaSansVF.woff2") format("woff2");
+  font-weight: 200 900;
+  font-stretch: 75% 125%;
+  font-style: normal;
+  font-display: swap;
+}
+
 /* Design tokens: docs/design.md. Change the doc first, then these values. */
 
 :root {
@@ -133,9 +144,9 @@
   --color-ramp-5: var(--ramp-5);
   --color-ramp-6: var(--ramp-6);
 
-  --font-sans: var(--font-geist-sans);
+  --font-sans: "Mona Sans", var(--font-geist-sans), sans-serif;
   --font-mono: var(--font-geist-mono);
-  --font-display: var(--font-archivo);
+  --font-display: "Mona Sans", var(--font-archivo), sans-serif;
 }
 
 @theme {
@@ -146,32 +157,32 @@
 
 /* §3 Type roles. Sizes in cqw scale with the story frame (§4). */
 @utility type-display {
-  font-family: var(--font-archivo);
+  font-family: var(--font-display);
   font-stretch: 125%;
-  font-weight: 900;
-  line-height: 1.1;
+  font-weight: 800;
+  line-height: 1.05;
 }
 
 @utility type-display-light {
-  font-family: var(--font-archivo);
+  font-family: var(--font-display);
   font-stretch: 125%;
-  font-weight: 400;
-  line-height: 1.1;
+  font-weight: 420;
+  line-height: 1.05;
 }
 
 @utility type-hero {
-  font-family: var(--font-archivo);
-  font-stretch: 100%;
-  font-weight: 900;
+  font-family: var(--font-display);
+  font-stretch: 110%;
+  font-weight: 800;
   font-variant-numeric: tabular-nums;
-  line-height: 1;
-  letter-spacing: -0.02em;
+  line-height: 0.9;
+  letter-spacing: -0.04em;
 }
 
 @utility type-text {
-  font-family: var(--font-geist-sans);
-  font-weight: 400;
-  line-height: 1.4;
+  font-family: var(--font-sans);
+  font-weight: 450;
+  line-height: 1.35;
 }
 
 @utility text-hero {
@@ -286,5 +297,5 @@
 body {
   background: var(--ground);
   color: var(--white);
-  font-family: var(--font-geist-sans), system-ui, sans-serif;
+  font-family: "Mona Sans", var(--font-geist-sans), system-ui, sans-serif;
 }

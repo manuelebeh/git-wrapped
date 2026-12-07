@@ -1,3 +1,4 @@
+import { estimateHours, timeTone } from "@/lib/stats/portrait";
 import type { WrappedStats } from "@/lib/stats/types";
 
 /** A small seeded random generator, so the sample is the same on every build. */
@@ -39,6 +40,7 @@ export function sampleStats(year: number): WrappedStats {
   }
 
   const contributions = calendar.reduce((sum, day) => sum + day.count, 0);
+  const estimatedHours = estimateHours(calendar);
   const months = Array.from({ length: 12 }, () => 0);
   let longest = { days: 0, start: "", end: "" };
   let run = 0;
@@ -88,5 +90,32 @@ export function sampleStats(year: number): WrappedStats {
     topRepositories: [],
     starsGained: null,
     persona: null,
+    portrait: {
+      estimatedHours,
+      timeTone: timeTone(estimatedHours, contributions),
+      longestProject: {
+        nameWithOwner: "sample/orbit",
+        url: "https://github.com/sample/orbit",
+        commits: Math.round(contributions * 0.34),
+        primaryLanguage: "TypeScript",
+        share: 0.34,
+      },
+      kinds: [
+        { id: "interface", repositories: 4, commits: 800 },
+        { id: "systems", repositories: 1, commits: 220 },
+      ],
+      uncommon: [{ nameWithOwner: "sample/lexer", language: "Zig" }],
+      firstRepository: {
+        nameWithOwner: "sample/hello",
+        url: "https://github.com/sample/hello",
+        createdAt: `${year - 4}-04-12T00:00:00Z`,
+        language: "JavaScript",
+      },
+      pushes: { count: 128, complete: false },
+      trophies: [
+        { slug: "pull-shark", name: "Pull Shark", tier: "silver", times: "x2" },
+        { slug: "starstruck", name: "Starstruck", tier: "bronze", times: null },
+      ],
+    },
   };
 }

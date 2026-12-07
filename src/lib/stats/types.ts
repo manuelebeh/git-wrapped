@@ -26,6 +26,9 @@ export interface WrappedStats {
 
   /** null when the year has no contribution (empty-year story). */
   persona: Persona | null;
+
+  /** Hours, project kinds, first repository, pushes and trophies (stats §8). */
+  portrait: Portrait;
 }
 
 export interface Totals {
@@ -119,4 +122,77 @@ export interface PersonaSignals {
   languagesOver3Percent: number; // S-16, before the top 5 cut
   repositoriesWithCommits: number;
   topRepositoryShare: number;
+}
+
+/** How a repository is grouped on the kinds slide (stats §8). */
+export type ProjectKind =
+  | "interface"
+  | "mobile"
+  | "systems"
+  | "lab"
+  | "games"
+  | "chain"
+  | "words"
+  | "other";
+
+/** The joke on the time slide. `google` wins over `bachelor` when both could apply. */
+export type TimeTone = "google" | "bachelor" | "quiet" | "steady";
+
+export interface PortraitProject {
+  nameWithOwner: string;
+  url: string;
+  commits: number;
+  primaryLanguage: string | null;
+  /** Share of the commit contributions that have a repository, 0 to 1. */
+  share: number;
+}
+
+export interface PortraitKind {
+  id: ProjectKind;
+  repositories: number;
+  commits: number;
+}
+
+export interface UncommonProject {
+  nameWithOwner: string;
+  language: string | null;
+}
+
+export interface FirstRepository {
+  nameWithOwner: string;
+  url: string;
+  /** ISO 8601. */
+  createdAt: string;
+  language: string | null;
+}
+
+export interface PushWindow {
+  count: number;
+  /** True when the events GitHub returned cover the whole period. */
+  complete: boolean;
+}
+
+export type TrophyTier = "bronze" | "silver" | "gold";
+
+export interface Trophy {
+  slug: string;
+  name: string;
+  tier: TrophyTier | null;
+  /** GitHub's repeat marker, e.g. "x2", or null. */
+  times: string | null;
+}
+
+export interface Portrait {
+  /** Estimated hours at the keyboard (stats §8). */
+  estimatedHours: number;
+  timeTone: TimeTone;
+  /** Repository with the most commit contributions. */
+  longestProject: PortraitProject | null;
+  kinds: PortraitKind[];
+  /** Up to two repositories in a rare language or with a rare name. */
+  uncommon: UncommonProject[];
+  firstRepository: FirstRepository | null;
+  /** Public pushes GitHub still lists. Null when the events API failed. */
+  pushes: PushWindow | null;
+  trophies: Trophy[];
 }

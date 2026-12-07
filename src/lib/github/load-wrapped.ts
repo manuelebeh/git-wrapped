@@ -1,4 +1,6 @@
 import "server-only";
+import { isValidUsername } from "../username";
+import { parseAchievements } from "./achievements";
 import { githubGraphQL, githubREST } from "./client";
 import {
   GitHubApiError,
@@ -6,6 +8,7 @@ import {
   GitHubNotFoundError,
   GitHubRateLimitError,
 } from "./errors";
+import { countPushes, type PushEventLike } from "./pushes";
 import {
   GITHUB_COMMITTER_EMAIL,
   HOURS_REPOSITORIES,
@@ -19,12 +22,13 @@ import {
 import type {
   CommitSampleResult,
   RawContributions,
+  RawFirstRepository,
   RawGitHubData,
   RawRepositoryContribution,
   RawRepositoryStars,
+  RawTrophy,
   WrappedResult,
 } from "./types";
-
 export interface Period {
   from: string;
   to: string;
@@ -36,6 +40,13 @@ interface OwnedRepository {
   createdAt: string;
 }
 
+interface OriginNode {
+  nameWithOwner: string;
+  url: string;
+  createdAt: string;
+  primaryLanguage: { name: string } | null;
+}
+
 interface WrappedResponse {
   user: {
     id: string;
@@ -44,6 +55,7 @@ interface WrappedResponse {
     avatarUrl: string;
     createdAt: string;
     repositories: { nodes: OwnedRepository[] };
+    origin?: { nodes: (OriginNode | null)[] };
     year: RawContributions;
     previous: { contributionCalendar: { totalContributions: number } };
   } | null;
@@ -183,6 +195,9 @@ async function load(
 
   // The REST limit runs out before the GraphQL one (architecture §5): without the star
   // history the Wrapped still shows, with S-18 missing.
+  const pushesPromise = loadPushes(user.login, period);
+  const trophiesPromise = loadTrophies(user.login);
+
   let stars: RawRepositoryStars[] | null = null;
   let partial = false;
   try {
@@ -191,6 +206,10 @@ async function load(
     if (!(error instanceof GitHubRateLimitError)) throw error;
     partial = true;
   }
+  const [pushes, trophies] = await Promise.all([
+    pushesPromise,
+    trophiesPromise,
+  ]);
 
   const data: RawGitHubData = {
     id: user.id,
@@ -203,6 +222,9 @@ async function load(
     contributions: user.year,
     previousTotal: user.previous.contributionCalendar.totalContributions,
     stars,
+    firstRepository: mapOrigin(user.origin?.nodes.find((node) => node) ?? null),
+    pushes,
+    trophies,
   };
   return partial
     ? { status: "ok", data, partial: true }
@@ -336,6 +358,63 @@ async function loadRepositoryCommits(
     const target = response[`r${i}`]?.defaultBranchRef?.target;
     return months.flatMap((_month, j) => target?.[`m${j}`]?.nodes ?? []);
   });
+}
+
+const EVENT_PAGES = 3;
+const EVENTS_PER_PAGE = 100;
+
+function mapOrigin(node: OriginNode | null): RawFirstRepository | null {
+  if (!node?.nameWithOwner || !node.createdAt || !node.url) return null;
+  return {
+    nameWithOwner: node.nameWithOwner,
+    url: node.url,
+    createdAt: node.createdAt,
+    language: node.primaryLanguage?.name ?? null,
+  };
+}
+
+/** Public pushes GitHub still lists. A failure leaves the line off the slide. */
+async function loadPushes(
+  login: string,
+  period: Period,
+): Promise<{ count: number; complete: boolean } | null> {
+  if (!isValidUsername(login)) return null;
+  try {
+    const events: PushEventLike[] = [];
+    let capped = false;
+    for (let page = 1; page <= EVENT_PAGES; page++) {
+      const batch = await githubREST<PushEventLike[]>({
+        name: "public-events",
+        path: `/users/${encodeURIComponent(login)}/events/public?per_page=${EVENTS_PER_PAGE}&page=${page}`,
+      });
+      if (!Array.isArray(batch) || batch.length === 0) break;
+      events.push(...batch);
+      if (batch.length < EVENTS_PER_PAGE) break;
+      if (page === EVENT_PAGES) capped = true;
+    }
+    return countPushes(events, period, capped);
+  } catch (error) {
+    if (error instanceof GitHubError) return null;
+    throw error;
+  }
+}
+
+/** Achievements printed on the public profile. A failure leaves the slide out. */
+async function loadTrophies(login: string): Promise<RawTrophy[]> {
+  if (!isValidUsername(login)) return [];
+  try {
+    const response = await fetch(
+      `https://github.com/${encodeURIComponent(login)}`,
+      {
+        headers: { "User-Agent": "git-wrapped" },
+        signal: AbortSignal.timeout(8_000),
+      },
+    );
+    if (!response.ok) return [];
+    return parseAchievements(await response.text()).slice(0, 8);
+  } catch {
+    return [];
+  }
 }
 
 /**

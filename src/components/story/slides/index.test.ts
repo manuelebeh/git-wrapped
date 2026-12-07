@@ -34,10 +34,22 @@ describe("buildSlides", () => {
 
   it("tells an active year in full, without the quiet slide", async () => {
     const ids = await slideIds("active-year");
-    expect(ids[0]).toBe("intro");
-    expect(ids).toContain("total");
-    expect(ids).toContain("persona");
-    expect(ids.at(-1)).toBe("summary");
-    expect(ids).not.toContain("quiet");
+    expect(ids).toEqual([
+      "intro",
+      "total",
+      "breakdown",
+      "commits",
+      "pulls",
+      "heatmap",
+      "streak",
+      "rhythm",
+      "time",
+      "languages",
+      "repositories",
+      "obsession",
+      "kinds",
+      "persona",
+      "summary",
+    ]);
   });
 });

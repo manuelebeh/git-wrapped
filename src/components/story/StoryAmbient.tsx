@@ -16,14 +16,12 @@ export function StoryAmbient({
   chapter,
   reduced,
   index,
-  total,
   onPrevious,
   onNext,
 }: {
   chapter: Chapter;
   reduced: boolean;
   index: number;
-  total: number;
   onPrevious: () => void;
   onNext: () => void;
 }) {
@@ -84,11 +82,7 @@ export function StoryAmbient({
           <path d="m14 5-7 7 7 7" />
         </Arrow>
         <div style={{ width: "var(--story-w)" }} />
-        <Arrow
-          label={t("next")}
-          disabled={index === total - 1}
-          onClick={onNext}
-        >
+        <Arrow label={t("next")} disabled={false} onClick={onNext}>
           <path d="m10 5 7 7-7 7" />
         </Arrow>
       </div>

@@ -47,6 +47,9 @@ export function storyReducer(
 ): StoryState {
   switch (action.type) {
     case "next":
+      if (state.index >= state.total - 1) {
+        return state.finished ? state : { ...state, finished: true };
+      }
       return goTo(state, state.index + 1);
     case "previous":
       return goTo(state, state.index - 1);

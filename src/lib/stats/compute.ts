@@ -6,6 +6,7 @@ import {
   computeTopRepositories,
 } from "./languages";
 import { isInProgress, periodYear } from "./period";
+import { computePortrait } from "./portrait";
 import { computeRhythm } from "./rhythm";
 import { personaSignals } from "./signals";
 import { computeTotals, previousYearDelta } from "./totals";
@@ -32,6 +33,7 @@ export function computeStats(
     topRepositories: computeTopRepositories(raw),
     starsGained: computeStarsGained(raw),
     persona: pickPersona(personaSignals(raw, commitDates)),
+    portrait: computePortrait(raw),
   };
 }
 
