@@ -7,6 +7,8 @@ FROM base AS build
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
 RUN corepack enable && pnpm install --frozen-lockfile --ignore-scripts
 COPY . .
+# Git does not keep an empty public/ folder: create it so the copy below always works.
+RUN mkdir -p public
 # The landing page, robots.txt and the sitemap are prerendered with absolute URLs, so the
 # public origin is needed at build time. It is not a secret.
 ARG SITE_URL
