@@ -593,13 +593,14 @@ body {
   --b: #5b3df5;
   --c: #2a1a8f;
   position: relative;
+  top: -0.05em;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   height: 0.86em;
   min-width: 1.5em;
   margin: 0 0.12em;
-  vertical-align: -0.06em;
+  vertical-align: middle;
   border-radius: 999px;
   color: #fff;
   background:
@@ -646,16 +647,22 @@ body {
   --c: #187a6a;
 }
 .inline-asset-icon {
+  display: block;
+  flex-shrink: 0;
   width: 0.48em;
   height: 0.48em;
   fill: currentColor;
   filter: drop-shadow(0 0.02em 0.04em rgb(0 0 0 / 0.3));
 }
 .inline-asset-glyph {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   font-family: ui-monospace, "SF Mono", Menlo, monospace;
   font-size: 0.42em;
   font-weight: 800;
   letter-spacing: -0.04em;
+  padding-left: 0.04em;
   line-height: 1;
   text-shadow: 0 0 0.4em rgb(255 255 255 / 0.9);
 }

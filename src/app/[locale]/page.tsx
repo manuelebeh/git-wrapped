@@ -9,8 +9,6 @@ import { Community } from "@/components/landing/Community";
 import { Enter } from "@/components/landing/Enter";
 import { HeroSolids } from "@/components/landing/HeroSolids";
 import { LocaleSwitcher } from "@/components/landing/LocaleSwitcher";
-import { previewSlides } from "@/components/landing/preview-slides";
-import { StoryPreview } from "@/components/landing/StoryPreview";
 import { WrappedForm } from "@/components/landing/WrappedForm";
 import { ASSET_TAGS } from "@/components/story/InlineAsset";
 import { routing } from "@/i18n/routing";
@@ -68,23 +66,16 @@ const settingsLink = (chunks: ReactNode) => (
 const WRAP = "mx-auto w-full max-w-[100rem] px-6 lg:px-12 2xl:px-16";
 
 // Landing: username and year, and how to include private contributions (US-01, US-02).
-// One screen: the pitch and the form beside a preview of the story itself, then a quiet
-// footer. Provisional premium look, built on the existing tokens only; the final look is
-// JP's (#62).
+// One screen: centered pitch and form framed by the 3D solids, then a quiet footer.
 export default async function HomePage() {
-  const [t, tControls, years] = await Promise.all([
-    getTranslations("Home"),
-    getTranslations("Story.controls"),
-    formYears(),
-  ]);
-  const slides = await previewSlides(years[0]);
+  const [t, years] = await Promise.all([getTranslations("Home"), formYears()]);
   const trust = ["trustPublic", "trustAccount", "trustCookie"] as const;
   return (
     <>
       <Backdrop />
-      <div className="flex min-h-dvh flex-col overflow-x-clip">
+      <div className="flex min-h-dvh flex-col overflow-clip">
         <header
-          className={`${WRAP} flex flex-wrap items-center justify-between gap-4 py-6`}
+          className={`${WRAP} flex flex-wrap items-center justify-between gap-4 py-4 lg:py-5`}
         >
           <p className="type-display text-base text-white">
             {t("eyebrow", { year: years[0] })}
@@ -93,24 +84,30 @@ export default async function HomePage() {
         </header>
 
         <main
-          className={`${WRAP} grid flex-1 grid-cols-1 items-center gap-14 py-8 lg:grid-cols-[minmax(0,1fr)_auto] lg:gap-14 lg:py-6 xl:gap-32`}
+          className={`${WRAP} relative flex flex-1 flex-col items-center justify-center py-4 lg:py-6`}
         >
-          <div className="flex flex-col gap-8">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute top-1/2 left-1/2 -z-20 size-[min(75vw,560px)] -translate-x-1/2 -translate-y-1/2 rounded-full bg-sky-2/30 blur-3xl"
+          />
+          <HeroSolids />
+
+          <div className="relative z-10 flex w-full max-w-6xl flex-col items-center gap-5 text-center sm:gap-6 lg:gap-7">
             <Enter>
-              <h1 className="type-display text-balance text-5xl text-white sm:text-7xl xl:text-[6.25rem] 2xl:text-[7.5rem] lg:leading-[1.02]">
+              <h1 className="type-display text-balance text-5xl text-white sm:text-6xl xl:text-[5.5rem] 2xl:text-[6.75rem] lg:leading-[1.02]">
                 {t.rich("title", ASSET_TAGS)}
               </h1>
             </Enter>
             <Enter order={1}>
-              <p className="type-text max-w-md text-pretty text-lg text-white/75 sm:text-[1.375rem] sm:leading-snug">
+              <p className="type-text max-w-2xl text-pretty text-lg text-white/75 sm:text-[1.375rem] sm:leading-snug">
                 {t("subtitle")}
               </p>
             </Enter>
-            <Enter order={2} className="max-w-2xl">
+            <Enter order={2} className="w-full max-w-3xl">
               <WrappedForm years={years} />
             </Enter>
             <Enter order={3}>
-              <ul className="type-text flex flex-wrap gap-x-6 gap-y-2 text-sm text-white/70">
+              <ul className="type-text flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm text-white/70">
                 {trust.map((key) => (
                   <li key={key} className="inline-flex items-center gap-2">
                     <svg
@@ -134,23 +131,6 @@ export default async function HomePage() {
               </p>
             </Enter>
           </div>
-
-          <Enter
-            order={2}
-            className="relative mx-auto w-[min(78vw,320px)] lg:w-[min(300px,calc((100dvh-14rem)*9/16))] xl:w-[min(400px,calc((100dvh-14rem)*9/16))]"
-          >
-            <div
-              aria-hidden="true"
-              className="absolute -inset-10 -z-20 rounded-full bg-sky-2/30 blur-3xl"
-            />
-            <HeroSolids />
-            <StoryPreview
-              slides={slides}
-              label={t("previewLabel")}
-              pauseLabel={tControls("pause")}
-              playLabel={tControls("play")}
-            />
-          </Enter>
         </main>
 
         <footer className={WRAP}>
