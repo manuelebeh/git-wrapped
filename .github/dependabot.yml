@@ -32,3 +32,16 @@ updates:
       default-days: 3
     commit-message:
       prefix: ci(deps)
+
+  - package-ecosystem: docker
+    directory: /
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 3
+    commit-message:
+      prefix: ci(deps)
+    ignore:
+      # The image must match the Node version in .node-version.
+      - dependency-name: node
+        update-types: ['version-update:semver-major']

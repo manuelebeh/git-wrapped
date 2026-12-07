@@ -53,6 +53,8 @@ Use your own account, or one whose owner agreed, and a token with no permission:
 
 4. Open a pull request against `main` and describe what changes and why. Add a screenshot or a short video for visual changes.
 
+Merging into `main` deploys to production once CI passes. How it works and how to roll back: [docs/architecture.md §7](docs/architecture.md#7-deployment).
+
 ## Conventions
 
 - **Commits and PR titles** follow [Conventional Commits](https://www.conventionalcommits.org/): `type(scope): subject`, e.g. `feat(story): add languages slide`. The scope is optional; allowed types and scopes are in [`commitlint.config.mjs`](commitlint.config.mjs).

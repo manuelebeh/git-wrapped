@@ -1,0 +1,29 @@
+# Production on the VPS, behind the shared Traefik (ADR-0012). The deploy workflow copies this
+# file to /srv/apps/git-wrapped/docker-compose.yml: edit it here, never on the server.
+# The workflow also writes docker-compose.override.yml, which pins the deployed image digest.
+# The .env file next to it holds GITHUB_TOKEN and is written by hand, once.
+name: git-wrapped
+
+services:
+  web:
+    image: ghcr.io/manuelebeh/git-wrapped:latest
+    restart: unless-stopped
+    environment:
+      GITHUB_TOKEN: ${GITHUB_TOKEN:?GITHUB_TOKEN is missing from .env}
+      SITE_URL: https://gitwrapped.link
+    networks: [web]
+    mem_limit: 512m
+    labels:
+      - 'traefik.enable=true'
+      - 'traefik.http.routers.git-wrapped.rule=Host(`gitwrapped.link`) || Host(`www.gitwrapped.link`)'
+      - 'traefik.http.routers.git-wrapped.entrypoints=websecure'
+      - 'traefik.http.routers.git-wrapped.tls.certresolver=letsencrypt'
+      - 'traefik.http.routers.git-wrapped.middlewares=git-wrapped-www'
+      - 'traefik.http.middlewares.git-wrapped-www.redirectregex.regex=^https://www\.gitwrapped\.link/(.*)'
+      - 'traefik.http.middlewares.git-wrapped-www.redirectregex.replacement=https://gitwrapped.link/$${1}'
+      - 'traefik.http.middlewares.git-wrapped-www.redirectregex.permanent=true'
+      - 'traefik.http.services.git-wrapped.loadbalancer.server.port=3000'
+
+networks:
+  web:
+    external: true
