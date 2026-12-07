@@ -544,44 +544,44 @@ const INTRO = {
   ],
 } satisfies Scene;
 
-// The landing's hero, around the story preview: a wide canvas, shapes on every side.
+// The landing's hero, framing the centered title and form: shapes and wires around the edges.
 const HERO = {
   items: [
-    it("stack", -0.66, 0.5, 0.72, "magenta", {
+    it("stack", -0.76, 0.48, 0.72, "magenta", {
       layers: 4,
       turn: [0.06, 0.12, 0],
       spin: 0.3,
     }),
-    it("halfpipe", 0.7, 0.55, 0.8, "ocean", { turn: [0, -0.18, 0] }),
-    it("orb", 0.74, -0.38, 0.34, "lime"),
-    it("star", -0.72, -0.42, 0.4, "chrome", { spin: 0.8 }),
-    deep("cube", 0.5, -0.8, -0.5, 0.32, "violet", {
+    it("halfpipe", 0.78, 0.5, 0.8, "ocean", { turn: [0, -0.18, 0] }),
+    it("orb", 0.78, -0.42, 0.34, "lime"),
+    it("star", -0.76, -0.42, 0.4, "chrome", { spin: 0.8 }),
+    deep("cube", 0.62, -0.78, -0.5, 0.32, "violet", {
       glass: true,
       turn: [0.1, 0.1, 0],
       spin: 0.5,
     }),
-    deep("quarter", -0.5, -0.82, -0.6, 0.55, "sunset", { turn: [0, 0.1, 0] }),
-    deep("blob", -0.35, 0.85, -0.6, 0.3, "ocean"),
-    deep("keycap", 0.42, 0.88, -0.5, 0.3, "candy", {
+    deep("quarter", -0.62, -0.78, -0.6, 0.55, "sunset", { turn: [0, 0.1, 0] }),
+    deep("blob", -0.56, 0.82, -0.6, 0.3, "ocean"),
+    deep("keycap", 0.58, 0.82, -0.5, 0.3, "candy", {
       turn: [0.1, 0.1, 0],
       spin: 0.4,
     }),
-    deep("cone", 0.95, 0.05, -0.3, 0.3, "ember", { spin: 0.4 }),
+    deep("cone", 0.9, 0.04, -0.3, 0.3, "ember", { spin: 0.4 }),
   ],
   wires: [
     {
       points: [
-        [-0.95, 0.05],
-        [-0.35, 0.12],
-        [-0.3, 0.8],
+        [-0.92, 0.08],
+        [-0.66, 0.18],
+        [-0.54, 0.78],
       ],
       nodes: true,
     },
     {
       points: [
-        [0.95, -0.1],
-        [0.35, -0.05],
-        [0.3, -0.8],
+        [0.92, -0.08],
+        [0.66, -0.18],
+        [0.58, -0.74],
       ],
       nodes: true,
     },

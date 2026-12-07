@@ -154,8 +154,8 @@ function Composition({
     }
     const group = root.current;
     if (!group) return;
-    group.rotation.y += (lean.current[0] * 0.18 - group.rotation.y) * 0.05;
-    group.rotation.x += (lean.current[1] * 0.12 - group.rotation.x) * 0.05;
+    group.rotation.y += (lean.current[0] * 0.06 - group.rotation.y) * 0.04;
+    group.rotation.x += (lean.current[1] * 0.04 - group.rotation.x) * 0.04;
   });
 
   return (
@@ -167,6 +167,8 @@ function Composition({
           item={item}
           index={index}
           time={time}
+          lean={lean}
+          reduced={reduced}
           burst={scene.enter === "burst"}
         />
       ))}
@@ -182,34 +184,80 @@ function Item({
   item,
   index,
   time,
+  lean,
+  reduced,
   burst,
 }: {
   item: SceneItem;
   index: number;
   time: RefObject<Clock>;
+  lean: RefObject<[number, number]>;
+  reduced: boolean;
   burst: boolean;
 }) {
   const { w, h, unit } = useFrameUnits();
   const group = useRef<Group>(null);
+  const smooth = useRef<[number, number]>([0, 0]);
   const [x, y, z = 0] = item.at;
   const base = { x: x * w, y: y * h, z: z * unit };
   const turn = item.turn ?? [0, 0, 0];
   const delay = index * 0.08;
   const phase = index * 1.7;
+  // Each asset gets its own damping speed, parallax direction, and depth weight.
+  const easeRate = 2.4 + (index % 4) * 1.1;
+  const depth = 1 + z * 0.45;
+  const dirX =
+    (index % 2 === 0 ? 1 : -0.65) * depth * (0.14 + (index % 3) * 0.05);
+  const dirY =
+    (index % 3 === 0 ? -0.7 : 1) * depth * (0.12 + ((index + 1) % 3) * 0.05);
+  const radius = Math.max(w, h) * 0.55;
 
-  useFrame(() => {
+  useFrame((_, delta) => {
     const node = group.current;
     if (!node) return;
     const { t, spin } = time.current;
     const enter = easeOut(clamp((t - delay) / ENTER));
     const float = Math.sin(t * 0.9 + phase) * 0.05 * unit;
+
+    const step = Math.min(delta, 0.05);
+    const k = reduced ? 1 : 1 - Math.exp(-easeRate * step);
+    const targetX = reduced ? 0 : lean.current[0];
+    const targetY = reduced ? 0 : lean.current[1];
+    smooth.current[0] += (targetX - smooth.current[0]) * k;
+    smooth.current[1] += (targetY - smooth.current[1]) * k;
+
+    const px = smooth.current[0];
+    const py = -smooth.current[1];
+    const vx = base.x - px * w;
+    const vy = base.y - py * h;
+    const d2 = vx * vx + vy * vy;
+    const dist = Math.sqrt(d2) || 1;
+    const influence = reduced ? 0 : Math.exp(-d2 / (radius * radius + 1e-4));
+
+    const offX =
+      (px * dirX * unit + (vx / dist) * influence * 0.28 * unit) * enter;
+    const offY =
+      (py * dirY * unit + (vy / dist) * influence * 0.28 * unit) * enter;
+    const tiltX = reduced
+      ? 0
+      : (-py * (0.16 + (index % 3) * 0.07) - (vy / dist) * influence * 0.25) *
+        enter;
+    const tiltY = reduced
+      ? 0
+      : (px * (0.2 + (index % 2) * 0.09) + (vx / dist) * influence * 0.25) *
+        enter;
+
     if (burst) {
       // Out of the centre, like a burst that settles.
-      node.position.set(base.x * enter, base.y * enter + float * enter, base.z);
+      node.position.set(
+        base.x * enter + offX,
+        base.y * enter + float * enter + offY,
+        base.z,
+      );
     } else {
       node.position.set(
-        base.x,
-        base.y - (1 - enter) * 0.9 * unit + float * enter,
+        base.x + offX,
+        base.y - (1 - enter) * 0.9 * unit + float * enter + offY,
         base.z,
       );
     }
@@ -217,8 +265,8 @@ function Item({
       Math.max(item.size * unit * (0.4 + 0.6 * enter), 1e-3),
     );
     node.rotation.set(
-      turn[0] * TAU + (1 - enter) * 0.6,
-      turn[1] * TAU + ((item.spin ?? 0.15) * spin * TAU) / 10,
+      turn[0] * TAU + (1 - enter) * 0.6 + tiltX,
+      turn[1] * TAU + ((item.spin ?? 0.15) * spin * TAU) / 10 + tiltY,
       turn[2] * TAU,
     );
     node.visible = enter > 0;
