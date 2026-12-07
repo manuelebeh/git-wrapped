@@ -1,5 +1,5 @@
 # Production image (ADR-0012). The node version matches .node-version.
-FROM node:24.21.0-alpine AS base
+FROM node:24.22.3-alpine AS base
 WORKDIR /app
 ENV NEXT_TELEMETRY_DISABLED=1
 
