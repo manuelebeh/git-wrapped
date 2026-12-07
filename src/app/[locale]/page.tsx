@@ -51,7 +51,7 @@ export async function generateMetadata({
 }
 
 /** The link to GitHub's profile settings, in the private contributions tips. */
-const settingsLink = (chunks: ReactNode) => (
+const settingsLink = (newTab: string) => (chunks: ReactNode) => (
   <a
     href={GITHUB_PROFILE_SETTINGS}
     className="text-white underline decoration-key/60 underline-offset-4 transition-colors hover:decoration-key"
@@ -59,6 +59,7 @@ const settingsLink = (chunks: ReactNode) => (
     rel="noreferrer"
   >
     {chunks}
+    <span className="sr-only"> {newTab}</span>
   </a>
 );
 
@@ -69,6 +70,7 @@ const WRAP = "mx-auto w-full max-w-[100rem] px-6 lg:px-12 2xl:px-16";
 // One screen: centered pitch and form framed by the 3D solids, then a quiet footer.
 export default async function HomePage() {
   const [t, years] = await Promise.all([getTranslations("Home"), formYears()]);
+  const link = settingsLink(t("newTab"));
   const trust = ["trustPublic", "trustAccount", "trustCookie"] as const;
   return (
     <>
@@ -127,7 +129,7 @@ export default async function HomePage() {
                 ))}
               </ul>
               <p className="type-text mt-3 text-sm text-white/60">
-                {t.rich("privateTipShort", { link: settingsLink })}
+                {t.rich("privateTipShort", { link })}
               </p>
             </Enter>
           </div>
@@ -138,7 +140,7 @@ export default async function HomePage() {
             <AboutDialog title={t("aboutTitle")} closeLabel={t("aboutClose")}>
               <p className="text-pretty">{t("about")}</p>
               <p className="text-pretty">
-                {t.rich("privateContributionsTip", { link: settingsLink })}
+                {t.rich("privateContributionsTip", { link })}
               </p>
             </AboutDialog>
             <LocaleSwitcher />

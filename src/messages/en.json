@@ -20,7 +20,8 @@
     "languageLabel": "Language: {name}",
     "star": "Star on GitHub",
     "madeBy": "Made by the team",
-    "contributors": "+{count, plural, one {# contributor} other {# contributors}}"
+    "contributors": "+{count, plural, one {# contributor} other {# contributors}}",
+    "newTab": "(opens in a new tab)"
   },
   "Story": {
     "loading": "Rewinding your year…",

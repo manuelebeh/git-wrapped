@@ -1,16 +1,5 @@
 @import "tailwindcss";
 
-/* Mona Sans is the primary face (design §3). Archivo and Geist stay loaded as fallbacks.
-   Variable file: width and weight axes. Licence: src/fonts/OFL.txt. */
-@font-face {
-  font-family: "Mona Sans";
-  src: url("../fonts/MonaSansVF.woff2") format("woff2");
-  font-weight: 200 900;
-  font-stretch: 75% 125%;
-  font-style: normal;
-  font-display: swap;
-}
-
 /* Design tokens: docs/design.md. Change the doc first, then these values. */
 
 :root {
@@ -154,9 +143,8 @@
   --color-ramp-5: var(--ramp-5);
   --color-ramp-6: var(--ramp-6);
 
-  --font-sans: "Mona Sans", var(--font-geist-sans), sans-serif;
-  --font-mono: var(--font-geist-mono);
-  --font-display: "Mona Sans", var(--font-archivo), sans-serif;
+  --font-sans: var(--font-mona), system-ui, sans-serif;
+  --font-display: var(--font-mona), system-ui, sans-serif;
 }
 
 @theme {
@@ -583,7 +571,7 @@
 body {
   background: var(--ground);
   color: var(--white);
-  font-family: "Mona Sans", var(--font-geist-sans), system-ui, sans-serif;
+  font-family: var(--font-mona), system-ui, sans-serif;
 }
 
 /* Inline assets (InlineAsset.tsx): a lacquered pill or orb in the line of text, carrying an
@@ -679,5 +667,29 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .inline-asset {
     animation: none;
+  }
+}
+
+/* §6 The landing's entrance (Enter.tsx): fade and rise, `--enter-order` steps after the first.
+   In CSS, so it plays from the first paint: the hero no longer waits, invisible, for hydration.
+   Reduced motion keeps only a short fade. */
+@keyframes enter-rise {
+  from {
+    opacity: 0;
+    translate: 0 40px;
+  }
+}
+@keyframes enter-fade {
+  from {
+    opacity: 0;
+  }
+}
+.enter {
+  animation: enter-rise var(--dur-enter) var(--ease-enter) both;
+  animation-delay: calc(var(--enter-order, 0) * var(--stagger));
+}
+@media (prefers-reduced-motion: reduce) {
+  .enter {
+    animation: enter-fade 150ms linear both;
   }
 }
