@@ -128,4 +128,8 @@ docker compose up -d --wait
 
 ### Previews
 
-Vercel builds one preview per pull request; `vercel.json` turns off deployments of `main`. Previews use their own `GITHUB_TOKEN`, set in Vercel for the Preview environment only.
+Vercel builds one preview per pull request; `vercel.json` turns off deployments of `main`. Previews use their own `GITHUB_TOKEN`, a fine-grained token with no permission, set in Vercel as a Secret for the Preview environment only.
+
+- **Rate limit:** GitHub counts it per user account, not per token. A token from the account that owns the production token shares its budget. Only a token from another account separates them.
+- **Access:** while the budget is shared, keep Vercel Authentication on and send a shareable link to a reviewer (the Hobby plan allows one per account). With a token from another account, the protection can be turned off.
+- **Forks:** keep Git Fork Protection on. Read the code of a fork's pull request before authorizing its deployment, which can read the preview token.
