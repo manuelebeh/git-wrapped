@@ -16,45 +16,51 @@
 :root {
   color-scheme: dark;
 
-  /* §2 Colour */
-  --ground: #141414;
+  /* §2 Colour — GitHub Universe: a deep night-blue ground, Copilot-blue sky. */
+  --ground: #0a0b1e;
   --white: #ffffff;
-  --key-green: #7cf29a;
-  --key-cyan: #6fd3ff;
-  --key-amber: #ffc861;
-  --key-pink: #ff8ac2;
+  --key-green: #6cf0a0;
+  --key-cyan: #78c8ff;
+  --key-amber: #ffb36b;
+  --key-pink: #ff92c9;
   /* Extra keys for the personas (US-12), never a chapter key. */
-  --key-lilac: #b8a6ff;
-  --key-coral: #ff9f6b;
+  --key-lilac: #b5a3ff;
+  --key-coral: #ff9c7d;
 
-  /* Background art ramps (§5): dark halo at the edge (1) to the hot core (6). Art only, never text. */
-  --ramp-green-1: #1d3a29;
-  --ramp-green-2: #2e6a46;
-  --ramp-green-3: #3fa36a;
-  --ramp-green-4: #5fc7b8;
-  --ramp-green-5: #7fb2f0;
-  --ramp-green-6: #f2d479;
+  /* The Copilot sky behind everything (§5, CopilotSky.tsx). */
+  --sky-1: #12145a;
+  --sky-2: #3b2bd9;
+  --sky-3: #2f6bff;
+  --sky-4: #3ddc97;
 
-  --ramp-cyan-1: #1b2f45;
-  --ramp-cyan-2: #2b5c93;
-  --ramp-cyan-3: #3e8fd1;
-  --ramp-cyan-4: #7b7cf0;
-  --ramp-cyan-5: #e78ad8;
-  --ramp-cyan-6: #ffe3a3;
+  /* Universe ramps (§5): dark edge (1) to the hot core (6). Art and 3D only, never text. */
+  --ramp-green-1: #0b1f3a;
+  --ramp-green-2: #173a8a;
+  --ramp-green-3: #2f6bff;
+  --ramp-green-4: #2ec4a0;
+  --ramp-green-5: #5fed83;
+  --ramp-green-6: #d6ffe0;
 
-  --ramp-amber-1: #3a2817;
-  --ramp-amber-2: #7a4a1f;
-  --ramp-amber-3: #c27a2c;
-  --ramp-amber-4: #e0a93e;
-  --ramp-amber-5: #9ed36a;
-  --ramp-amber-6: #b9f0ff;
+  --ramp-cyan-1: #120f3d;
+  --ramp-cyan-2: #2a2a9e;
+  --ramp-cyan-3: #3d6bff;
+  --ramp-cyan-4: #3ee0ff;
+  --ramp-cyan-5: #9b7bff;
+  --ramp-cyan-6: #e8f4ff;
 
-  --ramp-pink-1: #3d1e33;
-  --ramp-pink-2: #7a2d5f;
-  --ramp-pink-3: #c04c8c;
-  --ramp-pink-4: #f08a6b;
-  --ramp-pink-5: #f7c25e;
-  --ramp-pink-6: #c9f5e8;
+  --ramp-amber-1: #2a0f2e;
+  --ramp-amber-2: #6b1d5c;
+  --ramp-amber-3: #d63a6e;
+  --ramp-amber-4: #ff7a3d;
+  --ramp-amber-5: #ffb547;
+  --ramp-amber-6: #fff0c2;
+
+  --ramp-pink-1: #1e0b3a;
+  --ramp-pink-2: #4b1a8c;
+  --ramp-pink-3: #8a4dff;
+  --ramp-pink-4: #ff4d9a;
+  --ramp-pink-5: #ff9ad1;
+  --ramp-pink-6: #ffe6f3;
 
   /* The chapter in use (§2): set by data-chapter, green by default. */
   --key: var(--key-green);
@@ -135,6 +141,10 @@
 
 @theme inline {
   --color-ground: var(--ground);
+  --color-sky-1: var(--sky-1);
+  --color-sky-2: var(--sky-2);
+  --color-sky-3: var(--sky-3);
+  --color-sky-4: var(--sky-4);
   --color-white: var(--white);
   --color-key: var(--key);
   --color-ramp-1: var(--ramp-1);
@@ -290,6 +300,142 @@
 
 @media (prefers-reduced-motion: reduce) {
   .story-grain {
+    animation: none;
+  }
+}
+
+/* §5 The Copilot sky (CopilotSky.tsx). Sizes in % so it fits the story frame and the screen. */
+.copilot-sky {
+  --sky-glow: var(--sky-2);
+}
+.copilot-sky[data-tinted] {
+  --sky-glow: color-mix(in oklab, var(--key) 38%, var(--sky-2));
+}
+
+.sky-glow {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(
+      ellipse 85% 60% at 50% -8%,
+      color-mix(in oklab, var(--sky-glow) 85%, transparent) 0%,
+      color-mix(in oklab, var(--sky-1) 80%, transparent) 42%,
+      transparent 78%
+    ),
+    linear-gradient(
+      180deg,
+      transparent 55%,
+      color-mix(in oklab, var(--sky-1) 55%, transparent) 100%
+    );
+}
+
+.sky-core {
+  position: absolute;
+  left: 50%;
+  top: -12%;
+  width: 70%;
+  height: 34%;
+  translate: -50% 0;
+  border-radius: 50%;
+  background: radial-gradient(
+    closest-side,
+    rgb(190 200 255 / 0.55),
+    color-mix(in oklab, var(--sky-glow) 50%, transparent) 55%,
+    transparent
+  );
+  filter: blur(18px);
+}
+
+.sky-horizon {
+  position: absolute;
+  inset: auto -40% -62% -40%;
+  height: 100%;
+}
+
+.sky-streak {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border-top: 2px solid var(--streak);
+  box-shadow:
+    0 -2px 18px -2px var(--streak),
+    inset 0 10px 40px -18px var(--streak);
+  opacity: 0.85;
+  animation: sky-drift 14s ease-in-out infinite alternate;
+}
+.sky-streak-1 {
+  --streak: var(--sky-3);
+  rotate: -4deg;
+}
+.sky-streak-2 {
+  --streak: var(--sky-4);
+  inset: 4% 6% auto 10%;
+  height: 100%;
+  rotate: 5deg;
+  opacity: 0.7;
+  animation-duration: 18s;
+}
+.sky-streak-3 {
+  --streak: #7b6bff;
+  inset: 9% 14% auto 4%;
+  height: 100%;
+  rotate: -9deg;
+  opacity: 0.55;
+  animation-duration: 22s;
+}
+.sky-streak-4 {
+  --streak: #3ee0ff;
+  inset: 15% 2% auto 20%;
+  height: 100%;
+  rotate: 11deg;
+  opacity: 0.4;
+  animation-duration: 26s;
+}
+
+.sky-dust {
+  position: absolute;
+  inset: 0;
+  opacity: 0.45;
+  background-image:
+    radial-gradient(1px 1px at 12% 22%, #fff 50%, transparent 51%),
+    radial-gradient(1px 1px at 78% 14%, #fff 50%, transparent 51%),
+    radial-gradient(1px 1px at 64% 38%, #fff 50%, transparent 51%),
+    radial-gradient(1px 1px at 28% 56%, #fff 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 88% 62%, #fff 50%, transparent 51%),
+    radial-gradient(1px 1px at 42% 8%, #fff 50%, transparent 51%),
+    radial-gradient(1px 1px at 8% 74%, #fff 50%, transparent 51%);
+}
+
+.sky-vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse at 50% 45%,
+    transparent 45%,
+    color-mix(in oklab, var(--ground) 80%, transparent) 100%
+  );
+}
+
+.copilot-sky[data-calm] .sky-glow,
+.copilot-sky[data-calm] .sky-horizon {
+  opacity: 0.55;
+}
+
+.copilot-sky[data-paused] .sky-streak {
+  animation-play-state: paused;
+}
+
+@keyframes sky-drift {
+  from {
+    translate: -3% 0;
+  }
+  to {
+    translate: 3% -2%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sky-streak {
     animation: none;
   }
 }

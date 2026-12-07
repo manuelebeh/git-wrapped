@@ -2,11 +2,13 @@
 
 import { AnimatePresence, MotionConfig, motion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
-import { Grain } from "@/components/story/Grain";
+import { CopilotSky } from "@/components/backdrop/CopilotSky";
 import type { StorySlide } from "@/components/story/Story";
-import { StoryArt } from "@/components/story/StoryArt";
 import { StoryContext } from "@/components/story/StoryContext";
+import { UniverseField } from "@/components/story/UniverseField";
 import { usePrefersReducedMotion } from "@/components/story/use-prefers-reduced-motion";
+import { SLIDE_FALLBACK, SLIDE_SCENES } from "@/components/three/story-scenes";
+import { Universe3D } from "@/components/three/Universe3D";
 import { DURATION, EASE } from "@/lib/design/motion";
 
 // The landing's hero picture: a few real slides of the story, on a fictional year, playing in
@@ -31,6 +33,7 @@ export function StoryPreview({
   const [hidden, setHidden] = useState(false);
   const playing = !reduced && !paused && onScreen && !hidden;
   const slide = slides[index];
+  const scene = SLIDE_SCENES[slide.id];
 
   const root = useRef<HTMLElement>(null);
   useEffect(() => {
@@ -55,25 +58,24 @@ export function StoryPreview({
           ref={root}
           aria-label={label}
           data-chapter={slide.chapter}
-          className="relative aspect-9/16 w-full select-none overflow-hidden rounded-xl bg-ground shadow-[0_40px_120px_-40px_rgb(0_0_0/0.9)] ring-1 ring-white/10 [container-type:inline-size]"
+          className="relative aspect-9/16 w-full select-none overflow-hidden rounded-2xl bg-ground shadow-[0_40px_120px_-40px_rgb(0_0_0/0.9)] ring-1 ring-white/10 [container-type:inline-size]"
         >
           <div aria-hidden="true" className="absolute inset-0">
-            <AnimatePresence initial={false}>
-              {slide.art ? (
-                <motion.div
-                  key={`${slide.chapter}-${slide.art}`}
-                  data-chapter={slide.chapter}
-                  className="absolute inset-0 overflow-hidden"
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  exit={{ opacity: 0 }}
-                  transition={{ duration: reduced ? 0 : DURATION.push / 1000 }}
-                >
-                  <StoryArt kind={slide.art} reduced={!playing} />
-                  <Grain />
-                </motion.div>
-              ) : null}
-            </AnimatePresence>
+            <CopilotSky tinted calm={!slide.art} paused={!playing} />
+            {scene ? (
+              <Universe3D
+                scene={scene}
+                paused={!playing}
+                reduced={reduced}
+                className="absolute inset-0"
+                fallback={
+                  <UniverseField
+                    key={slide.id}
+                    variant={SLIDE_FALLBACK[scene]}
+                  />
+                }
+              />
+            ) : null}
 
             <AnimatePresence initial={false}>
               <motion.div

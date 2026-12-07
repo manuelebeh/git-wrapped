@@ -1,0 +1,78 @@
+"use client";
+
+import dynamic from "next/dynamic";
+import { type ReactNode, useEffect, useRef, useState } from "react";
+import type { SceneName } from "./scenes";
+
+// The 3D solids (docs/design.md §5) in a box of the page. three.js loads only in the browser,
+// in its own chunk. Without WebGL the fallback shows instead (the CSS solids or the SVG).
+// The canvas stops when paused, off screen or in a hidden tab. Decorative.
+
+const SceneCanvas = dynamic(() => import("./SceneCanvas"), { ssr: false });
+
+let webgl: boolean | null = null;
+function hasWebGL(): boolean {
+  if (webgl === null) {
+    try {
+      const canvas = document.createElement("canvas");
+      webgl = Boolean(
+        canvas.getContext("webgl2") ?? canvas.getContext("webgl"),
+      );
+    } catch {
+      webgl = false;
+    }
+  }
+  return webgl;
+}
+
+export function Universe3D({
+  scene,
+  paused = false,
+  reduced = false,
+  className = "",
+  fallback = null,
+}: {
+  scene: SceneName;
+  paused?: boolean;
+  reduced?: boolean;
+  className?: string;
+  fallback?: ReactNode;
+}) {
+  const root = useRef<HTMLDivElement>(null);
+  const [supported, setSupported] = useState<boolean | null>(null);
+  const [onScreen, setOnScreen] = useState(true);
+  const [hidden, setHidden] = useState(false);
+
+  useEffect(() => {
+    setSupported(hasWebGL());
+    const element = root.current;
+    if (!element) return;
+    const observer = new IntersectionObserver(([entry]) =>
+      setOnScreen(entry.isIntersecting),
+    );
+    observer.observe(element);
+    const onVisibility = () => setHidden(document.hidden);
+    document.addEventListener("visibilitychange", onVisibility);
+    return () => {
+      observer.disconnect();
+      document.removeEventListener("visibilitychange", onVisibility);
+    };
+  }, []);
+
+  return (
+    <div
+      ref={root}
+      aria-hidden="true"
+      className={`pointer-events-none ${className}`}
+    >
+      {supported === false ? fallback : null}
+      {supported ? (
+        <SceneCanvas
+          scene={scene}
+          playing={!paused && onScreen && !hidden}
+          reduced={reduced}
+        />
+      ) : null}
+    </div>
+  );
+}

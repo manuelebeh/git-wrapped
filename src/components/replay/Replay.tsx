@@ -2,6 +2,10 @@
 
 import { useFormatter, useLocale, useTranslations } from "next-intl";
 import { useState } from "react";
+import { CopilotSky } from "@/components/backdrop/CopilotSky";
+import { usePrefersReducedMotion } from "@/components/story/use-prefers-reduced-motion";
+import type { SceneName } from "@/components/three/scenes";
+import { Universe3D } from "@/components/three/Universe3D";
 import { Link } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
 import { localizedPath } from "@/i18n/seo";
@@ -18,15 +22,24 @@ interface BentoCard {
   value: string;
   detail?: string;
   size: Size;
+  /** A 3D composition in the card's corner (design §5). */
+  scene?: SceneName;
 }
 
 const SIZE_CLASS: Record<Size, string> = {
-  hero: "col-span-2 row-span-2 min-h-72",
-  wide: "col-span-2 min-h-40",
-  cell: "col-span-1 min-h-36",
+  hero: "col-span-2 row-span-2 min-h-80",
+  wide: "col-span-2 min-h-44",
+  cell: "col-span-1 min-h-40",
 };
 
-// After the reel: every point of the year, as bento cells in the story's own colours.
+const SCENE_CLASS: Record<Size, string> = {
+  hero: "absolute -right-[10%] -bottom-[12%] aspect-square w-[78%]",
+  wide: "absolute -right-[2%] top-1/2 aspect-square h-[150%] -translate-y-1/2",
+  cell: "absolute -right-[16%] -bottom-[20%] aspect-square w-[68%]",
+};
+
+// After the reel: every point of the year, as a bento in the Copilot style (design §7): dark
+// glass cards on the sky, a glow in each chapter's key, the key points with a 3D solid.
 export function Replay({
   stats,
   onReplay,
@@ -39,6 +52,7 @@ export function Replay({
   const format = useFormatter();
   const kindName = useKindNames();
   const personaName = usePersonaName(stats.persona?.id ?? null);
+  const reduced = usePrefersReducedMotion();
   const cards = buildCards(stats, t, format, {
     kindName,
     personaName,
@@ -47,15 +61,18 @@ export function Replay({
   });
 
   return (
-    <main className="min-h-dvh bg-ground px-5 py-10 text-white sm:px-8">
-      <div className="mx-auto flex w-full max-w-5xl flex-col gap-8">
+    <main className="relative isolate min-h-dvh px-5 py-10 text-white sm:px-8">
+      <div className="fixed inset-0 -z-10">
+        <CopilotSky paused={reduced} />
+      </div>
+      <div className="mx-auto flex w-full max-w-6xl flex-col gap-8">
         <header
-          className="flex items-end justify-between gap-4"
+          className="flex flex-wrap items-end justify-between gap-4"
           data-chapter="activity"
         >
           <div>
             <p className="type-text text-sm text-white/60">{stats.username}</p>
-            <h1 className="type-display text-key text-[clamp(2.4rem,6vw,4.25rem)]">
+            <h1 className="type-display text-white text-[clamp(2.4rem,6vw,4.25rem)]">
               {t("title", { year: stats.year })}
             </h1>
           </div>
@@ -63,7 +80,7 @@ export function Replay({
             <button
               type="button"
               onClick={onReplay}
-              className="type-text rounded-full border border-white px-4 py-2 text-sm font-bold text-white"
+              className="type-text rounded-full bg-white px-5 py-2 text-sm font-bold text-ground transition hover:bg-white/85"
             >
               {t("replay")}
             </button>
@@ -78,35 +95,52 @@ export function Replay({
 
         <section
           aria-label={t("title", { year: stats.year })}
-          className="grid grid-cols-2 gap-3 lg:grid-cols-4"
+          className="grid grid-flow-dense grid-cols-2 gap-4 lg:grid-cols-4"
         >
           {cards.map((card) => (
             <article
               key={card.id}
               data-chapter={card.chapter}
-              className={`relative overflow-hidden bg-ground p-5 ring-1 ring-white/15 ${SIZE_CLASS[card.size]}`}
+              className={`group relative overflow-hidden rounded-3xl bg-[linear-gradient(160deg,rgb(255_255_255/0.22),rgb(255_255_255/0.04)_40%,color-mix(in_oklab,var(--key)_45%,transparent))] p-px ${SIZE_CLASS[card.size]}`}
             >
-              <span
-                aria-hidden="true"
-                className="pointer-events-none absolute -top-10 -right-8 size-36 rounded-full bg-key/20 blur-3xl"
-              />
-              <p className="type-text relative text-xs text-white/60">
-                {card.label}
-              </p>
-              <p
-                className={`type-display relative mt-3 text-balance text-key ${
-                  card.size === "hero"
-                    ? "text-[clamp(3.2rem,8vw,6.5rem)] leading-none"
-                    : "text-[clamp(1.6rem,3vw,2.4rem)] leading-tight"
-                }`}
-              >
-                {card.value}
-              </p>
-              {card.detail ? (
-                <p className="type-text relative mt-3 max-w-prose text-sm text-key/80">
-                  {card.detail}
+              <div className="relative flex h-full flex-col overflow-hidden rounded-[calc(1.5rem-1px)] bg-[#0d0f2e]/85 p-6 backdrop-blur-xl">
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute -top-16 -left-10 size-48 rounded-full bg-key/25 blur-3xl"
+                />
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-x-6 top-0 h-px bg-[linear-gradient(90deg,transparent,var(--key),transparent)] opacity-70"
+                />
+                {card.scene ? (
+                  <Universe3D
+                    scene={card.scene}
+                    reduced={reduced}
+                    className={SCENE_CLASS[card.size]}
+                  />
+                ) : null}
+                <p className="type-text relative text-xs font-semibold tracking-wide text-key uppercase">
+                  {card.label}
                 </p>
-              ) : null}
+                <p
+                  className={`type-display relative mt-3 text-balance text-white ${
+                    card.size === "hero"
+                      ? "text-[clamp(3.2rem,8vw,6.5rem)] leading-none"
+                      : "text-[clamp(1.6rem,3vw,2.4rem)] leading-tight"
+                  } ${card.scene && card.size !== "hero" ? "max-w-[60%]" : ""}`}
+                >
+                  {card.value}
+                </p>
+                {card.detail ? (
+                  <p
+                    className={`type-text relative mt-auto pt-3 text-sm text-white/65 ${
+                      card.scene ? "max-w-[58%]" : "max-w-prose"
+                    }`}
+                  >
+                    {card.detail}
+                  </p>
+                ) : null}
+              </div>
             </article>
           ))}
         </section>
@@ -153,6 +187,7 @@ function buildCards(
     value: format.number(totals.contributions),
     detail: t("contributions", { count: totals.contributions }),
     size: "hero",
+    scene: "bento-stack",
   });
 
   if (portrait.estimatedHours > 0) {
@@ -177,6 +212,7 @@ function buildCards(
       ),
       detail: t("commits", { count: portrait.longestProject.commits }),
       size: "wide",
+      scene: "bento-pipe",
     });
   }
 
@@ -188,6 +224,7 @@ function buildCards(
       value: languages.top[0].name,
       detail: t("language", { share: percent(languages.top[0].share) }),
       size: "cell",
+      scene: "bento-star",
     });
   }
 
@@ -199,6 +236,7 @@ function buildCards(
       value: format.number(rhythm.longestStreak.days),
       detail: t("streak", { count: rhythm.longestStreak.days }),
       size: "cell",
+      scene: "bento-ring",
     });
   }
 
@@ -341,6 +379,7 @@ function buildCards(
       label: t("personaLabel"),
       value: extra.personaName,
       size: "wide",
+      scene: stats.persona ? `persona-${stats.persona.id}` : undefined,
     });
   }
 
@@ -416,7 +455,7 @@ function ShareRow({ login, year }: { login: string; year: number }) {
     ).toString();
   const image = `/api/og/${locale}/${login}/${year}/story`;
   const button =
-    "type-text rounded-full border border-white px-4 py-2 text-sm font-bold text-white";
+    "type-text rounded-full bg-white/10 px-5 py-2 text-sm font-bold text-white ring-1 ring-white/25 backdrop-blur transition hover:bg-white/20";
 
   return (
     <div className="flex flex-wrap gap-3">

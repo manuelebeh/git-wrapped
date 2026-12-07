@@ -11,16 +11,19 @@ import {
   useReducer,
   useRef,
 } from "react";
+import { CopilotSky } from "@/components/backdrop/CopilotSky";
+import {
+  SLIDE_FALLBACK as FALLBACK,
+  SLIDE_SCENES as SCENE,
+} from "@/components/three/story-scenes";
+import { Universe3D } from "@/components/three/Universe3D";
 import { Link } from "@/i18n/navigation";
-import type { ArtKind } from "@/lib/design/art";
 import type { Chapter } from "@/lib/design/chapters";
 import { DURATION, EASE } from "@/lib/design/motion";
-import { Grain } from "./Grain";
 import { StoryAmbient } from "./StoryAmbient";
-import { StoryArt } from "./StoryArt";
 import { StoryContext } from "./StoryContext";
 import { initialStoryState, isPlaying, storyReducer } from "./story-state";
-import { UniverseField, type UniverseVariant } from "./UniverseField";
+import { UniverseField } from "./UniverseField";
 import { usePrefersReducedMotion } from "./use-prefers-reduced-motion";
 
 export interface StorySlide {
@@ -28,33 +31,18 @@ export interface StorySlide {
   chapter: Chapter;
   /** Reading time in ms (design §6): 3 to 7 s; a count slide lasts at least the count plus 2 s. */
   duration: number;
-  /** Background art (design §5). Consecutive slides with the same chapter and art share it. */
+  /** How much sky behind the slide (design §5): a slide without art gets a calmer sky. */
   art?: ArtKind;
   /** One sentence read by screen readers when the slide shows. */
   label: string;
   content: ReactNode;
 }
 
+/** Kept from the canvas fields: any art means the full sky (design §5). */
+export type ArtKind = "ripples" | "rings" | "blobs" | "cells";
+
 /** A press longer than this is a hold (pause), not a tap. */
 const HOLD_MS = 250;
-
-const SCENE: Partial<Record<string, UniverseVariant>> = {
-  intro: "stack",
-  total: "discs",
-  breakdown: "arc",
-  commits: "stack",
-  pulls: "discs",
-  streak: "arc",
-  rhythm: "discs",
-  time: "arc",
-  languages: "stack",
-  repositories: "discs",
-  obsession: "stack",
-  kinds: "arc",
-  origin: "discs",
-  trophies: "stack",
-  persona: "arc",
-};
 
 const INTERACTIVE = "a, button, input, select, textarea, [role='button']";
 
@@ -179,24 +167,19 @@ export function Story({
           onContextMenu={(event) => event.preventDefault()}
           onClick={onClick}
         >
-          <AnimatePresence initial={false}>
-            {slide.art ? (
-              <motion.div
-                key={`${slide.chapter}-${slide.art}`}
-                data-chapter={slide.chapter}
-                className="absolute inset-0 overflow-hidden"
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                exit={{ opacity: 0 }}
-                transition={{ duration: reduced ? 0 : DURATION.push / 1000 }}
-              >
-                <StoryArt kind={slide.art} reduced={reduced} />
-                <Grain />
-              </motion.div>
-            ) : null}
-          </AnimatePresence>
+          <CopilotSky tinted calm={!slide.art} paused={!playing} />
 
-          {scene ? <UniverseField key={slide.id} variant={scene} /> : null}
+          {scene ? (
+            <Universe3D
+              scene={scene}
+              paused={!playing}
+              reduced={reduced}
+              className="absolute inset-0 z-[1] [mask-image:linear-gradient(to_bottom,transparent_0_8%,#000_16%_88%,transparent_97%)]"
+              fallback={
+                <UniverseField key={slide.id} variant={FALLBACK[scene]} />
+              }
+            />
+          ) : null}
 
           {/* A line of light across the middle when a new chapter starts (design §6). */}
           {!reduced && opensChapter ? (

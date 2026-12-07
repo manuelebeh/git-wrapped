@@ -4,14 +4,13 @@ import { AnimatePresence, motion } from "motion/react";
 import { useTranslations } from "next-intl";
 import { type ReactNode, useEffect, useState } from "react";
 import { createPortal } from "react-dom";
+import { CopilotSky } from "@/components/backdrop/CopilotSky";
 import type { Chapter } from "@/lib/design/chapters";
-import { Grain } from "./Grain";
-import { StoryArt } from "./StoryArt";
 import { AMBIENT_ID } from "./StoryFrame";
 
-// The light around the story on a desktop screen (docs/design.md §4): the chapter's own art,
-// blown up behind the frame and cross-faded when the chapter changes, a halo in its key,
-// arrows at the sides and the keys. Not shown on a phone. Provisional look, for JP to review.
+// The light around the story on a desktop screen (docs/design.md §4): the Copilot sky, tinted
+// by the chapter and cross-faded when it changes, a halo in its key, arrows at the sides and
+// the keys. Not shown on a phone.
 export function StoryAmbient({
   chapter,
   reduced,
@@ -62,11 +61,8 @@ export function StoryAmbient({
             exit={{ opacity: 0 }}
             transition={{ duration: reduced ? 0 : 0.9 }}
           >
-            <div className="absolute inset-0 opacity-80">
-              <StoryArt kind="ripples" reduced={reduced} />
-            </div>
-            <Grain />
-            <div className="absolute top-1/2 left-1/2 h-[80vh] w-[min(60vw,48vh)] -translate-x-1/2 -translate-y-1/2 rounded-full bg-key/25 blur-[140px]" />
+            <CopilotSky tinted paused={reduced} />
+            <div className="absolute top-1/2 left-1/2 h-[80vh] w-[min(60vw,48vh)] -translate-x-1/2 -translate-y-1/2 rounded-full bg-key/15 blur-[140px]" />
           </motion.div>
         </AnimatePresence>
       </div>

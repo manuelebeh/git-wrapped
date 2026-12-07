@@ -7,6 +7,7 @@ import { AboutDialog } from "@/components/landing/AboutDialog";
 import { Backdrop } from "@/components/landing/Backdrop";
 import { Community } from "@/components/landing/Community";
 import { Enter } from "@/components/landing/Enter";
+import { HeroSolids } from "@/components/landing/HeroSolids";
 import { LocaleSwitcher } from "@/components/landing/LocaleSwitcher";
 import { previewSlides } from "@/components/landing/preview-slides";
 import { StoryPreview } from "@/components/landing/StoryPreview";
@@ -80,7 +81,7 @@ export default async function HomePage() {
   return (
     <>
       <Backdrop />
-      <div className="flex min-h-dvh flex-col">
+      <div className="flex min-h-dvh flex-col overflow-x-clip">
         <header
           className={`${WRAP} flex flex-wrap items-center justify-between gap-4 py-6`}
         >
@@ -139,8 +140,9 @@ export default async function HomePage() {
           >
             <div
               aria-hidden="true"
-              className="absolute -inset-10 -z-10 rounded-full bg-key/15 blur-3xl"
+              className="absolute -inset-10 -z-20 rounded-full bg-sky-2/30 blur-3xl"
             />
+            <HeroSolids />
             <StoryPreview
               slides={slides}
               label={t("previewLabel")}
