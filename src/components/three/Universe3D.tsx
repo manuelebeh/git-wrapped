@@ -31,8 +31,10 @@ export function Universe3D({
   reduced = false,
   className = "",
   fallback = null,
+  excited = false,
 }: {
   scene: SceneName;
+  excited?: boolean;
   paused?: boolean;
   reduced?: boolean;
   className?: string;
@@ -71,6 +73,7 @@ export function Universe3D({
           scene={scene}
           playing={!paused && onScreen && !hidden}
           reduced={reduced}
+          excited={excited}
         />
       ) : null}
     </div>

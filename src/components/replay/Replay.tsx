@@ -2,9 +2,19 @@
 
 import { useFormatter, useLocale, useTranslations } from "next-intl";
 import { useState } from "react";
-import { CopilotSky } from "@/components/backdrop/CopilotSky";
+import {
+  CopilotSky,
+  SKY_HUES,
+  type SkyLook,
+  type SkyVariant,
+} from "@/components/backdrop/CopilotSky";
+import {
+  type AssetIcon,
+  type AssetTone,
+  InlineAsset,
+} from "@/components/story/InlineAsset";
 import { usePrefersReducedMotion } from "@/components/story/use-prefers-reduced-motion";
-import type { SceneName } from "@/components/three/scenes";
+import { BENTO_POOL, type SceneName } from "@/components/three/scenes";
 import { Universe3D } from "@/components/three/Universe3D";
 import { Link } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
@@ -32,14 +42,56 @@ const SIZE_CLASS: Record<Size, string> = {
   cell: "col-span-1 min-h-40",
 };
 
+/** Each card's chip, by card id. */
+const ICON: Record<string, [AssetIcon, AssetTone]> = {
+  contributions: ["pulse", "violet"],
+  hours: ["clock", "teal"],
+  project: ["repo", "magenta"],
+  language: ["code", "ember"],
+  streak: ["flame", "ember"],
+  commits: ["commit", "violet"],
+  pulls: ["pull", "magenta"],
+  pushes: ["rocket", "blue"],
+  reviews: ["review", "teal"],
+  issues: ["issue", "ember"],
+  month: ["calendar", "blue"],
+  weekend: ["sparkle", "lime"],
+  kinds: ["zap", "teal"],
+  uncommon: ["globe", "blue"],
+  origin: ["rocket", "magenta"],
+  trophies: ["trophy", "ember"],
+  persona: ["sparkle", "violet"],
+  created: ["repo", "lime"],
+  stars: ["star", "ember"],
+  quiet: ["sparkle", "violet"],
+};
+
+/** Mini skies, in turn, so neighbouring cards never share a background. */
+const CARD_SKIES: SkyVariant[] = [
+  "nebula",
+  "arcs",
+  "planet",
+  "aurora",
+  "spotlight",
+];
+const cardLook = (index: number): SkyLook => ({
+  sky: CARD_SKIES[index % CARD_SKIES.length],
+  hue: SKY_HUES[(index * 2 + 1) % SKY_HUES.length],
+});
+
+const randomScene = (): SceneName =>
+  BENTO_POOL[Math.floor(Math.random() * BENTO_POOL.length)];
+
 const SCENE_CLASS: Record<Size, string> = {
   hero: "absolute -right-[10%] -bottom-[12%] aspect-square w-[78%]",
   wide: "absolute -right-[2%] top-1/2 aspect-square h-[150%] -translate-y-1/2",
   cell: "absolute -right-[16%] -bottom-[20%] aspect-square w-[68%]",
 };
 
-// After the reel: every point of the year, as a bento in the Copilot style (design §7): dark
-// glass cards on the sky, a glow in each chapter's key, the key points with a 3D solid.
+// After the reel: every point of the year, as a bento in the Copilot style (design §7): glass
+// cards, each on a small sky of its own, the label set light beside a chip, the value in
+// white. Hovered (a tap fires the same pointer event), a card wakes: its solid spins faster, or a random one rises in
+// its corner. One hovered card at a time.
 export function Replay({
   stats,
   onReplay,
@@ -53,6 +105,13 @@ export function Replay({
   const kindName = useKindNames();
   const personaName = usePersonaName(stats.persona?.id ?? null);
   const reduced = usePrefersReducedMotion();
+  const [hover, setHover] = useState<{ id: string; scene: SceneName } | null>(
+    null,
+  );
+  const wake = (id: string) =>
+    setHover((current) =>
+      current?.id === id ? current : { id, scene: randomScene() },
+    );
   const cards = buildCards(stats, t, format, {
     kindName,
     personaName,
@@ -97,52 +156,79 @@ export function Replay({
           aria-label={t("title", { year: stats.year })}
           className="grid grid-flow-dense grid-cols-2 gap-4 lg:grid-cols-4"
         >
-          {cards.map((card) => (
-            <article
-              key={card.id}
-              data-chapter={card.chapter}
-              className={`group relative overflow-hidden rounded-3xl bg-[linear-gradient(160deg,rgb(255_255_255/0.22),rgb(255_255_255/0.04)_40%,color-mix(in_oklab,var(--key)_45%,transparent))] p-px ${SIZE_CLASS[card.size]}`}
-            >
-              <div className="relative flex h-full flex-col overflow-hidden rounded-[calc(1.5rem-1px)] bg-[#0d0f2e]/85 p-6 backdrop-blur-xl">
-                <span
-                  aria-hidden="true"
-                  className="pointer-events-none absolute -top-16 -left-10 size-48 rounded-full bg-key/25 blur-3xl"
-                />
-                <span
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-x-6 top-0 h-px bg-[linear-gradient(90deg,transparent,var(--key),transparent)] opacity-70"
-                />
-                {card.scene ? (
-                  <Universe3D
-                    scene={card.scene}
-                    reduced={reduced}
-                    className={SCENE_CLASS[card.size]}
+          {cards.map((card, index) => {
+            const look = cardLook(index);
+            const [icon, tone] = ICON[card.id] ?? ["sparkle", "violet"];
+            const awake = hover?.id === card.id;
+            const scene = card.scene ?? (awake ? hover.scene : undefined);
+            return (
+              <article
+                key={card.id}
+                data-chapter={card.chapter}
+                onPointerEnter={() => wake(card.id)}
+                onPointerLeave={(event) => {
+                  // A lifted finger leaves at once: a tapped card stays awake.
+                  if (event.pointerType === "touch") return;
+                  setHover((current) =>
+                    current?.id === card.id ? null : current,
+                  );
+                }}
+                className={`group relative overflow-hidden rounded-3xl bg-[linear-gradient(160deg,rgb(255_255_255/0.28),rgb(255_255_255/0.05)_40%,rgb(255_255_255/0.12))] p-px transition-transform duration-300 hover:-translate-y-1 ${SIZE_CLASS[card.size]}`}
+              >
+                <div className="relative flex h-full flex-col overflow-hidden rounded-[calc(1.5rem-1px)] bg-ground p-6">
+                  <CopilotSky
+                    sky={look.sky}
+                    hue={look.hue}
+                    grain={false}
+                    paused={reduced || !awake}
+                    className="opacity-80 transition-opacity duration-500 group-hover:opacity-100"
                   />
-                ) : null}
-                <p className="type-text relative text-xs font-semibold tracking-wide text-key uppercase">
-                  {card.label}
-                </p>
-                <p
-                  className={`type-display relative mt-3 text-balance text-white ${
-                    card.size === "hero"
-                      ? "text-[clamp(3.2rem,8vw,6.5rem)] leading-none"
-                      : "text-[clamp(1.6rem,3vw,2.4rem)] leading-tight"
-                  } ${card.scene && card.size !== "hero" ? "max-w-[60%]" : ""}`}
-                >
-                  {card.value}
-                </p>
-                {card.detail ? (
-                  <p
-                    className={`type-text relative mt-auto pt-3 text-sm text-white/65 ${
-                      card.scene ? "max-w-[58%]" : "max-w-prose"
-                    }`}
-                  >
-                    {card.detail}
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgb(10_11_30/0.55),transparent_55%)]"
+                  />
+                  {scene ? (
+                    <Universe3D
+                      key={scene}
+                      scene={scene}
+                      reduced={reduced}
+                      excited={awake && Boolean(card.scene)}
+                      className={SCENE_CLASS[card.size]}
+                    />
+                  ) : null}
+                  <p className="type-text relative flex items-center gap-2 text-sm font-semibold text-white/55">
+                    <span className="text-xl leading-none">
+                      <InlineAsset
+                        icon={icon}
+                        tone={tone}
+                        shape="orb"
+                        className="m-0"
+                      />
+                    </span>
+                    {card.label}
                   </p>
-                ) : null}
-              </div>
-            </article>
-          ))}
+                  <p
+                    className={`type-display relative mt-3 text-balance text-white ${
+                      card.size === "hero"
+                        ? "text-[clamp(3.2rem,8vw,6.5rem)] leading-none"
+                        : "text-[clamp(1.6rem,3vw,2.4rem)] leading-tight"
+                    } ${scene && card.size !== "hero" ? "max-w-[60%]" : ""}`}
+                  >
+                    {card.value}
+                  </p>
+                  {card.detail ? (
+                    <p
+                      className={`type-text relative mt-auto pt-3 text-sm text-white/45 ${
+                        scene ? "max-w-[58%]" : "max-w-prose"
+                      }`}
+                    >
+                      {card.detail}
+                    </p>
+                  ) : null}
+                </div>
+              </article>
+            );
+          })}
         </section>
 
         <ShareRow login={stats.username} year={stats.year} />

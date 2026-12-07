@@ -2,7 +2,6 @@ import type { RawGitHubData } from "@/lib/github/types";
 import type { WrappedStats } from "@/lib/stats/types";
 import type { StorySlide } from "../Story";
 import { breakdownSlide } from "./BreakdownSlide";
-import { commitsSlide } from "./CommitsSlide";
 import { heatmapSlide } from "./HeatmapSlide";
 import { introSlide } from "./IntroSlide";
 import { kindsSlide } from "./KindsSlide";
@@ -10,11 +9,9 @@ import { languagesSlide } from "./LanguagesSlide";
 import { obsessionSlide } from "./ObsessionSlide";
 import { originSlide } from "./OriginSlide";
 import { personaSlide } from "./PersonaSlide";
-import { pullsSlide } from "./PullsSlide";
 import { quietSlide } from "./QuietSlide";
 import { repositoriesSlide } from "./RepositoriesSlide";
 import { rhythmSlide } from "./RhythmSlide";
-import { streakSlide } from "./StreakSlide";
 import { summarySlide } from "./SummarySlide";
 import { timeSlide } from "./TimeSlide";
 import { totalSlide } from "./TotalSlide";
@@ -39,10 +36,7 @@ export async function buildSlides(
     introSlide(stats),
     totalSlide(stats),
     breakdownSlide(stats),
-    commitsSlide(stats),
-    pullsSlide(stats),
     heatmapSlide(stats),
-    streakSlide(stats),
     rhythmSlide(stats, data),
     timeSlide(stats),
     languagesSlide(stats),

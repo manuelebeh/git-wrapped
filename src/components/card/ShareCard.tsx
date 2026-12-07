@@ -352,11 +352,11 @@ export function FallbackCard({
         padding: 64,
       }}
     >
-      <span style={{ ...display, fontSize: 120, color: COLOURS.green }}>
+      <span style={{ ...display, fontSize: 120, color: COLOURS.white }}>
         {brand}
       </span>
       <span
-        style={{ ...light, fontSize: 48, color: COLOURS.green, marginTop: 24 }}
+        style={{ ...light, fontSize: 48, color: COLOURS.white, marginTop: 24 }}
       >
         {tagline}
       </span>

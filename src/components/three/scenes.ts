@@ -1,11 +1,11 @@
 // The 3D compositions (docs/design.md §5): glossy solids in the language of the GitHub
 // Universe posters — stacked extrusions, half-pipes, arches, orbs, four-point stars, glass
-// cubes — with fine white wires. Pure data, rendered by SceneCanvas.tsx.
+// cubes, cones, blobs, keycaps — with fine white wires. Pure data, rendered by SceneCanvas.tsx.
 //
 // Coordinates: x and y run from -1 to 1 across the canvas (its half width / half height), so
 // the same scene fits the 9:16 story frame and a wide hero. In story scenes the middle band
-// (|y| < 0.3) stays clear for the type (design §1). `size` is in units of a quarter of the
-// canvas's shorter story-width, so shapes keep their proportions whatever the canvas.
+// (|y| < 0.35) stays clear for the type (design §1), except small solids cut by the frame's
+// edge (|x| > 0.85). `size` is in the canvas's size unit (SceneCanvas.tsx, useFrameUnits).
 
 /** Bottom-to-top colour stops, baked into each solid as a vertical gradient. */
 export const PALETTES = {
@@ -27,17 +27,21 @@ export type ShapeKind =
   | "stack" // several pills or discs stacked up
   | "disc" // thick rounded coin
   | "ring" // torus
+  | "arc" // half a torus
   | "star" // four-point star, extruded and bevelled
   | "halfpipe" // half of a thick ring, standing (an arch)
   | "quarter" // quarter disc, extruded (the "odd hero" fan)
   | "lens" // two arcs meeting in points, extruded (a petal)
   | "orb" // sphere
+  | "blob" // soft, bumpy sphere
+  | "cone" // cone
   | "cube" // rounded cube
+  | "keycap" // hollow rounded square, extruded (a frame)
   | "capsule"; // pill-shaped rod
 
 export interface SceneItem {
   kind: ShapeKind;
-  /** x, y in -1..1 of the canvas; z in story-width units (toward the viewer is positive). */
+  /** x, y in -1..1 of the canvas; z in size units (toward the viewer is positive). */
   at: [number, number, number?];
   size: number;
   palette: Palette;
@@ -62,36 +66,95 @@ export interface SceneWire {
 export interface Scene {
   items: SceneItem[];
   wires?: SceneWire[];
+  /** How the solids arrive: rising from below (default), or bursting out of the centre. */
+  enter?: "rise" | "burst";
+}
+
+type Extra = Omit<Partial<SceneItem>, "kind" | "at" | "size" | "palette">;
+
+/** A solid at x, y (canvas coordinates). */
+function it(
+  kind: ShapeKind,
+  x: number,
+  y: number,
+  size: number,
+  palette: Palette,
+  extra: Extra = {},
+): SceneItem {
+  return { kind, at: [x, y], size, palette, ...extra };
+}
+
+/** A solid at x, y, z: behind (negative z) or in front of the others. */
+function deep(
+  kind: ShapeKind,
+  x: number,
+  y: number,
+  z: number,
+  size: number,
+  palette: Palette,
+  extra: Extra = {},
+): SceneItem {
+  return { kind, at: [x, y, z], size, palette, ...extra };
 }
 
 const STORY = {
-  // Activity
+  // Around the avatar and the name: a loose ring, open in the middle.
+  ring: {
+    enter: "burst",
+    items: [
+      it("stack", -0.55, 0.78, 0.8, "magenta", {
+        layers: 4,
+        turn: [0.06, 0.12, 0],
+        spin: 0.3,
+      }),
+      it("halfpipe", 0.5, 0.8, 0.85, "ocean", { turn: [0, -0.15, 0] }),
+      it("orb", 0.05, 0.92, 0.32, "lime"),
+      it("star", 0.92, 0.42, 0.42, "chrome", { spin: 0.8 }),
+      it("lens", -0.95, 0.3, 0.6, "candy", { turn: [0, 0.1, 0.2] }),
+      it("quarter", -0.6, -0.78, 0.75, "sunset", { turn: [0, 0.1, 0] }),
+      it("ring", 0.55, -0.76, 0.7, "aurora", {
+        turn: [0.1, 0, 0.05],
+        spin: 0.5,
+      }),
+      it("cube", 0.02, -0.92, 0.36, "violet", {
+        glass: true,
+        turn: [0.1, 0.1, 0],
+        spin: 0.5,
+      }),
+      it("capsule", 0.95, -0.3, 0.55, "magenta", { turn: [0, 0, 0.2] }),
+      it("blob", -0.95, -0.38, 0.4, "ocean"),
+    ],
+    wires: [
+      {
+        points: [
+          [-0.95, 0.55],
+          [-0.4, 0.6],
+          [-0.3, 0.98],
+        ],
+        nodes: true,
+      },
+      {
+        points: [
+          [0.95, -0.55],
+          [0.35, -0.58],
+          [0.25, -0.98],
+        ],
+        nodes: true,
+      },
+    ],
+  },
   stack: {
     items: [
-      {
-        kind: "stack",
-        at: [0.42, 0.66],
-        size: 1.1,
-        palette: "magenta",
+      it("stack", 0.42, 0.68, 1.1, "magenta", {
         layers: 4,
         turn: [0.06, 0.1, 0],
         spin: 0.4,
-      },
-      { kind: "orb", at: [-0.62, 0.78], size: 0.42, palette: "lime" },
-      {
-        kind: "halfpipe",
-        at: [-0.45, -0.7],
-        size: 1.15,
-        palette: "ocean",
-        turn: [0.02, 0.18, 0],
-      },
-      {
-        kind: "star",
-        at: [0.62, -0.62],
-        size: 0.48,
-        palette: "chrome",
-        spin: 1,
-      },
+      }),
+      it("orb", -0.62, 0.8, 0.42, "lime"),
+      deep("star", -0.2, 0.55, -0.5, 0.3, "chrome", { spin: 1 }),
+      it("halfpipe", -0.45, -0.7, 1.15, "ocean", { turn: [0.02, 0.18, 0] }),
+      it("star", 0.62, -0.62, 0.48, "chrome", { spin: 1 }),
+      it("capsule", 0.95, -0.15, 0.45, "candy", { turn: [0, 0, 0.3] }),
     ],
     wires: [
       {
@@ -106,38 +169,21 @@ const STORY = {
   },
   discs: {
     items: [
-      {
-        kind: "disc",
-        at: [-0.48, 0.7],
-        size: 1.05,
-        palette: "violet",
-        turn: [0.18, 0.06, 0],
-      },
-      {
-        kind: "disc",
-        at: [-0.24, 0.6, 0.6],
-        size: 0.7,
-        palette: "candy",
-        turn: [0.2, -0.08, 0],
-      },
-      { kind: "orb", at: [0.6, 0.8], size: 0.36, palette: "sunset" },
-      {
-        kind: "ring",
-        at: [0.46, -0.66],
-        size: 1,
-        palette: "aurora",
-        turn: [0.1, 0, 0.05],
-        spin: 0.5,
-      },
-      {
-        kind: "cube",
-        at: [-0.58, -0.72],
-        size: 0.48,
-        palette: "ocean",
+      it("disc", -0.48, 0.72, 1.05, "violet", { turn: [0.18, 0.06, 0] }),
+      deep("disc", -0.24, 0.6, 0.6, 0.7, "candy", { turn: [0.2, -0.08, 0] }),
+      it("orb", 0.6, 0.82, 0.36, "sunset"),
+      deep("cone", 0.25, 0.92, -0.4, 0.4, "ocean", {
+        turn: [0.05, 0, 0.1],
+        spin: 0.4,
+      }),
+      it("ring", 0.46, -0.66, 1, "aurora", { turn: [0.1, 0, 0.05], spin: 0.5 }),
+      it("cube", -0.58, -0.72, 0.48, "ocean", {
         glass: true,
         turn: [0.08, 0.12, 0],
         spin: 0.6,
-      },
+      }),
+      it("blob", -0.95, -0.2, 0.36, "magenta"),
+      it("star", 0.96, 0.2, 0.3, "chrome", { spin: 1 }),
     ],
     wires: [
       {
@@ -152,35 +198,18 @@ const STORY = {
   },
   arch: {
     items: [
-      {
-        kind: "halfpipe",
-        at: [0.38, 0.62],
-        size: 1.2,
-        palette: "sunset",
-        turn: [0, -0.12, 0],
-      },
-      {
-        kind: "quarter",
-        at: [-0.5, 0.7],
-        size: 0.9,
-        palette: "violet",
-        turn: [0, 0.08, 0],
-      },
-      {
-        kind: "lens",
-        at: [-0.42, -0.66],
-        size: 0.95,
-        palette: "lime",
+      it("halfpipe", 0.38, 0.66, 1.2, "sunset", { turn: [0, -0.12, 0] }),
+      it("quarter", -0.5, 0.72, 0.9, "violet", { turn: [0, 0.08, 0] }),
+      deep("orb", 0.38, 0.5, 0.5, 0.26, "lime"),
+      it("lens", -0.42, -0.68, 0.95, "lime", {
         turn: [0, 0.1, 0.12],
         spin: 0.3,
-      },
-      {
-        kind: "orb",
-        at: [0.58, -0.74],
-        size: 0.4,
-        palette: "chrome",
-        glass: true,
-      },
+      }),
+      it("orb", 0.58, -0.74, 0.4, "chrome", { glass: true }),
+      it("keycap", 0.1, -0.92, 0.4, "candy", {
+        turn: [0.12, 0.1, 0],
+        spin: 0.4,
+      }),
     ],
     wires: [
       {
@@ -195,85 +224,30 @@ const STORY = {
   },
   tower: {
     items: [
-      {
-        kind: "cube",
-        at: [0.5, 0.48],
-        size: 0.5,
-        palette: "violet",
-        turn: [0.06, 0.12, 0],
-      },
-      {
-        kind: "cube",
-        at: [0.5, 0.72],
-        size: 0.5,
-        palette: "candy",
-        turn: [0.06, 0.04, 0],
-      },
-      {
-        kind: "cube",
-        at: [0.5, 0.96],
-        size: 0.5,
-        palette: "magenta",
-        turn: [0.06, 0.18, 0],
-      },
-      {
-        kind: "cube",
-        at: [-0.55, 0.75],
-        size: 0.62,
-        palette: "ocean",
+      it("cube", 0.5, 0.5, 0.5, "violet", { turn: [0.06, 0.12, 0] }),
+      it("cube", 0.5, 0.72, 0.5, "candy", { turn: [0.06, 0.04, 0] }),
+      it("cube", 0.5, 0.94, 0.5, "magenta", { turn: [0.06, 0.18, 0] }),
+      it("cube", -0.55, 0.75, 0.62, "ocean", {
         glass: true,
         turn: [0.1, 0.1, 0.05],
         spin: 0.5,
-      },
-      {
-        kind: "stack",
-        at: [-0.38, -0.7],
-        size: 1,
-        palette: "lime",
+      }),
+      it("stack", -0.38, -0.7, 1, "lime", {
         layers: 3,
         round: true,
         turn: [0.08, 0, 0],
-      },
-      {
-        kind: "star",
-        at: [0.6, -0.66],
-        size: 0.42,
-        palette: "sunset",
-        spin: 1,
-      },
+      }),
+      it("star", 0.6, -0.66, 0.42, "sunset", { spin: 1 }),
     ],
   },
   merge: {
     items: [
-      {
-        kind: "halfpipe",
-        at: [-0.42, 0.66],
-        size: 1,
-        palette: "ocean",
-        turn: [0, 0.2, 0.25],
-      },
-      {
-        kind: "halfpipe",
-        at: [0.42, 0.66],
-        size: 1,
-        palette: "magenta",
-        turn: [0, -0.2, -0.25],
-      },
-      { kind: "orb", at: [0, 0.86], size: 0.32, palette: "lime" },
-      {
-        kind: "capsule",
-        at: [-0.5, -0.7],
-        size: 0.9,
-        palette: "aurora",
-        turn: [0, 0, 0.18],
-      },
-      {
-        kind: "disc",
-        at: [0.52, -0.7],
-        size: 0.75,
-        palette: "candy",
-        turn: [0.2, 0.1, 0],
-      },
+      it("halfpipe", -0.42, 0.7, 1, "ocean", { turn: [0, 0.2, 0.25] }),
+      it("halfpipe", 0.42, 0.7, 1, "magenta", { turn: [0, -0.2, -0.25] }),
+      it("orb", 0, 0.9, 0.32, "lime"),
+      it("capsule", -0.55, -0.8, 0.9, "aurora", { turn: [0, 0, 0.18] }),
+      it("disc", 0.55, -0.78, 0.75, "candy", { turn: [0.2, 0.1, 0] }),
+      it("star", 0, -0.95, 0.3, "chrome", { spin: 1 }),
     ],
     wires: [
       {
@@ -292,13 +266,16 @@ const STORY = {
     ],
   },
   grid: {
-    items: [-0.75, -0.38, 0, 0.38, 0.75].map((x, i) => ({
-      kind: "cube" as const,
-      at: [x, -0.82 + (i % 2) * 0.05] as [number, number],
-      size: 0.32,
-      palette: (["lime", "aurora", "ocean", "violet", "candy"] as const)[i],
-      turn: [0.08, 0.12, 0] as [number, number, number],
-    })),
+    items: [
+      ...(["aurora", "ocean", "violet", "candy", "magenta"] as const).map(
+        (palette, i) =>
+          it("cube", -0.75 + i * 0.375, -0.86 + (i % 2) * 0.05, 0.32, palette, {
+            turn: [0.08, 0.12, 0],
+          }),
+      ),
+      it("orb", 0.92, 0.9, 0.3, "ocean", { glass: true }),
+      it("star", -0.92, 0.92, 0.26, "chrome", { spin: 1 }),
+    ],
     wires: [
       {
         points: [
@@ -309,99 +286,41 @@ const STORY = {
       },
     ],
   },
-  // Rhythm
   chain: {
     items: [
-      {
-        kind: "capsule",
-        at: [-0.55, 0.72],
-        size: 0.75,
-        palette: "ocean",
-        turn: [0, 0, 0.12],
-      },
-      {
-        kind: "capsule",
-        at: [0, 0.82],
-        size: 0.75,
-        palette: "aurora",
-        turn: [0, 0, -0.1],
-      },
-      {
-        kind: "capsule",
-        at: [0.55, 0.7],
-        size: 0.75,
-        palette: "lime",
-        turn: [0, 0, 0.14],
-      },
-      {
-        kind: "ring",
-        at: [-0.5, -0.68],
-        size: 0.85,
-        palette: "violet",
-        turn: [0.1, 0, 0],
-        spin: 0.6,
-      },
-      {
-        kind: "orb",
-        at: [0.52, -0.74],
-        size: 0.5,
-        palette: "ocean",
-        glass: true,
-      },
+      it("capsule", -0.55, 0.72, 0.75, "ocean", { turn: [0, 0, 0.12] }),
+      it("capsule", 0, 0.82, 0.75, "aurora", { turn: [0, 0, -0.1] }),
+      it("capsule", 0.55, 0.7, 0.75, "violet", { turn: [0, 0, 0.14] }),
+      it("ring", -0.5, -0.68, 0.85, "violet", { turn: [0.1, 0, 0], spin: 0.6 }),
+      it("orb", 0.52, -0.74, 0.5, "ocean", { glass: true }),
+      it("cone", 0.1, -0.92, 0.36, "candy", { spin: 0.4 }),
     ],
   },
   orbit: {
     items: [
-      {
-        kind: "ring",
-        at: [0.3, 0.68],
-        size: 1.25,
-        palette: "ocean",
-        turn: [0.1, 0.04, 0.08],
+      it("ring", 0.3, 0.7, 1.25, "ocean", {
+        turn: [0.12, 0.04, 0.08],
         spin: 0.3,
-      },
-      { kind: "orb", at: [0.3, 0.68], size: 0.48, palette: "violet" },
-      { kind: "orb", at: [-0.6, 0.85], size: 0.24, palette: "lime" },
-      {
-        kind: "quarter",
-        at: [-0.42, -0.7],
-        size: 0.95,
-        palette: "aurora",
-        turn: [0, 0.1, 0.5],
-      },
-      {
-        kind: "star",
-        at: [0.56, -0.72],
-        size: 0.4,
-        palette: "chrome",
-        spin: 1,
-      },
+      }),
+      it("orb", 0.3, 0.7, 0.48, "violet"),
+      it("orb", -0.6, 0.86, 0.24, "sunset"),
+      deep("blob", -0.5, 0.55, -0.4, 0.42, "candy"),
+      it("quarter", -0.42, -0.72, 0.95, "aurora", { turn: [0, 0.1, 0.5] }),
+      it("star", 0.56, -0.72, 0.4, "chrome", { spin: 1 }),
+      it("keycap", 0.95, -0.25, 0.4, "magenta", {
+        turn: [0.1, -0.1, 0.1],
+        spin: 0.3,
+      }),
     ],
   },
   sun: {
     items: [
-      { kind: "orb", at: [0, 0.72], size: 0.75, palette: "sunset" },
-      {
-        kind: "halfpipe",
-        at: [0, 0.8, -0.6],
-        size: 1.25,
-        palette: "violet",
-        turn: [0, 0, 0],
-      },
-      {
-        kind: "lens",
-        at: [-0.55, -0.7],
-        size: 0.8,
-        palette: "ocean",
-        turn: [0, 0.1, -0.15],
-      },
-      {
-        kind: "lens",
-        at: [0.55, -0.7],
-        size: 0.8,
-        palette: "aurora",
-        turn: [0, -0.1, 0.15],
-      },
+      it("orb", 0, 0.74, 0.75, "sunset"),
+      deep("halfpipe", 0, 0.8, -0.6, 1.25, "violet"),
+      it("lens", -0.55, -0.72, 0.8, "ocean", { turn: [0, 0.1, -0.15] }),
+      it("lens", 0.55, -0.72, 0.8, "aurora", { turn: [0, -0.1, 0.15] }),
+      it("orb", -0.85, 0.9, 0.2, "chrome"),
+      it("star", 0.85, 0.55, 0.3, "chrome", { spin: 1 }),
     ],
     wires: [
       {
@@ -412,76 +331,36 @@ const STORY = {
       },
     ],
   },
-  // Code
   cluster: {
     items: [
-      { kind: "orb", at: [-0.55, 0.7], size: 0.5, palette: "sunset" },
-      {
-        kind: "cube",
-        at: [-0.12, 0.82],
-        size: 0.42,
-        palette: "ocean",
+      it("orb", -0.55, 0.72, 0.5, "sunset"),
+      it("cube", -0.12, 0.84, 0.42, "ocean", {
         turn: [0.08, 0.14, 0],
         spin: 0.5,
-      },
-      { kind: "star", at: [0.3, 0.66], size: 0.46, palette: "lime", spin: 1 },
-      {
-        kind: "disc",
-        at: [0.66, 0.84],
-        size: 0.5,
-        palette: "candy",
-        turn: [0.2, 0, 0],
-      },
-      {
-        kind: "stack",
-        at: [0.42, -0.72],
-        size: 0.95,
-        palette: "ember",
+      }),
+      it("star", 0.3, 0.68, 0.46, "lime", { spin: 1 }),
+      it("disc", 0.68, 0.86, 0.5, "candy", { turn: [0.2, 0, 0] }),
+      it("stack", 0.42, -0.72, 0.95, "ember", {
         layers: 4,
         turn: [0.06, 0.1, 0],
         spin: 0.4,
-      },
-      {
-        kind: "quarter",
-        at: [-0.5, -0.7],
-        size: 0.85,
-        palette: "violet",
-        turn: [0, 0.1, 0],
-      },
+      }),
+      it("quarter", -0.5, -0.72, 0.85, "violet", { turn: [0, 0.1, 0] }),
+      it("cone", -0.95, -0.25, 0.4, "magenta", { turn: [0, 0, -0.15] }),
     ],
   },
   repo: {
     items: [
-      {
-        kind: "stack",
-        at: [-0.42, 0.78],
-        size: 0.95,
-        palette: "ember",
+      it("stack", -0.42, 0.78, 0.95, "ember", {
         layers: 5,
         turn: [0.06, 0.1, 0],
         spin: 0.4,
-      },
-      {
-        kind: "orb",
-        at: [0.55, 0.82],
-        size: 0.4,
-        palette: "ocean",
-        glass: true,
-      },
-      {
-        kind: "halfpipe",
-        at: [0.45, -0.68],
-        size: 1.1,
-        palette: "magenta",
-        turn: [0, -0.16, 0],
-      },
-      {
-        kind: "cube",
-        at: [-0.55, -0.72],
-        size: 0.44,
-        palette: "lime",
-        turn: [0.08, 0.1, 0],
-      },
+      }),
+      it("orb", 0.55, 0.84, 0.4, "ocean", { glass: true }),
+      deep("arc", 0.3, 0.6, -0.4, 0.6, "violet"),
+      it("halfpipe", 0.45, -0.7, 1.1, "magenta", { turn: [0, -0.16, 0] }),
+      it("cube", -0.55, -0.74, 0.44, "aurora", { turn: [0.08, 0.1, 0] }),
+      it("star", -0.95, -0.3, 0.3, "chrome", { spin: 1 }),
     ],
     wires: [
       {
@@ -496,93 +375,46 @@ const STORY = {
   },
   star: {
     items: [
-      {
-        kind: "star",
-        at: [0.3, 0.68],
-        size: 1.05,
-        palette: "candy",
-        spin: 0.6,
-        turn: [0.04, 0, 0],
-      },
-      { kind: "orb", at: [-0.55, 0.8], size: 0.34, palette: "lime" },
-      {
-        kind: "ring",
-        at: [-0.42, -0.7],
-        size: 0.9,
-        palette: "sunset",
-        turn: [0.1, 0, 0.1],
+      it("star", 0.3, 0.7, 1.05, "candy", { spin: 0.6, turn: [0.04, 0, 0] }),
+      it("orb", -0.55, 0.82, 0.34, "lime"),
+      deep("star", -0.35, 0.58, -0.4, 0.3, "chrome", { spin: 1 }),
+      it("ring", -0.42, -0.7, 0.9, "sunset", {
+        turn: [0.12, 0, 0.1],
         spin: 0.4,
-      },
-      {
-        kind: "star",
-        at: [0.6, -0.72],
-        size: 0.42,
-        palette: "chrome",
-        spin: 1,
-      },
+      }),
+      it("star", 0.6, -0.72, 0.42, "chrome", { spin: 1 }),
+      it("blob", 0.95, -0.25, 0.4, "violet"),
     ],
   },
   mix: {
     items: [
-      {
-        kind: "lens",
-        at: [-0.5, 0.72],
-        size: 0.85,
-        palette: "aurora",
-        turn: [0, 0.1, 0.2],
-      },
-      {
-        kind: "halfpipe",
-        at: [0.42, 0.66],
-        size: 0.9,
-        palette: "violet",
-        turn: [0, -0.15, 0],
-      },
-      {
-        kind: "capsule",
-        at: [-0.48, -0.7],
-        size: 0.8,
-        palette: "sunset",
-        turn: [0, 0, 0.2],
-      },
-      {
-        kind: "cube",
-        at: [0.5, -0.7],
-        size: 0.5,
-        palette: "candy",
+      it("lens", -0.5, 0.74, 0.85, "aurora", { turn: [0, 0.1, 0.2] }),
+      it("halfpipe", 0.42, 0.68, 0.9, "violet", { turn: [0, -0.15, 0] }),
+      it("capsule", -0.48, -0.72, 0.8, "sunset", { turn: [0, 0, 0.2] }),
+      it("cube", 0.5, -0.72, 0.5, "candy", {
         glass: true,
         turn: [0.1, 0.1, 0],
         spin: 0.5,
-      },
+      }),
+      it("keycap", 0.02, -0.94, 0.38, "ocean", {
+        turn: [0.15, 0, 0],
+        spin: 0.4,
+      }),
+      it("orb", 0.92, 0.32, 0.22, "lime"),
     ],
   },
-  // You
   egg: {
     items: [
-      {
-        kind: "orb",
-        at: [0.32, 0.7],
-        size: 0.9,
-        palette: "ocean",
-        glass: true,
-      },
-      { kind: "orb", at: [0.32, 0.7], size: 0.42, palette: "lime" },
-      {
-        kind: "quarter",
-        at: [-0.52, 0.76],
-        size: 0.7,
-        palette: "magenta",
-        turn: [0, 0.1, 0.25],
-      },
-      {
-        kind: "stack",
-        at: [-0.35, -0.72],
-        size: 0.95,
-        palette: "violet",
+      it("orb", 0.32, 0.72, 0.9, "ocean", { glass: true }),
+      it("orb", 0.32, 0.72, 0.42, "lime"),
+      it("quarter", -0.52, 0.78, 0.7, "magenta", { turn: [0, 0.1, 0.25] }),
+      it("stack", -0.35, -0.72, 0.95, "violet", {
         layers: 3,
         round: true,
         turn: [0.08, 0, 0],
-      },
+      }),
+      it("cone", 0.5, -0.78, 0.5, "sunset", { spin: 0.3 }),
+      it("star", 0.95, 0.3, 0.28, "chrome", { spin: 1 }),
     ],
     wires: [
       {
@@ -597,79 +429,144 @@ const STORY = {
   },
   podium: {
     items: [
-      { kind: "star", at: [0, 0.74], size: 0.95, palette: "sunset", spin: 0.8 },
-      {
-        kind: "stack",
-        at: [0, -0.74],
-        size: 1.2,
-        palette: "violet",
+      it("star", 0, 0.76, 0.95, "sunset", { spin: 0.8 }),
+      it("stack", 0, -0.76, 1.2, "violet", {
         layers: 3,
         round: true,
         turn: [0.08, 0, 0],
-      },
-      { kind: "orb", at: [-0.62, 0.62], size: 0.3, palette: "candy" },
-      { kind: "orb", at: [0.64, 0.86], size: 0.22, palette: "lime" },
+      }),
+      it("orb", -0.62, 0.64, 0.3, "candy"),
+      it("orb", 0.64, 0.88, 0.22, "lime"),
+      it("star", -0.7, -0.6, 0.3, "chrome", { spin: 1 }),
+      it("star", 0.72, -0.55, 0.26, "chrome", { spin: -1 }),
+    ],
+  },
+  // Slides that fill the frame (lists, bars): the solids keep to the corners and run off them.
+  corners: {
+    items: [
+      it("halfpipe", -0.77, 0.85, 0.85, "ocean", { turn: [0, 0.2, 0.3] }),
+      it("orb", 0.76, 0.87, 0.36, "lime"),
+      it("star", 0.82, 0.27, 0.22, "chrome", { spin: 1 }),
+      deep("blob", -0.86, 0.05, -0.5, 0.32, "magenta"),
+      it("capsule", -0.81, -0.85, 0.8, "aurora", { turn: [0, 0, 0.2] }),
+      it("disc", 0.8, -0.86, 0.72, "candy", { turn: [0.2, 0.1, 0] }),
+    ],
+  },
+  cornersWarm: {
+    items: [
+      it("orb", -0.74, 0.86, 0.5, "sunset"),
+      it("lens", 0.8, 0.85, 0.7, "ember", { turn: [0, -0.1, 0.3] }),
+      it("cone", -0.84, 0.18, 0.3, "candy", { turn: [0, 0, -0.2] }),
+      it("keycap", 0.84, -0.09, 0.34, "violet", {
+        turn: [0.1, -0.1, 0.1],
+        spin: 0.3,
+      }),
+      it("quarter", -0.8, -0.86, 0.8, "magenta", { turn: [0, 0.1, 0] }),
+      it("star", 0.77, -0.85, 0.32, "chrome", { spin: 1 }),
+    ],
+  },
+  cornersPink: {
+    items: [
+      it("ring", 0.76, 0.85, 0.85, "magenta", {
+        turn: [0.12, 0.04, 0.08],
+        spin: 0.3,
+      }),
+      it("orb", -0.77, 0.87, 0.3, "ocean", { glass: true }),
+      it("star", -0.82, 0.32, 0.24, "chrome", { spin: 1 }),
+      it("arc", 0.84, -0.27, 0.5, "aurora", { turn: [0, 0, 0.25] }),
+      it("stack", -0.76, -0.85, 0.7, "violet", {
+        layers: 3,
+        round: true,
+        turn: [0.06, 0.12, 0],
+        spin: 0.3,
+      }),
+      it("cube", 0.77, -0.86, 0.32, "lime", { turn: [0.1, 0.1, 0], spin: 0.5 }),
     ],
   },
   lone: {
     items: [
-      { kind: "orb", at: [0.3, 0.7], size: 0.7, palette: "violet" },
-      {
-        kind: "ring",
-        at: [-0.4, -0.72],
-        size: 0.8,
-        palette: "ocean",
-        turn: [0.1, 0, 0],
-      },
+      it("orb", 0.3, 0.72, 0.7, "violet"),
+      it("ring", -0.4, -0.72, 0.8, "ocean", { turn: [0.1, 0, 0] }),
+      it("star", -0.6, 0.85, 0.26, "chrome", { spin: 1 }),
     ],
   },
 } satisfies Record<string, Scene>;
 
 export type StoryScene = keyof typeof STORY;
 
-// The landing's hero, around the story preview: a wide canvas, shapes on every side.
-const HERO = {
+// The opening title card: the name in the middle of the screen, solids all around it.
+const INTRO = {
+  enter: "burst",
   items: [
-    {
-      kind: "stack",
-      at: [-0.66, 0.5],
-      size: 0.72,
-      palette: "magenta",
+    it("stack", -0.62, 0.55, 0.9, "magenta", {
       layers: 4,
       turn: [0.06, 0.12, 0],
       spin: 0.3,
-    },
-    {
-      kind: "halfpipe",
-      at: [0.7, 0.55],
-      size: 0.8,
-      palette: "ocean",
-      turn: [0, -0.18, 0],
-    },
-    { kind: "orb", at: [0.74, -0.38], size: 0.34, palette: "lime" },
-    {
-      kind: "star",
-      at: [-0.72, -0.42],
-      size: 0.4,
-      palette: "chrome",
-      spin: 0.8,
-    },
-    {
-      kind: "cube",
-      at: [0.5, -0.8, -0.5],
-      size: 0.32,
-      palette: "violet",
+    }),
+    it("halfpipe", 0.62, 0.62, 0.95, "ocean", { turn: [0, -0.18, 0] }),
+    it("orb", 0.05, 0.85, 0.4, "lime"),
+    it("ring", -0.15, -0.8, 0.8, "aurora", { turn: [0.1, 0, 0.05], spin: 0.5 }),
+    it("star", -0.88, -0.1, 0.5, "chrome", { spin: 0.8 }),
+    it("lens", 0.88, -0.05, 0.75, "candy", { turn: [0, 0.1, 0.2] }),
+    it("quarter", -0.6, -0.7, 0.8, "sunset", { turn: [0, 0.1, 0] }),
+    it("cube", 0.6, -0.72, 0.55, "violet", {
       glass: true,
       turn: [0.1, 0.1, 0],
       spin: 0.5,
+    }),
+    deep("blob", 0.35, 0.82, -0.6, 0.45, "violet"),
+    deep("cone", -0.35, 0.88, -0.6, 0.4, "ember", { spin: 0.4 }),
+    deep("keycap", 0.92, 0.85, -0.4, 0.45, "ocean", {
+      turn: [0.1, -0.1, 0.1],
+      spin: 0.3,
+    }),
+    deep("capsule", -0.92, 0.8, -0.4, 0.55, "candy", { turn: [0, 0, 0.2] }),
+    deep("orb", 0.35, -0.9, -0.3, 0.3, "sunset"),
+    deep("star", -0.35, -0.95, -0.3, 0.3, "chrome", { spin: -1 }),
+  ],
+  wires: [
+    {
+      points: [
+        [-0.98, 0.3],
+        [-0.45, 0.3],
+        [-0.4, 0.98],
+      ],
+      nodes: true,
     },
     {
-      kind: "quarter",
-      at: [-0.5, -0.82, -0.6],
-      size: 0.55,
-      palette: "sunset",
-      turn: [0, 0.1, 0],
+      points: [
+        [0.98, -0.35],
+        [0.42, -0.35],
+        [0.38, -0.98],
+      ],
+      nodes: true,
     },
+  ],
+} satisfies Scene;
+
+// The landing's hero, around the story preview: a wide canvas, shapes on every side.
+const HERO = {
+  items: [
+    it("stack", -0.66, 0.5, 0.72, "magenta", {
+      layers: 4,
+      turn: [0.06, 0.12, 0],
+      spin: 0.3,
+    }),
+    it("halfpipe", 0.7, 0.55, 0.8, "ocean", { turn: [0, -0.18, 0] }),
+    it("orb", 0.74, -0.38, 0.34, "lime"),
+    it("star", -0.72, -0.42, 0.4, "chrome", { spin: 0.8 }),
+    deep("cube", 0.5, -0.8, -0.5, 0.32, "violet", {
+      glass: true,
+      turn: [0.1, 0.1, 0],
+      spin: 0.5,
+    }),
+    deep("quarter", -0.5, -0.82, -0.6, 0.55, "sunset", { turn: [0, 0.1, 0] }),
+    deep("blob", -0.35, 0.85, -0.6, 0.3, "ocean"),
+    deep("keycap", 0.42, 0.88, -0.5, 0.3, "candy", {
+      turn: [0.1, 0.1, 0],
+      spin: 0.4,
+    }),
+    deep("cone", 0.95, 0.05, -0.3, 0.3, "ember", { spin: 0.4 }),
   ],
   wires: [
     {
@@ -707,7 +604,7 @@ const BENTO = {
   "bento-ring": single({
     kind: "ring",
     palette: "aurora",
-    turn: [0.1, 0, 0.05],
+    turn: [0.15, 0, 0.05],
     spin: 0.5,
   }),
   "bento-star": single({ kind: "star", palette: "sunset", spin: 0.8 }),
@@ -726,234 +623,126 @@ const BENTO = {
     palette: "violet",
     turn: [0, -0.15, 0],
   }),
+  "bento-orb": single({ kind: "orb", palette: "candy" }, 1.2),
+  "bento-blob": single({ kind: "blob", palette: "ocean" }, 1.3),
+  "bento-cone": single({ kind: "cone", palette: "ember", spin: 0.5 }, 1.4),
+  "bento-keycap": single(
+    { kind: "keycap", palette: "violet", turn: [0.12, 0.1, 0], spin: 0.5 },
+    1.4,
+  ),
+  "bento-lens": single({
+    kind: "lens",
+    palette: "lime",
+    turn: [0, 0.1, 0.15],
+    spin: 0.4,
+  }),
+  "bento-quarter": single(
+    { kind: "quarter", palette: "sunset", turn: [0, 0.12, 0] },
+    1.4,
+  ),
+  "bento-arc": single({ kind: "arc", palette: "candy", turn: [0.05, 0.1, 0] }),
 } satisfies Record<string, Scene>;
+
+export type BentoScene = keyof typeof BENTO;
+export const BENTO_POOL = Object.keys(BENTO) as BentoScene[];
 
 // Each persona's own composition (US-12), centred in its square.
 const PERSONA = {
   "persona-night-owl": {
     items: [
-      { kind: "orb", at: [0.1, 0.1], size: 1.3, palette: "violet" },
-      { kind: "orb", at: [0.38, 0.3, 0.4], size: 1.05, palette: "chrome" },
-      { kind: "star", at: [-0.6, 0.6], size: 0.4, palette: "chrome", spin: 1 },
-      {
-        kind: "star",
-        at: [0.62, -0.62],
-        size: 0.28,
-        palette: "chrome",
-        spin: 1,
-      },
+      it("orb", 0.1, 0.1, 1.3, "violet"),
+      deep("orb", 0.38, 0.3, 0.4, 1.05, "chrome"),
+      it("star", -0.6, 0.6, 0.4, "chrome", { spin: 1 }),
+      it("star", 0.62, -0.62, 0.28, "chrome", { spin: 1 }),
     ],
   },
   "persona-early-bird": {
     items: [
-      { kind: "orb", at: [0, 0.15], size: 1.2, palette: "sunset" },
-      { kind: "halfpipe", at: [0, -0.1, -0.4], size: 2, palette: "ember" },
-      {
-        kind: "lens",
-        at: [-0.58, -0.55],
-        size: 0.6,
-        palette: "lime",
-        turn: [0, 0, 0.2],
-      },
+      it("orb", 0, 0.15, 1.2, "sunset"),
+      deep("halfpipe", 0, -0.1, -0.4, 2, "ember"),
+      it("lens", -0.58, -0.55, 0.6, "lime", { turn: [0, 0, 0.2] }),
     ],
   },
   "persona-marathoner": {
     items: [
-      {
-        kind: "capsule",
-        at: [0, 0],
-        size: 1.9,
-        palette: "ocean",
-        turn: [0, 0, 0.06],
-      },
-      {
-        kind: "halfpipe",
-        at: [0, 0, -0.5],
-        size: 1.8,
-        palette: "violet",
-        turn: [0, 0, 0],
-      },
-      { kind: "orb", at: [0.6, 0.55], size: 0.4, palette: "lime" },
+      it("capsule", 0, 0, 1.9, "ocean", { turn: [0, 0, 0.06] }),
+      deep("halfpipe", 0, 0, -0.5, 1.8, "violet"),
+      it("orb", 0.6, 0.55, 0.4, "lime"),
     ],
   },
   "persona-weekend-warrior": {
     items: [
-      {
-        kind: "star",
-        at: [-0.25, 0.2],
-        size: 1.2,
-        palette: "ember",
-        spin: 0.6,
-      },
-      {
-        kind: "star",
-        at: [0.45, -0.35],
-        size: 0.8,
-        palette: "sunset",
-        spin: -0.8,
-      },
+      it("star", -0.25, 0.2, 1.2, "ember", { spin: 0.6 }),
+      it("star", 0.45, -0.35, 0.8, "sunset", { spin: -0.8 }),
     ],
   },
   "persona-guardian": {
     items: [
-      {
-        kind: "lens",
-        at: [0, 0],
-        size: 1.9,
-        palette: "lime",
-        turn: [0, 0.08, 0],
-      },
-      {
-        kind: "orb",
-        at: [0, 0.05, 0.5],
-        size: 0.55,
-        palette: "chrome",
-        glass: true,
-      },
+      it("lens", 0, 0, 1.9, "lime", { turn: [0, 0.08, 0] }),
+      deep("orb", 0, 0.05, 0.5, 0.55, "chrome", { glass: true }),
     ],
   },
   "persona-polyglot": {
     items: [
-      { kind: "orb", at: [-0.45, 0.45], size: 0.6, palette: "sunset" },
-      {
-        kind: "cube",
-        at: [0.45, 0.45],
-        size: 0.55,
-        palette: "ocean",
+      it("orb", -0.45, 0.45, 0.6, "sunset"),
+      it("cube", 0.45, 0.45, 0.55, "ocean", {
         turn: [0.08, 0.12, 0],
         spin: 0.5,
-      },
-      {
-        kind: "star",
-        at: [-0.45, -0.45],
-        size: 0.62,
-        palette: "lime",
-        spin: 1,
-      },
-      {
-        kind: "disc",
-        at: [0.45, -0.45],
-        size: 0.62,
-        palette: "candy",
-        turn: [0.2, 0, 0],
-      },
+      }),
+      it("star", -0.45, -0.45, 0.62, "lime", { spin: 1 }),
+      it("disc", 0.45, -0.45, 0.62, "candy", { turn: [0.2, 0, 0] }),
     ],
   },
   "persona-builder": {
     items: [
-      {
-        kind: "cube",
-        at: [-0.3, -0.45],
-        size: 0.7,
-        palette: "ember",
-        turn: [0.06, 0.12, 0],
-      },
-      {
-        kind: "cube",
-        at: [0.35, -0.45],
-        size: 0.7,
-        palette: "sunset",
-        turn: [0.06, 0.05, 0],
-      },
-      {
-        kind: "cube",
-        at: [0.02, 0.3],
-        size: 0.7,
-        palette: "candy",
-        turn: [0.06, 0.2, 0],
-      },
+      it("cube", -0.3, -0.45, 0.7, "ember", { turn: [0.06, 0.12, 0] }),
+      it("cube", 0.35, -0.45, 0.7, "sunset", { turn: [0.06, 0.05, 0] }),
+      it("cube", 0.02, 0.3, 0.7, "candy", { turn: [0.06, 0.2, 0] }),
     ],
   },
   "persona-metronome": {
     items: [
-      {
-        kind: "stack",
-        at: [0, 0],
-        size: 1.6,
-        palette: "ocean",
+      it("stack", 0, 0, 1.6, "ocean", {
         layers: 5,
         round: true,
         turn: [0.08, 0, 0],
         spin: 0.4,
-      },
+      }),
     ],
   },
   "persona-sprinter": {
     items: [
-      {
-        kind: "quarter",
-        at: [-0.2, 0.05],
-        size: 1.6,
-        palette: "candy",
-        turn: [0, 0.08, 0],
-      },
-      {
-        kind: "capsule",
-        at: [0.4, -0.45],
-        size: 1,
-        palette: "magenta",
-        turn: [0, 0, 0.25],
-      },
+      it("quarter", -0.2, 0.05, 1.6, "candy", { turn: [0, 0.08, 0] }),
+      it("capsule", 0.4, -0.45, 1, "magenta", { turn: [0, 0, 0.25] }),
     ],
   },
   "persona-comeback": {
     items: [
-      {
-        kind: "ring",
-        at: [0, 0],
-        size: 1.8,
-        palette: "aurora",
-        turn: [0.15, 0.05, 0],
-        spin: 0.6,
-      },
-      { kind: "orb", at: [0, 0], size: 0.55, palette: "lime" },
+      it("ring", 0, 0, 1.8, "aurora", { turn: [0.15, 0.05, 0], spin: 0.6 }),
+      it("orb", 0, 0, 0.55, "lime"),
     ],
   },
   "persona-collaborator": {
     items: [
-      {
-        kind: "halfpipe",
-        at: [-0.35, 0],
-        size: 1.25,
-        palette: "violet",
-        turn: [0, 0.18, 0.25],
-      },
-      {
-        kind: "halfpipe",
-        at: [0.35, 0],
-        size: 1.25,
-        palette: "candy",
-        turn: [0, -0.18, -0.25],
-      },
+      it("halfpipe", -0.35, 0, 1.25, "violet", { turn: [0, 0.18, 0.25] }),
+      it("halfpipe", 0.35, 0, 1.25, "candy", { turn: [0, -0.18, -0.25] }),
     ],
   },
   "persona-explorer": {
     items: [
-      {
-        kind: "orb",
-        at: [-0.1, 0.1],
-        size: 1.15,
-        palette: "ocean",
-        glass: true,
-      },
-      {
-        kind: "ring",
-        at: [-0.1, 0.1],
-        size: 1.7,
-        palette: "sunset",
-        turn: [0.1, 0, 0.1],
-        spin: 0.5,
-      },
-      { kind: "star", at: [0.6, 0.6], size: 0.36, palette: "chrome", spin: 1 },
+      it("orb", -0.1, 0.1, 1.15, "ocean", { glass: true }),
+      it("ring", -0.1, 0.1, 1.7, "sunset", { turn: [0.15, 0, 0.1], spin: 0.5 }),
+      it("star", 0.6, 0.6, 0.36, "chrome", { spin: 1 }),
     ],
   },
   "persona-minimalist": {
-    items: [{ kind: "orb", at: [0, 0], size: 1.2, palette: "chrome" }],
+    items: [it("orb", 0, 0, 1.2, "chrome")],
   },
 } satisfies Record<string, Scene>;
 
 export const SCENES: Record<string, Scene> = {
   ...STORY,
+  intro: INTRO,
   hero: HERO,
   ...BENTO,
   ...PERSONA,
@@ -961,6 +750,7 @@ export const SCENES: Record<string, Scene> = {
 
 export type SceneName =
   | StoryScene
+  | "intro"
   | "hero"
-  | keyof typeof BENTO
+  | BentoScene
   | keyof typeof PERSONA;

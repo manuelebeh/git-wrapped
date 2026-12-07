@@ -14,7 +14,7 @@ import {
 import { CopilotSky } from "@/components/backdrop/CopilotSky";
 import {
   SLIDE_FALLBACK as FALLBACK,
-  SLIDE_SCENES as SCENE,
+  slideLook,
 } from "@/components/three/story-scenes";
 import { Universe3D } from "@/components/three/Universe3D";
 import { Link } from "@/i18n/navigation";
@@ -75,7 +75,8 @@ export function Story({
     if (state.finished) onFinished?.();
   }, [state.finished, onFinished]);
   const slide = slides[state.index];
-  const scene = SCENE[slide.id];
+  const look = slideLook(slide.id);
+  const scene = look.scene;
   const opensChapter =
     state.index > 0 && slides[state.index - 1].chapter !== slide.chapter;
 
@@ -146,7 +147,7 @@ export function Story({
     <StoryContext.Provider value={{ playing, reduced }}>
       <MotionConfig reducedMotion="user">
         <StoryAmbient
-          chapter={slide.chapter}
+          look={look}
           reduced={reduced}
           index={state.index}
           onPrevious={() => dispatch({ type: "previous" })}
@@ -167,7 +168,18 @@ export function Story({
           onContextMenu={(event) => event.preventDefault()}
           onClick={onClick}
         >
-          <CopilotSky tinted calm={!slide.art} paused={!playing} />
+          <AnimatePresence initial={false}>
+            <motion.div
+              key={`${look.sky}-${look.hue}`}
+              className="absolute inset-0"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: reduced ? 0 : 0.7 }}
+            >
+              <CopilotSky sky={look.sky} hue={look.hue} paused={!playing} />
+            </motion.div>
+          </AnimatePresence>
 
           {scene ? (
             <Universe3D
@@ -201,7 +213,7 @@ export function Story({
               aria-roledescription={t("slide")}
               aria-label={position}
               data-chapter={slide.chapter}
-              className="absolute inset-0 z-[2] flex flex-col items-center justify-center px-[6cqw] text-key"
+              className="absolute inset-0 z-[2] flex flex-col items-center justify-center px-[6cqw] text-white"
               variants={{
                 enter: (dir: number) => ({ y: reduced ? 0 : `${dir * 100}%` }),
                 center: { y: 0 },

@@ -12,6 +12,7 @@ import { LocaleSwitcher } from "@/components/landing/LocaleSwitcher";
 import { previewSlides } from "@/components/landing/preview-slides";
 import { StoryPreview } from "@/components/landing/StoryPreview";
 import { WrappedForm } from "@/components/landing/WrappedForm";
+import { ASSET_TAGS } from "@/components/story/InlineAsset";
 import { routing } from "@/i18n/routing";
 import { localizedAlternates, localizedPath } from "@/i18n/seo";
 import { currentYear, FIRST_YEAR } from "@/lib/year";
@@ -55,7 +56,7 @@ export async function generateMetadata({
 const settingsLink = (chunks: ReactNode) => (
   <a
     href={GITHUB_PROFILE_SETTINGS}
-    className="text-key underline decoration-key/40 underline-offset-4 transition-colors hover:decoration-key"
+    className="text-white underline decoration-key/60 underline-offset-4 transition-colors hover:decoration-key"
     target="_blank"
     rel="noreferrer"
   >
@@ -96,8 +97,8 @@ export default async function HomePage() {
         >
           <div className="flex flex-col gap-8">
             <Enter>
-              <h1 className="type-display text-balance text-5xl text-key sm:text-7xl xl:text-[6.25rem] 2xl:text-[7.5rem] lg:leading-[1.02]">
-                {t("title")}
+              <h1 className="type-display text-balance text-5xl text-white sm:text-7xl xl:text-[6.25rem] 2xl:text-[7.5rem] lg:leading-[1.02]">
+                {t.rich("title", ASSET_TAGS)}
               </h1>
             </Enter>
             <Enter order={1}>
@@ -115,7 +116,7 @@ export default async function HomePage() {
                     <svg
                       aria-hidden="true"
                       viewBox="0 0 16 16"
-                      className="size-4 text-key"
+                      className="size-4 text-white/60"
                       fill="none"
                       stroke="currentColor"
                       strokeWidth="2"

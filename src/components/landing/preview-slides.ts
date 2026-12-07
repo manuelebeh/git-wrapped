@@ -1,7 +1,7 @@
 import type { StorySlide } from "@/components/story/Story";
+import { breakdownSlide } from "@/components/story/slides/BreakdownSlide";
 import { heatmapSlide } from "@/components/story/slides/HeatmapSlide";
 import { languagesSlide } from "@/components/story/slides/LanguagesSlide";
-import { streakSlide } from "@/components/story/slides/StreakSlide";
 import { timeSlide } from "@/components/story/slides/TimeSlide";
 import { totalSlide } from "@/components/story/slides/TotalSlide";
 import { sampleStats } from "./sample-stats";
@@ -15,7 +15,7 @@ export async function previewSlides(
     totalSlide(stats),
     heatmapSlide(stats),
     timeSlide(stats),
-    streakSlide(stats),
+    breakdownSlide(stats),
     languagesSlide(stats),
   ]);
   return slides

@@ -15,6 +15,7 @@ import {
 import { useRouter } from "@/i18n/navigation";
 import { INTRO, introSpeed } from "@/lib/design/warp";
 import { usePrefersReducedMotion } from "../story/use-prefers-reduced-motion";
+import { Universe3D } from "../three/Universe3D";
 import { WarpCanvas } from "./WarpCanvas";
 
 type Phase = "idle" | "playing" | "revealing";
@@ -147,9 +148,15 @@ function IntroOverlay({
   onSkip: () => void;
 }) {
   const t = useTranslations("Story");
+  // The solids burst around the name once the stars have jumped.
+  const [ring, setRing] = useState(false);
+  useEffect(() => {
+    const timer = window.setTimeout(() => setRing(true), INTRO.jump);
+    return () => window.clearTimeout(timer);
+  }, []);
   return (
     <motion.div
-      data-chapter="activity"
+      data-chapter="rhythm"
       className="fixed inset-0 z-[100] cursor-pointer overflow-hidden bg-ground"
       style={{ pointerEvents: revealing ? "none" : "auto" }}
       animate={
@@ -166,7 +173,7 @@ function IntroOverlay({
 
         {/* Before the jump: the login, a quiet label that the stars overtake. */}
         <motion.p
-          className="type-display-light absolute inset-x-0 top-1/2 -translate-y-1/2 px-6 text-center text-xl tracking-[0.3em] text-key sm:text-3xl"
+          className="type-display-light absolute inset-x-0 top-1/2 -translate-y-1/2 px-6 text-center text-xl tracking-[0.3em] text-white sm:text-3xl"
           initial={{ opacity: 0, scale: 0.9 }}
           animate={{ opacity: [0, 1, 1, 0], scale: [0.9, 1, 1.15, 1.3] }}
           transition={{
@@ -200,7 +207,11 @@ function IntroOverlay({
           />
         ))}
 
-        {/* The title card: a soft shape of light that sharpens into the name. */}
+        {/* The title card: solids burst out around the name (the Universe banner), behind a
+            soft shape of light that sharpens into the name. */}
+        {ring ? (
+          <Universe3D scene="intro" className="absolute inset-0" />
+        ) : null}
         <motion.div
           className="absolute top-1/2 left-1/2 size-[70vmin] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[conic-gradient(from_200deg,var(--ramp-3),var(--ramp-5),var(--ramp-6),var(--ramp-4),var(--ramp-3))] blur-[90px]"
           initial={{ opacity: 0, scale: 0.6 }}
@@ -213,10 +224,10 @@ function IntroOverlay({
           animate={{ opacity: 1, scale: 1, filter: "blur(0px)" }}
           transition={{ delay: jump + 0.1, duration: 1, ease: ENTER }}
         >
-          <p className="type-display max-w-full text-[clamp(2.25rem,9vw,8rem)] text-key [overflow-wrap:anywhere]">
+          <p className="type-display max-w-full text-[clamp(2.25rem,9vw,8rem)] text-white [overflow-wrap:anywhere]">
             {target.login}
           </p>
-          <p className="type-display-light text-[clamp(1.25rem,3.4vw,2.75rem)] text-key/80">
+          <p className="type-display-light text-[clamp(1.25rem,3.4vw,2.75rem)] text-white/55">
             Wrapped {target.year}
           </p>
         </motion.div>

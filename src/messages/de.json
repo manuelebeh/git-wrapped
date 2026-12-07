@@ -1,7 +1,7 @@
 {
   "Home": {
     "eyebrow": "Git Wrapped {year}",
-    "title": "Dein Jahr in Code",
+    "title": "Dein Jahr <code></code> in Code",
     "subtitle": "Dein GitHub-Jahr als kurze Story, in wenigen Sekunden.",
     "usernameLabel": "GitHub-Benutzername",
     "usernamePlaceholder": "octocat",
@@ -64,7 +64,7 @@
   "Slides": {
     "intro": {
       "eyebrow": "{progress, select, yes {{year} in Code, bis jetzt} other {{year} in Code}}",
-      "body": "Lass uns dein GitHub-Jahr zurückspulen.",
+      "body": "Lass uns dein <globe></globe> GitHub-Jahr zurückspulen.",
       "label": "{progress, select, yes {{year} in Code bis jetzt} other {{year} in Code}}: {name}."
     },
     "total": {
@@ -74,55 +74,39 @@
       "same": "<data>Genauso viele</data> {progress, select, yes {wie zum selben Zeitpunkt {previous}} other {wie {previous}}}."
     },
     "breakdown": {
-      "title": "Dein Jahr in vier Zahlen",
-      "commits": "{count, plural, one {Commit} other {Commits}}",
-      "pullRequests": "{count, plural, one {Pull Request} other {Pull Requests}}",
-      "issues": "{count, plural, one {Issue} other {Issues}}",
-      "reviews": "{count, plural, one {Review} other {Reviews}}",
+      "title": "Dein Jahr, Zeile für Zeile <commit></commit>",
       "private": "Von deinen {total} Beiträgen <data>{count, plural, one {ist # privat} other {sind # privat}}</data>: Wir sehen, wie viele, aber nicht welche."
     },
     "heatmap": {
-      "title": "Dein aktivster Monat: <data>{month}</data>",
+      "title": "Dein aktivster Monat: <flame></flame> <data>{month}</data>",
       "body": "{count, plural, one {# Beitrag} other {# Beiträge}} in diesem Monat"
     },
     "streak": {
-      "body": "{count, plural, one {Tag am Stück: deine längste Serie} other {Tage am Stück: deine längste Serie}}",
       "range": "Vom {start} bis {end}",
-      "oneDay": "Am {date}",
-      "daysOff": "{count, plural, =0 {Und <data>kein einziger freier Tag</data>.} one {Und <data># freier Tag</data> zum Durchatmen.} other {Und <data># freie Tage</data> zum Durchatmen.}}"
+      "oneDay": "Am {date}"
     },
     "rhythm": {
-      "title": "Dein Tag: <data>{weekday}</data>",
+      "title": "Dein Tag: <pulse></pulse> <data>{weekday}</data>",
       "weekend": "<data>{weekend}</data> deiner Beiträge am Wochenende.",
       "peak": "Am meisten committest du gegen <data>{hour}</data>."
     },
     "languages": {
-      "title": "Deine Nummer eins: <data>{name}</data>",
+      "title": "Deine Nummer eins: <star></star> <data>{name}</data>",
       "other": "Andere Sprachen: {share}"
     },
     "repositories": {
-      "title": "Wo du am meisten committet hast",
+      "title": "Wo du am meisten committet hast <repo></repo>",
       "commits": "{count, plural, one {# Commit} other {# Commits}}",
       "created": "{count, plural, one {<data># neues Repository</data> erstellt.} other {<data># neue Repositorys</data> erstellt.}}",
       "stars": "{count, plural, one {<data># Stern</data> für deine Repositorys bekommen.} other {<data># Sterne</data> für deine Repositorys bekommen.}}"
     },
-    "commits": {
-      "body": "{count, plural, one {Commit} other {Commits}}",
-      "pushes": "{count, plural, one {# öffentlicher Push} other {# öffentliche Pushes}} im selben Zeitraum.",
-      "pushesPartial": "{count, plural, one {# öffentlicher Push} other {# öffentliche Pushes}} in dem Fenster, das GitHub noch zeigt. Ältere Pushes verlassen das Protokoll.",
-      "pushesNone": "GitHub listet in diesem Fenster keinen öffentlichen Push mehr."
-    },
-    "pulls": {
-      "body": "{count, plural, one {geöffneter Pull Request} other {geöffnete Pull Requests}}",
-      "line": "Reviews und Commits stehen auf anderen Folien. Hier sind die Anfragen, die du auf den Tisch gelegt hast."
-    },
     "time": {
       "body": "{count, plural, one {geschätzte Stunde an der Tastatur} other {geschätzte Stunden an der Tastatur}}",
-      "note": "Aus dem Beitragskalender gelesen, nicht aus einer Stoppuhr.",
       "google": "Bei diesem Umfang ist die Frage fair: schreibst du Google neu?",
       "bachelor": "So viel Zeit hat einen Status: single. GitHub hat deine Abende behalten.",
       "quiet": "Wenige Stunden. Du hast ein Leben neben dem Repository behalten, und das sieht man.",
-      "steady": "Ein gehaltenes Tempo, ohne den ganzen Kalender herzugeben."
+      "steady": "Ein gehaltenes Tempo, ohne den ganzen Kalender herzugeben.",
+      "daysOffLabel": "Freie Tage"
     },
     "obsession": {
       "title": "Das Projekt, das die meiste Zeit genommen hat",
@@ -146,11 +130,11 @@
       }
     },
     "origin": {
-      "title": "Wo es angefangen hat",
+      "title": "Wo es angefangen hat <rocket></rocket>",
       "body": "Dein erstes öffentliches Repository, <data>{name}</data>, am {date}."
     },
     "trophies": {
-      "title": "Trophäen, die du erhalten hast",
+      "title": "Trophäen, die du erhalten hast <trophy></trophy>",
       "detail": "{tier, select, bronze {in Bronze} silver {in Silber} gold {in Gold} other {bereits erhalten}}{times}"
     },
     "persona": {

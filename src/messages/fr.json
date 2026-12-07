@@ -1,7 +1,7 @@
 {
   "Home": {
     "eyebrow": "Git Wrapped {year}",
-    "title": "Ton année en code",
+    "title": "Ton année <code></code> en code",
     "subtitle": "Ton année GitHub en courte story, en quelques secondes.",
     "usernameLabel": "Pseudo GitHub",
     "usernamePlaceholder": "octocat",
@@ -64,7 +64,7 @@
   "Slides": {
     "intro": {
       "eyebrow": "{progress, select, yes {{year} en code, jusqu'ici} other {{year} en code}}",
-      "body": "On rembobine ton année sur GitHub.",
+      "body": "On rembobine ton année sur <globe></globe> GitHub.",
       "label": "{progress, select, yes {{year} en code jusqu'ici} other {{year} en code}} : {name}."
     },
     "total": {
@@ -74,55 +74,39 @@
       "same": "<data>Pile autant</data> {progress, select, yes {qu'à la même date en {previous}} other {qu'en {previous}}}."
     },
     "breakdown": {
-      "title": "Ton année en quatre chiffres",
-      "commits": "{count, plural, one {commit} other {commits}}",
-      "pullRequests": "{count, plural, one {pull request} other {pull requests}}",
-      "issues": "{count, plural, one {issue} other {issues}}",
-      "reviews": "{count, plural, one {revue de code} other {revues de code}}",
+      "title": "Ton année, ligne par ligne <commit></commit>",
       "private": "Sur tes {total} contributions, <data>{count, plural, one {# est privée} other {# sont privées}}</data> : on en voit le nombre, pas le détail."
     },
     "heatmap": {
-      "title": "Ton mois le plus chargé : <data>{month}</data>",
+      "title": "Ton mois le plus chargé : <flame></flame> <data>{month}</data>",
       "body": "{count, plural, one {# contribution} other {# contributions}} ce mois-là"
     },
     "streak": {
-      "body": "{count, plural, one {jour d'affilée : ta plus longue série} other {jours d'affilée : ta plus longue série}}",
       "range": "Du {start} au {end}",
-      "oneDay": "Le {date}",
-      "daysOff": "{count, plural, =0 {Et <data>pas un seul jour off</data>.} one {Et <data># jour off</data> pour souffler.} other {Et <data># jours off</data> pour souffler.}}"
+      "oneDay": "Le {date}"
     },
     "rhythm": {
-      "title": "Ton jour : le <data>{weekday}</data>",
+      "title": "Ton jour : le <pulse></pulse> <data>{weekday}</data>",
       "weekend": "<data>{weekend}</data> de tes contributions le week-end.",
       "peak": "Tu commites le plus vers <data>{hour}</data>."
     },
     "languages": {
-      "title": "Ton numéro un : <data>{name}</data>",
+      "title": "Ton numéro un : <star></star> <data>{name}</data>",
       "other": "Autres langages : {share}"
     },
     "repositories": {
-      "title": "Là où tu as le plus commité",
+      "title": "Là où tu as le plus commité <repo></repo>",
       "commits": "{count, plural, one {# commit} other {# commits}}",
       "created": "{count, plural, one {<data># nouveau repo</data> créé.} other {<data># nouveaux repos</data> créés.}}",
       "stars": "{count, plural, one {<data># étoile</data> gagnée sur tes repos.} other {<data># étoiles</data> gagnées sur tes repos.}}"
     },
-    "commits": {
-      "body": "{count, plural, one {commit envoyé} other {commits envoyés}}",
-      "pushes": "{count, plural, one {# push public} other {# push publics}} sur la même période.",
-      "pushesPartial": "{count, plural, one {# push public} other {# push publics}} dans la fenêtre que GitHub montre encore. Les plus anciens quittent le registre.",
-      "pushesNone": "GitHub ne liste plus de push public dans cette fenêtre."
-    },
-    "pulls": {
-      "body": "{count, plural, one {pull request ouverte} other {pull requests ouvertes}}",
-      "line": "Les revues et les commits sont sur d'autres diapos. Ici, les demandes que tu as posées sur la table."
-    },
     "time": {
       "body": "{count, plural, one {heure estimée au clavier} other {heures estimées au clavier}}",
-      "note": "Lu dans le calendrier de contributions, pas dans un chronomètre.",
       "google": "À ce volume, la question est juste : tu es en train de recoder Google ?",
       "bachelor": "Autant de temps, ça a un statut : célibataire. GitHub a gardé tes soirées.",
       "quiet": "Peu d'heures. Tu as gardé une vie à côté du dépôt, et ça se voit.",
-      "steady": "Un rythme tenu, sans offrir le calendrier entier."
+      "steady": "Un rythme tenu, sans offrir le calendrier entier.",
+      "daysOffLabel": "Jours off"
     },
     "obsession": {
       "title": "Le projet qui a pris le plus de temps",
@@ -146,11 +130,11 @@
       }
     },
     "origin": {
-      "title": "Là où ça a commencé",
+      "title": "Là où ça a commencé <rocket></rocket>",
       "body": "Ton premier dépôt public, <data>{name}</data>, le {date}."
     },
     "trophies": {
-      "title": "Les trophées que tu as reçus",
+      "title": "Les trophées que tu as reçus <trophy></trophy>",
       "detail": "{tier, select, bronze {en bronze} silver {en argent} gold {en or} other {reçu}}{times}"
     },
     "persona": {

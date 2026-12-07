@@ -36,7 +36,7 @@ export function AboutDialog({
       >
         <div className="type-text flex flex-col gap-4 p-8 text-white/70">
           <div className="flex items-start justify-between gap-6">
-            <h2 id={titleId} className="type-display text-xl text-key">
+            <h2 id={titleId} className="type-display text-xl text-white">
               {title}
             </h2>
             <button

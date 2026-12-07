@@ -2,6 +2,7 @@ import { getFormatter, getTranslations } from "next-intl/server";
 import { displaySize } from "@/lib/design/fit";
 import { shortRepoName } from "@/lib/stats/portrait";
 import type { WrappedStats } from "@/lib/stats/types";
+import { ASSET_MARKUP, ASSET_TAGS, plain } from "../InlineAsset";
 import { Body, Data, Headline, Reveal } from "../primitives";
 import type { StorySlide } from "../Story";
 
@@ -24,11 +25,11 @@ export async function originSlide(
     chapter: "you",
     art: "ripples",
     duration: 5600,
-    label: `${t("title")}. ${t.markup("body", { ...values, data: (c) => c })}`,
+    label: `${plain(t.markup("title", ASSET_MARKUP))}. ${t.markup("body", { ...values, data: (c) => c })}`,
     content: (
       <>
         <Reveal>
-          <Headline>{t("title")}</Headline>
+          <Headline>{t.rich("title", ASSET_TAGS)}</Headline>
         </Reveal>
         <Reveal order={1}>
           <p

@@ -1,5 +1,6 @@
 import { getFormatter, getTranslations } from "next-intl/server";
 import type { WrappedStats } from "@/lib/stats/types";
+import { ASSET_MARKUP, ASSET_TAGS, plain } from "../InlineAsset";
 import { Data, Headline, RankRow, Reveal } from "../primitives";
 import type { StorySlide } from "../Story";
 
@@ -21,7 +22,7 @@ export async function languagesSlide(
     chapter: "code",
     art: "blobs",
     duration: 5500,
-    label: `${t.markup("title", { name: top[0].name, data: (c) => c })}. ${top
+    label: `${plain(t.markup("title", { ...ASSET_MARKUP, name: top[0].name, data: (c) => c }))}. ${top
       .map(
         (language, i) =>
           `${i + 1}. ${language.name}, ${percent(language.share)}`,
@@ -32,6 +33,7 @@ export async function languagesSlide(
         <Reveal>
           <Headline>
             {t.rich("title", {
+              ...ASSET_TAGS,
               name: top[0].name,
               data: (chunks) => <Data>{chunks}</Data>,
             })}

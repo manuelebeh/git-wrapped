@@ -66,7 +66,7 @@ describe("cardContent", () => {
     expect(card.numbers).toEqual([]);
     expect(card.quiet).toMatch(/quiet/);
     expect(card.quiet).not.toMatch(/</);
-    expect(card.ink).toBe(COLOURS.green);
+    expect(card.ink).toBe(COLOURS.white);
   });
 });
 

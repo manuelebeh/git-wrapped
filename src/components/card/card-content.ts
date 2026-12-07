@@ -44,7 +44,7 @@ export function cardContent(
   if (stats.totals.contributions === 0 || !persona) {
     return {
       ...base,
-      ink: COLOURS.green,
+      ink: COLOURS.white,
       persona: null,
       quiet: t.markup("Slides.quiet.headline", {
         year: stats.year,

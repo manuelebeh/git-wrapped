@@ -1,5 +1,6 @@
 import { getTranslations } from "next-intl/server";
 import type { WrappedStats } from "@/lib/stats/types";
+import { ASSET_MARKUP, ASSET_TAGS, plain } from "../InlineAsset";
 import { Headline, Reveal } from "../primitives";
 import type { StorySlide } from "../Story";
 
@@ -19,7 +20,7 @@ export async function trophiesSlide(
     art: "blobs",
     duration: 6000,
     label: [
-      `${t("title")}.`,
+      `${plain(t.markup("title", ASSET_MARKUP))}.`,
       ...trophies.map(
         (trophy) =>
           `${trophy.name}, ${detail(trophy.tier ?? "default", trophy.times)}.`,
@@ -28,7 +29,7 @@ export async function trophiesSlide(
     content: (
       <>
         <Reveal>
-          <Headline>{t("title")}</Headline>
+          <Headline>{t.rich("title", ASSET_TAGS)}</Headline>
         </Reveal>
         <ul className="mt-[8cqw] grid w-full grid-cols-2 gap-[4cqw]">
           {trophies.map((trophy, i) => (

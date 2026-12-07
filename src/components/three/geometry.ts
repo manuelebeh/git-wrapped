@@ -2,6 +2,7 @@ import {
   type BufferGeometry,
   CapsuleGeometry,
   Color,
+  ConeGeometry,
   ExtrudeGeometry,
   Float32BufferAttribute,
   Shape,
@@ -61,6 +62,14 @@ function build(kind: BaseKind): BufferGeometry {
       return new SphereGeometry(0.5, 64, 48);
     case "cube":
       return new RoundedBoxGeometry(0.8, 0.8, 0.8, 6, 0.12);
+    case "arc":
+      return new TorusGeometry(0.4, 0.13, 32, 64, Math.PI);
+    case "blob":
+      return blob();
+    case "cone":
+      return new ConeGeometry(0.42, 0.9, 64, 1);
+    case "keycap":
+      return extrude(keycap(0.8, 0.22), 0.3, 0.07);
     case "capsule":
       return new CapsuleGeometry(0.17, 0.62, 12, 32).rotateZ(Math.PI / 2);
   }
@@ -121,6 +130,48 @@ function halfRing(r: number, band: number): Shape {
   shape.absarc(0, 0, r - band, Math.PI, 0, true);
   shape.lineTo(r, 0);
   return shape;
+}
+
+/** A rounded square of side `side` with a rounded hole, the band `band` wide. */
+function keycap(side: number, band: number): Shape {
+  const shape = roundedSquare(side, side * 0.28);
+  const hole = roundedSquare(side - band * 2, (side - band * 2) * 0.22);
+  shape.holes.push(hole);
+  return shape;
+}
+
+function roundedSquare(side: number, r: number): Shape {
+  const h = side / 2;
+  const shape = new Shape();
+  shape.moveTo(-h + r, -h);
+  shape.lineTo(h - r, -h);
+  shape.quadraticCurveTo(h, -h, h, -h + r);
+  shape.lineTo(h, h - r);
+  shape.quadraticCurveTo(h, h, h - r, h);
+  shape.lineTo(-h + r, h);
+  shape.quadraticCurveTo(-h, h, -h, h - r);
+  shape.lineTo(-h, -h + r);
+  shape.quadraticCurveTo(-h, -h, -h + r, -h);
+  return shape;
+}
+
+/** A soft sphere with a few slow bumps (smooth sines, no noise texture). */
+function blob(): BufferGeometry {
+  const geometry = new SphereGeometry(0.5, 96, 64);
+  const position = geometry.getAttribute("position");
+  for (let i = 0; i < position.count; i++) {
+    const x = position.getX(i);
+    const y = position.getY(i);
+    const z = position.getZ(i);
+    const bump =
+      1 +
+      0.12 * Math.sin(x * 5.1 + y * 2.3) +
+      0.08 * Math.sin(y * 6.7 - z * 3.1) +
+      0.06 * Math.sin(z * 7.9 + x * 1.7);
+    position.setXYZ(i, x * bump, y * bump, z * bump);
+  }
+  geometry.computeVertexNormals();
+  return geometry;
 }
 
 /** A quarter disc of radius `r`, its corner at the origin. */

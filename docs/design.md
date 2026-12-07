@@ -27,6 +27,8 @@ A "syntax highlighting" palette on a night-blue ground, under a Copilot-blue sky
 | `lilac`  | `#B5A3FF` | 8.7:1              | Persona only (US-12)                       |
 | `coral`  | `#FF9C7D` | 9.1:1              | Persona only (US-12)                       |
 
+- **Text is white.** Words that carry the data are full white; the rest of a sentence is translucent white (about 50%), like GitHub's Copilot pages. Keys and hues never colour text: they live in the solids, the skies, the inline assets, bars, glows and rings.
+- Green is kept to a minimum: the Activity chapter glows lilac-blue, not green.
 - Text on a `key` fill (a pill, a bar) is `ground`.
 - The sky has four tokens, `sky-1` to `sky-4` (indigo, violet-blue, Copilot blue, aurora green). Each key also has a `ramp` of 6 colours, used only by art (the opening sequence). A ramp never runs through its key's hue only: a green chapter glows with blue and gold at its cores, so slides do not look monochrome.
 - The persona slide and the share card take the persona's own key (US-12): one of the four chapter keys, or `lilac` or `coral`, which are never a chapter's key. It is set with `data-key` and listed in `src/components/persona/personas.ts`. It is the only slide whose colour depends on the data.
@@ -61,7 +63,13 @@ Mona Sans is the primary face. Archivo and Geist stay on the page as fallbacks a
 
 ## 5. Sky, 3D solids and grain
 
-**The Copilot sky** (`src/components/backdrop/CopilotSky.tsx`, CSS only) is behind every screen: the night-blue ground, a violet-blue glow falling from the top, thin lines of light (blue, green, violet, cyan) curving along the horizon and drifting slowly, a little star dust, grain and a vignette. In the story the glow is tinted with the chapter's key; a slide without `art` (the heatmap) gets a calmer sky.
+**The Copilot sky** (`src/components/backdrop/CopilotSky.tsx`, CSS only) is behind every screen, in five variants after GitHub's own pages: `aurora` (lines of light curving along the horizon, the Copilot hero), `arcs` (concentric purple arcs falling from the top), `planet` (a glowing planet horizon, the dashboard), `nebula` (soft colour clouds drifting) and `spotlight` (a glow from the top only). Each takes a `hue` (violet, blue, magenta, teal, ember). Star dust, grain and a vignette sit on all of them.
+
+- Each slide has its own look (`story-scenes.ts`: sky, hue, composition), and consecutive slides never share one, so the story moves through several colours.
+- On desktop the ground around the frame is the same sky, blurred and dimmed, so the frame reads as a window onto it. The keys (← → space) sit in a glass pill under the frame.
+- The recap's cards each get a small sky of their own, in turn.
+
+**Inline assets** (`src/components/story/InlineAsset.tsx`): small lacquered pills and orbs carrying a GitHub Octicon (or a glowing `{ }`), the height of a capital, set inside a sentence like Universe's titles. Messages place them with empty tags (`<code></code>`, `<repo></repo>`…), so each language puts them where its sentence wants them. They also mark the rows of lists and the labels of the recap's cards. Decorative: hidden from screen readers.
 
 **Universe solids** (`src/components/three/`, three.js with React Three Fiber) are the art of each slide, in the poster language of GitHub Universe: stacked extrusions, half-pipes, arches, quarter discs, petals, orbs, four-point stars, rounded and glass cubes, rings and capsules, painted with vertical gradients (`PALETTES` in `scenes.ts`) under a glossy clear coat, with fine white wires and nodes.
 
@@ -71,7 +79,9 @@ Mona Sans is the primary face. Archivo and Geist stay on the page as fallbacks a
 - Pausing the story stops their clock. With `prefers-reduced-motion` they are drawn once in their final pose. Off screen or in a hidden tab the canvas stops.
 - Lighting comes from light panels built in the scene: no HDR file, as the CSP allows no outside fetch.
 - Without WebGL, the CSS solids (`UniverseField.tsx`) stand in on the slides, and the SVG shapes on the persona.
-- The landing has a hero composition around the story preview; the persona slide has one composition per persona; the recap's key cards carry one solid each.
+- Slides that fill the frame (lists, bars) take a `corners` composition, whose solids keep to the corners.
+- The opening title card rings the user's name with solids that burst out of the centre and settle.
+- The landing has a hero composition around the story preview; the persona slide has one composition per persona; the recap's key cards carry one solid each. Hovering (or tapping) a recap card wakes it: its solid spins faster, or a random solid rises in its corner.
 - **Grain:** fine monochrome noise over the sky, re-rolled about 12 times a second, overlay blend, low strength. Never over the avatar.
 - The share card (next/og) cannot draw 3D: it keeps the persona's SVG shapes.
 
@@ -104,18 +114,18 @@ Motion uses the `motion` package. Every slide plays in the same order:
 
 ## 7. Slides
 
-| #   | Slide        | Story | Chapter  | Template                                    |
-| --- | ------------ | ----- | -------- | ------------------------------------------- |
-| 1   | Intro        | US-04 | Activity | Teaser: avatar, name, year                  |
-| 2   | Total        | US-05 | Activity | Hero count, then the change vs last year    |
-| 3   | Breakdown    | US-06 | Activity | Stat grid of four numbers                   |
-| 4   | Heatmap      | US-07 | Activity | Chart: the contribution grid, busiest month |
-| 5   | Streak       | US-08 | Rhythm   | Hero count (days), dates, days off          |
-| 6   | Rhythm       | US-09 | Rhythm   | Stat + chart: weekday, weekend, hours       |
-| 7   | Languages    | US-10 | Code     | Ranked list of 5 with shares                |
-| 8   | Repositories | US-11 | Code     | Ranked list, repositories created, stars    |
-| 9   | Persona      | US-12 | You      | Reveal: name, pop shapes, one line          |
-| 10  | Summary      | US-13 | You      | Share card and share buttons                |
+| #   | Slide        | Story | Chapter  | Template                                                                       |
+| --- | ------------ | ----- | -------- | ------------------------------------------------------------------------------ |
+| 1   | Intro        | US-04 | Activity | Teaser: avatar, name, year                                                     |
+| 2   | Total        | US-05 | Activity | Hero count, then the change vs last year                                       |
+| 3   | Breakdown    | US-06 | Activity | Divided list with bars: commits, pull requests, issues, reviews, public pushes |
+| 4   | Heatmap      | US-07 | Activity | Chart: the contribution grid, busiest month                                    |
+| 5   | Rhythm       | US-09 | Rhythm   | Weekday bars, weekend share, peak hour                                         |
+| 6   | Time         | US-08 | Rhythm   | Hero count (hours), then streak and days off in a divided list                 |
+| 7   | Languages    | US-10 | Code     | Ranked list of 5 with shares                                                   |
+| 8   | Repositories | US-11 | Code     | Ranked list, repositories created, stars                                       |
+| 9   | Persona      | US-12 | You      | Reveal: name, pop shapes, one line                                             |
+| 10  | Summary      | US-13 | You      | Share card and share buttons                                                   |
 
 The empty year (US-14) is intro, a "quiet year" slide and the summary, in the Activity chapter.
 

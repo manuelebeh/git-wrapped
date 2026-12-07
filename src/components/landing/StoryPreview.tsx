@@ -7,7 +7,7 @@ import type { StorySlide } from "@/components/story/Story";
 import { StoryContext } from "@/components/story/StoryContext";
 import { UniverseField } from "@/components/story/UniverseField";
 import { usePrefersReducedMotion } from "@/components/story/use-prefers-reduced-motion";
-import { SLIDE_FALLBACK, SLIDE_SCENES } from "@/components/three/story-scenes";
+import { SLIDE_FALLBACK, slideLook } from "@/components/three/story-scenes";
 import { Universe3D } from "@/components/three/Universe3D";
 import { DURATION, EASE } from "@/lib/design/motion";
 
@@ -33,7 +33,8 @@ export function StoryPreview({
   const [hidden, setHidden] = useState(false);
   const playing = !reduced && !paused && onScreen && !hidden;
   const slide = slides[index];
-  const scene = SLIDE_SCENES[slide.id];
+  const look = slideLook(slide.id);
+  const scene = look.scene;
 
   const root = useRef<HTMLElement>(null);
   useEffect(() => {
@@ -61,7 +62,18 @@ export function StoryPreview({
           className="relative aspect-9/16 w-full select-none overflow-hidden rounded-2xl bg-ground shadow-[0_40px_120px_-40px_rgb(0_0_0/0.9)] ring-1 ring-white/10 [container-type:inline-size]"
         >
           <div aria-hidden="true" className="absolute inset-0">
-            <CopilotSky tinted calm={!slide.art} paused={!playing} />
+            <AnimatePresence initial={false}>
+              <motion.div
+                key={`${look.sky}-${look.hue}`}
+                className="absolute inset-0"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: reduced ? 0 : 0.7 }}
+              >
+                <CopilotSky sky={look.sky} hue={look.hue} paused={!playing} />
+              </motion.div>
+            </AnimatePresence>
             {scene ? (
               <Universe3D
                 scene={scene}
@@ -81,7 +93,7 @@ export function StoryPreview({
               <motion.div
                 key={slide.id}
                 data-chapter={slide.chapter}
-                className="absolute inset-0 flex flex-col items-center justify-center px-[6cqw] text-key"
+                className="absolute inset-0 flex flex-col items-center justify-center px-[6cqw] text-white"
                 initial={{ y: reduced ? 0 : "100%" }}
                 animate={{ y: 0 }}
                 exit={{ y: reduced ? 0 : "-100%" }}

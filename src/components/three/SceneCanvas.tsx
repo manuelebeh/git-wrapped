@@ -27,10 +27,13 @@ export default function SceneCanvas({
   scene,
   playing,
   reduced,
+  excited = false,
 }: {
   scene: SceneName;
   playing: boolean;
   reduced: boolean;
+  /** Spin faster (a hovered bento card). */
+  excited?: boolean;
 }) {
   return (
     <Canvas
@@ -48,6 +51,7 @@ export default function SceneCanvas({
         name={scene}
         playing={playing}
         reduced={reduced}
+        excited={excited}
       />
     </Canvas>
   );
@@ -111,29 +115,43 @@ function useFrameUnits() {
   return { w, h, unit };
 }
 
+/** The composition's clocks: `t` drives the entrance and the float, `spin` the spins. */
+interface Clock {
+  t: number;
+  spin: number;
+}
+
 function Composition({
   name,
   playing,
   reduced,
+  excited,
 }: {
   name: SceneName;
   playing: boolean;
   reduced: boolean;
+  excited: boolean;
 }) {
   const scene = SCENES[name];
-  const time = useRef(reduced ? 10 : 0);
+  const time = useRef<Clock>({ t: reduced ? 10 : 0, spin: 0 });
+  const speed = useRef(1);
   const root = useRef<Group>(null);
   const lean = usePointerLean(reduced);
   const invalidate = useThree((state) => state.invalidate);
 
   // Switching the frame loop back on needs a first frame to start it.
   useEffect(() => {
-    if (reduced) time.current = 10;
+    if (reduced) time.current.t = 10;
     if (playing || reduced) invalidate();
   }, [playing, reduced, invalidate]);
 
   useFrame((_, delta) => {
-    if (playing && !reduced) time.current += Math.min(delta, 0.05);
+    if (playing && !reduced) {
+      const step = Math.min(delta, 0.05);
+      speed.current += ((excited ? 5 : 1) - speed.current) * 0.08;
+      time.current.t += step;
+      time.current.spin += step * speed.current;
+    }
     const group = root.current;
     if (!group) return;
     group.rotation.y += (lean.current[0] * 0.18 - group.rotation.y) * 0.05;
@@ -149,6 +167,7 @@ function Composition({
           item={item}
           index={index}
           time={time}
+          burst={scene.enter === "burst"}
         />
       ))}
       {scene.wires?.map((wire, index) => (
@@ -163,10 +182,12 @@ function Item({
   item,
   index,
   time,
+  burst,
 }: {
   item: SceneItem;
   index: number;
-  time: RefObject<number>;
+  time: RefObject<Clock>;
+  burst: boolean;
 }) {
   const { w, h, unit } = useFrameUnits();
   const group = useRef<Group>(null);
@@ -179,20 +200,25 @@ function Item({
   useFrame(() => {
     const node = group.current;
     if (!node) return;
-    const t = time.current;
+    const { t, spin } = time.current;
     const enter = easeOut(clamp((t - delay) / ENTER));
     const float = Math.sin(t * 0.9 + phase) * 0.05 * unit;
-    node.position.set(
-      base.x,
-      base.y - (1 - enter) * 0.9 * unit + float * enter,
-      base.z,
-    );
+    if (burst) {
+      // Out of the centre, like a burst that settles.
+      node.position.set(base.x * enter, base.y * enter + float * enter, base.z);
+    } else {
+      node.position.set(
+        base.x,
+        base.y - (1 - enter) * 0.9 * unit + float * enter,
+        base.z,
+      );
+    }
     node.scale.setScalar(
       Math.max(item.size * unit * (0.4 + 0.6 * enter), 1e-3),
     );
     node.rotation.set(
       turn[0] * TAU + (1 - enter) * 0.6,
-      turn[1] * TAU + ((item.spin ?? 0) * t * TAU) / 10,
+      turn[1] * TAU + ((item.spin ?? 0.15) * spin * TAU) / 10,
       turn[2] * TAU,
     );
     node.visible = enter > 0;
@@ -312,7 +338,7 @@ function glassMaterial(palette: Palette): MeshPhysicalMaterial {
   return material;
 }
 
-function Wire({ wire, time }: { wire: SceneWire; time: RefObject<number> }) {
+function Wire({ wire, time }: { wire: SceneWire; time: RefObject<Clock> }) {
   const { w, h, unit } = useFrameUnits();
   const group = useRef<Group>(null);
   const points = useMemo(
@@ -324,7 +350,7 @@ function Wire({ wire, time }: { wire: SceneWire; time: RefObject<number> }) {
   );
   useFrame(() => {
     if (group.current) {
-      const enter = easeOut(clamp((time.current - 0.4) / ENTER));
+      const enter = easeOut(clamp((time.current.t - 0.4) / ENTER));
       group.current.scale.setScalar(Math.max(enter, 1e-3));
       group.current.visible = enter > 0;
     }

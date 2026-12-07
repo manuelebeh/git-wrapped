@@ -62,8 +62,8 @@
   --ramp-pink-5: #ff9ad1;
   --ramp-pink-6: #ffe6f3;
 
-  /* The chapter in use (§2): set by data-chapter, green by default. */
-  --key: var(--key-green);
+  /* The chapter in use (§2): set by data-chapter. Colour of the marks only: text is white. */
+  --key: var(--key-lilac);
   --ramp-1: var(--ramp-green-1);
   --ramp-2: var(--ramp-green-2);
   --ramp-3: var(--ramp-green-3);
@@ -110,7 +110,7 @@
 }
 
 [data-chapter="activity"] {
-  --key: var(--key-green);
+  --key: var(--key-lilac);
   --ramp-1: var(--ramp-green-1);
   --ramp-2: var(--ramp-green-2);
   --ramp-3: var(--ramp-green-3);
@@ -220,7 +220,7 @@
   aspect-ratio: 9 / 16;
   overflow: hidden;
   background: var(--ground);
-  color: var(--key);
+  color: var(--white);
   padding: env(safe-area-inset-top) env(safe-area-inset-right)
     env(safe-area-inset-bottom) env(safe-area-inset-left);
 }
@@ -236,14 +236,15 @@
 /* A desktop screen (design §4): a larger, rounded frame, with the ambient light around it. */
 @media (min-width: 900px) and (orientation: landscape) {
   :root {
-    --story-w: min(560px, calc((100dvh - 4rem) * 9 / 16));
+    --story-w: min(560px, calc((100dvh - 8rem) * 9 / 16));
   }
 
   .story-frame {
-    border-radius: 4px;
+    border-radius: 20px;
     box-shadow:
-      0 0 0 1px rgb(255 255 255 / 0.1),
-      0 40px 120px -30px rgb(0 0 0 / 0.9);
+      0 0 0 1px rgb(255 255 255 / 0.16),
+      0 0 0 6px rgb(255 255 255 / 0.03),
+      0 50px 140px -20px rgb(0 0 0 / 0.95);
   }
 
   .story-ambient {
@@ -304,12 +305,32 @@
   }
 }
 
-/* §5 The Copilot sky (CopilotSky.tsx). Sizes in % so it fits the story frame and the screen. */
+/* §5 The skies (CopilotSky.tsx). Sizes in % so they fit the story frame, a card and the screen.
+   --sky-a is the hue's light, --sky-b its deep tone, --sky-c a second colour for contrast. */
 .copilot-sky {
-  --sky-glow: var(--sky-2);
+  --sky-a: var(--sky-2);
+  --sky-b: var(--sky-1);
+  --sky-c: #ff4d9a;
 }
-.copilot-sky[data-tinted] {
-  --sky-glow: color-mix(in oklab, var(--key) 38%, var(--sky-2));
+.copilot-sky[data-hue="blue"] {
+  --sky-a: #2f6bff;
+  --sky-b: #0d1a5c;
+  --sky-c: #3ddc97;
+}
+.copilot-sky[data-hue="magenta"] {
+  --sky-a: #b43dff;
+  --sky-b: #2e0b52;
+  --sky-c: #ff7a3d;
+}
+.copilot-sky[data-hue="teal"] {
+  --sky-a: #1fb8d6;
+  --sky-b: #0a2747;
+  --sky-c: #7b6bff;
+}
+.copilot-sky[data-hue="ember"] {
+  --sky-a: #ff6b3d;
+  --sky-b: #3d0f2e;
+  --sky-c: #8a5cff;
 }
 
 .sky-glow {
@@ -318,14 +339,14 @@
   background:
     radial-gradient(
       ellipse 85% 60% at 50% -8%,
-      color-mix(in oklab, var(--sky-glow) 85%, transparent) 0%,
-      color-mix(in oklab, var(--sky-1) 80%, transparent) 42%,
+      color-mix(in oklab, var(--sky-a) 80%, transparent) 0%,
+      color-mix(in oklab, var(--sky-b) 85%, transparent) 42%,
       transparent 78%
     ),
     linear-gradient(
       180deg,
       transparent 55%,
-      color-mix(in oklab, var(--sky-1) 55%, transparent) 100%
+      color-mix(in oklab, var(--sky-b) 60%, transparent) 100%
     );
 }
 
@@ -339,19 +360,19 @@
   border-radius: 50%;
   background: radial-gradient(
     closest-side,
-    rgb(190 200 255 / 0.55),
-    color-mix(in oklab, var(--sky-glow) 50%, transparent) 55%,
+    rgb(200 208 255 / 0.5),
+    color-mix(in oklab, var(--sky-a) 50%, transparent) 55%,
     transparent
   );
   filter: blur(18px);
 }
 
+/* Aurora: thin lines of light curving along the horizon (the Copilot hero). */
 .sky-horizon {
   position: absolute;
   inset: auto -40% -62% -40%;
   height: 100%;
 }
-
 .sky-streak {
   position: absolute;
   inset: 0;
@@ -364,11 +385,11 @@
   animation: sky-drift 14s ease-in-out infinite alternate;
 }
 .sky-streak-1 {
-  --streak: var(--sky-3);
+  --streak: var(--sky-a);
   rotate: -4deg;
 }
 .sky-streak-2 {
-  --streak: var(--sky-4);
+  --streak: var(--sky-c);
   inset: 4% 6% auto 10%;
   height: 100%;
   rotate: 5deg;
@@ -390,6 +411,111 @@
   rotate: 11deg;
   opacity: 0.4;
   animation-duration: 26s;
+}
+
+/* Arcs: rims of light falling from the top, nested (Copilot). */
+.copilot-sky[data-sky="arcs"] .sky-glow {
+  opacity: 0.6;
+}
+.sky-arcs {
+  position: absolute;
+  inset: 0;
+}
+.sky-arcs span {
+  position: absolute;
+  left: 50%;
+  top: calc(-58% + var(--i) * 3.5%);
+  width: calc(150% - var(--i) * 17%);
+  aspect-ratio: 1;
+  translate: -50% 0;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 50% 100%,
+    color-mix(in oklab, var(--sky-a) 70%, white 10%) 0%,
+    color-mix(in oklab, var(--sky-a) 45%, var(--ground)) 30%,
+    var(--ground) 62%
+  );
+  box-shadow:
+    0 6px 24px -6px color-mix(in oklab, var(--sky-a) 80%, transparent),
+    inset 0 -2px 0 rgb(255 255 255 / 0.18);
+  opacity: calc(1 - var(--i) * 0.08);
+  animation: sky-breathe 9s ease-in-out infinite alternate;
+  animation-delay: calc(var(--i) * -1.2s);
+}
+
+/* Planet: a horizon glowing at the rim (the GitHub dashboard). */
+.sky-planet {
+  position: absolute;
+  left: -45%;
+  top: 60%;
+  width: 190%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 50% 0%,
+    color-mix(in oklab, var(--sky-a) 70%, #1a1f6e) 0%,
+    color-mix(in oklab, var(--sky-b) 80%, var(--ground)) 14%,
+    var(--ground) 34%
+  );
+  box-shadow:
+    0 -3px 0 -1px color-mix(in oklab, var(--sky-a) 50%, white 30%),
+    0 -24px 60px -10px color-mix(in oklab, var(--sky-a) 75%, transparent),
+    0 -60px 140px 0 color-mix(in oklab, var(--sky-c) 22%, transparent);
+}
+.sky-planet-halo {
+  position: absolute;
+  inset: 30% -20% 0;
+  background: radial-gradient(
+    ellipse 60% 40% at 50% 70%,
+    color-mix(in oklab, var(--sky-c) 25%, transparent),
+    transparent 70%
+  );
+  filter: blur(10px);
+}
+.copilot-sky[data-sky="planet"] .sky-glow {
+  opacity: 0.45;
+}
+
+/* Nebula: soft blobs of colour drifting behind frosted glass. */
+.sky-nebula {
+  position: absolute;
+  inset: -10%;
+  filter: blur(40px);
+}
+.sky-blob {
+  position: absolute;
+  border-radius: 50%;
+  opacity: 0.75;
+  animation: sky-float 16s ease-in-out infinite alternate;
+}
+.sky-blob-1 {
+  left: 5%;
+  top: 0%;
+  width: 60%;
+  height: 45%;
+  background: var(--sky-a);
+}
+.sky-blob-2 {
+  right: 0%;
+  top: 30%;
+  width: 45%;
+  height: 40%;
+  background: var(--sky-c);
+  opacity: 0.55;
+  animation-duration: 21s;
+  animation-direction: alternate-reverse;
+}
+.sky-blob-3 {
+  left: 20%;
+  bottom: 0%;
+  width: 55%;
+  height: 35%;
+  background: color-mix(in oklab, var(--sky-a) 50%, #2f6bff);
+  opacity: 0.5;
+  animation-duration: 25s;
+}
+.copilot-sky[data-sky="nebula"] .sky-core {
+  display: none;
 }
 
 .sky-dust {
@@ -416,12 +542,8 @@
   );
 }
 
-.copilot-sky[data-calm] .sky-glow,
-.copilot-sky[data-calm] .sky-horizon {
-  opacity: 0.55;
-}
-
-.copilot-sky[data-paused] .sky-streak {
+.copilot-sky[data-paused] *,
+.copilot-sky[data-paused] .sky-arcs span {
   animation-play-state: paused;
 }
 
@@ -433,9 +555,27 @@
     translate: 3% -2%;
   }
 }
+@keyframes sky-breathe {
+  from {
+    filter: brightness(0.85);
+  }
+  to {
+    filter: brightness(1.15);
+  }
+}
+@keyframes sky-float {
+  from {
+    transform: translate(-6%, -4%) scale(1);
+  }
+  to {
+    transform: translate(6%, 5%) scale(1.12);
+  }
+}
 
 @media (prefers-reduced-motion: reduce) {
-  .sky-streak {
+  .sky-streak,
+  .sky-arcs span,
+  .sky-blob {
     animation: none;
   }
 }
@@ -444,4 +584,93 @@ body {
   background: var(--ground);
   color: var(--white);
   font-family: "Mona Sans", var(--font-geist-sans), system-ui, sans-serif;
+}
+
+/* Inline assets (InlineAsset.tsx): a lacquered pill or orb in the line of text, carrying an
+   Octicon. Gradient, a top highlight and a soft glow of its own hue; pops in once. */
+.inline-asset {
+  --a: #9d7bff;
+  --b: #5b3df5;
+  --c: #2a1a8f;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 0.86em;
+  min-width: 1.5em;
+  margin: 0 0.12em;
+  vertical-align: -0.06em;
+  border-radius: 999px;
+  color: #fff;
+  background:
+    radial-gradient(
+      120% 90% at 30% 15%,
+      rgb(255 255 255 / 0.55),
+      transparent 45%
+    ),
+    linear-gradient(160deg, var(--a), var(--b) 55%, var(--c));
+  box-shadow:
+    inset 0 -0.06em 0.12em rgb(0 0 0 / 0.35),
+    inset 0 0.04em 0.06em rgb(255 255 255 / 0.6),
+    0 0.08em 0.4em -0.04em color-mix(in srgb, var(--b) 70%, transparent);
+  animation: asset-pop 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  animation-delay: calc(0.35s + var(--order, 0) * 0.12s);
+}
+.inline-asset[data-shape="orb"] {
+  min-width: 0.86em;
+  width: 0.86em;
+}
+.inline-asset[data-tone="blue"] {
+  --a: #8fd3ff;
+  --b: #2f7bff;
+  --c: #1a2f9e;
+}
+.inline-asset[data-tone="magenta"] {
+  --a: #ff9ad5;
+  --b: #e83a9e;
+  --c: #6d1a8f;
+}
+.inline-asset[data-tone="ember"] {
+  --a: #ffd28a;
+  --b: #ff7a3d;
+  --c: #b0234f;
+}
+.inline-asset[data-tone="teal"] {
+  --a: #8ff5e6;
+  --b: #19b8c9;
+  --c: #1a4f9e;
+}
+.inline-asset[data-tone="lime"] {
+  --a: #e6ff8f;
+  --b: #6fd64a;
+  --c: #187a6a;
+}
+.inline-asset-icon {
+  width: 0.48em;
+  height: 0.48em;
+  fill: currentColor;
+  filter: drop-shadow(0 0.02em 0.04em rgb(0 0 0 / 0.3));
+}
+.inline-asset-glyph {
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  font-size: 0.42em;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  text-shadow: 0 0 0.4em rgb(255 255 255 / 0.9);
+}
+@keyframes asset-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.3) rotate(-12deg);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .inline-asset {
+    animation: none;
+  }
 }

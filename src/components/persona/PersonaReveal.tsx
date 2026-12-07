@@ -29,7 +29,7 @@ export function PersonaReveal({
   return (
     <div
       data-key={colour}
-      className="flex w-full flex-col items-center text-key"
+      className="flex w-full flex-col items-center text-white"
     >
       <Reveal>
         <p className="type-display-light text-headline text-center">{intro}</p>
