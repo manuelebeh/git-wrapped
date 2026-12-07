@@ -27,7 +27,8 @@ The app needs a Node.js server: Wrapped pages are rendered at request time, the 
 - We run the server: OS security updates (automatic), HTTPS (automatic with the proxy), restarts, disk space, uptime monitoring and alerts.
 - Capacity is the VPS's CPU: pages and cards are rendered on it. The CDN and the cache headers of the cards (#55) take most of the load; a spike beyond that is slower, not paused.
 - Production and previews differ (one process versus several instances, different CDN and headers). Checks that depend on the platform (cache, headers, link previews) are done on production after each deploy.
-- Secrets: the production token lives only on the VPS (environment file outside the repository and the image); previews use another token stored in Vercel, so they cannot spend the production rate limit (NFR-01, NFR-04).
+- Secrets: the production token lives only on the VPS (environment file outside the repository and the image); previews use another token stored in Vercel, so the production token never leaves the VPS (NFR-01).
+- Rate limit (NFR-04): GitHub counts it per user account, not per token. Previews spend the production budget unless their token belongs to another account (corrected on 2026-12-07: this record first said that a second token was enough). While both tokens come from one account, previews stay behind Vercel Authentication.
 - `SITE_URL` is set on the VPS (`src/lib/site.ts`); previews use the Vercel address of the deployment.
 - To check when setting up: previews of pull requests opened by other people on the Hobby plan, and that preview URLs are not indexed.
 

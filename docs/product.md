@@ -1,6 +1,6 @@
 # Product
 
-Git Wrapped turns a developer's GitHub activity for one year into a short animated story, Spotify Wrapped–style, and a card they can share. This document defines the v1 scope. The exact meaning of each number lives in [stats.md](stats.md).
+Git Wrapped turns a developer's GitHub activity for one year into a short animated story, Spotify Wrapped–style, and a card they can share. This document defines the v1 scope. The exact meaning of each number lives in [stats.md](stats.md). The name and the domain, [gitwrapped.link](https://gitwrapped.link), are decided in [ADR-0014](adr/0014-name-and-domain.md).
 
 ## 1. Goals
 
