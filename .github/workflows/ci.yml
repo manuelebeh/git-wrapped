@@ -4,6 +4,8 @@ on:
   push:
     branches: [main]
   pull_request:
+    # edited: a renamed title is checked again (re-running a job keeps the old title).
+    types: [opened, synchronize, reopened, edited]
 
 permissions:
   contents: read
