@@ -261,8 +261,6 @@
 /* Grain over the background art (Grain.tsx): the noise tile jumps about 12 times a second. */
 .story-grain {
   background-size: 128px 128px;
-  mix-blend-mode: overlay;
-  opacity: 0.18;
   animation: story-grain 0.5s steps(1) infinite;
 }
 
