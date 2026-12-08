@@ -106,7 +106,7 @@ export function WarpCanvas({
 
   return (
     <div aria-hidden="true" className="absolute inset-0">
-      <canvas ref={canvas} className="h-full w-full" />
+      <canvas ref={canvas} data-lens-layer="stars" className="h-full w-full" />
     </div>
   );
 }

@@ -32,6 +32,7 @@ export function Universe3D({
   className = "",
   fallback = null,
   excited = false,
+  snapshot = false,
 }: {
   scene: SceneName;
   excited?: boolean;
@@ -39,6 +40,8 @@ export function Universe3D({
   reduced?: boolean;
   className?: string;
   fallback?: ReactNode;
+  /** The intro copies this canvas into the edge lens. */
+  snapshot?: boolean;
 }) {
   const root = useRef<HTMLDivElement>(null);
   const [supported, setSupported] = useState<boolean | null>(null);
@@ -74,6 +77,7 @@ export function Universe3D({
           playing={!paused && onScreen && !hidden}
           reduced={reduced}
           excited={excited}
+          snapshot={snapshot}
         />
       ) : null}
     </div>

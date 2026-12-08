@@ -16,6 +16,7 @@ import { useRouter } from "@/i18n/navigation";
 import { INTRO, introSpeed } from "@/lib/design/warp";
 import { usePrefersReducedMotion } from "../story/use-prefers-reduced-motion";
 import { Universe3D } from "../three/Universe3D";
+import { EdgeLens } from "./EdgeLens";
 import { WarpCanvas } from "./WarpCanvas";
 
 type Phase = "idle" | "playing" | "revealing";
@@ -127,14 +128,6 @@ export function IntroGate({ children }: { children: ReactNode }) {
   return phase === "playing" ? null : children;
 }
 
-/** Literal class names, so Tailwind finds them. */
-const RIBBONS = [
-  "bg-ramp-2",
-  "bg-ramp-3",
-  "bg-ramp-4",
-  "bg-ramp-5",
-  "bg-ramp-6",
-] as const;
 const jump = INTRO.jump / 1000;
 const ENTER = [0.25, 0.9, 0.35, 1] as const;
 
@@ -169,11 +162,17 @@ function IntroOverlay({
         {t("title", { username: target.login, year: target.year })}
       </p>
       <div aria-hidden="true" className="absolute inset-0">
-        <WarpCanvas speed={introSpeed} reduced={false} />
+        {/* Stars, solids, flash, ribbons and the orb pass through the lens.
+            The name stays DOM, in the safe zone, so it stays sharp. */}
+        <EdgeLens>
+          <WarpCanvas speed={introSpeed} reduced={false} />
+          {ring ? (
+            <Universe3D scene="intro" snapshot className="absolute inset-0" />
+          ) : null}
+        </EdgeLens>
 
-        {/* Before the jump: the login, a quiet label that the stars overtake. */}
         <motion.p
-          className="type-display-light absolute inset-x-0 top-1/2 -translate-y-1/2 px-6 text-center text-xl tracking-[0.3em] text-white sm:text-3xl"
+          className="type-display-light pointer-events-none absolute inset-x-0 top-1/2 -translate-y-1/2 px-6 text-center text-xl tracking-[0.3em] text-white sm:text-3xl"
           initial={{ opacity: 0, scale: 0.9 }}
           animate={{ opacity: [0, 1, 1, 0], scale: [0.9, 1, 1.15, 1.3] }}
           transition={{
@@ -185,41 +184,8 @@ function IntroOverlay({
           {target.login}
         </motion.p>
 
-        {/* The jump: a flash, and ribbons of the ramp sweeping across. */}
         <motion.div
-          className="absolute inset-0 bg-[radial-gradient(circle_at_center,white_0%,var(--key)_30%,transparent_70%)]"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: [0.95, 0] }}
-          transition={{ delay: jump, duration: 0.7, ease: "easeOut" }}
-        />
-        {RIBBONS.map((ribbon, i) => (
-          <motion.div
-            key={ribbon}
-            className={`absolute inset-x-0 top-1/2 h-[0.9vh] ${ribbon} shadow-[0_0_40px_var(--key)]`}
-            style={{ marginTop: `${(i - 2) * 2.2}vh` }}
-            initial={{ opacity: 0, scaleX: 0 }}
-            animate={{ opacity: [1, 0], scaleX: [0, 1.2] }}
-            transition={{
-              delay: jump + i * 0.04,
-              duration: 0.9,
-              ease: [0.2, 0.6, 0.35, 1],
-            }}
-          />
-        ))}
-
-        {/* The title card: solids burst out around the name (the Universe banner), behind a
-            soft shape of light that sharpens into the name. */}
-        {ring ? (
-          <Universe3D scene="intro" className="absolute inset-0" />
-        ) : null}
-        <motion.div
-          className="absolute top-1/2 left-1/2 size-[70vmin] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[conic-gradient(from_200deg,var(--ramp-3),var(--ramp-5),var(--ramp-6),var(--ramp-4),var(--ramp-3))] blur-[90px]"
-          initial={{ opacity: 0, scale: 0.6 }}
-          animate={{ opacity: 0.45, scale: 1 }}
-          transition={{ delay: jump, duration: 1.4, ease: ENTER }}
-        />
-        <motion.div
-          className="absolute inset-0 flex flex-col items-center justify-center gap-[1.5vmin] px-6 text-center"
+          className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center gap-[1.5vmin] px-6 text-center"
           initial={{ opacity: 0, scale: 1.12, filter: "blur(28px)" }}
           animate={{ opacity: 1, scale: 1, filter: "blur(0px)" }}
           transition={{ delay: jump + 0.1, duration: 1, ease: ENTER }}
