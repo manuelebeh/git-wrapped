@@ -20,7 +20,8 @@
     "languageLabel": "Idioma: {name}",
     "star": "Estrella en GitHub",
     "madeBy": "Hecho por el equipo",
-    "contributors": "+{count, plural, one {# colaborador} other {# colaboradores}}"
+    "contributors": "+{count, plural, one {# colaborador} other {# colaboradores}}",
+    "newTab": "(se abre en una pestaña nueva)"
   },
   "Story": {
     "loading": "Rebobinando tu año…",

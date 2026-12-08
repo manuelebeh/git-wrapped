@@ -35,6 +35,7 @@ export async function Community() {
           <span className="font-bold text-white">
             {format.number(stats.stars)}
           </span>
+          <span className="sr-only">{t("newTab")}</span>
         </a>
       )}
       <div className={`${pill} pr-5 pl-2`}>
@@ -51,9 +52,10 @@ export async function Community() {
                 {/* biome-ignore lint/performance/noImgElement: a 28 px avatar, already sized by GitHub */}
                 <img
                   src={avatar(login)}
-                  alt={login}
+                  alt={`${login} ${t("newTab")}`}
                   width={28}
                   height={28}
+                  decoding="async"
                   className="size-7 rounded-full border-2 border-ground bg-ground"
                 />
               </a>

@@ -11,6 +11,7 @@ export function HeroSolids() {
     <Universe3D
       scene="hero"
       reduced={reduced}
+      defer
       className="absolute inset-0 -z-10"
     />
   );
