@@ -12,6 +12,7 @@ import {
   useRef,
 } from "react";
 import { CopilotSky } from "@/components/backdrop/CopilotSky";
+import { Grain } from "@/components/story/Grain";
 import {
   SLIDE_FALLBACK as FALLBACK,
   slideLook,
@@ -177,9 +178,18 @@ export function Story({
               exit={{ opacity: 0 }}
               transition={{ duration: reduced ? 0 : 0.7 }}
             >
-              <CopilotSky sky={look.sky} hue={look.hue} paused={!playing} />
+              <CopilotSky
+                sky={look.sky}
+                hue={look.hue}
+                paused={!playing}
+                grain={false}
+              />
             </motion.div>
           </AnimatePresence>
+          {/* One grain over the skies, not one per sky: while two skies cross-fade, their
+              grains doubled, and inside a fading layer the overlay blend has nothing to mix
+              with (iOS Safari): the noise showed raw, as a grey haze over the slide. */}
+          <Grain />
 
           {scene ? (
             <Universe3D

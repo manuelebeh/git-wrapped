@@ -20,7 +20,8 @@
     "languageLabel": "Sprache: {name}",
     "star": "Stern auf GitHub",
     "madeBy": "Vom Team gemacht",
-    "contributors": "+{count, plural, one {# Mitwirkender} other {# Mitwirkende}}"
+    "contributors": "+{count, plural, one {# Mitwirkender} other {# Mitwirkende}}",
+    "newTab": "(öffnet in einem neuen Tab)"
   },
   "Story": {
     "loading": "Wir spulen dein Jahr zurück…",

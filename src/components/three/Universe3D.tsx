@@ -2,6 +2,7 @@
 
 import dynamic from "next/dynamic";
 import { type ReactNode, useEffect, useRef, useState } from "react";
+import { whenIdle } from "@/lib/browser/idle";
 import type { SceneName } from "./scenes";
 
 // The 3D solids (docs/design.md §5) in a box of the page. three.js loads only in the browser,
@@ -33,7 +34,10 @@ export function Universe3D({
   fallback = null,
   excited = false,
   snapshot = false,
+  defer = false,
 }: {
+  /** Wait for the browser to be idle before loading three.js. */
+  defer?: boolean;
   scene: SceneName;
   excited?: boolean;
   paused?: boolean;
@@ -48,8 +52,17 @@ export function Universe3D({
   const [onScreen, setOnScreen] = useState(true);
   const [hidden, setHidden] = useState(false);
 
+  // With `defer`, three.js (~1 MB) waits for the browser to be idle: on a landing, the text
+  // and the form come first.
   useEffect(() => {
-    setSupported(hasWebGL());
+    if (!defer) {
+      setSupported(hasWebGL());
+      return;
+    }
+    return whenIdle(() => setSupported(hasWebGL()));
+  }, [defer]);
+
+  useEffect(() => {
     const element = root.current;
     if (!element) return;
     const observer = new IntersectionObserver(([entry]) =>

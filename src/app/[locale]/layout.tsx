@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Archivo, Geist, Geist_Mono } from "next/font/google";
+import localFont from "next/font/local";
 import { locale } from "next/root-params";
 import { NextIntlClientProvider } from "next-intl";
 import { getTranslations } from "next-intl/server";
@@ -8,16 +8,15 @@ import { routing } from "@/i18n/routing";
 import "../globals.css";
 import { siteUrl } from "@/lib/site";
 
-const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
-// Display face (docs/design.md §3): variable weight and width (62% to 125%).
-const archivo = Archivo({
-  variable: "--font-archivo",
-  subsets: ["latin", "latin-ext"],
-  axes: ["wdth"],
+// Mona Sans, the only face (docs/design.md §3), through next/font: self-hosted, preloaded,
+// with a size-adjusted fallback so the swap does not shift the layout. Variable file: width
+// and weight axes. Licence: src/fonts/OFL.txt.
+const monaSans = localFont({
+  src: "../../fonts/MonaSansVF.woff2",
+  variable: "--font-mona",
+  weight: "200 900",
+  display: "swap",
+  declarations: [{ prop: "font-stretch", value: "75% 125%" }],
 });
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -49,7 +48,7 @@ export default async function RootLayout({
   return (
     <html
       lang={await locale()}
-      className={`${geistSans.variable} ${geistMono.variable} ${archivo.variable} h-full antialiased`}
+      className={`${monaSans.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
         <NextIntlClientProvider>

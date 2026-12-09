@@ -20,7 +20,8 @@
     "languageLabel": "Langue : {name}",
     "star": "Étoile sur GitHub",
     "madeBy": "Fait par l'équipe",
-    "contributors": "+{count, plural, one {# contributeur} other {# contributeurs}}"
+    "contributors": "+{count, plural, one {# contributeur} other {# contributeurs}}",
+    "newTab": "(s’ouvre dans un nouvel onglet)"
   },
   "Story": {
     "loading": "On rembobine ton année…",
