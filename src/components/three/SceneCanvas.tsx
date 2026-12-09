@@ -28,21 +28,36 @@ export default function SceneCanvas({
   playing,
   reduced,
   excited = false,
+  snapshot = false,
 }: {
   scene: SceneName;
   playing: boolean;
   reduced: boolean;
   /** Spin faster (a hovered bento card). */
   excited?: boolean;
+  /** Keep the drawing buffer so the intro lens can copy this canvas. */
+  snapshot?: boolean;
 }) {
   return (
     <Canvas
-      dpr={[1, 1.75]}
+      dpr={snapshot ? [1, 2] : [1, 1.75]}
       // Layout size, not the on-screen box: the story frame can mount scaled (intro, push).
       resize={{ offsetSize: true }}
       frameloop={playing && !reduced ? "always" : "demand"}
       camera={{ position: [0, 0, 10], fov: 30, near: 0.1, far: 40 }}
-      gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}
+      gl={{
+        antialias: true,
+        alpha: true,
+        powerPreference: "high-performance",
+        preserveDrawingBuffer: snapshot,
+      }}
+      onCreated={
+        snapshot
+          ? ({ gl }) => {
+              gl.domElement.dataset.lensLayer = "solids";
+            }
+          : undefined
+      }
       style={{ pointerEvents: "none" }}
     >
       <Lights />
