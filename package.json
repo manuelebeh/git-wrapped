@@ -16,13 +16,13 @@
     "prepare": "lefthook install"
   },
   "dependencies": {
-    "@primer/octicons-react": "^19.43.0",
+    "@primer/octicons-react": "^19.43.1",
     "@react-three/drei": "^10.7.9",
     "@react-three/fiber": "^9.8.2",
     "gsap": "^3.15.1",
     "motion": "^14.14.0",
     "next": "16.5.1",
-    "next-intl": "^4.16.3",
+    "next-intl": "^4.17.1",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "server-only": "^0.0.1",
