@@ -10,7 +10,7 @@
 
 Type a GitHub username, pick a year, and Git Wrapped plays back that year in code: contributions, busiest month, longest streak, daily rhythm, top languages and repositories, then a developer persona and a card to share. No sign-in, nothing stored.
 
-![The Git Wrapped landing page: a username form beside a live preview of the story](docs/assets/landing.jpg)
+![The Git Wrapped landing page: the title, a username and year form, and floating 3D shapes on a night-blue sky](docs/assets/landing.jpg)
 
 ## Features
 
