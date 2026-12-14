@@ -136,7 +136,7 @@ export default async function HomePage() {
         </main>
 
         <footer className={WRAP}>
-          <div className="flex items-center justify-between gap-4 border-white/10 border-t py-2">
+          <div className="flex items-center justify-between gap-4 py-2">
             <AboutDialog title={t("aboutTitle")} closeLabel={t("aboutClose")}>
               <p className="text-pretty">{t("about")}</p>
               <p className="text-pretty">
