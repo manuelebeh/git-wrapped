@@ -8,7 +8,6 @@ import { DURATION, EASE, RISE } from "@/lib/design/motion";
 import type { CueOptions } from "@/lib/sound/cues";
 import { sound } from "@/lib/sound/engine";
 import type { Cue } from "@/lib/sound/packs";
-import { tickCount, tickReached } from "@/lib/sound/theory";
 import { useStoryPlayback } from "./StoryContext";
 
 // Building blocks of a slide (docs/design.md §3, §6). Every slide plays the same grammar:
@@ -108,21 +107,9 @@ export function CountUp({
       count.set(value);
       return;
     }
-    // The count ticks up the scale, then lands with a chord (design §8).
-    let ticks = 0;
-    const total = tickCount(value);
     controls.current = animate(count, value, {
       duration: seconds(DURATION.count),
       ease: EASE.count,
-      onUpdate: (shown) => {
-        const reached = tickReached(shown, value);
-        if (reached <= ticks) return;
-        ticks = reached;
-        if (reached < total) sound.play("tick", { progress: reached / total });
-      },
-      onComplete: () => {
-        if (value > 0) sound.play("land");
-      },
     });
     return () => controls.current?.stop();
   }, [count, value, reduced]);
