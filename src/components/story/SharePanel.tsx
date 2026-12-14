@@ -5,6 +5,7 @@ import { useEffect, useState, useSyncExternalStore } from "react";
 import type { Locale } from "@/i18n/routing";
 import { localizedPath } from "@/i18n/seo";
 import type { Key } from "@/lib/design/chapters";
+import { sound } from "@/lib/sound/engine";
 import { Reveal } from "./primitives";
 
 // The summary slide's card and share buttons (US-13, docs/design.md §4). Provisional look
@@ -85,6 +86,7 @@ export function SharePanel({
         url: link(),
         ...(file ? { files: [file] } : {}),
       });
+      sound.play("confirm");
     } catch {
       // Closed by the user, or refused: nothing to do.
     }
@@ -94,6 +96,7 @@ export function SharePanel({
     try {
       await navigator.clipboard.writeText(link());
       setCopied(true);
+      sound.play("confirm");
     } catch {
       setCopied(false);
     }

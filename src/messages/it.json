@@ -33,7 +33,9 @@
       "next": "Slide successiva",
       "pause": "Pausa",
       "play": "Riproduci",
-      "close": "Chiudi la storia"
+      "close": "Chiudi la storia",
+      "soundOn": "Attiva l'audio",
+      "soundOff": "Disattiva l'audio"
     },
     "title": "Wrapped {year} di {username}",
     "waiting": "Un attimo…"

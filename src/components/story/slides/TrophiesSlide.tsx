@@ -1,7 +1,7 @@
 import { getTranslations } from "next-intl/server";
 import type { WrappedStats } from "@/lib/stats/types";
 import { ASSET_MARKUP, ASSET_TAGS, plain } from "../InlineAsset";
-import { Headline, Reveal } from "../primitives";
+import { Headline, Reveal, SoundCue } from "../primitives";
 import type { StorySlide } from "../Story";
 
 // Achievements GitHub shows on the public profile.
@@ -34,6 +34,7 @@ export async function trophiesSlide(
         <ul className="mt-[8cqw] grid w-full grid-cols-2 gap-[4cqw]">
           {trophies.map((trophy, i) => (
             <Reveal key={trophy.slug} order={i + 1}>
+              <SoundCue cue="pop" index={i} delay={((i + 1) * 100) / 1000} />
               <li className="flex flex-col items-center text-center">
                 <span className="type-display text-[4.4cqw] text-balance">
                   {trophy.name}
