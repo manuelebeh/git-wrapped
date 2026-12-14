@@ -149,7 +149,7 @@ export function RankRow({
   detail?: ReactNode;
 }) {
   return (
-    <li className="grid grid-cols-[7cqw_1fr_auto] items-baseline gap-x-[3cqw] border-white/10 border-b py-[2.6cqw] last:border-0">
+    <li className="grid grid-cols-[7cqw_1fr_auto] items-baseline gap-x-[3cqw] py-[2.6cqw]">
       <span className="type-display text-body text-white/40 tabular-nums">
         {rank}
       </span>
