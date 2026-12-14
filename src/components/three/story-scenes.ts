@@ -25,7 +25,7 @@ const LOOKS: Record<string, SlideLook> = {
   origin: { sky: "arcs", hue: "blue", scene: "egg" },
   trophies: { sky: "nebula", hue: "violet", scene: "podium" },
   persona: { sky: "planet", hue: "magenta" },
-  summary: { sky: "aurora", hue: "blue" },
+  summary: { sky: "aurora", hue: "blue", scene: "corners" },
   quiet: { sky: "spotlight", hue: "blue", scene: "lone" },
 };
 

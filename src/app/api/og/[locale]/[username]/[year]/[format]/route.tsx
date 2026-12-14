@@ -3,6 +3,7 @@ import { connection } from "next/server";
 import { createFormatter, createTranslator, hasLocale } from "next-intl";
 import { cardContent, fallbackContent } from "@/components/card/card-content";
 import { CARD_FONTS } from "@/components/card/fonts";
+import { personaArt } from "@/components/card/persona-art";
 import {
   CARD_FORMATS,
   type CardFormat,
@@ -72,8 +73,9 @@ export async function GET(
   ]);
   const stats = computeStatsWithSample(result.data, sample);
   const content = cardContent(stats, t, createFormatter({ locale }));
+  const art = content.persona ? await personaArt(content.persona.id) : null;
   return new ImageResponse(
-    <ShareCard content={content} avatar={avatar} format={format} />,
+    <ShareCard content={content} avatar={avatar} art={art} format={format} />,
     {
       ...size,
       fonts: [...CARD_FONTS],
