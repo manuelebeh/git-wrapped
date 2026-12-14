@@ -8,6 +8,7 @@ import {
   type SkyLook,
   type SkyVariant,
 } from "@/components/backdrop/CopilotSky";
+import { CARD_VERSION } from "@/components/card/card-version";
 import {
   type AssetIcon,
   type AssetTone,
@@ -539,7 +540,7 @@ function ShareRow({ login, year }: { login: string; year: number }) {
       localizedPath(locale as Locale, `/${login}/${year}`),
       window.location.origin,
     ).toString();
-  const image = `/api/og/${locale}/${login}/${year}/story`;
+  const image = `/api/og/${locale}/${login}/${year}/story?v=${CARD_VERSION}`;
   const button =
     "type-text rounded-full bg-white/10 px-5 py-2 text-sm font-bold text-white ring-1 ring-white/25 backdrop-blur transition hover:bg-white/20";
 

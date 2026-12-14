@@ -83,7 +83,7 @@ Mona Sans is the primary face. Archivo and Geist stay on the page as fallbacks a
 - The opening title card rings the user's name with solids that burst out of the centre and settle.
 - The landing has a hero composition around the story preview; the persona slide has one composition per persona; the recap's key cards carry one solid each. Hovering (or tapping) a recap card wakes it: its solid spins faster, or a random solid rises in its corner.
 - **Grain:** fine monochrome noise over the sky, re-rolled about 12 times a second, overlay blend, low strength. Never over the avatar.
-- The share card (next/og) cannot draw 3D: it keeps the persona's SVG shapes.
+- The share card (next/og) cannot draw 3D: it shows the persona's 3D composition as a picture drawn ahead of time (`src/components/card/persona/*.png`, from `scenes.ts`; re-render them when a persona scene changes; the SVG shapes stand in if a file is missing), on the night sky drawn as two glows (Copilot blue from the top, the persona's key from below). Its text follows §2: white, with the light words at 55%; only the shapes and the glow take the key.
 
 ## 6. Motion
 

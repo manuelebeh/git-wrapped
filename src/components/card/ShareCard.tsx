@@ -27,6 +27,15 @@ function fitPixels(text: string, max: number, line: number): number {
   return Math.min(max, Math.floor(line / (longest * 0.8)));
 }
 
+/** Translucent white, the "light" words of the story (design §2). */
+const SOFT = "rgba(255,255,255,0.55)";
+
+/** `#rrggbb` as rgba(), for the gradients. */
+function alpha(hex: string, opacity: number): string {
+  const n = Number.parseInt(hex.slice(1), 16);
+  return `rgba(${n >> 16},${(n >> 8) & 255},${n & 255},${opacity})`;
+}
+
 const display = { fontFamily: "Mona Sans", fontWeight: 900, lineHeight: 1.05 };
 const light = { fontFamily: "Mona Sans", fontWeight: 400, lineHeight: 1.15 };
 const text = { fontFamily: "Mona Sans", fontWeight: 400, lineHeight: 1.3 };
@@ -51,8 +60,35 @@ export function unfold(node: ReactNode): ReactNode {
   return cloneElement(node, undefined, unfold(props.children));
 }
 
-function Shapes({ content, size }: { content: CardContent; size: number }) {
+function Shapes({
+  content,
+  art,
+  size,
+}: {
+  content: CardContent;
+  /** The persona's 3D picture; without it the SVG shapes are drawn. */
+  art: string | null;
+  size: number;
+}) {
   if (!content.persona) return null;
+  if (art) {
+    // The picture has a margin around the solids: draw it larger than its box.
+    const drawn = Math.round(size * 1.3);
+    return (
+      <div
+        style={{
+          display: "flex",
+          width: size,
+          height: size,
+          alignItems: "center",
+          justifyContent: "center",
+        }}
+      >
+        {/* biome-ignore lint/performance/noImgElement: drawn by Satori, not the browser */}
+        <img src={art} width={drawn} height={drawn} alt="" />
+      </div>
+    );
+  }
   return (
     <svg width={size} height={size} viewBox="0 0 200 200" aria-hidden="true">
       {unfold(
@@ -87,7 +123,7 @@ function Header({
           alt=""
           style={{
             borderRadius: size,
-            border: `${6 * scale}px solid ${content.ink}`,
+            border: `${4 * scale}px solid rgba(255,255,255,0.35)`,
           }}
         />
       ) : null}
@@ -108,7 +144,7 @@ function Header({
         >
           {content.login}
         </span>
-        <span style={{ ...light, fontSize: 36 * scale, color: content.ink }}>
+        <span style={{ ...light, fontSize: 36 * scale, color: SOFT }}>
           {content.eyebrow}
         </span>
       </div>
@@ -118,12 +154,10 @@ function Header({
 
 function Numbers({
   numbers,
-  ink,
   scale,
   width,
 }: {
   numbers: CardNumber[];
-  ink: string;
   scale: number;
   width: number;
 }) {
@@ -141,24 +175,32 @@ function Numbers({
             padding: `0 ${12 * scale}px`,
           }}
         >
-          <span
+          <div
             style={{
-              ...display,
-              fontSize: fitPixels(
-                number.value,
-                72 * scale,
-                column - 24 * scale,
-              ),
-              color: ink,
+              display: "flex",
+              alignItems: "center",
+              height: 80 * scale,
             }}
           >
-            {number.value}
-          </span>
+            <span
+              style={{
+                ...display,
+                fontSize: fitPixels(
+                  number.value,
+                  72 * scale,
+                  column - 24 * scale,
+                ),
+                color: COLOURS.white,
+              }}
+            >
+              {number.value}
+            </span>
+          </div>
           <span
             style={{
               ...text,
               fontSize: 30 * scale,
-              color: ink,
+              color: SOFT,
               marginTop: 8 * scale,
               textAlign: "center",
             }}
@@ -188,7 +230,7 @@ function Middle({
         style={{
           ...display,
           fontSize: 96 * scale,
-          color: content.ink,
+          color: COLOURS.white,
           textAlign: "center",
         }}
       >
@@ -205,7 +247,7 @@ function Middle({
         style={{
           ...light,
           fontSize: 44 * scale,
-          color: content.ink,
+          color: SOFT,
           marginTop: 40 * scale,
         }}
       >
@@ -215,7 +257,7 @@ function Middle({
         style={{
           ...display,
           fontSize: fitPixels(content.persona.name, 150 * scale, line),
-          color: content.ink,
+          color: COLOURS.white,
           textAlign: "center",
           marginTop: 12 * scale,
         }}
@@ -226,32 +268,47 @@ function Middle({
   );
 }
 
-const frame = {
-  display: "flex",
-  width: "100%",
-  height: "100%",
-  backgroundColor: COLOURS.ground,
-} as const;
+// The night sky of the story, in two glows: Copilot blue from the top, the key from below.
+function frameFor(ink: string) {
+  return {
+    display: "flex",
+    width: "100%",
+    height: "100%",
+    backgroundColor: COLOURS.ground,
+    backgroundImage: `radial-gradient(circle at 50% 0%, rgba(70,90,240,0.55) 0%, rgba(10,11,30,0) 62%), radial-gradient(circle at 50% 105%, ${alpha(ink, 0.3)} 0%, rgba(10,11,30,0) 55%)`,
+  } as const;
+}
+
+const frame = frameFor(COLOURS.pink);
 
 export function ShareCard({
   content,
   avatar,
+  art = null,
   format,
 }: {
   content: CardContent;
   /** The avatar as a data URL, or null when it could not be loaded. */
   avatar: string | null;
+  /** The persona's 3D picture as a data URL. */
+  art?: string | null;
   format: CardFormat;
 }) {
   const brand = (scale: number) => (
-    <span style={{ ...display, fontSize: 36 * scale, color: content.ink }}>
+    <span style={{ ...display, fontSize: 36 * scale, color: SOFT }}>
       {content.brand}
     </span>
   );
 
   if (format === "story") {
     return (
-      <div style={{ ...frame, flexDirection: "column", padding: 96 }}>
+      <div
+        style={{
+          ...frameFor(content.ink),
+          flexDirection: "column",
+          padding: 96,
+        }}
+      >
         <Header content={content} avatar={avatar} scale={1} />
         <div
           style={{
@@ -266,16 +323,11 @@ export function ShareCard({
             content={content}
             line={888}
             scale={1}
-            shapes={<Shapes content={content} size={560} />}
+            shapes={<Shapes content={content} art={art} size={560} />}
           />
         </div>
         {content.numbers.length > 0 ? (
-          <Numbers
-            numbers={content.numbers}
-            ink={content.ink}
-            scale={1}
-            width={888}
-          />
+          <Numbers numbers={content.numbers} scale={1} width={888} />
         ) : null}
         <div
           style={{ display: "flex", justifyContent: "center", marginTop: 80 }}
@@ -287,10 +339,12 @@ export function ShareCard({
   }
 
   return (
-    <div style={{ ...frame, padding: 56, alignItems: "center" }}>
+    <div
+      style={{ ...frameFor(content.ink), padding: 56, alignItems: "center" }}
+    >
       {content.persona ? (
         <div style={{ display: "flex", marginRight: 56 }}>
-          <Shapes content={content} size={360} />
+          <Shapes content={content} art={art} size={360} />
         </div>
       ) : null}
       <div
@@ -322,7 +376,6 @@ export function ShareCard({
         {content.numbers.length > 0 ? (
           <Numbers
             numbers={content.numbers}
-            ink={content.ink}
             scale={0.62}
             width={content.persona ? 672 : 1088}
           />

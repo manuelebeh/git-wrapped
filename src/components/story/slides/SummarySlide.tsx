@@ -5,6 +5,7 @@ import {
 } from "next-intl";
 import { getLocale, getMessages, getTranslations } from "next-intl/server";
 import { cardContent } from "@/components/card/card-content";
+import { CARD_VERSION } from "@/components/card/card-version";
 import { PERSONA_KEYS } from "@/components/persona/personas";
 import type { RawGitHubData } from "@/lib/github/types";
 import type { WrappedStats } from "@/lib/stats/types";
@@ -44,7 +45,7 @@ export async function summarySlide(
         colour={sampled.persona ? PERSONA_KEYS[sampled.persona.id] : "green"}
         login={sampled.username}
         year={sampled.year}
-        imageUrl={`/api/og/${locale}/${sampled.username}/${sampled.year}/story`}
+        imageUrl={`/api/og/${locale}/${sampled.username}/${sampled.year}/story?v=${CARD_VERSION}`}
         alt={`${alt}.`}
         fileName={`git-wrapped-${sampled.username}-${sampled.year}.png`}
         title={story("title", {
