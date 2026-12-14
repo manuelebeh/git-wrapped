@@ -25,6 +25,7 @@ Git Wrapped turns a developer's GitHub activity for one year into a short animat
 - Private activity counted when the user shows private contributions on their profile, in the total, the calendar and the rhythm stats (see [stats §2](stats.md#2-sources)).
 - A 10-slide story (§4) and a share card (image).
 - English, French, German, Spanish, Italian and Brazilian Portuguese ([ADR-0006](adr/0006-i18n-next-intl.md)), chosen from the landing's language menu.
+- Sound and music: a generated score and a few cues, on by default with a mute button ([design §8](design.md#8-voice-and-sound)).
 
 ### 3.2 Out of v1
 
@@ -33,7 +34,6 @@ Git Wrapped turns a developer's GitHub activity for one year into a short animat
 - Accounts, history, leaderboards, global stats: anything that needs storing user data ([ADR-0005](adr/0005-no-database.md)).
 - Lines of code added or removed (too expensive to compute reliably).
 - Comparing two users.
-- Sound and music: may come later, the story keeps a place for a sound button ([design §8](design.md#8-voice-and-sound)).
 - Sign-in and private details (private repositories, languages, hours): `read:user` does not expose them ([ADR-0011](adr/0011-no-sign-in-in-v1.md)).
 
 ## 4. User stories

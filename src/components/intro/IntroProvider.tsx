@@ -14,6 +14,7 @@ import {
 import { useRouter } from "@/i18n/navigation";
 import { whenIdle } from "@/lib/browser/idle";
 import { INTRO } from "@/lib/design/warp";
+import { installAudioUnlock } from "@/lib/sound/context";
 import { usePrefersReducedMotion } from "../story/use-prefers-reduced-motion";
 
 // The overlay (motion, the warp canvas, the 3D title card) is only needed once the form is
@@ -110,6 +111,9 @@ export function IntroProvider({ children }: { children: ReactNode }) {
     if (reduced) return;
     return whenIdle(() => void loadOverlay());
   }, [reduced]);
+
+  // The form's submit is the gesture that lets the intro and the story make sound.
+  useEffect(() => installAudioUnlock(), []);
 
   const value = useMemo(() => ({ phase, start }), [phase, start]);
 

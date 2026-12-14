@@ -4,6 +4,8 @@ import { motion } from "motion/react";
 import { useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
 import { INTRO, introSpeed } from "@/lib/design/warp";
+import { whenRunning } from "@/lib/sound/context";
+import { sound } from "@/lib/sound/engine";
 import { Universe3D } from "../three/Universe3D";
 import { EdgeLens } from "./EdgeLens";
 import type { Target } from "./IntroProvider";
@@ -29,6 +31,17 @@ export default function IntroOverlay({
   useEffect(() => {
     const timer = window.setTimeout(() => setRing(true), INTRO.jump);
     return () => window.clearTimeout(timer);
+  }, []);
+  // The stars' build and the jump, on the audio clock so the hit lands on the flash (design §8).
+  // The submit's gesture may still be starting the audio: catch up on the time it took.
+  useEffect(() => {
+    const mounted = performance.now();
+    return whenRunning(() => {
+      const late = (performance.now() - mounted) / 1000;
+      if (late > jump) return;
+      if (jump - late > 0.4) sound.play("warp", { length: jump - late });
+      sound.play("jump", { delay: jump - late });
+    });
   }, []);
   return (
     <motion.div
