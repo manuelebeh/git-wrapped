@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { checkYear, resolveYear } from "./year";
+import { checkYear, resolveYear, yearsFrom } from "./year";
 
 const now = new Date("2026-12-05T10:00:00Z");
 const createdAt = "2015-06-01T00:00:00Z";
@@ -55,5 +55,16 @@ describe("resolveYear", () => {
     expect(
       resolveYear("2007", { createdAt: "2005-01-01T00:00:00Z", now }),
     ).toEqual({ redirectTo: 2008 });
+  });
+});
+
+describe("yearsFrom", () => {
+  it("lists the years from the first one to now, newest first", () => {
+    expect(yearsFrom(2024, now)).toEqual([2026, 2025, 2024]);
+    expect(yearsFrom(2026, now)).toEqual([2026]);
+  });
+  it("stays within 2008 and the current year", () => {
+    expect(yearsFrom(1999, now).at(-1)).toBe(2008);
+    expect(yearsFrom(2031, now)).toEqual([2026]);
   });
 });

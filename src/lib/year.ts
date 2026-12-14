@@ -36,3 +36,17 @@ export function resolveYear(
   if (year < first) return { redirectTo: Math.min(first, current) };
   return { year };
 }
+
+/** The years a Wrapped can exist for, newest first: from `first` to the current year. */
+export function yearsFrom(first: number, now: Date = new Date()): number[] {
+  const current = currentYear(now);
+  const years: number[] = [];
+  for (
+    let year = current;
+    year >= Math.min(Math.max(first, FIRST_YEAR), current);
+    year--
+  ) {
+    years.push(year);
+  }
+  return years;
+}

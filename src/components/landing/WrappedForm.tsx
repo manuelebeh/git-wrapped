@@ -1,17 +1,65 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import { type FormEvent, useId, useState } from "react";
+import { type FormEvent, useEffect, useId, useRef, useState } from "react";
 import { useIntro } from "@/components/intro/IntroProvider";
 import { isValidUsername, normalizeUsername } from "@/lib/username";
+import { yearsFrom } from "@/lib/year";
 
-// The landing form (US-01): a GitHub login and a year, current year first. The Wrapped
-// route checks the rest (unknown user, year before the account). Provisional look (#62).
+/** Wait after the last keystroke before asking which years the account has. */
+const LOOKUP_DELAY_MS = 400;
+
+// The landing form (US-01): a GitHub login and a year, current year first. The list holds only
+// the current year until a valid login is typed: then the years since that account was created
+// are fetched (a light query, cached) and fill the list. The Wrapped route checks the rest
+// (unknown user, year before the account). Provisional look (#62).
 export function WrappedForm({ years }: { years: number[] }) {
   const t = useTranslations("Home");
   const intro = useIntro();
   const id = useId();
   const [invalid, setInvalid] = useState(false);
+  const current = years[0];
+  const [available, setAvailable] = useState<number[]>([current]);
+  const [year, setYear] = useState(String(current));
+  const [login, setLogin] = useState("");
+  // First year already asked for, by login: typing the same name again costs nothing.
+  const known = useRef(new Map<string, number>());
+
+  useEffect(() => {
+    const name = normalizeUsername(login);
+    if (!isValidUsername(name)) {
+      setAvailable([current]);
+      return;
+    }
+    const cached = known.current.get(name.toLowerCase());
+    if (cached !== undefined) {
+      setAvailable(yearsFrom(cached));
+      return;
+    }
+    const controller = new AbortController();
+    const timer = window.setTimeout(async () => {
+      try {
+        const response = await fetch(`/api/account/${name}`, {
+          signal: controller.signal,
+        });
+        if (!response.ok) return setAvailable([current]);
+        const { firstYear } = (await response.json()) as { firstYear: number };
+        known.current.set(name.toLowerCase(), firstYear);
+        setAvailable(yearsFrom(firstYear));
+      } catch {
+        // Offline or aborted: the list stays as it is, and the route checks the year.
+      }
+    }, LOOKUP_DELAY_MS);
+    return () => {
+      window.clearTimeout(timer);
+      controller.abort();
+    };
+  }, [login, current]);
+
+  // A year the new list no longer has falls back to the current one.
+  useEffect(() => {
+    if (!available.includes(Number(year))) setYear(String(current));
+  }, [available, year, current]);
 
   function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -22,8 +70,8 @@ export function WrappedForm({ years }: { years: number[] }) {
       return;
     }
     setInvalid(false);
-    const year = String(form.get("year"));
-    intro.start({ login, year, href: `/${login}/${year}` });
+    const chosen = String(form.get("year"));
+    intro.start({ login, year: chosen, href: `/${login}/${chosen}` });
   }
 
   return (
@@ -51,7 +99,10 @@ export function WrappedForm({ years }: { years: number[] }) {
             placeholder={t("usernamePlaceholder")}
             aria-invalid={invalid || undefined}
             aria-describedby={invalid ? `${id}-error` : undefined}
-            onChange={() => setInvalid(false)}
+            onChange={(event) => {
+              setInvalid(false);
+              setLogin(event.target.value);
+            }}
             className="type-text min-w-[9ch] flex-1 bg-transparent py-3 text-lg text-white outline-none placeholder:text-white/30"
           />
         </div>
@@ -62,12 +113,13 @@ export function WrappedForm({ years }: { years: number[] }) {
           <select
             id={`${id}-year`}
             name="year"
-            defaultValue={years[0]}
+            value={year}
+            onChange={(event) => setYear(event.target.value)}
             className="type-text w-full cursor-pointer appearance-none bg-transparent py-3 pr-10 pl-5 text-lg text-white outline-none sm:w-auto"
           >
-            {years.map((year) => (
-              <option key={year} value={year} className="bg-ground">
-                {year}
+            {available.map((option) => (
+              <option key={option} value={option} className="bg-ground">
+                {option}
               </option>
             ))}
           </select>
