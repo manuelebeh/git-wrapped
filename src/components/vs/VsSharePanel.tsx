@@ -127,7 +127,6 @@ export function VsSharePanel({
 
       <div className="rounded-2xl bg-white/[0.06] p-3 ring-1 ring-white/10">
         <ImageLens
-          key={image}
           src={image}
           alt={t("previewAlt", { left, right, year })}
           className="mx-auto rounded-xl bg-ground"

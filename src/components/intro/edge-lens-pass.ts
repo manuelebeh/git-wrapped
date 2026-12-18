@@ -212,8 +212,16 @@ interface LensGL {
   dispose: () => void;
 }
 
-/** The lens program, its quad and its texture on `output`; null (and hidden) without WebGL. */
-function initLens(output: HTMLCanvasElement): LensGL | null {
+/**
+ * The lens program, its quad and its texture on `output`; null (and hidden) without WebGL.
+ * With `release`, dispose also gives the context back to the browser (browsers keep about 16
+ * live contexts and drop the oldest past that): only for a canvas that is thrown away with it,
+ * since a lost context cannot be taken again on the same canvas.
+ */
+function initLens(
+  output: HTMLCanvasElement,
+  { release = false }: { release?: boolean } = {},
+): LensGL | null {
   const gl =
     output.getContext("webgl2", {
       alpha: false,
@@ -279,6 +287,7 @@ function initLens(output: HTMLCanvasElement): LensGL | null {
       gl.deleteTexture(texture);
       gl.deleteBuffer(buffer);
       gl.deleteProgram(program);
+      if (release) gl.getExtension("WEBGL_lose_context")?.loseContext();
     },
   };
 }
@@ -289,8 +298,9 @@ const CARD_REST = 0.55;
 /**
  * The lens on a still image (the share card's preview): the image is drawn "cover" into the
  * output and the rim stretches like in the opening sequence. The rim is strongest when the
- * image arrives and while the pointer is on `host`, and eases down to a rest otherwise. Frames
- * run only while it moves. The returned function stops it.
+ * image arrives (each time its `src` changes and the new picture loads) and while the pointer is
+ * on `host`, and eases down to a rest otherwise. Frames run only while it moves. `output` must be
+ * a canvas made for this mount: the returned function stops it and releases its WebGL context.
  */
 export function mountImageLens(
   image: HTMLImageElement,
@@ -298,7 +308,7 @@ export function mountImageLens(
   host: HTMLElement,
   reduced: boolean,
 ) {
-  const lens = initLens(output);
+  const lens = initLens(output, { release: true });
   if (!lens) return () => {};
   const { gl: gpu, shader, texture, uniform } = lens;
   const capture = document.createElement("canvas");
@@ -380,12 +390,14 @@ export function mountImageLens(
 
   const onLoad = () => {
     loaded = true;
+    // A new picture arrives with the full rim, then eases to rest.
+    intensity = reduced ? CARD_REST : 1;
     go(CARD_REST);
   };
   const onEnter = () => go(1);
   const onLeave = () => go(CARD_REST);
   if (image.complete && image.naturalWidth > 0) onLoad();
-  else image.addEventListener("load", onLoad);
+  image.addEventListener("load", onLoad);
   host.addEventListener("pointerenter", onEnter);
   host.addEventListener("pointerleave", onLeave);
   const observer = new ResizeObserver(() => draw());
