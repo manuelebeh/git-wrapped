@@ -28,6 +28,38 @@ describe("compareWrapped", () => {
     expect(result.leftWins + result.rightWins).toBeLessThanOrEqual(4);
   });
 
+  it("scores the rounds exactly and gives the match to the side with more", () => {
+    const base = stats("active-year");
+    const days = activeDays(base);
+    const streak = base.rhythm.longestStreak?.days ?? 0;
+    // Left wins commits and stars, right wins the streak, active days are level: 2-1.
+    const left: WrappedStats = {
+      ...withCommits(base, 50),
+      topStars: 20,
+      rhythm: {
+        ...base.rhythm,
+        longestStreak: base.rhythm.longestStreak && {
+          ...base.rhythm.longestStreak,
+          days: streak - 1,
+        },
+      },
+    };
+    const right: WrappedStats = { ...withCommits(base, 40), topStars: 5 };
+    const result = compareWrapped(left, right);
+    expect(result.metrics.map((row) => row.winner)).toEqual([
+      "left",
+      "right",
+      "tie",
+      "left",
+    ]);
+    expect(result.metrics[2]).toMatchObject({ left: days, right: days });
+    expect([result.leftWins, result.rightWins, result.winner]).toEqual([
+      2,
+      1,
+      "left",
+    ]);
+  });
+
   it("is a tie when the wins are equal, and never counts the info rows", () => {
     const base = stats("active-year");
     const result = compareWrapped(base, base);
