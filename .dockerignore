@@ -1,10 +1,20 @@
+# Allowlist: only the files `next build` reads, so that nothing else invalidates the build.
+# A new config file at the root (or a new source folder) must be added here.
+*
+!package.json
+!pnpm-lock.yaml
+!pnpm-workspace.yaml
+!next.config.ts
+!tsconfig.json
+!src
+!public
+
+# Tests are type-checked and run in CI, not in the image.
+**/*.test.ts
+**/*.test.tsx
+**/*.test-helpers.ts
+**/__fixtures__
+**/.DS_Store
+
 # No env file in the build: `next build` would copy it into the standalone output (NFR-01).
 **/.env*
-.git
-.github
-.next
-.vercel
-node_modules
-coverage
-docs
-infra
