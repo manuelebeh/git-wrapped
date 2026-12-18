@@ -164,7 +164,7 @@ The recap after the story, and the profile details of the head to head (§11), u
 
 ## 11. Head to head
 
-`/vs/{left}/{right}`, the current year of two people. The page keeps the dark ground and the `you` chapter key; the key fills marks (badges, bars, the score pill), text on it is `ground`, and no text takes a hue.
+`/vs/{left}/{right}`, the current year of two people (the year that just ended, during January). The page keeps the dark ground and the `you` chapter key; the key fills marks (badges, bars, the score pill), text on it is `ground`, and no text takes a hue.
 
 1. **Duel:** two profile panels (round avatar, login) face to face with the score between them in large figures, the winner's in white and the other's dimmed ("0 – 4, over four rounds"). The winner's panel takes a key border and a _Winner_ badge. One headline under it says who won ("@x wins", or "All square").
 2. **Rounds:** four recap cards (§10), one per counted metric: commits, longest streak, active days, stars (all-time, over the user's most starred public repositories). Each shows both values face to face with the logins under them; the loser's value is at 40%, the winner's has a key pill with the gap it won by ("+3,247"), and a thin line splits at `left / (left + right)` with the winner's side in the key (a tie: both at 25% and a "Level" pill). Hovered, a card wakes with its own sky like the recap cards. Two quiet cards below, busiest month and top language, never count. A line above says which rounds count.

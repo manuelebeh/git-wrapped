@@ -14,7 +14,7 @@ import { WrappedForm } from "@/components/landing/WrappedForm";
 import { ASSET_TAGS } from "@/components/story/InlineAsset";
 import { routing } from "@/i18n/routing";
 import { localizedAlternates, localizedPath } from "@/i18n/seo";
-import { currentYear, FIRST_YEAR } from "@/lib/year";
+import { currentYear, FIRST_YEAR, vsYear } from "@/lib/year";
 
 const GITHUB_PROFILE_SETTINGS = "https://github.com/settings/profile";
 
@@ -25,6 +25,13 @@ async function formYears(): Promise<number[]> {
   const years: number[] = [];
   for (let year = currentYear(); year >= FIRST_YEAR; year--) years.push(year);
   return years;
+}
+
+/** The year of the head to head strip (vsYear), cached like the form's years. */
+async function headToHeadYear(): Promise<number> {
+  "use cache";
+  cacheLife("hours");
+  return vsYear();
 }
 
 export async function generateMetadata({
@@ -70,7 +77,11 @@ const WRAP = "mx-auto w-full max-w-[100rem] px-6 lg:px-12 2xl:px-16";
 // Landing: username and year, and how to include private contributions (US-01, US-02).
 // One screen: centered pitch and form framed by the 3D solids, then a quiet footer.
 export default async function HomePage() {
-  const [t, years] = await Promise.all([getTranslations("Home"), formYears()]);
+  const [t, years, duelYear] = await Promise.all([
+    getTranslations("Home"),
+    formYears(),
+    headToHeadYear(),
+  ]);
   const link = settingsLink(t("newTab"));
   const trust = ["trustPublic", "trustAccount", "trustCookie"] as const;
   return (
@@ -137,7 +148,7 @@ export default async function HomePage() {
         </main>
 
         <div className={WRAP}>
-          <HeadToHead year={years[0]} />
+          <HeadToHead year={duelYear} />
         </div>
 
         <footer className={WRAP}>

@@ -13,7 +13,7 @@ import { fetchWrapped } from "@/lib/github/fetch-wrapped";
 import { siteUrl } from "@/lib/site";
 import { computeStats } from "@/lib/stats/compute";
 import { isValidUsername } from "@/lib/username";
-import { currentYear } from "@/lib/year";
+import { vsYear } from "@/lib/year";
 
 /** Open Graph locale names of the site's locales. */
 const OG_LOCALES = {
@@ -38,7 +38,7 @@ export async function generateMetadata({
     return {};
   }
   await connection();
-  const values = { left, right, year: currentYear() };
+  const values = { left, right, year: vsYear() };
   const t = await getTranslations({ locale, namespace: "Vs.metadata" });
   const title = t("title", values);
   const description = t("description", values);
@@ -83,7 +83,7 @@ export default async function VsPage({
     return redirect({ href: "/", locale });
   }
   await connection();
-  const year = currentYear();
+  const year = vsYear();
 
   const [t, format, leftResult, rightResult] = await Promise.all([
     getTranslations("Errors"),

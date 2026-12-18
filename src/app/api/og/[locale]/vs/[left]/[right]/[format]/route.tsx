@@ -14,7 +14,7 @@ import { loadAvatar } from "@/lib/github/avatar";
 import { fetchWrapped } from "@/lib/github/fetch-wrapped";
 import { computeStats } from "@/lib/stats/compute";
 import { isValidUsername } from "@/lib/username";
-import { currentYear } from "@/lib/year";
+import { vsYear } from "@/lib/year";
 
 // The head to head card as a PNG: /api/og/{locale}/vs/{left}/{right}/{story|square|wide}?hue=…&v=…
 // Public data only (NFR-01), from the same cache as the Wrapped. Never an error page: a pair
@@ -67,7 +67,7 @@ export async function GET(
   if (left.toLowerCase() === right.toLowerCase()) return fallback(404);
   // The year depends on the request time (Cache Components).
   await connection();
-  const year = currentYear();
+  const year = vsYear();
 
   const [leftResult, rightResult] = await Promise.all([
     fetchWrapped(left, year),

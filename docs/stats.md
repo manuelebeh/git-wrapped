@@ -134,7 +134,7 @@ These numbers sit beside the story. They are derived, not a second source of tru
 
 ## 9. Head to head
 
-`/vs/{left}/{right}` compares the current year of two users with the stats above, and one more:
+`/vs/{left}/{right}` compares the current year of two users (in January, when it has barely started, the year that just ended: `vsYear`) with the stats above, and one more:
 
 | ID   | Stat      | Definition                                                                                                                                                                                                         |
 | ---- | --------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
