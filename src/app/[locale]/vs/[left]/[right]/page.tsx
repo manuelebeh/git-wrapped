@@ -79,6 +79,9 @@ export default async function VsPage({
 }: PageProps<"/[locale]/vs/[left]/[right]">) {
   const { locale, left: leftParam, right: rightParam } = await params;
   if (!isValidUsername(leftParam) || !isValidUsername(rightParam)) notFound();
+  // Before any answer: the metadata is per request (connection), so the body must be too, or
+  // Next blocks the metadata of a body it could prerender (the same-login page below).
+  await connection();
   const [t, tVs] = await Promise.all([
     getTranslations("Errors"),
     getTranslations("Vs"),
@@ -91,7 +94,6 @@ export default async function VsPage({
       </ErrorPage>
     );
   }
-  await connection();
   const year = vsYear();
 
   const [format, leftResult, rightResult] = await Promise.all([
