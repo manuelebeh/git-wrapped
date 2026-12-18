@@ -71,13 +71,11 @@ function Contender({
   side,
   winner,
   content,
-  which,
   s,
 }: {
   side: VsCardContent["left"];
   winner: boolean;
   content: VsCardContent;
-  which: "left" | "right";
   s: number;
 }) {
   const size = 188 * s;
@@ -124,7 +122,7 @@ function Contender({
                 color: white(0.6),
               }}
             >
-              {which === "left" ? "A" : "B"}
+              {side.login.charAt(0).toUpperCase()}
             </div>
           )}
         </div>
@@ -191,7 +189,6 @@ function Duel({ content, s }: { content: VsCardContent; s: number }) {
         side={content.left}
         winner={content.winner === "left"}
         content={content}
-        which="left"
         s={s}
       />
       <div
@@ -216,7 +213,6 @@ function Duel({ content, s }: { content: VsCardContent; s: number }) {
         side={content.right}
         winner={content.winner === "right"}
         content={content}
-        which="right"
         s={s}
       />
     </div>
