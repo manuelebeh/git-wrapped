@@ -1,11 +1,13 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import { type FormEvent, useId, useState } from "react";
+import { type FormEvent, useId, useRef, useState } from "react";
 import { useRouter } from "@/i18n/navigation";
 import { isValidUsername, normalizeUsername } from "@/lib/username";
 
-type FieldError = "invalid" | "same" | null;
+type Field = "left" | "right";
+/** What is wrong, and the field it is about (the one that gets focus and aria-invalid). */
+type FieldError = { kind: "invalid" | "same"; field: Field } | null;
 
 const PILL =
   "flex min-w-0 flex-1 items-center gap-1.5 rounded-full border border-white/40 bg-white/[0.04] px-5 backdrop-blur-md transition-colors hover:border-white/70 focus-within:border-key";
@@ -16,18 +18,30 @@ export function HeadToHeadForm() {
   const router = useRouter();
   const id = useId();
   const [error, setError] = useState<FieldError>(null);
+  const leftInput = useRef<HTMLInputElement>(null);
+  const rightInput = useRef<HTMLInputElement>(null);
+  const inputs = { left: leftInput, right: rightInput };
+
+  function fail(next: NonNullable<FieldError>) {
+    setError(next);
+    inputs[next.field].current?.focus();
+  }
 
   function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const form = new FormData(event.currentTarget);
     const left = normalizeUsername(String(form.get("left") ?? ""));
     const right = normalizeUsername(String(form.get("right") ?? ""));
-    if (!isValidUsername(left) || !isValidUsername(right)) {
-      setError("invalid");
+    if (!isValidUsername(left)) {
+      fail({ kind: "invalid", field: "left" });
+      return;
+    }
+    if (!isValidUsername(right)) {
+      fail({ kind: "invalid", field: "right" });
       return;
     }
     if (left.toLowerCase() === right.toLowerCase()) {
-      setError("same");
+      fail({ kind: "same", field: "right" });
       return;
     }
     setError(null);
@@ -38,11 +52,15 @@ export function HeadToHeadForm() {
     "type-text min-w-[6ch] flex-1 bg-transparent py-3 text-base text-white outline-none placeholder:text-white/35 sm:text-lg";
   const errorId = `${id}-error`;
   const message =
-    error === "invalid"
+    error?.kind === "invalid"
       ? t("invalidUsername")
-      : error === "same"
+      : error?.kind === "same"
         ? t("vsSameUser")
         : "";
+  const invalid = (field: Field) => ({
+    "aria-invalid": error?.field === field || undefined,
+    "aria-describedby": error?.field === field ? errorId : undefined,
+  });
 
   return (
     <form onSubmit={onSubmit} noValidate className="w-full">
@@ -58,6 +76,7 @@ export function HeadToHeadForm() {
             @
           </span>
           <input
+            ref={inputs.left}
             id={`${id}-left`}
             name="left"
             required
@@ -67,8 +86,7 @@ export function HeadToHeadForm() {
             spellCheck={false}
             enterKeyHint="next"
             placeholder={t("vsYouPlaceholder")}
-            aria-invalid={error != null || undefined}
-            aria-describedby={error ? errorId : undefined}
+            {...invalid("left")}
             onChange={() => setError(null)}
             className={field}
           />
@@ -90,6 +108,7 @@ export function HeadToHeadForm() {
             @
           </span>
           <input
+            ref={inputs.right}
             id={`${id}-right`}
             name="right"
             required
@@ -99,8 +118,7 @@ export function HeadToHeadForm() {
             spellCheck={false}
             enterKeyHint="go"
             placeholder={t("vsFriendPlaceholder")}
-            aria-invalid={error != null || undefined}
-            aria-describedby={error ? errorId : undefined}
+            {...invalid("right")}
             onChange={() => setError(null)}
             className={field}
           />
