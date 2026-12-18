@@ -304,6 +304,7 @@
       }
     },
     "scoreCaption": "em quatro rodadas",
+    "scoreSpoken": "Placar: @{left} {leftWins}, @{right} {rightWins}, em quatro rodadas.",
     "level": "Empate"
   },
   "Metadata": {

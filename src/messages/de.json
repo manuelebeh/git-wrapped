@@ -304,6 +304,7 @@
       }
     },
     "scoreCaption": "in vier Runden",
+    "scoreSpoken": "Punktestand: @{left} {leftWins}, @{right} {rightWins}, in vier Runden.",
     "level": "Gleichauf"
   },
   "Metadata": {

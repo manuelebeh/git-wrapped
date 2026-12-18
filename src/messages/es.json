@@ -304,6 +304,7 @@
       }
     },
     "scoreCaption": "en cuatro rondas",
+    "scoreSpoken": "Marcador: @{left} {leftWins}, @{right} {rightWins}, en cuatro rondas.",
     "level": "Igualados"
   },
   "Metadata": {

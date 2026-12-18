@@ -71,6 +71,16 @@ export function VsDuel({
           ? t("headlineTie")
           : t("headlineWin", { login: winnerStats.username })}
       </h1>
+      {/* The figures of the score are hidden from screen readers: this says it in words, right
+          after the headline a heading jump lands on. */}
+      <p className="sr-only">
+        {t("scoreSpoken", {
+          left: left.username,
+          right: right.username,
+          leftWins,
+          rightWins,
+        })}
+      </p>
     </section>
   );
 }

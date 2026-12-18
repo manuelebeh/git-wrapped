@@ -304,6 +304,7 @@
       }
     },
     "scoreCaption": "over four rounds",
+    "scoreSpoken": "Score: @{left} {leftWins}, @{right} {rightWins}, over four rounds.",
     "level": "Level"
   },
   "Metadata": {

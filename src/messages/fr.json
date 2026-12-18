@@ -304,6 +304,7 @@
       }
     },
     "scoreCaption": "sur quatre manches",
+    "scoreSpoken": "Score : @{left} {leftWins}, @{right} {rightWins}, sur quatre manches.",
     "level": "Égalité"
   },
   "Metadata": {
