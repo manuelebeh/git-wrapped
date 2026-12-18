@@ -17,7 +17,7 @@ import { PERSONA_KEYS } from "../persona/personas";
 import { cardContent, fallbackContent } from "./card-content";
 import { CARD_FONTS } from "./fonts";
 import { CARD_FORMATS, FallbackCard, ShareCard, unfold } from "./ShareCard";
-import { VsShareCard } from "./VsShareCard";
+import { figureScale, VsShareCard } from "./VsShareCard";
 import { VS_FORMATS, type VsFormat, vsCardContent } from "./vs-content";
 
 // Typed loosely, like the messages the route imports by locale.
@@ -214,4 +214,12 @@ describe("VsShareCard", () => {
       }
     }
   }, 60_000);
+});
+
+describe("figureScale", () => {
+  it("keeps up to 7 characters at full size and shrinks longer figures", () => {
+    expect(figureScale("123,456", "12")).toBe(1);
+    expect(figureScale("12", "1,234,567")).toBeCloseTo(7 / 9);
+    expect(figureScale("", "")).toBe(1);
+  });
 });

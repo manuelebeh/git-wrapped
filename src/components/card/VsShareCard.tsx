@@ -11,6 +11,43 @@ const text = { fontFamily: "Mona Sans", fontWeight: 400, lineHeight: 1.3 };
 
 const white = (alpha: number) => `rgba(255,255,255,${alpha})`;
 
+/**
+ * The middle column of a row (its label): at least this wide, wider for a long label, with a
+ * gutter on each side so a label never touches the values (fr "Mois le plus actif", pt-BR
+ * "Linguagem principal").
+ */
+const labelColumn = (s: number) =>
+  ({
+    display: "flex",
+    flexShrink: 0,
+    justifyContent: "center",
+    textAlign: "center",
+    minWidth: 230 * s,
+    padding: `0 ${14 * s}px`,
+    ...bold,
+    fontSize: 17 * s,
+    letterSpacing: 3 * s,
+    textTransform: "uppercase",
+    color: white(0.6),
+  }) as const;
+
+/** A value column: takes what the label leaves, equally on both sides, so the label stays centred. */
+const valueColumn = {
+  display: "flex",
+  flex: 1,
+  flexBasis: 0,
+  minWidth: 0,
+} as const;
+
+/**
+ * The font scale of a row's figures: 1 up to 7 characters ("123,456"), smaller beyond, so the
+ * largest counts (millions of commits, stars of big projects) stay inside the card. Both sides
+ * share it, so the row stays even.
+ */
+export function figureScale(left: string, right: string): number {
+  return Math.min(1, 7 / Math.max(left.length, right.length, 1));
+}
+
 function Glow({ ink, format }: { ink: string; format: VsFormat }) {
   const size = format === "story" ? 1100 : format === "square" ? 900 : 1000;
   return (
@@ -203,7 +240,9 @@ function Headline({ content, s }: { content: VsCardContent; s: number }) {
           display: "flex",
           justifyContent: "center",
           textAlign: "center",
-          wordBreak: "break-all",
+          // Breaks inside a word only when it does not fit (a 39-character login), never in
+          // the middle of an ordinary word ("g / ewinnt").
+          wordBreak: "break-word",
           ...display,
           fontSize: size * s,
           color: COLOURS.white,
@@ -232,10 +271,9 @@ function Row({ row, ink, s }: { row: VsCardRow; ink: string; s: number }) {
   const fill = (wins: boolean) =>
     row.winner === "tie" || !wins ? white(0.3) : ink;
   const number = {
-    display: "flex",
-    flex: 1,
+    ...valueColumn,
     ...display,
-    fontSize: 64 * s,
+    fontSize: 64 * s * figureScale(row.left, row.right),
   } as const;
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: 12 * s }}>
@@ -255,20 +293,7 @@ function Row({ row, ink, s }: { row: VsCardRow; ink: string; s: number }) {
         >
           {row.left}
         </div>
-        <div
-          style={{
-            display: "flex",
-            justifyContent: "center",
-            width: 230 * s,
-            ...bold,
-            fontSize: 17 * s,
-            letterSpacing: 3 * s,
-            textTransform: "uppercase",
-            color: white(0.6),
-          }}
-        >
-          {row.label}
-        </div>
+        <div style={labelColumn(s)}>{row.label}</div>
         <div
           style={{
             ...number,
@@ -332,8 +357,7 @@ function Info({ content, s }: { content: VsCardContent; s: number }) {
         >
           <div
             style={{
-              display: "flex",
-              flex: 1,
+              ...valueColumn,
               justifyContent: "flex-end",
               ...bold,
               fontSize: 28 * s,
@@ -342,24 +366,10 @@ function Info({ content, s }: { content: VsCardContent; s: number }) {
           >
             {row.left}
           </div>
+          <div style={labelColumn(s)}>{row.label}</div>
           <div
             style={{
-              display: "flex",
-              justifyContent: "center",
-              width: 230 * s,
-              ...bold,
-              fontSize: 17 * s,
-              letterSpacing: 3 * s,
-              textTransform: "uppercase",
-              color: white(0.6),
-            }}
-          >
-            {row.label}
-          </div>
-          <div
-            style={{
-              display: "flex",
-              flex: 1,
+              ...valueColumn,
               justifyContent: "flex-start",
               ...bold,
               fontSize: 28 * s,
