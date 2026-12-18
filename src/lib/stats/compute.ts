@@ -32,6 +32,7 @@ export function computeStats(
     languages: computeLanguages(raw),
     topRepositories: computeTopRepositories(raw),
     starsGained: computeStarsGained(raw),
+    starsTotal: raw.starsTotal ?? null,
     persona: pickPersona(personaSignals(raw, commitDates)),
     portrait: computePortrait(raw),
   };

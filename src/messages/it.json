@@ -7,6 +7,15 @@
     "usernamePlaceholder": "octocat",
     "yearLabel": "Anno",
     "submit": "Vedi il mio Wrapped",
+    "vsEyebrow": "Testa a testa",
+    "vsDescription": "Metti il tuo {year} accanto a quello di un amico o un'amica: commit, serie, giorni attivi e stelle.",
+    "vsYouLabel": "Il tuo nome utente GitHub",
+    "vsFriendLabel": "Nome utente GitHub del tuo amico o della tua amica",
+    "vsYouPlaceholder": "tu",
+    "vsFriendPlaceholder": "un-amico",
+    "vsVersus": "vs",
+    "vsCompare": "Confronta",
+    "vsSameUser": "Scegli due nomi utente GitHub diversi.",
     "invalidUsername": "Questo non è un nome utente GitHub: lettere, numeri e trattini singoli, al massimo 39 caratteri.",
     "privateTipShort": "Anche la tua attività privata conta, se la attivi nelle <link>impostazioni di GitHub</link>.",
     "privateContributionsTip": "Vuoi che conti anche la tua attività privata? Attiva “Include private contributions on my profile” nelle <link>impostazioni del tuo profilo GitHub</link>. Il tuo Wrapped si aggiorna nel giro di qualche ora.",
@@ -229,6 +238,71 @@
     "created": "{count, plural, one {# repository} other {# repository}}",
     "starsLabel": "Stelle guadagnate",
     "stars": "{count, plural, one {# stella} other {# stelle}}"
+  },
+  "Vs": {
+    "brand": "Git Wrapped {year}",
+    "getYours": "Ottieni il tuo",
+    "eyebrow": "Testa a testa · {year}",
+    "vsMark": "vs",
+    "winnerBadge": "Vincitore",
+    "headlineWin": "@{login} vince",
+    "headlineTie": "Tutto pari",
+    "scoreWin": "{winner}–{loser} in quattro round",
+    "scoreTie": "{score}–{score} in quattro round",
+    "scoreboard": "Il tabellone",
+    "metrics": {
+      "commits": "Commit",
+      "streak": "Serie più lunga",
+      "actionDays": "Giorni attivi",
+      "stars": "Stelle"
+    },
+    "streakValue": "{count} g",
+    "info": {
+      "busiestMonth": "Mese più attivo",
+      "topLanguage": "Linguaggio principale"
+    },
+    "none": "—",
+    "note": "Contano quattro round: commit, serie, giorni attivi e stelle. Le stelle sono di sempre, sui repository principali di ciascuno.",
+    "barLabel": "{label}: {left} per @{leftLogin}, {right} per @{rightLogin}",
+    "profilesTitle": "Dietro i numeri",
+    "profilesHint": "Scegli un profilo per aprire tutto il suo anno.",
+    "profileOpen": "Vedi il suo anno",
+    "profileStory": "Apri la story completa di @{login}",
+    "recapLabel": "L'anno di @{login} in carte",
+    "metadata": {
+      "siteName": "Git Wrapped",
+      "title": "@{left} vs @{right} · {year}",
+      "description": "Chi ha avuto il miglior {year} su GitHub, @{left} o @{right}? Commit, serie, giorni attivi e stelle.",
+      "imageAlt": "Carta testa a testa di @{left} e @{right}, {year}"
+    },
+    "share": {
+      "title": "Condividi la sfida",
+      "hint": "Scegli un colore e un formato. Poi salva l'immagine o pubblica il link.",
+      "previewAlt": "Anteprima della carta testa a testa di @{left} e @{right}, {year}",
+      "hueLabel": "Colore",
+      "formatLabel": "Formato",
+      "formats": {
+        "story": "Story",
+        "square": "Quadrato",
+        "wide": "Largo"
+      },
+      "download": "Scarica l'immagine {format}",
+      "send": "Invia a un'app…",
+      "copy": "Copia il link",
+      "copied": "Link copiato",
+      "networks": "Condividi su",
+      "newTab": "(si apre in una nuova scheda)",
+      "text": "@{left} vs @{right} su GitHub nel {year}. Chi vince?",
+      "hue": {
+        "violet": "Viola",
+        "blue": "Blu",
+        "magenta": "Magenta",
+        "teal": "Turchese",
+        "ember": "Brace"
+      }
+    },
+    "scoreCaption": "in quattro round",
+    "level": "Pari"
   },
   "Metadata": {
     "siteName": "Git Wrapped",

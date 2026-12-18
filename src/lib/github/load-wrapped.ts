@@ -222,6 +222,7 @@ async function load(
     contributions: user.year,
     previousTotal: user.previous.contributionCalendar.totalContributions,
     stars,
+    starsTotal: sumStars(user.repositories.nodes),
     firstRepository: mapOrigin(user.origin?.nodes.find((node) => node) ?? null),
     pushes,
     trophies,
@@ -415,6 +416,17 @@ async function loadTrophies(login: string): Promise<RawTrophy[]> {
   } catch {
     return [];
   }
+}
+
+/** All-time stars over the owned public repositories read for S-18; null without any. */
+export function sumStars(
+  repositories: { stargazerCount: number }[],
+): number | null {
+  if (repositories.length === 0) return null;
+  return repositories.reduce(
+    (sum, repository) => sum + repository.stargazerCount,
+    0,
+  );
 }
 
 /**

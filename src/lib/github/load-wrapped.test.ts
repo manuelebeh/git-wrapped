@@ -14,6 +14,7 @@ import {
   previousPeriodOf,
   sampleCommitDates,
   starHistoryPages,
+  sumStars,
   topRepositories,
 } from "./load-wrapped";
 import type { RawRepositoryContribution } from "./types";
@@ -169,6 +170,16 @@ describe("sampleCommitDates", () => {
       "2025-01-05T08:00:00-05:00",
       "2025-03-01T23:10:00+09:00",
     ]);
+  });
+});
+
+describe("sumStars", () => {
+  it("adds the all-time stars of the repositories read", () => {
+    expect(sumStars([{ stargazerCount: 10 }, { stargazerCount: 5 }])).toBe(15);
+  });
+
+  it("is null without any repository", () => {
+    expect(sumStars([])).toBeNull();
   });
 });
 

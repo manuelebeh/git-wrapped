@@ -131,3 +131,16 @@ These numbers sit beside the story. They are derived, not a second source of tru
 | S-24 | Pushes            | Public `PushEvent` rows in the period, from `GET /users/{login}/events/public`, at most 3 pages of 100. `complete` is false when the oldest event is after the period start or the cap is hit. `null` on failure. GitHub keeps roughly 90 days. |
 | S-25 | Trophies          | Achievements printed on the public profile, at most 8, in profile order. `null` tier when GitHub shows no metal. Empty when the profile cannot be read.                                                                                         |
 | S-26 | First repository  | The oldest public repository the user owns that is not a fork (`CREATED_AT` ascending, one node). Private first projects stay invisible.                                                                                                        |
+
+## 9. Head to head
+
+`/vs/{left}/{right}` compares the current year of two users with the stats above, and one more:
+
+| ID   | Stat      | Definition                                                                                                                                                                                                         |
+| ---- | --------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| S-27 | All stars | `stargazerCount` summed over the same 5 most starred public repositories owned by the user as S-18 (already in the first GraphQL query, no extra cost). `null` when the user owns none, or on a cached older read. |
+
+- **Four metrics count**, each won by the larger value (equal values: nobody wins that row): commits (S-02), longest streak in days (S-10, 0 without one), active days (days of S-09 with at least one contribution) and stars (S-27, 0 when `null`).
+- **The score** is the number of rows each side wins; the side with more wins takes it, equal wins are a tie.
+- **Two rows never count:** busiest month (S-12) and top language (S-16, first of the top 5).
+- The bar of a row splits at `left / (left + right)`; both values 0 split it in half.

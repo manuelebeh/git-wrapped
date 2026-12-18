@@ -7,6 +7,7 @@ import { AboutDialog } from "@/components/landing/AboutDialog";
 import { Backdrop } from "@/components/landing/Backdrop";
 import { Community } from "@/components/landing/Community";
 import { Enter } from "@/components/landing/Enter";
+import { HeadToHead } from "@/components/landing/HeadToHead";
 import { HeroSolids } from "@/components/landing/HeroSolids";
 import { LocaleSwitcher } from "@/components/landing/LocaleSwitcher";
 import { WrappedForm } from "@/components/landing/WrappedForm";
@@ -134,6 +135,10 @@ export default async function HomePage() {
             </Enter>
           </div>
         </main>
+
+        <div className={WRAP}>
+          <HeadToHead year={years[0]} />
+        </div>
 
         <footer className={WRAP}>
           <div className="flex items-center justify-between gap-4 border-white/10 border-t py-2">

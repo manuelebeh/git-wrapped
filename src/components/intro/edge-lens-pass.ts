@@ -4,6 +4,7 @@
 
 import {
   type LensParams,
+  lensForCard,
   lensForSpeed,
   maskPower,
 } from "@/lib/design/edge-lens";
@@ -105,64 +106,9 @@ interface Palette {
 }
 
 export function mountEdgeLens(source: HTMLElement, output: HTMLCanvasElement) {
-  const gl =
-    output.getContext("webgl2", {
-      alpha: false,
-      antialias: false,
-      depth: false,
-      stencil: false,
-      powerPreference: "high-performance",
-    }) ??
-    output.getContext("webgl", {
-      alpha: false,
-      antialias: false,
-      depth: false,
-      stencil: false,
-      powerPreference: "high-performance",
-    });
-  if (!gl) {
-    output.hidden = true;
-    return () => {};
-  }
-  const gpu: WebGLRenderingContext = gl;
-
-  const program = link(gl, VERT, FRAG);
-  if (!program) {
-    output.hidden = true;
-    return () => {};
-  }
-  const shader = program;
-
-  const buffer = gl.createBuffer();
-  gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
-  gl.bufferData(
-    gl.ARRAY_BUFFER,
-    new Float32Array([-1, -1, 1, -1, -1, 1, -1, 1, 1, -1, 1, 1]),
-    gl.STATIC_DRAW,
-  );
-  const pos = gl.getAttribLocation(program, "aPos");
-  gl.enableVertexAttribArray(pos);
-  gl.vertexAttribPointer(pos, 2, gl.FLOAT, false, 0, 0);
-  bindProgram(gl, program);
-
-  const texture = gl.createTexture();
-  gl.bindTexture(gl.TEXTURE_2D, texture);
-  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
-  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
-  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
-  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
-  gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
-
-  const uniform = {
-    resolution: gl.getUniformLocation(program, "uResolution"),
-    safeZone: gl.getUniformLocation(program, "uSafeZone"),
-    power: gl.getUniformLocation(program, "uPower"),
-    distortion: gl.getUniformLocation(program, "uDistortion"),
-    chroma: gl.getUniformLocation(program, "uChroma"),
-    blur: gl.getUniformLocation(program, "uBlur"),
-    radius: gl.getUniformLocation(program, "uRadius"),
-    background: gl.getUniformLocation(program, "uBackground"),
-  };
+  const lens = initLens(output);
+  if (!lens) return () => {};
+  const { gl: gpu, shader, texture, uniform } = lens;
 
   const capture = document.createElement("canvas");
   const ctx = capture.getContext("2d", { alpha: false });
@@ -199,7 +145,7 @@ export function mountEdgeLens(source: HTMLElement, output: HTMLCanvasElement) {
   function draw(elapsed: number) {
     if (cssW < 2) resize();
     if (cssW < 2 || !ctx) return;
-    const lens = lensForSpeed(introSpeed(elapsed));
+    const params = lensForSpeed(introSpeed(elapsed));
     const decor = introDecor(elapsed);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.fillStyle = palette.ground.css;
@@ -216,7 +162,14 @@ export function mountEdgeLens(source: HTMLElement, output: HTMLCanvasElement) {
     paintOrb(ctx, cssW, cssH, decor, orb);
 
     bindProgram(gpu, shader);
-    applyLens(gpu, uniform, lens, output.width, output.height, palette.ground);
+    applyLens(
+      gpu,
+      uniform,
+      params,
+      output.width,
+      output.height,
+      palette.ground,
+    );
     gpu.activeTexture(gpu.TEXTURE0);
     gpu.bindTexture(gpu.TEXTURE_2D, texture);
     gpu.texImage2D(
@@ -245,9 +198,206 @@ export function mountEdgeLens(source: HTMLElement, output: HTMLCanvasElement) {
   return () => {
     cancelAnimationFrame(frame);
     observer.disconnect();
-    gpu.deleteTexture(texture);
-    gpu.deleteBuffer(buffer);
-    gpu.deleteProgram(shader);
+    lens.dispose();
+  };
+}
+
+type LensUniforms = Record<string, WebGLUniformLocation | null>;
+
+interface LensGL {
+  gl: WebGLRenderingContext;
+  shader: WebGLProgram;
+  texture: WebGLTexture | null;
+  uniform: LensUniforms;
+  dispose: () => void;
+}
+
+/** The lens program, its quad and its texture on `output`; null (and hidden) without WebGL. */
+function initLens(output: HTMLCanvasElement): LensGL | null {
+  const gl =
+    output.getContext("webgl2", {
+      alpha: false,
+      antialias: false,
+      depth: false,
+      stencil: false,
+      powerPreference: "high-performance",
+    }) ??
+    output.getContext("webgl", {
+      alpha: false,
+      antialias: false,
+      depth: false,
+      stencil: false,
+      powerPreference: "high-performance",
+    });
+  if (!gl) {
+    output.hidden = true;
+    return null;
+  }
+  const program = link(gl, VERT, FRAG);
+  if (!program) {
+    output.hidden = true;
+    return null;
+  }
+
+  const buffer = gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
+  gl.bufferData(
+    gl.ARRAY_BUFFER,
+    new Float32Array([-1, -1, 1, -1, -1, 1, -1, 1, 1, -1, 1, 1]),
+    gl.STATIC_DRAW,
+  );
+  const pos = gl.getAttribLocation(program, "aPos");
+  gl.enableVertexAttribArray(pos);
+  gl.vertexAttribPointer(pos, 2, gl.FLOAT, false, 0, 0);
+  bindProgram(gl, program);
+
+  const texture = gl.createTexture();
+  gl.bindTexture(gl.TEXTURE_2D, texture);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+  gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
+
+  const uniform: LensUniforms = {
+    resolution: gl.getUniformLocation(program, "uResolution"),
+    safeZone: gl.getUniformLocation(program, "uSafeZone"),
+    power: gl.getUniformLocation(program, "uPower"),
+    distortion: gl.getUniformLocation(program, "uDistortion"),
+    chroma: gl.getUniformLocation(program, "uChroma"),
+    blur: gl.getUniformLocation(program, "uBlur"),
+    radius: gl.getUniformLocation(program, "uRadius"),
+    background: gl.getUniformLocation(program, "uBackground"),
+  };
+
+  return {
+    gl,
+    shader: program,
+    texture,
+    uniform,
+    dispose() {
+      gl.deleteTexture(texture);
+      gl.deleteBuffer(buffer);
+      gl.deleteProgram(program);
+    },
+  };
+}
+
+/** Where the preview rests, and how strong the rim is while the pointer is on it. */
+const CARD_REST = 0.55;
+
+/**
+ * The lens on a still image (the share card's preview): the image is drawn "cover" into the
+ * output and the rim stretches like in the opening sequence. The rim is strongest when the
+ * image arrives and while the pointer is on `host`, and eases down to a rest otherwise. Frames
+ * run only while it moves. The returned function stops it.
+ */
+export function mountImageLens(
+  image: HTMLImageElement,
+  output: HTMLCanvasElement,
+  host: HTMLElement,
+  reduced: boolean,
+) {
+  const lens = initLens(output);
+  if (!lens) return () => {};
+  const { gl: gpu, shader, texture, uniform } = lens;
+  const capture = document.createElement("canvas");
+  const ctx = capture.getContext("2d", { alpha: false });
+  if (!ctx) {
+    output.hidden = true;
+    lens.dispose();
+    return () => {};
+  }
+  const palette = readPalette(host);
+  let intensity = reduced ? CARD_REST : 1;
+  let target = CARD_REST;
+  let frame = 0;
+  let loaded = false;
+
+  function resize() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const w = Math.max(2, Math.round(host.clientWidth * dpr));
+    const h = Math.max(2, Math.round(host.clientHeight * dpr));
+    if (capture.width !== w || capture.height !== h) {
+      capture.width = w;
+      capture.height = h;
+      output.width = w;
+      output.height = h;
+      gpu.viewport(0, 0, w, h);
+    }
+  }
+
+  function draw() {
+    if (!ctx || !loaded || image.naturalWidth < 2) return;
+    resize();
+    const { width, height } = capture;
+    ctx.fillStyle = palette.ground.css;
+    ctx.fillRect(0, 0, width, height);
+    const scale = Math.max(
+      width / image.naturalWidth,
+      height / image.naturalHeight,
+    );
+    const w = image.naturalWidth * scale;
+    const h = image.naturalHeight * scale;
+    ctx.imageSmoothingQuality = "high";
+    ctx.drawImage(image, (width - w) / 2, (height - h) / 2, w, h);
+
+    bindProgram(gpu, shader);
+    applyLens(
+      gpu,
+      uniform,
+      lensForCard(intensity),
+      width,
+      height,
+      palette.ground,
+    );
+    gpu.activeTexture(gpu.TEXTURE0);
+    gpu.bindTexture(gpu.TEXTURE_2D, texture);
+    gpu.texImage2D(
+      gpu.TEXTURE_2D,
+      0,
+      gpu.RGBA,
+      gpu.RGBA,
+      gpu.UNSIGNED_BYTE,
+      capture,
+    );
+    gpu.drawArrays(gpu.TRIANGLES, 0, 6);
+    output.dataset.ready = "true";
+  }
+
+  function step() {
+    frame = 0;
+    intensity += (target - intensity) * 0.08;
+    if (Math.abs(target - intensity) < 0.004) intensity = target;
+    draw();
+    if (intensity !== target) frame = requestAnimationFrame(step);
+  }
+
+  function go(next: number) {
+    target = reduced ? CARD_REST : next;
+    if (!frame) frame = requestAnimationFrame(step);
+  }
+
+  const onLoad = () => {
+    loaded = true;
+    go(CARD_REST);
+  };
+  const onEnter = () => go(1);
+  const onLeave = () => go(CARD_REST);
+  if (image.complete && image.naturalWidth > 0) onLoad();
+  else image.addEventListener("load", onLoad);
+  host.addEventListener("pointerenter", onEnter);
+  host.addEventListener("pointerleave", onLeave);
+  const observer = new ResizeObserver(() => draw());
+  observer.observe(host);
+
+  return () => {
+    cancelAnimationFrame(frame);
+    image.removeEventListener("load", onLoad);
+    host.removeEventListener("pointerenter", onEnter);
+    host.removeEventListener("pointerleave", onLeave);
+    observer.disconnect();
+    lens.dispose();
   };
 }
 

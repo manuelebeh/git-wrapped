@@ -89,6 +89,7 @@ export function sampleStats(year: number): WrappedStats {
     },
     topRepositories: [],
     starsGained: null,
+    starsTotal: null,
     persona: null,
     portrait: {
       estimatedHours,

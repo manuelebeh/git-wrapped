@@ -67,7 +67,7 @@ Mona Sans is the primary face. Archivo and Geist stay on the page as fallbacks a
 
 - Each slide has its own look (`story-scenes.ts`: sky, hue, composition), and consecutive slides never share one, so the story moves through several colours.
 - On desktop the ground around the frame is the same sky, blurred and dimmed, so the frame reads as a window onto it. The keys (← → space) sit in a glass pill under the frame.
-- The recap's cards each get a small sky of their own, in turn.
+- The recap's cards each get a small sky of their own, in turn, but only while awake (§7).
 
 **Inline assets** (`src/components/story/InlineAsset.tsx`): small lacquered pills and orbs carrying a GitHub Octicon (or a glowing `{ }`), the height of a capital, set inside a sentence like Universe's titles. Messages place them with empty tags (`<code></code>`, `<repo></repo>`…), so each language puts them where its sentence wants them. They also mark the rows of lists and the labels of the recap's cards. Decorative: hidden from screen readers.
 
@@ -81,7 +81,7 @@ Mona Sans is the primary face. Archivo and Geist stay on the page as fallbacks a
 - Without WebGL, the CSS solids (`UniverseField.tsx`) stand in on the slides, and the SVG shapes on the persona.
 - Slides that fill the frame (lists, bars) take a `corners` composition, whose solids keep to the corners.
 - The opening title card rings the user's name with solids that burst out of the centre and settle.
-- The landing has a hero composition around the story preview; the persona slide has one composition per persona; the recap's key cards carry one solid each. Hovering (or tapping) a recap card wakes it: its solid spins faster, or a random solid rises in its corner.
+- The landing has a hero composition around the story preview; the persona slide has one composition per persona; the recap's key cards carry one solid each. A recap card is a dark glass at rest and wakes when hovered, focused or tapped (below).
 - **Grain:** fine monochrome noise over the sky, re-rolled about 12 times a second, overlay blend, low strength. Never over the avatar.
 - The share card (next/og) cannot draw 3D: it keeps the persona's SVG shapes.
 
@@ -149,3 +149,23 @@ Between the landing form and the story, a short full-screen sequence (`src/compo
 - With `prefers-reduced-motion` there is no sequence: the story opens directly.
 - The loading screen keeps the starfield at its slow cruise, so a slow request looks like a continuation.
 - No sound.
+
+## 10. Recap cards
+
+The recap after the story, and the profile details of the head to head (§11), use the same bento (`RecapBento`, `BentoRecapCard`).
+
+- **At rest:** the card is plain `ground`. Only its rim shines (a still highlight, never animated) and the decorations inside it, the label pill, the inner frame and the divider above the detail, draw a hairline border. No sky, no solid.
+- **Awake** (pointer on it, keyboard focus, a tap): the mini sky fades in over 500 ms, a 3D solid rises in the card's corner (the card's own composition, or a random one), the rim lights up in the chapter key and the hairlines melt away. One card is awake at a time. The sky mounts the first time a card wakes and the solid only while it is awake, so a page holds at most one WebGL context for its cards.
+- `prefers-reduced-motion`: nothing fades; the solid is drawn once in its final pose.
+
+## 11. Head to head
+
+`/vs/{left}/{right}`, the current year of two people. The page keeps the dark ground and the `you` chapter key; the key fills marks (badges, bars, the score pill), text on it is `ground`, and no text takes a hue.
+
+1. **Duel:** two profile panels (round avatar, login) face to face with the score between them in large figures, the winner's in white and the other's dimmed ("0 – 4, over four rounds"). The winner's panel takes a key border and a _Winner_ badge. One headline under it says who won ("@x wins", or "All square").
+2. **Rounds:** four recap cards (§10), one per counted metric: commits, longest streak, active days, stars (all-time, over the user's most starred public repositories). Each shows both values face to face with the logins under them; the loser's value is at 40%, the winner's has a key pill with the gap it won by ("+3,247"), and a thin line splits at `left / (left + right)` with the winner's side in the key (a tie: both at 25% and a "Level" pill). Hovered, a card wakes with its own sky like the recap cards. Two quiet cards below, busiest month and top language, never count. A line above says which rounds count.
+3. **Profiles:** a tile per person. Opening one shows that person's recap cards (§10) under the tiles, with a link to their story; one is open at a time.
+4. **Share panel:** five sky colours, three sizes (Story 1080×1920, Square 1080×1080, Wide 1440×1080), download, send to an app (`navigator.share`), copy link and six networks (X, Facebook, LinkedIn, WhatsApp, Reddit, Threads) as links that open in a new tab.
+5. **The card** (`/api/og/{locale}/vs/{left}/{right}/{format}?hue=`) is drawn like the share card (next/og, same fonts) with the avatars, the same rows and bars, and the colour as ink and glow. The wide format stands the card, narrower, on the ground over the year in the ink at 13%.
+6. **Edge lens:** the preview of the card in the share panel goes through the same lens as the opening sequence (§9): the rim stretches with a chromatic fringe, the centre stays sharp. It is strongest as the image arrives and while the pointer is on it, then rests at about half. The card lens is gentler than the opening's (wide safe zone, light stretch), because the card has text up to its edges. The downloaded image is never distorted. Without WebGL, or before the image has loaded, the plain image shows.
+7. **Landing:** a strip between the hero and the footer, with a line of copy on the left and, on the right, two login pills around "vs" and a _Compare_ button.
