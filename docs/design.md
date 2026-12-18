@@ -81,7 +81,7 @@ Mona Sans is the primary face. Archivo and Geist stay on the page as fallbacks a
 - Without WebGL, the CSS solids (`UniverseField.tsx`) stand in on the slides, and the SVG shapes on the persona.
 - Slides that fill the frame (lists, bars) take a `corners` composition, whose solids keep to the corners.
 - The opening title card rings the user's name with solids that burst out of the centre and settle.
-- The landing has a hero composition around the story preview; the persona slide has one composition per persona; the recap's key cards carry one solid each. A recap card is a dark glass at rest and wakes when hovered, focused or tapped (below).
+- The landing has a hero composition around the story preview; the persona slide has one composition per persona; the recap's key cards carry one solid each. A recap card is a dark glass at rest and wakes when hovered or tapped (below).
 - **Grain:** fine monochrome noise over the sky, re-rolled about 12 times a second, overlay blend, low strength. Never over the avatar.
 - The share card (next/og) cannot draw 3D: it shows the persona's 3D composition as a picture drawn ahead of time (`src/components/card/persona/*.png`, from `scenes.ts`; re-render them when a persona scene changes; the SVG shapes stand in if a file is missing), on the night sky drawn as two glows (Copilot blue from the top, the persona's key from below). Its text follows §2: white, with the light words at 55%; only the shapes and the glow take the key.
 
@@ -159,7 +159,7 @@ Between the landing form and the story, a short full-screen sequence (`src/compo
 The recap after the story, and the profile details of the head to head (§11), use the same bento (`RecapBento`, `BentoRecapCard`).
 
 - **At rest:** the card is plain `ground`. Only its rim shines (a still highlight, never animated) and the decorations inside it, the label pill, the inner frame and the divider above the detail, draw a hairline border. No sky, no solid.
-- **Awake** (pointer on it, keyboard focus, a tap): the mini sky fades in over 500 ms, a 3D solid rises in the card's corner (the card's own composition, or a random one), the rim lights up in the chapter key and the hairlines melt away. One card is awake at a time. The sky mounts the first time a card wakes and the solid only while it is awake, so a page holds at most one WebGL context for its cards.
+- **Awake** (pointer on it, a tap): the mini sky fades in over 500 ms, a 3D solid rises in the card's corner (the card's own composition, or a random one), the rim lights up in the chapter key and the hairlines melt away. One card is awake at a time. The sky mounts the first time a card wakes and the solid only while it is awake, so a page holds at most one WebGL context for its cards. Waking is decoration: a card is not a tab stop, its text is read in order.
 - `prefers-reduced-motion`: nothing fades; the solid is drawn once in its final pose.
 
 ## 11. Head to head

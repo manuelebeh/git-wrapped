@@ -26,8 +26,9 @@ const SCENE_CLASS: Record<RecapSize, string> = {
 /**
  * A recap card (design §7). At rest it is a dark glass: only the rim shines and the small
  * decorations inside (the label pill, the inner frame, the divider) draw their hairline
- * borders. Awake (hover, keyboard focus or a tap), the card fills: its mini sky fades in, its 3D
- * solid rises, the rim lights up and the hairlines melt away.
+ * borders. Awake (hover or a tap), the card fills: its mini sky fades in, its 3D solid rises, the
+ * rim lights up and the hairlines melt away. Waking is decoration only, so the card is not a tab
+ * stop: its text is read in order like the rest of the page.
  */
 export function BentoRecapCard({
   card,
@@ -60,17 +61,13 @@ export function BentoRecapCard({
     <article
       data-chapter={card.chapter}
       data-awake={awake || undefined}
-      // biome-ignore lint/a11y/noNoninteractiveTabindex: focus wakes the card like a hover
-      tabIndex={0}
       onPointerEnter={onWake}
       onPointerLeave={(event) => {
         // A lifted finger leaves at once: a tapped card stays awake.
         if (event.pointerType === "touch") return;
         onSleep();
       }}
-      onFocus={onWake}
-      onBlur={onSleep}
-      className={`recap-card group relative overflow-hidden rounded-3xl p-px outline-none transition-transform duration-300 hover:-translate-y-1 focus-visible:-translate-y-1 ${SIZE_CLASS[card.size]}`}
+      className={`recap-card group relative overflow-hidden rounded-3xl p-px transition-transform duration-300 hover:-translate-y-1 ${SIZE_CLASS[card.size]}`}
     >
       <div className="relative flex h-full flex-col overflow-hidden rounded-[calc(1.5rem-1px)] bg-ground p-6">
         {skyMounted ? (
