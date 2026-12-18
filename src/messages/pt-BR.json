@@ -307,7 +307,12 @@
     },
     "scoreCaption": "em quatro rodadas",
     "scoreSpoken": "Placar: @{left} {leftWins}, @{right} {rightWins}, em quatro rodadas.",
-    "level": "Empate"
+    "level": "Empate",
+    "notFound": "Não encontramos @{login} no GitHub. Confira o nome e tente de novo.",
+    "sameUser": {
+      "title": "A mesma pessoa duas vezes",
+      "message": "Um frente a frente precisa de dois usuários do GitHub diferentes."
+    }
   },
   "Metadata": {
     "siteName": "Git Wrapped",

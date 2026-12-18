@@ -307,7 +307,12 @@
     },
     "scoreCaption": "in vier Runden",
     "scoreSpoken": "Punktestand: @{left} {leftWins}, @{right} {rightWins}, in vier Runden.",
-    "level": "Gleichauf"
+    "level": "Gleichauf",
+    "notFound": "Wir konnten @{login} auf GitHub nicht finden. Prüf den Namen und versuch es noch einmal.",
+    "sameUser": {
+      "title": "Zweimal dieselbe Person",
+      "message": "Ein Duell braucht zwei verschiedene GitHub-Namen."
+    }
   },
   "Metadata": {
     "siteName": "Git Wrapped",

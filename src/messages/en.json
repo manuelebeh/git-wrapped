@@ -307,7 +307,12 @@
     },
     "scoreCaption": "over four rounds",
     "scoreSpoken": "Score: @{left} {leftWins}, @{right} {rightWins}, over four rounds.",
-    "level": "Level"
+    "level": "Level",
+    "notFound": "We could not find @{login} on GitHub. Check the username and try again.",
+    "sameUser": {
+      "title": "One person, twice",
+      "message": "A head to head needs two different GitHub usernames."
+    }
   },
   "Metadata": {
     "siteName": "Git Wrapped",

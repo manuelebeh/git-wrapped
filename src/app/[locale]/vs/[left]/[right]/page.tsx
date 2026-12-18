@@ -79,26 +79,40 @@ export default async function VsPage({
 }: PageProps<"/[locale]/vs/[left]/[right]">) {
   const { locale, left: leftParam, right: rightParam } = await params;
   if (!isValidUsername(leftParam) || !isValidUsername(rightParam)) notFound();
+  const [t, tVs] = await Promise.all([
+    getTranslations("Errors"),
+    getTranslations("Vs"),
+  ]);
+  const home = <Link href="/">{t("backHome")}</Link>;
   if (leftParam.toLowerCase() === rightParam.toLowerCase()) {
-    return redirect({ href: "/", locale });
+    return (
+      <ErrorPage title={tVs("sameUser.title")} action={home}>
+        {tVs("sameUser.message")}
+      </ErrorPage>
+    );
   }
   await connection();
   const year = vsYear();
 
-  const [t, format, leftResult, rightResult] = await Promise.all([
-    getTranslations("Errors"),
+  const [format, leftResult, rightResult] = await Promise.all([
     getFormatter(),
     fetchWrapped(leftParam, year),
     fetchWrapped(rightParam, year),
   ]);
-  const home = <Link href="/">{t("backHome")}</Link>;
 
   const results = [
     [leftParam, leftResult],
     [rightParam, rightResult],
   ] as const;
   for (const [username, result] of results) {
-    if (result.status === "not-found") notFound();
+    if (result.status === "not-found") {
+      // Say which of the two is unknown: the generic page would leave people guessing.
+      return (
+        <ErrorPage title={t("notFound.title")} action={home}>
+          {tVs("notFound", { login: username })}
+        </ErrorPage>
+      );
+    }
     if (result.status === "organization") {
       return (
         <ErrorPage title={t("organization.title")} action={home}>
@@ -131,6 +145,12 @@ export default async function VsPage({
     }
   }
   if (leftResult.status !== "ok" || rightResult.status !== "ok") notFound();
+  // One URL per pair, in GitHub's own spelling of the logins (/vs/Octocat/… → /vs/octocat/…).
+  const { login: left } = leftResult.data;
+  const { login: right } = rightResult.data;
+  if (left !== leftParam || right !== rightParam) {
+    return redirect({ href: `/vs/${left}/${right}`, locale });
+  }
 
   return (
     <VsShow

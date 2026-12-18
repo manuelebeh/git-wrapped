@@ -307,7 +307,12 @@
     },
     "scoreCaption": "en cuatro rondas",
     "scoreSpoken": "Marcador: @{left} {leftWins}, @{right} {rightWins}, en cuatro rondas.",
-    "level": "Igualados"
+    "level": "Igualados",
+    "notFound": "No encontramos a @{login} en GitHub. Revisa el nombre e inténtalo de nuevo.",
+    "sameUser": {
+      "title": "La misma persona dos veces",
+      "message": "Un cara a cara necesita dos usuarios de GitHub distintos."
+    }
   },
   "Metadata": {
     "siteName": "Git Wrapped",

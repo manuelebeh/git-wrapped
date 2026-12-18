@@ -307,7 +307,12 @@
     },
     "scoreCaption": "in quattro round",
     "scoreSpoken": "Punteggio: @{left} {leftWins}, @{right} {rightWins}, in quattro round.",
-    "level": "Pari"
+    "level": "Pari",
+    "notFound": "Non abbiamo trovato @{login} su GitHub. Controlla il nome e riprova.",
+    "sameUser": {
+      "title": "La stessa persona due volte",
+      "message": "Un testa a testa richiede due nomi utente GitHub diversi."
+    }
   },
   "Metadata": {
     "siteName": "Git Wrapped",

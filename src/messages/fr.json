@@ -307,7 +307,12 @@
     },
     "scoreCaption": "sur quatre manches",
     "scoreSpoken": "Score : @{left} {leftWins}, @{right} {rightWins}, sur quatre manches.",
-    "level": "Égalité"
+    "level": "Égalité",
+    "notFound": "On n'a pas trouvé @{login} sur GitHub. Vérifie le pseudo et réessaie.",
+    "sameUser": {
+      "title": "Deux fois la même personne",
+      "message": "Un face à face demande deux pseudos GitHub différents."
+    }
   },
   "Metadata": {
     "siteName": "Git Wrapped",
