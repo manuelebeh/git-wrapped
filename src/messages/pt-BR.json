@@ -7,6 +7,15 @@
     "usernamePlaceholder": "octocat",
     "yearLabel": "Ano",
     "submit": "Ver meu Wrapped",
+    "vsEyebrow": "Frente a frente",
+    "vsDescription": "Coloque o seu {year} ao lado do de um amigo ou amiga: commits, sequências, dias ativos e estrelas.",
+    "vsYouLabel": "Seu usuário do GitHub",
+    "vsFriendLabel": "Usuário do GitHub do seu amigo ou amiga",
+    "vsYouPlaceholder": "você",
+    "vsFriendPlaceholder": "um-amigo",
+    "vsVersus": "vs",
+    "vsCompare": "Comparar",
+    "vsSameUser": "Escolha dois usuários do GitHub diferentes.",
     "invalidUsername": "Isso não é um usuário do GitHub: letras, números e hifens simples, no máximo 39 caracteres.",
     "privateTipShort": "Sua atividade privada também conta, se você ativar nas <link>configurações do GitHub</link>.",
     "privateContributionsTip": "Quer que sua atividade privada conte? Ative “Include private contributions on my profile” nas <link>configurações do seu perfil no GitHub</link>. Seu Wrapped é atualizado em poucas horas.",
@@ -231,6 +240,79 @@
     "created": "{count, plural, one {# repositório} other {# repositórios}}",
     "starsLabel": "Estrelas ganhas",
     "stars": "{count, plural, one {# estrela} other {# estrelas}}"
+  },
+  "Vs": {
+    "brand": "Git Wrapped {year}",
+    "getYours": "Pegue o seu",
+    "eyebrow": "Frente a frente · {year}",
+    "vsMark": "vs",
+    "winnerBadge": "Vencedor",
+    "headlineWin": "@{login} vence",
+    "headlineTie": "Tudo igual",
+    "scoreWin": "{winner}–{loser} em quatro rodadas",
+    "scoreTie": "{score}–{score} em quatro rodadas",
+    "scoreboard": "O placar",
+    "metrics": {
+      "commits": "Commits",
+      "streak": "Maior sequência",
+      "actionDays": "Dias ativos",
+      "stars": "Estrelas"
+    },
+    "streakValue": "{count} d",
+    "info": {
+      "busiestMonth": "Mês mais ativo",
+      "topLanguage": "Linguagem principal"
+    },
+    "none": "—",
+    "note": "Contam quatro rodadas: commits, sequência, dias ativos e estrelas. As estrelas são de todos os tempos, nos principais repositórios de cada pessoa.",
+    "barLabel": "{label}: {left} para @{leftLogin}, {right} para @{rightLogin}",
+    "roundWin": "@{login} vence esta rodada por {gap}.",
+    "roundTie": "Esta rodada termina empatada.",
+    "profilesTitle": "Por trás dos números",
+    "profilesHint": "Escolha um perfil para abrir o ano inteiro dele.",
+    "profileOpen": "Ver o ano",
+    "profileStory": "Abrir a story completa de @{login}",
+    "recapLabel": "O ano de @{login} em cartões",
+    "metadata": {
+      "siteName": "Git Wrapped",
+      "title": "@{left} vs @{right} · {year}",
+      "description": "Quem teve o melhor {year} no GitHub, @{left} ou @{right}? Commits, sequências, dias ativos e estrelas.",
+      "imageAlt": "Cartão frente a frente de @{left} e @{right}, {year}"
+    },
+    "share": {
+      "title": "Compartilhar o duelo",
+      "hint": "Escolha uma cor e um tamanho. Depois salve a imagem ou poste o link.",
+      "previewAlt": "Prévia do cartão frente a frente de @{left} e @{right}, {year}",
+      "hueLabel": "Cor",
+      "formatLabel": "Tamanho",
+      "formats": {
+        "story": "Story",
+        "square": "Quadrado",
+        "wide": "Largo"
+      },
+      "download": "Baixar imagem {format}",
+      "send": "Enviar para um app…",
+      "copy": "Copiar link",
+      "copied": "Link copiado",
+      "networks": "Compartilhar no",
+      "newTab": "(abre em uma nova aba)",
+      "text": "@{left} vs @{right} no GitHub em {year}. Quem ganha?",
+      "hue": {
+        "violet": "Violeta",
+        "blue": "Azul",
+        "magenta": "Magenta",
+        "teal": "Turquesa",
+        "ember": "Brasa"
+      }
+    },
+    "scoreCaption": "em quatro rodadas",
+    "scoreSpoken": "Placar: @{left} {leftWins}, @{right} {rightWins}, em quatro rodadas.",
+    "level": "Empate",
+    "notFound": "Não encontramos @{login} no GitHub. Confira o nome e tente de novo.",
+    "sameUser": {
+      "title": "A mesma pessoa duas vezes",
+      "message": "Um frente a frente precisa de dois usuários do GitHub diferentes."
+    }
   },
   "Metadata": {
     "siteName": "Git Wrapped",

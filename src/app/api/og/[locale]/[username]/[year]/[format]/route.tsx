@@ -11,6 +11,7 @@ import {
   ShareCard,
 } from "@/components/card/ShareCard";
 import { routing } from "@/i18n/routing";
+import { loadAvatar } from "@/lib/github/avatar";
 import { fetchCommitSample, fetchWrapped } from "@/lib/github/fetch-wrapped";
 import { computeStatsWithSample } from "@/lib/stats/compute";
 import { isValidUsername } from "@/lib/username";
@@ -26,8 +27,6 @@ const CACHED =
   "public, max-age=3600, s-maxage=3600, stale-while-revalidate=86400";
 /** The fallback card: retried soon, like a rate limit or an unknown login. */
 const SHORT = "public, max-age=60, s-maxage=60";
-
-const AVATAR_HOST = "avatars.githubusercontent.com";
 
 export async function GET(
   _request: Request,
@@ -86,26 +85,4 @@ export async function GET(
 
 function isFormat(value: string): value is CardFormat {
   return Object.hasOwn(CARD_FORMATS, value);
-}
-
-/**
- * The avatar as a data URL, so a slow or failed download leaves the card without it instead
- * of failing the image. Only from GitHub's avatar host.
- */
-async function loadAvatar(url: string): Promise<string | null> {
-  try {
-    const avatar = new URL(url);
-    if (avatar.protocol !== "https:" || avatar.hostname !== AVATAR_HOST) {
-      return null;
-    }
-    avatar.searchParams.set("s", "240");
-    const response = await fetch(avatar, { signal: AbortSignal.timeout(3000) });
-    if (!response.ok) return null;
-    const type = response.headers.get("content-type") ?? "image/png";
-    if (!type.startsWith("image/")) return null;
-    const bytes = Buffer.from(await response.arrayBuffer());
-    return `data:${type};base64,${bytes.toString("base64")}`;
-  } catch {
-    return null;
-  }
 }

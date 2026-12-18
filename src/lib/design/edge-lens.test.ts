@@ -1,7 +1,9 @@
 import { describe, expect, it } from "vitest";
 import {
   edgeMask,
+  LENS_CARD,
   LENS_STRONG,
+  lensForCard,
   lensForSpeed,
   presentedUv,
   spectralAmount,
@@ -76,5 +78,23 @@ describe("edge lens", () => {
     expect(jump.chroma).toBeGreaterThan(cruise.chroma);
     expect(cruise.distortion).toBeGreaterThan(0.4);
     expect(lensForSpeed(SPEED.jump).safeZone).toBe(LENS_STRONG.safeZone);
+  });
+
+  it("scales the card lens from flat to the card rim and keeps the centre", () => {
+    expect(lensForCard(1)).toEqual(LENS_CARD);
+    const flat = lensForCard(0);
+    expect(flat.distortion).toBe(0);
+    expect(flat.chroma).toBe(0);
+    expect(flat.blur).toBe(0);
+    expect(lensForCard(0.5).distortion).toBeCloseTo(LENS_CARD.distortion / 2);
+    expect(lensForCard(2)).toEqual(LENS_CARD);
+    expect(lensForCard(-1).distortion).toBe(0);
+    expect(lensForCard(0.3).safeZone).toBe(LENS_CARD.safeZone);
+  });
+
+  it("keeps the card lens gentler than the opening's, so card text stays readable", () => {
+    expect(LENS_CARD.safeZone).toBeGreaterThan(LENS_STRONG.safeZone);
+    expect(LENS_CARD.distortion).toBeLessThan(LENS_STRONG.distortion / 2);
+    expect(LENS_CARD.chroma).toBeLessThan(LENS_STRONG.chroma);
   });
 });

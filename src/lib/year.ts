@@ -7,6 +7,15 @@ export function currentYear(now: Date = new Date()): number {
   return now.getUTCFullYear();
 }
 
+/**
+ * The year a head to head compares: the current one, except in January, when it has barely
+ * started and almost every duel would end 0–0. Then it is the year that just ended.
+ */
+export function vsYear(now: Date = new Date()): number {
+  const year = currentYear(now);
+  return now.getUTCMonth() === 0 ? year - 1 : year;
+}
+
 function parseInteger(value: string): number | null {
   if (!/^\d{1,9}$/.test(value)) return null;
   return Number(value);

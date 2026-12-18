@@ -3,3 +3,6 @@
  * raise it when the card's look changes, so nobody keeps the old one.
  */
 export const CARD_VERSION = 2;
+
+/** The same, for the head to head card (/api/og/{locale}/vs/…). */
+export const VS_CARD_VERSION = 1;

@@ -7,6 +7,15 @@
     "usernamePlaceholder": "octocat",
     "yearLabel": "Year",
     "submit": "See my Wrapped",
+    "vsEyebrow": "Head to head",
+    "vsDescription": "Put your {year} next to a friend's. Commits, streaks, active days and stars.",
+    "vsYouLabel": "Your GitHub username",
+    "vsFriendLabel": "Friend's GitHub username",
+    "vsYouPlaceholder": "you",
+    "vsFriendPlaceholder": "a-friend",
+    "vsVersus": "vs",
+    "vsCompare": "Compare",
+    "vsSameUser": "Pick two different GitHub usernames.",
     "invalidUsername": "This is not a GitHub username: letters, numbers and single hyphens, 39 characters at most.",
     "privateTipShort": "Private activity counts too, once it is on in <link>your GitHub settings</link>.",
     "privateContributionsTip": "Want your private activity counted? Enable “Include private contributions on my profile” in <link>your GitHub profile settings</link>. Your Wrapped updates within a few hours.",
@@ -231,6 +240,79 @@
     "created": "{count, plural, one {# repository} other {# repositories}}",
     "starsLabel": "Stars gained",
     "stars": "{count, plural, one {# star} other {# stars}}"
+  },
+  "Vs": {
+    "brand": "Git Wrapped {year}",
+    "getYours": "Get yours",
+    "eyebrow": "Head to head · {year}",
+    "vsMark": "vs",
+    "winnerBadge": "Winner",
+    "headlineWin": "@{login} wins",
+    "headlineTie": "All square",
+    "scoreWin": "{winner}–{loser} over four rounds",
+    "scoreTie": "{score}–{score} over four rounds",
+    "scoreboard": "The scoreboard",
+    "metrics": {
+      "commits": "Commits",
+      "streak": "Longest streak",
+      "actionDays": "Active days",
+      "stars": "Stars"
+    },
+    "streakValue": "{count}d",
+    "info": {
+      "busiestMonth": "Busiest month",
+      "topLanguage": "Top language"
+    },
+    "none": "—",
+    "note": "Four rounds count: commits, streak, active days and stars. Stars are all-time, over each person's top repositories.",
+    "barLabel": "{label}: {left} for @{leftLogin}, {right} for @{rightLogin}",
+    "roundWin": "@{login} wins this round by {gap}.",
+    "roundTie": "This round is level.",
+    "profilesTitle": "Behind the numbers",
+    "profilesHint": "Pick a profile to open their whole year.",
+    "profileOpen": "See their year",
+    "profileStory": "Open @{login}'s full story",
+    "recapLabel": "@{login}'s year in cards",
+    "metadata": {
+      "siteName": "Git Wrapped",
+      "title": "@{left} vs @{right} · {year}",
+      "description": "Who had the better {year} on GitHub, @{left} or @{right}? Commits, streaks, active days and stars.",
+      "imageAlt": "Head to head card for @{left} and @{right}, {year}"
+    },
+    "share": {
+      "title": "Share the duel",
+      "hint": "Pick a colour and a size. Then save the image or post the link.",
+      "previewAlt": "Preview of the head to head card for @{left} and @{right}, {year}",
+      "hueLabel": "Colour",
+      "formatLabel": "Size",
+      "formats": {
+        "story": "Story",
+        "square": "Square",
+        "wide": "Wide"
+      },
+      "download": "Download {format} image",
+      "send": "Send to an app…",
+      "copy": "Copy link",
+      "copied": "Link copied",
+      "networks": "Share on",
+      "newTab": "(opens in a new tab)",
+      "text": "@{left} vs @{right} on GitHub in {year}. Who wins?",
+      "hue": {
+        "violet": "Violet",
+        "blue": "Blue",
+        "magenta": "Magenta",
+        "teal": "Teal",
+        "ember": "Ember"
+      }
+    },
+    "scoreCaption": "over four rounds",
+    "scoreSpoken": "Score: @{left} {leftWins}, @{right} {rightWins}, over four rounds.",
+    "level": "Level",
+    "notFound": "We could not find @{login} on GitHub. Check the username and try again.",
+    "sameUser": {
+      "title": "One person, twice",
+      "message": "A head to head needs two different GitHub usernames."
+    }
   },
   "Metadata": {
     "siteName": "Git Wrapped",

@@ -17,6 +17,8 @@ import { PERSONA_KEYS } from "../persona/personas";
 import { cardContent, fallbackContent } from "./card-content";
 import { CARD_FONTS } from "./fonts";
 import { CARD_FORMATS, FallbackCard, ShareCard, unfold } from "./ShareCard";
+import { figureScale, VsShareCard } from "./VsShareCard";
+import { VS_FORMATS, type VsFormat, vsCardContent } from "./vs-content";
 
 // Typed loosely, like the messages the route imports by locale.
 const en: AbstractIntlMessages = enMessages;
@@ -144,4 +146,80 @@ describe("ShareCard", () => {
       (await render(<FallbackCard {...fallbackContent(t)} />, "link")).length,
     ).toBeGreaterThan(0);
   }, 60_000);
+});
+
+describe("vsCardContent", () => {
+  const tEn = createTranslator({ locale: "en", messages: en });
+  const left = stats("active-year");
+  const right = {
+    ...left,
+    username: "someone-else",
+    totals: { ...left.totals, commits: 1 },
+  };
+  const make = (hue: "blue" | "ember" = "blue") =>
+    vsCardContent(
+      left,
+      right,
+      { left: null, right: null },
+      tEn,
+      createFormatter({ locale: "en" }),
+      hue,
+    );
+
+  it("names the winner and the score", () => {
+    const card = make();
+    expect(card.winner).toBe("left");
+    expect(card.headline).toBe(`@${left.username} wins`);
+    expect(card.score).toMatch(/^\d–\d over four rounds$/);
+    expect(card.rows.map((row) => row.id)).toEqual([
+      "commits",
+      "streak",
+      "actionDays",
+      "stars",
+    ]);
+    expect(card.info).toHaveLength(2);
+  });
+
+  it("takes its ink from the sky colour", () => {
+    expect(make("ember").ink).toBe(COLOURS.amber);
+    expect(make("blue").ink).toBe(COLOURS.cyan);
+  });
+});
+
+describe("VsShareCard", () => {
+  it("draws every format, with and without avatars", async () => {
+    const tFr = createTranslator({ locale: "fr", messages: fr });
+    const left = stats("active-year");
+    for (const format of Object.keys(VS_FORMATS) as VsFormat[]) {
+      for (const [t, locale] of [
+        [createTranslator({ locale: "en", messages: en }), "en"],
+        [tFr, "fr"],
+      ] as const) {
+        const card = vsCardContent(
+          left,
+          stats("quiet-year"),
+          { left: null, right: null },
+          t,
+          createFormatter({ locale }),
+          "violet",
+        );
+        const response = new ImageResponse(
+          <VsShareCard content={card} format={format} />,
+          { ...VS_FORMATS[format], fonts: [...CARD_FONTS] },
+        );
+        const png = new Uint8Array(await response.arrayBuffer());
+        expect([...png.slice(0, 4)], `${locale} ${format}`).toEqual([
+          0x89, 0x50, 0x4e, 0x47,
+        ]);
+      }
+    }
+  }, 60_000);
+});
+
+describe("figureScale", () => {
+  it("keeps up to 7 characters at full size and shrinks longer figures", () => {
+    expect(figureScale("123,456", "12")).toBe(1);
+    expect(figureScale("12", "1,234,567")).toBeCloseTo(7 / 9);
+    expect(figureScale("", "")).toBe(1);
+  });
 });

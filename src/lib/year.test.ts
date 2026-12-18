@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { checkYear, resolveYear, yearsFrom } from "./year";
+import { checkYear, resolveYear, vsYear, yearsFrom } from "./year";
 
 const now = new Date("2026-12-05T10:00:00Z");
 const createdAt = "2015-06-01T00:00:00Z";
@@ -66,5 +66,16 @@ describe("yearsFrom", () => {
   it("stays within 2008 and the current year", () => {
     expect(yearsFrom(1999, now).at(-1)).toBe(2008);
     expect(yearsFrom(2031, now)).toEqual([2026]);
+  });
+});
+
+describe("vsYear", () => {
+  it("is the current year from February on", () => {
+    expect(vsYear(new Date("2026-02-01T00:00:00Z"))).toBe(2026);
+    expect(vsYear(new Date("2026-12-31T23:59:59Z"))).toBe(2026);
+  });
+  it("is the year that just ended during January", () => {
+    expect(vsYear(new Date("2027-01-01T00:00:00Z"))).toBe(2026);
+    expect(vsYear(new Date("2027-01-31T23:59:59Z"))).toBe(2026);
   });
 });
