@@ -266,6 +266,8 @@
     "none": "—",
     "note": "Vier Runden zählen: Commits, Serie, aktive Tage und Sterne. Sterne zählen über die gesamte Zeit, über die Top-Repositories jeder Person.",
     "barLabel": "{label}: {left} für @{leftLogin}, {right} für @{rightLogin}",
+    "roundWin": "@{login} gewinnt diese Runde mit {gap} Vorsprung.",
+    "roundTie": "Diese Runde endet gleichauf.",
     "profilesTitle": "Hinter den Zahlen",
     "profilesHint": "Wähle ein Profil, um das ganze Jahr zu öffnen.",
     "profileOpen": "Jahr ansehen",

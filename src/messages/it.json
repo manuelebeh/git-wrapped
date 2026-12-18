@@ -266,6 +266,8 @@
     "none": "—",
     "note": "Contano quattro round: commit, serie, giorni attivi e stelle. Le stelle sono di sempre, sui repository principali di ciascuno.",
     "barLabel": "{label}: {left} per @{leftLogin}, {right} per @{rightLogin}",
+    "roundWin": "@{login} vince questo round di {gap}.",
+    "roundTie": "Questo round finisce pari.",
     "profilesTitle": "Dietro i numeri",
     "profilesHint": "Scegli un profilo per aprire tutto il suo anno.",
     "profileOpen": "Vedi il suo anno",

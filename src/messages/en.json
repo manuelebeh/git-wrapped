@@ -266,6 +266,8 @@
     "none": "—",
     "note": "Four rounds count: commits, streak, active days and stars. Stars are all-time, over each person's top repositories.",
     "barLabel": "{label}: {left} for @{leftLogin}, {right} for @{rightLogin}",
+    "roundWin": "@{login} wins this round by {gap}.",
+    "roundTie": "This round is level.",
     "profilesTitle": "Behind the numbers",
     "profilesHint": "Pick a profile to open their whole year.",
     "profileOpen": "See their year",

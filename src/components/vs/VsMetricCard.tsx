@@ -27,6 +27,9 @@ export function VsMetricCard({
   gap,
   levelLabel,
   summary,
+  awake,
+  onWake,
+  onSleep,
 }: {
   label: string;
   icon: AssetIcon;
@@ -41,22 +44,26 @@ export function VsMetricCard({
   /** The gap the winner won by, already formatted ("+3,247"); null for a tie. */
   gap: string | null;
   levelLabel: string;
-  /** Spoken version of the round for screen readers. */
+  /** Spoken version of the round for screen readers, with its result. */
   summary: string;
+  /** Hovered or tapped; the scoreboard keeps one round awake at a time. */
+  awake: boolean;
+  onWake: () => void;
+  onSleep: () => void;
 }) {
   const reduced = usePrefersReducedMotion();
-  const [awake, setAwake] = useState(false);
   const [skyMounted, setSkyMounted] = useState(false);
   if (awake && !skyMounted) setSkyMounted(true);
 
   return (
     <article
       data-awake={awake || undefined}
-      onPointerEnter={() => setAwake(true)}
+      onPointerEnter={onWake}
       onPointerLeave={(event) => {
-        if (event.pointerType !== "touch") setAwake(false);
+        // A lifted finger leaves at once: a tapped card stays awake until another is tapped.
+        if (event.pointerType !== "touch") onSleep();
       }}
-      className="recap-card recap-card-flat relative overflow-hidden rounded-3xl p-px transition-transform duration-300 hover:-translate-y-1"
+      className="recap-card recap-card-flat relative overflow-hidden rounded-3xl p-px transition-transform duration-300 hover:-translate-y-1 motion-reduce:hover:translate-y-0"
     >
       <div className="relative flex h-full min-h-44 flex-col overflow-hidden rounded-[calc(1.5rem-1px)] bg-ground p-5 sm:p-6">
         {skyMounted ? (

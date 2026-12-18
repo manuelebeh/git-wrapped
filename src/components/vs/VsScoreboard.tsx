@@ -1,6 +1,7 @@
 "use client";
 
 import { useFormatter, useTranslations } from "next-intl";
+import { useState } from "react";
 import { cardLook } from "@/components/replay/RecapBento";
 import type { AssetIcon, AssetTone } from "@/components/story/InlineAsset";
 import type { VsComparison, VsMetricId } from "@/lib/stats/compare";
@@ -26,6 +27,8 @@ export function VsScoreboard({
 }) {
   const t = useTranslations("Vs");
   const format = useFormatter();
+  // One round awake at a time, like the recap cards (docs/design.md §10).
+  const [awake, setAwake] = useState<VsMetricId | null>(null);
 
   const value = (id: VsMetricId, count: number) =>
     id === "streak" ? t("streakValue", { count }) : format.number(count);
@@ -69,6 +72,16 @@ export function VsScoreboard({
           const label = t(`metrics.${row.id}`);
           const [icon, tone] = ICON[row.id];
           const gap = Math.abs(row.left - row.right);
+          const leftValue = value(row.id, row.left);
+          const rightValue = value(row.id, row.right);
+          const gapValue = `+${value(row.id, gap)}`;
+          const result =
+            row.winner === "tie"
+              ? t("roundTie")
+              : t("roundWin", {
+                  login: row.winner === "left" ? left.username : right.username,
+                  gap: gapValue,
+                });
           return (
             <VsMetricCard
               key={row.id}
@@ -76,21 +89,26 @@ export function VsScoreboard({
               icon={icon}
               tone={tone}
               look={cardLook(index)}
-              left={value(row.id, row.left)}
-              right={value(row.id, row.right)}
+              left={leftValue}
+              right={rightValue}
               leftLogin={left.username}
               rightLogin={right.username}
               winner={row.winner}
               leftShare={row.leftShare}
-              gap={row.winner === "tie" ? null : `+${value(row.id, gap)}`}
+              gap={row.winner === "tie" ? null : gapValue}
               levelLabel={t("level")}
-              summary={t("barLabel", {
+              summary={`${t("barLabel", {
                 label,
-                left: value(row.id, row.left),
-                right: value(row.id, row.right),
+                left: leftValue,
+                right: rightValue,
                 leftLogin: left.username,
                 rightLogin: right.username,
-              })}
+              })}. ${result}`}
+              awake={awake === row.id}
+              onWake={() => setAwake(row.id)}
+              onSleep={() =>
+                setAwake((current) => (current === row.id ? null : current))
+              }
             />
           );
         })}

@@ -266,6 +266,8 @@
     "none": "—",
     "note": "Cuentan cuatro rondas: commits, racha, días activos y estrellas. Las estrellas son de todos los tiempos, sobre los repositorios principales de cada persona.",
     "barLabel": "{label}: {left} para @{leftLogin}, {right} para @{rightLogin}",
+    "roundWin": "@{login} gana esta ronda por {gap}.",
+    "roundTie": "Esta ronda queda igualada.",
     "profilesTitle": "Detrás de los números",
     "profilesHint": "Elige un perfil para abrir todo su año.",
     "profileOpen": "Ver su año",

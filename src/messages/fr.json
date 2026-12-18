@@ -266,6 +266,8 @@
     "none": "—",
     "note": "Quatre manches comptent : commits, série, jours actifs et étoiles. Les étoiles sont cumulées, sur les premiers dépôts de chacun.",
     "barLabel": "{label} : {left} pour @{leftLogin}, {right} pour @{rightLogin}",
+    "roundWin": "@{login} remporte cette manche de {gap}.",
+    "roundTie": "Égalité sur cette manche.",
     "profilesTitle": "Derrière les chiffres",
     "profilesHint": "Choisis un profil pour ouvrir toute son année.",
     "profileOpen": "Voir son année",

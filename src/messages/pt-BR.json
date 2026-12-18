@@ -266,6 +266,8 @@
     "none": "—",
     "note": "Contam quatro rodadas: commits, sequência, dias ativos e estrelas. As estrelas são de todos os tempos, nos principais repositórios de cada pessoa.",
     "barLabel": "{label}: {left} para @{leftLogin}, {right} para @{rightLogin}",
+    "roundWin": "@{login} vence esta rodada por {gap}.",
+    "roundTie": "Esta rodada termina empatada.",
     "profilesTitle": "Por trás dos números",
     "profilesHint": "Escolha um perfil para abrir o ano inteiro dele.",
     "profileOpen": "Ver o ano",

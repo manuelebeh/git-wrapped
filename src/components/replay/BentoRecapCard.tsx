@@ -67,7 +67,7 @@ export function BentoRecapCard({
         if (event.pointerType === "touch") return;
         onSleep();
       }}
-      className={`recap-card group relative overflow-hidden rounded-3xl p-px transition-transform duration-300 hover:-translate-y-1 ${SIZE_CLASS[card.size]}`}
+      className={`recap-card group relative overflow-hidden rounded-3xl p-px transition-transform duration-300 hover:-translate-y-1 motion-reduce:hover:translate-y-0 ${SIZE_CLASS[card.size]}`}
     >
       <div className="relative flex h-full flex-col overflow-hidden rounded-[calc(1.5rem-1px)] bg-ground p-6">
         {skyMounted ? (
