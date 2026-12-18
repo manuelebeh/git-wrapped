@@ -55,7 +55,7 @@ Mona Sans is the primary face. Archivo and Geist stay on the page as fallbacks a
 - The story fills the screen of a phone in portrait. Elsewhere it is a 9:16 frame, centred, at most 430 px wide and never taller than the screen, with the ground around it. Content is laid out in the frame and scales with its width (`cqw`); it never reflows into columns. Heights are fractions of the frame, so a taller phone gets more ground, not a different layout.
 - **Desktop** (at least 900 px wide, landscape): the frame is larger (at most 560 px wide, the screen height minus 4 rem), with square corners (4 px) and a thin ring. The ground around it carries ambient light: the chapter's own ripples blown up to the whole screen, a halo in its key behind the frame, and grain; it cross-fades when the chapter changes and leans a few percent away from the pointer. Round, high-contrast arrow buttons (64 px, white 2 px border) sit right beside the frame, and the keys (← → space) are drawn underneath in white. The frame itself does not change: same layout, same cqw sizes. A phone sees none of this. Provisional look, for JP to review.
 - Safe areas are respected (`env(safe-area-inset-*)`).
-- **Top:** the progress bar, one segment per slide (US-03), then a row with the avatar and login on the left, pause and close on the right. A sound button has a reserved place for later (§8).
+- **Top:** the progress bar, one segment per slide (US-03), then a row with the avatar and login on the left, sound, pause and close on the right (§8).
 - **Middle third:** the text block, centred.
 - **Bottom:** the share pill on the summary slide only, and hints.
 - Tap zones: the left half goes back, the right half goes forward (US-03). A press longer than 250 ms is a hold: it pauses while held and does not move. The tab being hidden also pauses.
@@ -83,7 +83,7 @@ Mona Sans is the primary face. Archivo and Geist stay on the page as fallbacks a
 - The opening title card rings the user's name with solids that burst out of the centre and settle.
 - The landing has a hero composition around the story preview; the persona slide has one composition per persona; the recap's key cards carry one solid each. A recap card is a dark glass at rest and wakes when hovered, focused or tapped (below).
 - **Grain:** fine monochrome noise over the sky, re-rolled about 12 times a second, overlay blend, low strength. Never over the avatar.
-- The share card (next/og) cannot draw 3D: it keeps the persona's SVG shapes.
+- The share card (next/og) cannot draw 3D: it shows the persona's 3D composition as a picture drawn ahead of time (`src/components/card/persona/*.png`, from `scenes.ts`; re-render them when a persona scene changes; the SVG shapes stand in if a file is missing), on the night sky drawn as two glows (Copilot blue from the top, the persona's key from below). Its text follows §2: white, with the light words at 55%; only the shapes and the glow take the key.
 
 ## 6. Motion
 
@@ -134,7 +134,11 @@ The empty year (US-14) is intro, a "quiet year" slide and the summary, in the Ac
 - Second person, short: one headline of 5 to 8 words and one line that gives the number its meaning. French uses "tu", German "du", Spanish "tú", Italian "tu", Brazilian Portuguese "você".
 - Fun and kind; never mock a small number (US-12).
 - No exclamation mark in headlines: the humour comes from the wording.
-- **No sound in v1.** Sound may come later: the top bar keeps a place for a sound button, and nothing in the story depends on audio.
+- **Sound** (`src/lib/sound/`): a generated score and a few cues, all synthesised with Web Audio: no file to license, nothing fetched from outside (CSP). Provisional sounds, for JP to review. Nothing in the story depends on audio.
+- **Few cues, each on a moment:** the intro's build and jump (§9), a chapter's line of light, a count ticking up the scale and landing on a chord, the persona's snare roll and reveal in its own chord, each trophy, and a copied or shared link. No sound on a plain slide change, a tap or a pause.
+- **The score** is in D major, so nothing clashes. Each chapter has its own four-chord progression and the slide sets how full the band is (pad, then arpeggio and bass, then hats, then kick): calm at the intro, fuller in Code. It drops to the pad before the persona, and the whole band comes in on the reveal. The summary resolves on the home chord. Paused or held, the music goes under water (low-pass) instead of stopping; a hidden tab stops the audio clock.
+- **On by default, never before a gesture.** Browsers start audio only after a gesture: the landing's submit, or the first tap on a shared link. The sound button sits left of pause (M toggles it); the choice is remembered.
+- **Packs** (`src/lib/sound/packs.ts`): the same cues and score on other instruments: `nebula` (default, glassy bells and soft synths), `arcade` (chiptune), `minimal` (cues only). `?sound=arcade` tries one and keeps it. A pack can name recordings in `public/sounds/` to replace any cue, or a loop to replace the score.
 
 ## 9. Opening sequence
 
@@ -148,7 +152,7 @@ Between the landing form and the story, a short full-screen sequence (`src/compo
 - A click or Escape skips the minimum time; the sequence still waits for the page.
 - With `prefers-reduced-motion` there is no sequence: the story opens directly.
 - The loading screen keeps the starfield at its slow cruise, so a slow request looks like a continuation.
-- No sound.
+- Sound (§8): a rising whoosh with the stars, then an impact and a shimmer on the flash.
 
 ## 10. Recap cards
 

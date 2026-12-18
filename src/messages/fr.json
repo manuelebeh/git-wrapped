@@ -42,7 +42,9 @@
       "next": "Diapo suivante",
       "pause": "Pause",
       "play": "Lecture",
-      "close": "Fermer la story"
+      "close": "Fermer la story",
+      "soundOn": "Activer le son",
+      "soundOff": "Couper le son"
     },
     "title": "Wrapped {year} de {username}",
     "waiting": "Encore un instant…"

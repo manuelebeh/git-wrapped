@@ -5,6 +5,7 @@ import { useEffect, useState, useSyncExternalStore } from "react";
 import type { Locale } from "@/i18n/routing";
 import { localizedPath } from "@/i18n/seo";
 import type { Key } from "@/lib/design/chapters";
+import { sound } from "@/lib/sound/engine";
 import { Reveal } from "./primitives";
 
 // The summary slide's card and share buttons (US-13, docs/design.md §4). Provisional look
@@ -85,6 +86,7 @@ export function SharePanel({
         url: link(),
         ...(file ? { files: [file] } : {}),
       });
+      sound.play("confirm");
     } catch {
       // Closed by the user, or refused: nothing to do.
     }
@@ -94,6 +96,7 @@ export function SharePanel({
     try {
       await navigator.clipboard.writeText(link());
       setCopied(true);
+      sound.play("confirm");
     } catch {
       setCopied(false);
     }
@@ -101,8 +104,9 @@ export function SharePanel({
 
   const pill =
     "type-text text-body w-[64cqw] whitespace-nowrap rounded-full py-[2.4cqw] text-center font-bold";
-  const primary = `${pill} bg-key text-ground`;
-  const secondary = `${pill} border-[0.5cqw] border-white/40 text-white`;
+  // White is for controls (design §1): a white pill, and glass for the others.
+  const primary = `${pill} bg-white text-ground`;
+  const secondary = `${pill} border-[0.4cqw] border-white/25 bg-white/10 text-white backdrop-blur-md`;
 
   return (
     <div
@@ -121,7 +125,7 @@ export function SharePanel({
           alt={alt}
           width={1080}
           height={1920}
-          className="mt-[4cqw] w-[42cqw] rounded-[3cqw] ring-[0.5cqw] ring-key/40"
+          className="mt-[4cqw] w-[46cqw] rounded-[3cqw] ring-[0.5cqw] ring-key/40"
         />
       </Reveal>
       <Reveal

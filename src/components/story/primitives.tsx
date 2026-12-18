@@ -5,6 +5,9 @@ import { useFormatter, useTranslations } from "next-intl";
 import { type ReactNode, useEffect, useRef } from "react";
 import { heroSize } from "@/lib/design/fit";
 import { DURATION, EASE, RISE } from "@/lib/design/motion";
+import type { CueOptions } from "@/lib/sound/cues";
+import { sound } from "@/lib/sound/engine";
+import type { Cue } from "@/lib/sound/packs";
 import { useStoryPlayback } from "./StoryContext";
 
 // Building blocks of a slide (docs/design.md §3, §6). Every slide plays the same grammar:
@@ -125,6 +128,20 @@ export function CountUp({
   );
 }
 
+/**
+ * Plays a cue when it mounts, if the story is playing: for cues tied to an element's
+ * entrance (a trophy appearing). Renders nothing.
+ */
+export function SoundCue({ cue, ...options }: { cue: Cue } & CueOptions) {
+  const { playing, reduced } = useStoryPlayback();
+  const fire = useRef(playing && !reduced);
+  const { delay, index, progress } = options;
+  useEffect(() => {
+    if (fire.current) sound.play(cue, { delay, index, progress });
+  }, [cue, delay, index, progress]);
+  return null;
+}
+
 /** Shown where a slide waits for the commit sample (WithCommitSample). */
 export function Waiting() {
   const t = useTranslations("Story");
@@ -149,7 +166,7 @@ export function RankRow({
   detail?: ReactNode;
 }) {
   return (
-    <li className="grid grid-cols-[7cqw_1fr_auto] items-baseline gap-x-[3cqw] border-white/10 border-b py-[2.6cqw] last:border-0">
+    <li className="grid grid-cols-[7cqw_1fr_auto] items-baseline gap-x-[3cqw] py-[2.6cqw]">
       <span className="type-display text-body text-white/40 tabular-nums">
         {rank}
       </span>

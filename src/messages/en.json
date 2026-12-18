@@ -42,7 +42,9 @@
       "next": "Next slide",
       "pause": "Pause",
       "play": "Play",
-      "close": "Close the story"
+      "close": "Close the story",
+      "soundOn": "Turn sound on",
+      "soundOff": "Turn sound off"
     },
     "title": "{username}'s {year} Wrapped",
     "waiting": "One moment…"

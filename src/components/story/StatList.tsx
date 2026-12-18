@@ -4,7 +4,7 @@ import { motion } from "motion/react";
 import { type AssetIcon, type AssetTone, InlineAsset } from "./InlineAsset";
 import { useStoryPlayback } from "./StoryContext";
 
-// Several numbers on one slide, as a list divided by hairlines (docs/design.md §3): an
+// Several numbers on one slide, as a list, rows without dividers (docs/design.md §3): an
 // asset, a label set light, the number in white, and when the rows compare, a thin bar in
 // the asset's hue. Colour lives in the asset and the bar, never in the text.
 
@@ -41,7 +41,7 @@ export function StatList({
 }) {
   const { reduced } = useStoryPlayback();
   return (
-    <ul className={`w-full divide-y divide-white/10 ${className}`}>
+    <ul className={`w-full ${className}`}>
       {rows.map((row, i) => {
         const delay = reduced ? 0 : 0.25 + (first + i) * 0.12;
         return (

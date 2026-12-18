@@ -21,6 +21,9 @@ import { Universe3D } from "@/components/three/Universe3D";
 import { Link } from "@/i18n/navigation";
 import type { Chapter } from "@/lib/design/chapters";
 import { DURATION, EASE } from "@/lib/design/motion";
+import { sound } from "@/lib/sound/engine";
+import { PROGRESSIONS, slideIntensity, slideSection } from "@/lib/sound/theory";
+import { useSoundEnabled } from "@/lib/sound/use-sound";
 import { StoryAmbient } from "./StoryAmbient";
 import { StoryContext } from "./StoryContext";
 import { initialStoryState, isPlaying, storyReducer } from "./story-state";
@@ -88,6 +91,26 @@ export function Story({
     previous.current = state.index;
   }, [state.index]);
 
+  // Sound (design §8): the score follows the slides, and a new chapter rings in.
+  useEffect(() => {
+    sound.music.start();
+    return () => sound.music.stop(3);
+  }, []);
+  const section = slideSection(slide.id, slide.chapter);
+  const intensity = slideIntensity(slide.id, slide.chapter);
+  useEffect(() => {
+    sound.music.set(section, intensity);
+  }, [section, intensity]);
+  const ringsIn = opensChapter && direction === 1;
+  useEffect(() => {
+    if (ringsIn) sound.play("chapter", { chord: PROGRESSIONS[section][0] });
+  }, [ringsIn, section]);
+  // Paused or held: the music goes under water instead of stopping.
+  useEffect(() => {
+    sound.music.muffle(!playing && !state.finished);
+  }, [playing, state.finished]);
+  const soundOn = useSoundEnabled();
+
   const root = useRef<HTMLElement>(null);
   useEffect(() => {
     root.current?.focus({ preventScroll: true });
@@ -97,6 +120,10 @@ export function Story({
   useEffect(() => {
     function onKey(event: KeyboardEvent) {
       if (event.metaKey || event.ctrlKey || event.altKey) return;
+      if (event.key === "m" || event.key === "M") {
+        sound.setEnabled(!sound.enabled());
+        return;
+      }
       if (event.key === "ArrowRight") dispatch({ type: "next" });
       else if (event.key === "ArrowLeft") dispatch({ type: "previous" });
       else if (event.key === " ") {
@@ -278,7 +305,12 @@ export function Story({
               <span className="type-text text-caption grow truncate font-bold">
                 {login}
               </span>
-              {/* A sound button will sit here (design §8). */}
+              <ControlButton
+                label={soundOn ? t("soundOff") : t("soundOn")}
+                onClick={() => sound.setEnabled(!soundOn)}
+              >
+                {soundOn ? <SoundOnIcon /> : <SoundOffIcon />}
+              </ControlButton>
               <button
                 type="button"
                 className="sr-only focus:not-sr-only"
@@ -362,6 +394,40 @@ function PlayIcon() {
   return (
     <svg {...icon} aria-hidden="true" fill="currentColor">
       <path d="M6 3.5v17a1 1 0 0 0 1.5.86l14-8.5a1 1 0 0 0 0-1.72l-14-8.5A1 1 0 0 0 6 3.5Z" />
+    </svg>
+  );
+}
+
+function SoundOnIcon() {
+  return (
+    <svg
+      {...icon}
+      aria-hidden="true"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2.2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      <path d="M4 9.5h3.5L12 5v14l-4.5-4.5H4z" fill="currentColor" />
+      <path d="M15.5 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11" />
+    </svg>
+  );
+}
+
+function SoundOffIcon() {
+  return (
+    <svg
+      {...icon}
+      aria-hidden="true"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2.2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      <path d="M4 9.5h3.5L12 5v14l-4.5-4.5H4z" fill="currentColor" />
+      <path d="M16 9.5l5 5M21 9.5l-5 5" />
     </svg>
   );
 }

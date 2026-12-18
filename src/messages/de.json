@@ -42,7 +42,9 @@
       "next": "Nächste Folie",
       "pause": "Pause",
       "play": "Abspielen",
-      "close": "Story schließen"
+      "close": "Story schließen",
+      "soundOn": "Ton einschalten",
+      "soundOff": "Ton ausschalten"
     },
     "title": "Wrapped {year} von {username}",
     "waiting": "Einen Moment…"

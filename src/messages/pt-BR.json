@@ -42,7 +42,9 @@
       "next": "Próximo slide",
       "pause": "Pausar",
       "play": "Reproduzir",
-      "close": "Fechar a história"
+      "close": "Fechar a história",
+      "soundOn": "Ativar o som",
+      "soundOff": "Desativar o som"
     },
     "title": "Wrapped {year} de {username}",
     "waiting": "Só um instante…"
