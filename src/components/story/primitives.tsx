@@ -107,11 +107,15 @@ export function CountUp({
       count.set(value);
       return;
     }
+    sound.play("count");
     controls.current = animate(count, value, {
       duration: seconds(DURATION.count),
       ease: EASE.count,
     });
-    return () => controls.current?.stop();
+    return () => {
+      controls.current?.stop();
+      sound.stop("count");
+    };
   }, [count, value, reduced]);
 
   useEffect(() => {

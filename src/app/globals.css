@@ -63,7 +63,7 @@
   /* §6 Motion, mirrored in src/lib/design/motion.ts for the motion package (easings: @theme below) */
   --dur-enter: 650ms;
   --dur-push: 380ms;
-  --dur-count: 1900ms;
+  --dur-count: 1009ms;
   --stagger: 100ms;
   --stagger-body: 800ms;
 }

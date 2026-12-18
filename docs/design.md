@@ -95,16 +95,16 @@ Motion uses the `motion` package. Every slide plays in the same order:
 4. **Body fades in** 800 ms after the hero, opacity only, 750 ms.
 5. **The progress segment fills** linearly for the slide's reading time, ending on its last beat.
 
-| Token          | Value                              | Use              |
-| -------------- | ---------------------------------- | ---------------- |
-| `ease-out`     | `cubic-bezier(0.25, 0.9, 0.35, 1)` | Every entrance   |
-| `ease-push`    | `cubic-bezier(0.2, 0.6, 0.35, 1)`  | Slide change     |
-| `ease-count`   | `cubic-bezier(0.45, 0, 0.4, 1)`    | Number count     |
-| `dur-enter`    | 650 ms                             | Fade and rise    |
-| `dur-push`     | 380 ms                             | Slide change     |
-| `dur-count`    | 1,900 ms                           | Count from 0     |
-| `stagger`      | 100 ms                             | Between siblings |
-| `stagger-body` | 800 ms                             | Hero to body     |
+| Token          | Value                              | Use                                            |
+| -------------- | ---------------------------------- | ---------------------------------------------- |
+| `ease-out`     | `cubic-bezier(0.25, 0.9, 0.35, 1)` | Every entrance                                 |
+| `ease-push`    | `cubic-bezier(0.2, 0.6, 0.35, 1)`  | Slide change                                   |
+| `ease-count`   | `cubic-bezier(0.45, 0, 0.4, 1)`    | Number count                                   |
+| `dur-enter`    | 650 ms                             | Fade and rise                                  |
+| `dur-push`     | 380 ms                             | Slide change                                   |
+| `dur-count`    | 1,009 ms                           | Count from 0, the length of the counter sample |
+| `stagger`      | 100 ms                             | Between siblings                               |
+| `stagger-body` | 800 ms                             | Hero to body                                   |
 
 - **Counts:** a hero number counts from 0 on `ease-count`, whole numbers only, tabular figures so it does not jitter. The body fades in at about 75% of the count.
 - **Reading time:** 3 to 7 s per slide, set per slide; a slide with a count lasts at least the count plus 2 s. Pausing stops the segment and the counts.
@@ -135,7 +135,7 @@ The empty year (US-14) is intro, a "quiet year" slide and the summary, in the Ac
 - Fun and kind; never mock a small number (US-12).
 - No exclamation mark in headlines: the humour comes from the wording.
 - **Sound** (`src/lib/sound/`): a generated score and a few cues, all synthesised with Web Audio: no file to license, nothing fetched from outside (CSP). Provisional sounds, for JP to review. Nothing in the story depends on audio.
-- **Few cues, each on a moment:** the intro's build and jump (§9), a chapter's line of light, a count ticking up the scale and landing on a chord, the persona's snare roll and reveal in its own chord, each trophy, and a copied or shared link. No sound on a plain slide change, a tap or a pause.
+- **Few cues, each on a moment:** the intro's build and jump (§9), a chapter's line of light, a counter sample while a number scrolls, a sting on the persona page (no roll, no reveal chord), each trophy, a click on the previous and next arrows, and a copied or shared link. No sound on a tap, a key or a pause.
 - **The score** is in D major, so nothing clashes. Each chapter has its own four-chord progression and the slide sets how full the band is (pad, then arpeggio and bass, then hats, then kick): calm at the intro, fuller in Code. It drops to the pad before the persona, and the whole band comes in on the reveal. The summary resolves on the home chord. Paused or held, the music goes under water (low-pass) instead of stopping; a hidden tab stops the audio clock.
 - **On by default, never before a gesture.** Browsers start audio only after a gesture: the landing's submit, or the first tap on a shared link. The sound button sits left of pause (M toggles it); the choice is remembered.
 - **Packs** (`src/lib/sound/packs.ts`): the same cues and score on other instruments: `nebula` (default, glassy bells and soft synths), `arcade` (chiptune), `minimal` (cues only). `?sound=arcade` tries one and keeps it. A pack can name recordings in `public/sounds/` to replace any cue, or a loop to replace the score.

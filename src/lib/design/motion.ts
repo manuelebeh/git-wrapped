@@ -16,7 +16,8 @@ export const EASE = {
 export const DURATION = {
   enter: 650,
   push: 380,
-  count: 1900,
+  /** Matches public/sounds/digital-counter.wav so the number lands with the sample. */
+  count: 1009,
   /** Between siblings entering in reading order. */
   stagger: 100,
   /** From the hero to the body line. */

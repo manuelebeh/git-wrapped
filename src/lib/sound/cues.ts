@@ -140,6 +140,10 @@ export function playCue(rig: Rig, cue: Cue, at: number, options: CueOptions) {
       bell(rig, 86, at + 0.06, 0.07, 0.5, wet(0.3));
       return;
     }
+    case "count":
+    case "persona":
+    case "step":
+      return;
   }
 }
 
@@ -159,6 +163,8 @@ export function playFile(
   } else if (cue === "pop") {
     source.playbackRate.value = 2 ** (((options.index ?? 0) * 2) / 12);
   }
-  source.connect(gain(rig.ctx, 0.8)).connect(rig.sfx);
+  source.connect(gain(rig.ctx, cue === "step" ? 0.2 : 0.8)).connect(rig.sfx);
   source.start(at);
+  if (cue === "persona") source.stop(at + 3.99);
+  return source;
 }

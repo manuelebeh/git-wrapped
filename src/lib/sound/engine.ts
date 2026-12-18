@@ -31,6 +31,14 @@ let score: Score | null = null;
 let timer: number | null = null;
 let loop: AudioBufferSourceNode | null = null;
 const files = new Map<string, AudioBuffer>();
+const failed = new Set<string>();
+/** Clips that must stop when the slide changes or the sound is muted. */
+const STOPPABLE = new Set<Cue>(["count", "persona"]);
+const clips = new Map<
+  Cue,
+  { source: AudioBufferSourceNode | null; token: number }
+>();
+let clipToken = 0;
 
 // What the story asked for, kept so the music starts in the right place after a late unlock.
 const wanted = {
@@ -98,7 +106,7 @@ async function loadFiles(target: Rig) {
             await target.ctx.decodeAudioData(await response.arrayBuffer()),
           );
         } catch {
-          // A missing file falls back to the synth.
+          failed.add(url);
         }
       }),
   );
@@ -140,7 +148,11 @@ export const sound = {
       if (on) {
         startMusic();
         sound.play("on");
-      } else stopMusic(0.1);
+      } else {
+        stopMusic(0.1);
+        sound.stop("count");
+        sound.stop("persona");
+      }
     });
   },
 
@@ -149,11 +161,46 @@ export const sound = {
     if (!enabled) return;
     const r = desk();
     if (!r) return;
-    const at = r.ctx.currentTime + 0.01 + (options.delay ?? 0);
+    const lead = cue === "count" ? 0 : 0.01;
+    const at = r.ctx.currentTime + lead + (options.delay ?? 0);
     const url = r.pack.files?.[cue];
-    const buffer = url ? files.get(url) : undefined;
-    if (buffer) playFile(r, buffer, cue, at, options);
-    else playCue(r, cue, at, options);
+    const token = claim(cue);
+    const begin = (buffer: AudioBuffer | undefined) => {
+      if (token !== null && clips.get(cue)?.token !== token) return;
+      if (!buffer) {
+        if (token !== null) clips.delete(cue);
+        playCue(r, cue, at, options);
+        return;
+      }
+      const source = playFile(r, buffer, cue, at, options);
+      if (token !== null) hold(cue, token, source);
+    };
+    if (!url) {
+      begin(undefined);
+      return;
+    }
+    const buffer = files.get(url);
+    if (buffer) {
+      begin(buffer);
+      return;
+    }
+    if (failed.has(url)) {
+      if (token !== null) clips.delete(cue);
+      return;
+    }
+    void loadFiles(r).then(() => begin(files.get(url)));
+  },
+
+  /** Stops a count or persona clip still playing. Other cues run out. */
+  stop(cue: Cue) {
+    const current = clips.get(cue);
+    if (!current) return;
+    clips.delete(cue);
+    try {
+      current.source?.stop();
+    } catch {
+      // Already ended.
+    }
   },
 
   music: {
@@ -195,6 +242,36 @@ export const sound = {
     },
   },
 };
+
+/** Reserves a stoppable clip. Returns null for cues that play out. */
+function claim(cue: Cue): number | null {
+  if (!STOPPABLE.has(cue)) return null;
+  const token = ++clipToken;
+  const previous = clips.get(cue);
+  clips.set(cue, { source: null, token });
+  try {
+    previous?.source?.stop();
+  } catch {
+    // Already ended.
+  }
+  return token;
+}
+
+function hold(cue: Cue, token: number, source: AudioBufferSourceNode) {
+  const current = clips.get(cue);
+  if (!current || current.token !== token) {
+    try {
+      source.stop();
+    } catch {
+      // Already ended.
+    }
+    return;
+  }
+  current.source = source;
+  source.onended = () => {
+    if (clips.get(cue)?.token === token) clips.delete(cue);
+  };
+}
 
 function startMusic() {
   if (!enabled || !wanted.music) return;

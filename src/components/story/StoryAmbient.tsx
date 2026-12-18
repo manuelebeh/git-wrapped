@@ -6,6 +6,7 @@ import { type ReactNode, useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { CopilotSky } from "@/components/backdrop/CopilotSky";
 import type { SlideLook } from "@/components/three/story-scenes";
+import { sound } from "@/lib/sound/engine";
 import { AMBIENT_ID } from "./StoryFrame";
 
 // The light around the story on a desktop screen (docs/design.md §4): the slide's own sky,
@@ -117,7 +118,10 @@ function Arrow({
       type="button"
       aria-label={label}
       disabled={disabled}
-      onClick={onClick}
+      onClick={() => {
+        sound.play("step");
+        onClick();
+      }}
       className="pointer-events-auto grid size-16 cursor-pointer place-items-center rounded-full border-2 border-white/60 bg-black/50 text-white transition hover:border-white hover:bg-white hover:text-ground focus-visible:ring-4 focus-visible:ring-white/60 focus-visible:outline-none disabled:cursor-default disabled:opacity-25 disabled:hover:border-white/60 disabled:hover:bg-black/50 disabled:hover:text-white"
     >
       <svg

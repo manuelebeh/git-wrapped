@@ -23,6 +23,12 @@ export const CUES = [
   "confirm",
   /** Sound turned on: the only feedback a mute button can give. */
   "on",
+  /** A number counting up. A recording, stopped if the slide goes away. */
+  "count",
+  /** The persona page, in place of the roll and the reveal chord. */
+  "persona",
+  /** The previous and next arrows. */
+  "step",
 ] as const;
 
 export type Cue = (typeof CUES)[number];
@@ -51,6 +57,13 @@ export interface Pack {
   musicFile?: string;
 }
 
+/** Recordings shared by every pack, served from public/sounds/. */
+const RECORDINGS = {
+  count: "/sounds/digital-counter.wav",
+  persona: "/sounds/gaming.wav",
+  step: "/sounds/button-select.wav",
+} as const;
+
 export const PACKS = {
   /** Default: glassy bells and a soft synth band under a big sky. */
   nebula: {
@@ -64,6 +77,7 @@ export const PACKS = {
     padCutoff: 1400,
     pluckDecay: 0.45,
     space: 0.55,
+    files: RECORDINGS,
   },
   /** Chiptune: square waves, faster, drier. */
   arcade: {
@@ -77,6 +91,7 @@ export const PACKS = {
     padCutoff: 2200,
     pluckDecay: 0.18,
     space: 0.2,
+    files: RECORDINGS,
   },
   /** Cues only, no music. */
   minimal: {
@@ -90,6 +105,7 @@ export const PACKS = {
     padCutoff: 1000,
     pluckDecay: 0.3,
     space: 0.4,
+    files: RECORDINGS,
   },
 } as const satisfies Record<string, Pack>;
 
