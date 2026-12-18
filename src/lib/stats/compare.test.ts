@@ -37,10 +37,10 @@ describe("compareWrapped", () => {
     expect(result.metrics.every((row) => row.leftShare === 0.5)).toBe(true);
   });
 
-  it("takes all-time stars and shares the bar by value", () => {
+  it("takes the top repositories' stars and shares the bar by value", () => {
     const base = stats("active-year");
-    const left = { ...base, starsTotal: 30 };
-    const right = { ...base, starsTotal: 10 };
+    const left = { ...base, topStars: 30 };
+    const right = { ...base, topStars: 10 };
     const stars = compareWrapped(left, right).metrics.find(
       (row) => row.id === "stars",
     );

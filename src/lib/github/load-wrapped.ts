@@ -222,7 +222,7 @@ async function load(
     contributions: user.year,
     previousTotal: user.previous.contributionCalendar.totalContributions,
     stars,
-    starsTotal: sumStars(user.repositories.nodes),
+    topStars: sumTopStars(user.repositories.nodes),
     firstRepository: mapOrigin(user.origin?.nodes.find((node) => node) ?? null),
     pushes,
     trophies,
@@ -418,8 +418,8 @@ async function loadTrophies(login: string): Promise<RawTrophy[]> {
   }
 }
 
-/** All-time stars over the owned public repositories read for S-18; null without any. */
-export function sumStars(
+/** S-27: all-time stars over the top owned public repositories read for S-18; null without any. */
+export function sumTopStars(
   repositories: { stargazerCount: number }[],
 ): number | null {
   if (repositories.length === 0) return null;

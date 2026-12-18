@@ -49,7 +49,7 @@ export function compareWrapped(
       right: right.rhythm.longestStreak?.days ?? 0,
     },
     { id: "actionDays", left: activeDays(left), right: activeDays(right) },
-    { id: "stars", left: left.starsTotal ?? 0, right: right.starsTotal ?? 0 },
+    { id: "stars", left: left.topStars ?? 0, right: right.topStars ?? 0 },
   ];
 
   const metrics = rows.map((row): VsMetricRow => {

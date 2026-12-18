@@ -136,9 +136,9 @@ These numbers sit beside the story. They are derived, not a second source of tru
 
 `/vs/{left}/{right}` compares the current year of two users (in January, when it has barely started, the year that just ended: `vsYear`) with the stats above, and one more:
 
-| ID   | Stat      | Definition                                                                                                                                                                                                         |
-| ---- | --------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| S-27 | All stars | `stargazerCount` summed over the same 5 most starred public repositories owned by the user as S-18 (already in the first GraphQL query, no extra cost). `null` when the user owns none, or on a cached older read. |
+| ID   | Stat      | Definition                                                                                                                                                                                                                      |
+| ---- | --------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| S-27 | Top stars | `stargazerCount` (`topStars`) summed over the same 5 most starred public repositories owned by the user as S-18 (already in the first GraphQL query, no extra cost). `null` when the user owns none, or on a cached older read. |
 
 - **Four metrics count**, each won by the larger value (equal values: nobody wins that row): commits (S-02), longest streak in days (S-10, 0 without one), active days (days of S-09 with at least one contribution) and stars (S-27, 0 when `null`).
 - **The score** is the number of rows each side wins; the side with more wins takes it, equal wins are a tie.

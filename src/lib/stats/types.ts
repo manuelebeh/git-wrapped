@@ -23,8 +23,9 @@ export interface WrappedStats {
   topRepositories: TopRepository[];
   /** S-18: stars received in the period; null when not available. */
   starsGained: number | null;
-  /** All-time stars of the user's top public repositories; null when not available. */
-  starsTotal: number | null;
+  /** S-27: all-time stars of the user's top 5 public repositories (not a grand total); null when
+   * not available. */
+  topStars: number | null;
 
   /** null when the year has no contribution (empty-year story). */
   persona: Persona | null;
