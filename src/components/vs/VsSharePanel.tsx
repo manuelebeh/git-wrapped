@@ -3,6 +3,7 @@
 import { useLocale, useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
 import { HUE_INK, type VsFormat } from "@/components/card/vs-content";
+import { vsCardPath } from "@/components/card/vs-url";
 import { ImageLens } from "@/components/intro/ImageLens";
 import type { Locale } from "@/i18n/routing";
 import { localizedPath } from "@/i18n/seo";
@@ -80,7 +81,7 @@ export function VsSharePanel({
   }, [copied]);
 
   const current = FORMATS.find((item) => item.id === format) ?? FORMATS[2];
-  const image = `/api/og/${locale}/vs/${left}/${right}/${format}?hue=${hue}`;
+  const image = vsCardPath(locale, left, right, format, hue);
   const link = origin
     ? new URL(localizedPath(locale, `/vs/${left}/${right}`), origin).toString()
     : null;

@@ -8,17 +8,18 @@ import {
   type VsFormat,
   vsCardContent,
 } from "@/components/card/vs-content";
+import { readVsCardSearch } from "@/components/card/vs-url";
 import { routing } from "@/i18n/routing";
-import { isSkyHue, type SkyHue } from "@/lib/design/sky";
 import { loadAvatar } from "@/lib/github/avatar";
 import { fetchWrapped } from "@/lib/github/fetch-wrapped";
 import { computeStats } from "@/lib/stats/compute";
 import { isValidUsername } from "@/lib/username";
 import { currentYear } from "@/lib/year";
 
-// The head to head card as a PNG: /api/og/{locale}/vs/{left}/{right}/{story|square|wide}?hue=…
+// The head to head card as a PNG: /api/og/{locale}/vs/{left}/{right}/{story|square|wide}?hue=…&v=…
 // Public data only (NFR-01), from the same cache as the Wrapped. Never an error page: a pair
-// that cannot be shown gets the plain fallback card.
+// that cannot be shown gets the plain fallback card. Any other query string is redirected to the
+// canonical one (vs-url.ts), so junk parameters cannot make it draw the same card again.
 
 /** Like the data it shows: cached for hours (docs/architecture.md §5). */
 const CACHED =
@@ -38,9 +39,16 @@ export async function GET(
   if (!hasLocale(routing.locales, locale) || !isFormat(format)) {
     return new Response("Not found", { status: 404 });
   }
+  const url = new URL(request.url);
+  const { hue, canonical } = readVsCardSearch(url.searchParams);
+  if (canonical) {
+    url.search = canonical;
+    return new Response(null, {
+      status: 308,
+      headers: { Location: url.pathname + url.search, "Cache-Control": CACHED },
+    });
+  }
   const size = VS_FORMATS[format];
-  const requested = new URL(request.url).searchParams.get("hue");
-  const hue: SkyHue = isSkyHue(requested) ? requested : "blue";
   const messages = (await import(`@/messages/${locale}.json`)).default;
   const t = createTranslator({ locale, messages });
 
