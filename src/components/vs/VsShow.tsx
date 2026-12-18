@@ -17,10 +17,12 @@ export function VsShow({
   left,
   right,
   year,
+  siteUrl,
 }: {
   left: WrappedStats;
   right: WrappedStats;
   year: number;
+  siteUrl: string;
 }) {
   const t = useTranslations("Vs");
   const reduced = usePrefersReducedMotion();
@@ -50,7 +52,12 @@ export function VsShow({
         <VsDuel left={left} right={right} year={year} comparison={comparison} />
         <VsScoreboard left={left} right={right} comparison={comparison} />
         <VsProfiles left={left} right={right} year={year} />
-        <VsSharePanel left={left.username} right={right.username} year={year} />
+        <VsSharePanel
+          left={left.username}
+          right={right.username}
+          year={year}
+          siteUrl={siteUrl}
+        />
       </div>
     </main>
   );

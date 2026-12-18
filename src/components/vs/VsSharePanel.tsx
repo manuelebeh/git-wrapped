@@ -61,17 +61,21 @@ export function VsSharePanel({
   left,
   right,
   year,
+  siteUrl,
 }: {
   left: string;
   right: string;
   year: number;
+  /** The site's origin as the server knows it, so the links work before hydration. */
+  siteUrl: string;
 }) {
   const t = useTranslations("Vs.share");
   const locale = useLocale() as Locale;
   const [format, setFormat] = useState<VsFormat>("wide");
   const [hue, setHue] = useState<SkyHue>("blue");
   const [copied, setCopied] = useState(false);
-  const [origin, setOrigin] = useState<string | null>(null);
+  // The address bar's origin wins once known (a custom domain, a preview deployment).
+  const [origin, setOrigin] = useState(siteUrl);
 
   useEffect(() => setOrigin(window.location.origin), []);
   useEffect(() => {
@@ -82,16 +86,16 @@ export function VsSharePanel({
 
   const current = FORMATS.find((item) => item.id === format) ?? FORMATS[2];
   const image = vsCardPath(locale, left, right, format, hue);
-  const link = origin
-    ? new URL(localizedPath(locale, `/vs/${left}/${right}`), origin).toString()
-    : null;
+  const link = new URL(
+    localizedPath(locale, `/vs/${left}/${right}`),
+    origin,
+  ).toString();
   const text = t("text", { left, right, year });
 
   async function send() {
-    if (!link) return;
     try {
       if (navigator.share) {
-        await navigator.share({ title: text, url: link });
+        await navigator.share({ title: text, text, url: link });
       } else {
         await navigator.clipboard.writeText(link);
         setCopied(true);
@@ -102,7 +106,6 @@ export function VsSharePanel({
   }
 
   async function copy() {
-    if (!link) return;
     try {
       await navigator.clipboard.writeText(link);
       setCopied(true);
@@ -215,7 +218,7 @@ export function VsSharePanel({
         {NETWORKS.map((network) => (
           <li key={network.name}>
             <a
-              href={link ? network.url(link, text) : undefined}
+              href={network.url(link, text)}
               target="_blank"
               rel="noreferrer"
               className={`${PILL} w-full border border-white/25 text-white hover:border-white/60`}

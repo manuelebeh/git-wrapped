@@ -10,6 +10,7 @@ import { Link, redirect } from "@/i18n/navigation";
 import { type Locale, routing } from "@/i18n/routing";
 import { localizedAlternates, localizedPath } from "@/i18n/seo";
 import { fetchWrapped } from "@/lib/github/fetch-wrapped";
+import { siteUrl } from "@/lib/site";
 import { computeStats } from "@/lib/stats/compute";
 import { isValidUsername } from "@/lib/username";
 import { currentYear } from "@/lib/year";
@@ -136,6 +137,7 @@ export default async function VsPage({
       year={year}
       left={computeStats(leftResult.data, null)}
       right={computeStats(rightResult.data, null)}
+      siteUrl={siteUrl()}
     />
   );
 }
