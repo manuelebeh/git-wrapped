@@ -17,7 +17,7 @@ Type a GitHub username, pick a year, and Git Wrapped plays back that year in cod
 - **A story, not a dashboard.** Ten full-screen slides with counts, a contribution heatmap and charts, playing like a social story: tap to move, hold to pause, keyboard and screen reader support, `prefers-reduced-motion` respected.
 - **A developer persona.** One of 13 personas (night owl, marathoner, polyglot…), each chosen by an explicit rule and explained with the user's own number ([stats §6](docs/stats.md)).
 - **Made to share.** One stable URL per Wrapped (`/octocat/2025`), a link preview card and a story-sized image to download.
-- **Private by design.** Public GitHub data only, read on the server with a token that has no permission. No account, no database, no cookie ([ADR-0005](docs/adr/0005-no-database.md), [ADR-0011](docs/adr/0011-no-sign-in-in-v1.md)). Private activity counts when the user shows it on their GitHub profile.
+- **Private by design.** Public GitHub data only, read on the server with a token that has no permission. No account, no database, no cookie; visits are counted with Cloudflare Web Analytics, which sets no cookie ([ADR-0005](docs/adr/0005-no-database.md), [ADR-0011](docs/adr/0011-no-sign-in-in-v1.md), [ADR-0015](docs/adr/0015-cloudflare-web-analytics.md)). Private activity counts when the user shows it on their GitHub profile.
 - **Six languages.** English, French, German, Spanish, Italian and Brazilian Portuguese, each with its own URL ([ADR-0013](docs/adr/0013-english-without-locale-prefix.md)).
 
 | Language           | URL                        |
