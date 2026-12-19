@@ -11,10 +11,7 @@ export interface WrappedFixture {
 }
 
 export type FixtureName =
-  | "active-year"
-  | "current-year"
-  | "quiet-year"
-  | "empty-year";
+  "active-year" | "current-year" | "quiet-year" | "empty-year";
 
 export function loadFixture(name: FixtureName): WrappedFixture {
   return JSON.parse(
