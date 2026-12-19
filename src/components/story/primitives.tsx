@@ -58,7 +58,7 @@ export function Body({
   const { reduced } = useStoryPlayback();
   return (
     <motion.p
-      className="type-text text-body mt-[6cqw] text-center text-white/50"
+      className="type-text text-body mt-[6cqw] text-center text-white/70"
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       transition={
@@ -75,7 +75,7 @@ export function Body({
 /** A sentence headline: wrap the data in <Data>, the rest is set light (design §3). */
 export function Headline({ children }: { children: ReactNode }) {
   return (
-    <h2 className="type-display-light text-headline text-center text-balance text-white/50">
+    <h2 className="type-display-light text-headline text-center text-balance text-white/70">
       {children}
     </h2>
   );
