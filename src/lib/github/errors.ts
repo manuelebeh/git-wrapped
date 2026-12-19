@@ -2,10 +2,7 @@
 // a token or a GitHub response body: they can be logged as they are.
 
 export type GitHubErrorKind =
-  | "not-found"
-  | "rate-limited"
-  | "unauthorized"
-  | "api";
+  "not-found" | "rate-limited" | "unauthorized" | "api";
 
 export abstract class GitHubError extends Error {
   abstract readonly kind: GitHubErrorKind;
