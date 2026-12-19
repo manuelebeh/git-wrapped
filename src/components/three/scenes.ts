@@ -747,8 +747,4 @@ export const SCENES: Record<string, Scene> = {
 };
 
 export type SceneName =
-  | StoryScene
-  | "intro"
-  | "hero"
-  | BentoScene
-  | keyof typeof PERSONA;
+  StoryScene | "intro" | "hero" | BentoScene | keyof typeof PERSONA;
