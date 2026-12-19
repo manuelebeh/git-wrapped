@@ -221,6 +221,7 @@ export function Story({
           {scene ? (
             <Universe3D
               scene={scene}
+              defer
               paused={!playing}
               reduced={reduced}
               className="absolute inset-0 z-[1] [mask-image:linear-gradient(to_bottom,transparent_0_8%,#000_16%_88%,transparent_97%)]"
