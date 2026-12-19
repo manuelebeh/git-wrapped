@@ -39,7 +39,7 @@ export async function Community() {
         </a>
       )}
       <div className={`${pill} pr-5 pl-2`}>
-        <ul className="flex -space-x-2">
+        <ul className="flex -space-x-1">
           {CREATORS.map((login) => (
             <li key={login}>
               <a
