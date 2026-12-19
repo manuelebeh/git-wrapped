@@ -17,7 +17,7 @@ export function whenIdle(task: () => void, timeout = 2000): () => void {
  * decorative three.js scene, whose ~280 KB of script would otherwise run during the first
  * seconds and weigh on the total blocking time (#103). The text and the form come first.
  */
-export function whenSettled(task: () => void, delay = 3500): () => void {
+export function whenSettled(task: () => void, delay = 2500): () => void {
   let cancel = () => {};
   let timer = 0;
   const start = () => {
