@@ -20,6 +20,7 @@ A new decision starts as a **Decision** issue for the discussion, then lands her
 | [0012](0012-vps-production-vercel-previews.md) | Production on a VPS, pull request previews on Vercel   | Accepted               |
 | [0013](0013-english-without-locale-prefix.md)  | English without a locale prefix                        | Accepted               |
 | [0014](0014-name-and-domain.md)                | Name "Git Wrapped", domain gitwrapped.link             | Accepted               |
+| [0015](0015-cloudflare-web-analytics.md)       | Cloudflare Web Analytics to follow the launch          | Accepted               |
 
 ## Template
 

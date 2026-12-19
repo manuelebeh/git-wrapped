@@ -12,7 +12,7 @@
     "privateContributionsTip": "Vuoi che conti anche la tua attività privata? Attiva “Include private contributions on my profile” nelle <link>impostazioni del tuo profilo GitHub</link>. Il tuo Wrapped si aggiorna nel giro di qualche ora.",
     "aboutClose": "Chiudi",
     "aboutTitle": "Informazioni e privacy",
-    "about": "Git Wrapped usa solo dati pubblici di GitHub, letti sul nostro server. Non viene salvato nulla: niente account, niente database, niente cookie. I dati di GitHub restano in cache per qualche ora. Git Wrapped non è affiliato a GitHub.",
+    "about": "Git Wrapped usa solo dati pubblici di GitHub, letti sul nostro server. Nessun account, nessun database, nessun cookie: il tuo Wrapped non viene salvato e i dati di GitHub restano in cache per qualche ora. Le visite sono contate con Cloudflare Web Analytics, che non usa cookie e non ti segue da un sito all'altro. Git Wrapped non è affiliato a GitHub.",
     "trustPublic": "Solo dati pubblici",
     "trustAccount": "Nessun account",
     "trustCookie": "Nessun cookie",
