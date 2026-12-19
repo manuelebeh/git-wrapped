@@ -62,7 +62,7 @@ export function StatList({
               />
             </span>
             <span className="min-w-0">
-              <span className="type-text block truncate text-[4.3cqw] text-white/55">
+              <span className="type-text block truncate text-[4.3cqw] text-white/70">
                 {row.label}
               </span>
               {row.detail ? (
