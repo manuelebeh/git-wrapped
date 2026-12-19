@@ -66,6 +66,7 @@ Mona Sans is the primary face. Archivo and Geist stay on the page as fallbacks a
 **The Copilot sky** (`src/components/backdrop/CopilotSky.tsx`, CSS only) is behind every screen, in five variants after GitHub's own pages: `aurora` (lines of light curving along the horizon, the Copilot hero), `arcs` (concentric purple arcs falling from the top), `planet` (a glowing planet horizon, the dashboard), `nebula` (soft colour clouds drifting) and `spotlight` (a glow from the top only). Each takes a `hue` (violet, blue, magenta, teal, ember). Star dust, grain and a vignette sit on all of them.
 
 - Each slide has its own look (`story-scenes.ts`: sky, hue, composition), and consecutive slides never share one, so the story moves through several colours.
+- In the story the `planet` sky starts its horizon lower (`STORY_HORIZON`, 72 % of the frame instead of 60 %): the bright line would otherwise cross the last line of text and read as a strikethrough.
 - On desktop the ground around the frame is the same sky, blurred and dimmed, so the frame reads as a window onto it. The keys (← → space) sit in a glass pill under the frame.
 - The recap's cards each get a small sky of their own, in turn.
 
@@ -79,8 +80,9 @@ Mona Sans is the primary face. Archivo and Geist stay on the page as fallbacks a
 - Pausing the story stops their clock. With `prefers-reduced-motion` they are drawn once in their final pose. Off screen or in a hidden tab the canvas stops.
 - Lighting comes from light panels built in the scene: no HDR file, as the CSP allows no outside fetch.
 - Without WebGL, the CSS solids (`UniverseField.tsx`) stand in on the slides, and the SVG shapes on the persona.
-- Slides that fill the frame (lists, bars) take a `corners` composition, whose solids keep to the corners.
+- Slides that fill the frame (lists, bars) take a `corners` composition, whose solids keep to the corners only: none on the edge, level with the rows, where it would touch an icon or a number.
 - The opening title card rings the user's name with solids that burst out of the centre and settle.
+- The landing's solids wait for the page to settle (`defer`, about 2.5 s) so the text and the form come first. Meanwhile `HeroPlaceholder` (soft glossy orbs in the hero's colours and places, CSS only) fills the gap and fades out once the canvas is up.
 - The landing has a hero composition around the story preview; the persona slide has one composition per persona; the recap's key cards carry one solid each. Hovering (or tapping) a recap card wakes it: its solid spins faster, or a random solid rises in its corner.
 - **Grain:** fine monochrome noise over the sky, re-rolled about 12 times a second, overlay blend, low strength. Never over the avatar.
 - The share card (next/og) cannot draw 3D: it shows the persona's 3D composition as a picture drawn ahead of time (`src/components/card/persona/*.png`, from `scenes.ts`; re-render them when a persona scene changes; the SVG shapes stand in if a file is missing), on the night sky drawn as two glows (Copilot blue from the top, the persona's key from below). Its text follows §2: white, with the light words at 55%; only the shapes and the glow take the key.
@@ -149,6 +151,7 @@ Between the landing form and the story, a short full-screen sequence (`src/compo
 3. **Title card (1.7 s):** a soft shape of light in the ramp, blurred, and the login large in the key with "Wrapped" and the year, sharpening from a blur.
 4. **Lift (at least 3.4 s):** the sequence stays until the story is ready (the route has changed and the loading screen is gone), at most 12 s, then fades and zooms away over 800 ms as the first slide enters. The GitHub data loads while it plays, so it hides the wait instead of adding to it.
 
+- Two frames look like glitches and are intended: just before the jump the streaks stretch into long horizontal lines that cross the login label (the stars "overtake" it), and just after, the login is still blurred while it sharpens (step 3).
 - A click or Escape skips the minimum time; the sequence still waits for the page.
 - With `prefers-reduced-motion` there is no sequence: the story opens directly.
 - The loading screen keeps the starfield at its slow cruise, so a slow request looks like a continuation.

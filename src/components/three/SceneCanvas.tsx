@@ -29,6 +29,7 @@ export default function SceneCanvas({
   reduced,
   excited = false,
   snapshot = false,
+  onReady,
 }: {
   scene: SceneName;
   playing: boolean;
@@ -37,6 +38,8 @@ export default function SceneCanvas({
   excited?: boolean;
   /** Keep the drawing buffer so the intro lens can copy this canvas. */
   snapshot?: boolean;
+  /** The canvas exists: the placeholder can give way. */
+  onReady?: () => void;
 }) {
   return (
     <Canvas
@@ -51,13 +54,10 @@ export default function SceneCanvas({
         powerPreference: "high-performance",
         preserveDrawingBuffer: snapshot,
       }}
-      onCreated={
-        snapshot
-          ? ({ gl }) => {
-              gl.domElement.dataset.lensLayer = "solids";
-            }
-          : undefined
-      }
+      onCreated={({ gl }) => {
+        if (snapshot) gl.domElement.dataset.lensLayer = "solids";
+        onReady?.();
+      }}
       style={{ pointerEvents: "none" }}
     >
       <Lights />

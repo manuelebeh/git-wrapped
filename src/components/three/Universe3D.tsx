@@ -9,6 +9,9 @@ import type { SceneName } from "./scenes";
 // in its own chunk. Without WebGL the fallback shows instead (the CSS solids or the SVG).
 // The canvas stops when paused, off screen or in a hidden tab. Decorative.
 
+// How long the placeholder takes to fade once the canvas is up, in ms.
+const PLACEHOLDER_FADE = 700;
+
 const SceneCanvas = dynamic(() => import("./SceneCanvas"), { ssr: false });
 
 let webgl: boolean | null = null;
@@ -35,9 +38,12 @@ export function Universe3D({
   excited = false,
   snapshot = false,
   defer = false,
+  placeholder = null,
 }: {
   /** Wait for the page to settle (loaded, then idle) before loading three.js. */
   defer?: boolean;
+  /** Shown until the canvas is up, then faded out: fills the wait that `defer` creates. */
+  placeholder?: ReactNode;
   scene: SceneName;
   excited?: boolean;
   paused?: boolean;
@@ -51,6 +57,18 @@ export function Universe3D({
   const [supported, setSupported] = useState<boolean | null>(null);
   const [onScreen, setOnScreen] = useState(true);
   const [hidden, setHidden] = useState(false);
+  const [ready, setReady] = useState(false);
+  const [placeholderGone, setPlaceholderGone] = useState(false);
+
+  // The placeholder fades for as long as the CSS says, then leaves the DOM.
+  useEffect(() => {
+    if (!ready) return;
+    const timer = window.setTimeout(
+      () => setPlaceholderGone(true),
+      reduced ? 0 : PLACEHOLDER_FADE,
+    );
+    return () => window.clearTimeout(timer);
+  }, [ready, reduced]);
 
   // With `defer`, three.js (~1 MB) waits for the page to settle: on a landing, the text
   // and the form come first.
@@ -83,6 +101,14 @@ export function Universe3D({
       aria-hidden="true"
       className={`pointer-events-none ${className}`}
     >
+      {placeholder && supported !== false && !placeholderGone ? (
+        <div
+          className={`absolute inset-0 transition-opacity ease-out motion-reduce:transition-none ${ready ? "opacity-0" : "opacity-100"}`}
+          style={{ transitionDuration: `${PLACEHOLDER_FADE}ms` }}
+        >
+          {placeholder}
+        </div>
+      ) : null}
       {supported === false ? fallback : null}
       {supported ? (
         <SceneCanvas
@@ -91,6 +117,7 @@ export function Universe3D({
           reduced={reduced}
           excited={excited}
           snapshot={snapshot}
+          onReady={() => setReady(true)}
         />
       ) : null}
     </div>

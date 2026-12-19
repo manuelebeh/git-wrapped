@@ -15,6 +15,7 @@ import { CopilotSky } from "@/components/backdrop/CopilotSky";
 import { Grain } from "@/components/story/Grain";
 import {
   SLIDE_FALLBACK as FALLBACK,
+  STORY_HORIZON,
   slideLook,
 } from "@/components/three/story-scenes";
 import { Universe3D } from "@/components/three/Universe3D";
@@ -210,6 +211,7 @@ export function Story({
                 hue={look.hue}
                 paused={!playing}
                 grain={false}
+                horizon={STORY_HORIZON}
               />
             </motion.div>
           </AnimatePresence>

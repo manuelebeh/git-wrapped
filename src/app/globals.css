@@ -433,7 +433,7 @@
 .sky-planet {
   position: absolute;
   left: -45%;
-  top: 60%;
+  top: var(--planet-top, 60%);
   width: 190%;
   aspect-ratio: 1;
   border-radius: 50%;

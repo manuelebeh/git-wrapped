@@ -65,7 +65,7 @@ export function WeekBars({
           <span
             // biome-ignore lint/suspicious/noArrayIndexKey: the weekday is the identity
             key={day}
-            className={`flex-1 text-center ${day === peak ? "font-bold text-white" : "text-white/45"}`}
+            className={`flex-1 text-center ${day === peak ? "font-bold text-white" : "text-white/70"}`}
           >
             {label}
           </span>
