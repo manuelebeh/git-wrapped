@@ -64,7 +64,7 @@ export function WrappedForm({ years }: { years: number[] }) {
   function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const form = new FormData(event.currentTarget);
-    const login = normalizeUsername(String(form.get("username") ?? ""));
+    const login = normalizeUsername(String(form.get("github") ?? ""));
     if (!isValidUsername(login)) {
       setInvalid(true);
       return;
@@ -77,7 +77,7 @@ export function WrappedForm({ years }: { years: number[] }) {
   return (
     <form onSubmit={onSubmit} noValidate className="flex w-full flex-col">
       <div className="flex flex-col gap-2 rounded-3xl border border-white/15 bg-white/[0.04] p-2 shadow-[0_20px_60px_-30px_rgb(0_0_0/0.8)] backdrop-blur-md transition-colors hover:border-white/30 focus-within:border-key focus-within:ring-4 focus-within:ring-key/40 sm:flex-row sm:items-center sm:rounded-full">
-        <label htmlFor={`${id}-username`} className="sr-only">
+        <label htmlFor={`${id}-handle`} className="sr-only">
           {t("usernameLabel")}
         </label>
         <div className="flex min-w-0 flex-1 items-center gap-1 pl-5">
@@ -88,8 +88,8 @@ export function WrappedForm({ years }: { years: number[] }) {
             github.com/
           </span>
           <input
-            id={`${id}-username`}
-            name="username"
+            id={`${id}-handle`}
+            name="github"
             required
             autoComplete="off"
             autoCapitalize="none"
