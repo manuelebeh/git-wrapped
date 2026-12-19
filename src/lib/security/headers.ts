@@ -6,8 +6,9 @@
 // 'unsafe-inline', needed by Next's inline bootstrap and streamed page data. Subresource
 // Integrity (experimental.sri) does not help: it only covers the external script files, and
 // without 'unsafe-inline' the inline scripts are blocked and the page never hydrates (#58).
-// The risk stays low: the app loads no third-party script, GitHub data is only rendered as
-// text by React, and inline event handlers are blocked (script-src-attr 'none').
+// The risk stays low: the only third-party script is Cloudflare's Web Analytics beacon
+// (ADR-0015), GitHub data is only rendered as text by React, and inline event handlers are
+// blocked (script-src-attr 'none').
 
 export interface Header {
   key: string;
@@ -19,7 +20,9 @@ export function contentSecurityPolicy(dev: boolean): string[] {
   return [
     "default-src 'self'",
     // 'unsafe-eval' only in development, for React's debugging and fast refresh.
-    `script-src 'self' 'unsafe-inline'${dev ? " 'unsafe-eval'" : ""}`,
+    // Cloudflare injects its Web Analytics beacon at the edge (ADR-0015). Its data goes to
+    // /cdn-cgi/rum on our own domain, so connect-src 'self' already covers it.
+    `script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com${dev ? " 'unsafe-eval'" : ""}`,
     // No inline event handlers (onerror=, onclick=…), the usual way an injected tag runs code.
     // React never renders them, so this holds even though <script> tags stay inline.
     "script-src-attr 'none'",

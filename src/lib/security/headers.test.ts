@@ -10,10 +10,21 @@ describe("securityHeaders", () => {
     expect(csp).toContain("frame-ancestors 'none'");
     expect(csp).toContain("object-src 'none'");
     expect(csp).toContain("base-uri 'self'");
-    expect(csp).toContain("script-src 'self' 'unsafe-inline'");
+    expect(csp).toContain(
+      "script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com",
+    );
     expect(csp).toContain("script-src-attr 'none'");
     expect(csp.join(" ")).not.toMatch(/\*/);
     expect(header(false, "X-Frame-Options")).toBe("DENY");
+  });
+
+  it("allows no script host other than Cloudflare's analytics beacon", () => {
+    const script = contentSecurityPolicy(false).find((entry) =>
+      entry.startsWith("script-src "),
+    );
+    const hosts = (script ?? "").match(/https?:\/\/[^\s;]+/g);
+    expect(hosts).toEqual(["https://static.cloudflareinsights.com"]);
+    expect(contentSecurityPolicy(false)).toContain("connect-src 'self'");
   });
 
   it("allows eval only in development", () => {

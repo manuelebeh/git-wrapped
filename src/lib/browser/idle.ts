@@ -11,3 +11,25 @@ export function whenIdle(task: () => void, timeout = 2000): () => void {
   const id = window.setTimeout(task, timeout / 2);
   return () => window.clearTimeout(id);
 }
+
+/**
+ * Like `whenIdle`, but only after the page has finished loading and `delay` ms more: for the
+ * decorative three.js scene, whose ~280 KB of script would otherwise run during the first
+ * seconds and weigh on the total blocking time (#103). The text and the form come first.
+ */
+export function whenSettled(task: () => void, delay = 3500): () => void {
+  let cancel = () => {};
+  let timer = 0;
+  const start = () => {
+    timer = window.setTimeout(() => {
+      cancel = whenIdle(task);
+    }, delay);
+  };
+  if (document.readyState === "complete") start();
+  else window.addEventListener("load", start, { once: true });
+  return () => {
+    window.removeEventListener("load", start);
+    window.clearTimeout(timer);
+    cancel();
+  };
+}
