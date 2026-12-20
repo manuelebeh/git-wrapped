@@ -66,12 +66,13 @@ Mona Sans is the primary face. Archivo and Geist stay on the page as fallbacks a
 **The Copilot sky** (`src/components/backdrop/CopilotSky.tsx`, CSS only) is behind every screen, in five variants after GitHub's own pages: `aurora` (lines of light curving along the horizon, the Copilot hero), `arcs` (concentric purple arcs falling from the top), `planet` (a glowing planet horizon, the dashboard), `nebula` (soft colour clouds drifting) and `spotlight` (a glow from the top only). Each takes a `hue` (violet, blue, magenta, teal, ember). Star dust, grain and a vignette sit on all of them.
 
 - Each slide has its own look (`story-scenes.ts`: sky, hue, composition), and consecutive slides never share one, so the story moves through several colours.
+- In the story the `planet` sky starts its horizon lower (`STORY_HORIZON`, 72 % of the frame instead of 60 %): the bright line would otherwise cross the last line of text and read as a strikethrough.
 - On desktop the ground around the frame is the same sky, blurred and dimmed, so the frame reads as a window onto it. The keys (← → space) sit in a glass pill under the frame.
 - The recap's cards each get a small sky of their own, in turn.
 
 **Inline assets** (`src/components/story/InlineAsset.tsx`): small lacquered pills and orbs carrying a GitHub Octicon (or a glowing `{ }`), the height of a capital, set inside a sentence like Universe's titles. Messages place them with empty tags (`<code></code>`, `<repo></repo>`…), so each language puts them where its sentence wants them. They also mark the rows of lists and the labels of the recap's cards. Decorative: hidden from screen readers.
 
-**Universe solids** (`src/components/three/`, three.js with React Three Fiber) are the art of each slide, in the poster language of GitHub Universe: stacked extrusions, half-pipes, arches, quarter discs, petals, orbs, four-point stars, rounded and glass cubes, rings and capsules, painted with vertical gradients (`PALETTES` in `scenes.ts`) under a glossy clear coat, with fine white wires and nodes.
+**Universe solids** (`src/components/three/`, three.js with React Three Fiber) are the art of each slide, in the poster language of GitHub Universe: stacked extrusions, half-pipes, arches, quarter discs, petals, orbs, four-point stars, rounded and glass cubes, rings and capsules, painted with vertical gradients (`PALETTES` in `scenes.ts`) under a glossy clear coat, with fine white wires and nodes on the title card and the landing hero (none on the slides: they grew across the text as a slide arrived).
 
 - Each slide picks a composition in `src/components/three/story-scenes.ts`. Compositions are data (`scenes.ts`), in canvas coordinates, so the same scene fits the story frame and the landing hero.
 - Solids sit in the top and bottom bands and run off the frame like the posters. The band `|y| < 0.3` stays clear for text.
