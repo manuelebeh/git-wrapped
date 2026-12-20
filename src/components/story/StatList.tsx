@@ -66,7 +66,7 @@ export function StatList({
                 {row.label}
               </span>
               {row.detail ? (
-                <span className="type-text block truncate text-[3.3cqw] text-white/35">
+                <span className="type-text block truncate text-[3.3cqw] text-white/70">
                   {row.detail}
                 </span>
               ) : null}

@@ -66,6 +66,7 @@ Mona Sans is the primary face. Archivo and Geist stay on the page as fallbacks a
 **The Copilot sky** (`src/components/backdrop/CopilotSky.tsx`, CSS only) is behind every screen, in five variants after GitHub's own pages: `aurora` (lines of light curving along the horizon, the Copilot hero), `arcs` (concentric purple arcs falling from the top), `planet` (a glowing planet horizon, the dashboard), `nebula` (soft colour clouds drifting) and `spotlight` (a glow from the top only). Each takes a `hue` (violet, blue, magenta, teal, ember). Star dust, grain and a vignette sit on all of them.
 
 - Each slide has its own look (`story-scenes.ts`: sky, hue, composition), and consecutive slides never share one, so the story moves through several colours.
+- In the story the `planet` sky starts its horizon lower (`STORY_HORIZON`, 72 % of the frame instead of 60 %): the bright line would otherwise cross the last line of text and read as a strikethrough.
 - On desktop the ground around the frame is the same sky, blurred and dimmed, so the frame reads as a window onto it. The keys (← → space) sit in a glass pill under the frame.
 - The recap's cards each get a small sky of their own, in turn.
 
@@ -79,7 +80,7 @@ Mona Sans is the primary face. Archivo and Geist stay on the page as fallbacks a
 - Pausing the story stops their clock. With `prefers-reduced-motion` they are drawn once in their final pose. Off screen or in a hidden tab the canvas stops.
 - Lighting comes from light panels built in the scene: no HDR file, as the CSP allows no outside fetch.
 - Without WebGL, the CSS solids (`UniverseField.tsx`) stand in on the slides, and the SVG shapes on the persona.
-- Slides that fill the frame (lists, bars) take a `corners` composition, whose solids keep to the corners.
+- Slides that fill the frame (lists, bars) take a `corners` composition, whose solids keep to the corners only: none on the edge, level with the rows, where it would touch an icon or a number.
 - The opening title card rings the user's name with solids that burst out of the centre and settle.
 - The landing has a hero composition around the story preview; the persona slide has one composition per persona; the recap's key cards carry one solid each. Hovering (or tapping) a recap card wakes it: its solid spins faster, or a random solid rises in its corner.
 - **Grain:** fine monochrome noise over the sky, re-rolled about 12 times a second, overlay blend, low strength. Never over the avatar.
@@ -108,7 +109,6 @@ Motion uses the `motion` package. Every slide plays in the same order:
 
 - **Counts:** a hero number counts from 0 on `ease-count`, whole numbers only, tabular figures so it does not jitter. The body fades in at about 75% of the count.
 - **Reading time:** 3 to 7 s per slide, set per slide; a slide with a count lasts at least the count plus 2 s. Pausing stops the segment and the counts.
-- **Chapter line:** on the first slide of a chapter after the first, a thin line of light crosses the middle of the frame once (800 ms, `ease-out`), in the new key, and fades. It is the only motion that is not an entrance.
 - No bounce, no spring wobble, no overshoot.
 - **`prefers-reduced-motion`:** no auto-advance (NFR-05), no push, no rise, no count: content appears at once, with at most a 150 ms opacity fade.
 
@@ -135,7 +135,7 @@ The empty year (US-14) is intro, a "quiet year" slide and the summary, in the Ac
 - Fun and kind; never mock a small number (US-12).
 - No exclamation mark in headlines: the humour comes from the wording.
 - **Sound** (`src/lib/sound/`): a generated score and a few cues, all synthesised with Web Audio: no file to license, nothing fetched from outside (CSP). Provisional sounds, for JP to review. Nothing in the story depends on audio.
-- **Few cues, each on a moment:** the intro's build and jump (§9), a chapter's line of light, a count ticking up the scale and landing on a chord, the persona's snare roll and reveal in its own chord, each trophy, and a copied or shared link. No sound on a plain slide change, a tap or a pause.
+- **Few cues, each on a moment:** the intro's build and jump (§9), a new chapter, a count ticking up the scale and landing on a chord, the persona's snare roll and reveal in its own chord, each trophy, and a copied or shared link. No sound on a plain slide change, a tap or a pause.
 - **The score** is in D major, so nothing clashes. Each chapter has its own four-chord progression and the slide sets how full the band is (pad, then arpeggio and bass, then hats, then kick): calm at the intro, fuller in Code. It drops to the pad before the persona, and the whole band comes in on the reveal. The summary resolves on the home chord. Paused or held, the music goes under water (low-pass) instead of stopping; a hidden tab stops the audio clock.
 - **On by default, never before a gesture.** Browsers start audio only after a gesture: the landing's submit, or the first tap on a shared link. The sound button sits left of pause (M toggles it); the choice is remembered.
 - **Packs** (`src/lib/sound/packs.ts`): the same cues and score on other instruments: `nebula` (default, glassy bells and soft synths), `arcade` (chiptune), `minimal` (cues only). `?sound=arcade` tries one and keeps it. A pack can name recordings in `public/sounds/` to replace any cue, or a loop to replace the score.
@@ -149,6 +149,7 @@ Between the landing form and the story, a short full-screen sequence (`src/compo
 3. **Title card (1.7 s):** a soft shape of light in the ramp, blurred, and the login large in the key with "Wrapped" and the year, sharpening from a blur.
 4. **Lift (at least 3.4 s):** the sequence stays until the story is ready (the route has changed and the loading screen is gone), at most 12 s, then fades and zooms away over 800 ms as the first slide enters. The GitHub data loads while it plays, so it hides the wait instead of adding to it.
 
+- Two frames look like glitches and are intended: just before the jump the streaks stretch into long horizontal lines that cross the login label (the stars "overtake" it), and just after, the login is still blurred while it sharpens (step 3).
 - A click or Escape skips the minimum time; the sequence still waits for the page.
 - With `prefers-reduced-motion` there is no sequence: the story opens directly.
 - The loading screen keeps the starfield at its slow cruise, so a slow request looks like a continuation.

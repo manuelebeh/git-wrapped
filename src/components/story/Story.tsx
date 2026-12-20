@@ -15,6 +15,7 @@ import { CopilotSky } from "@/components/backdrop/CopilotSky";
 import { Grain } from "@/components/story/Grain";
 import {
   SLIDE_FALLBACK as FALLBACK,
+  STORY_HORIZON,
   slideLook,
 } from "@/components/three/story-scenes";
 import { Universe3D } from "@/components/three/Universe3D";
@@ -210,6 +211,7 @@ export function Story({
                 hue={look.hue}
                 paused={!playing}
                 grain={false}
+                horizon={STORY_HORIZON}
               />
             </motion.div>
           </AnimatePresence>
@@ -221,25 +223,12 @@ export function Story({
           {scene ? (
             <Universe3D
               scene={scene}
-              defer
               paused={!playing}
               reduced={reduced}
               className="absolute inset-0 z-[1] [mask-image:linear-gradient(to_bottom,transparent_0_8%,#000_16%_88%,transparent_97%)]"
               fallback={
                 <UniverseField key={slide.id} variant={FALLBACK[scene]} />
               }
-            />
-          ) : null}
-
-          {/* A line of light across the middle when a new chapter starts (design §6). */}
-          {!reduced && opensChapter ? (
-            <motion.div
-              key={`chapter-${slide.id}`}
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-x-0 top-1/2 h-[0.7cqw] bg-white shadow-[0_0_6cqw_1cqw_var(--key)]"
-              initial={{ opacity: 0, scaleX: 0.1 }}
-              animate={{ opacity: [1, 0], scaleX: [0.1, 1.3] }}
-              transition={{ duration: 0.8, ease: EASE.enter }}
             />
           ) : null}
 

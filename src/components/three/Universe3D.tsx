@@ -2,7 +2,7 @@
 
 import dynamic from "next/dynamic";
 import { type ReactNode, useEffect, useRef, useState } from "react";
-import { whenSettled } from "@/lib/browser/idle";
+import { whenIdle } from "@/lib/browser/idle";
 import type { SceneName } from "./scenes";
 
 // The 3D solids (docs/design.md §5) in a box of the page. three.js loads only in the browser,
@@ -36,7 +36,7 @@ export function Universe3D({
   snapshot = false,
   defer = false,
 }: {
-  /** Wait for the page to settle (loaded, then idle) before loading three.js. */
+  /** Wait for the browser to be idle before loading three.js. */
   defer?: boolean;
   scene: SceneName;
   excited?: boolean;
@@ -52,14 +52,14 @@ export function Universe3D({
   const [onScreen, setOnScreen] = useState(true);
   const [hidden, setHidden] = useState(false);
 
-  // With `defer`, three.js (~1 MB) waits for the page to settle: on a landing, the text
+  // With `defer`, three.js (~1 MB) waits for the browser to be idle: on a landing, the text
   // and the form come first.
   useEffect(() => {
     if (!defer) {
       setSupported(hasWebGL());
       return;
     }
-    return whenSettled(() => setSupported(hasWebGL()));
+    return whenIdle(() => setSupported(hasWebGL()));
   }, [defer]);
 
   useEffect(() => {

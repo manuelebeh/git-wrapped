@@ -446,8 +446,6 @@ const STORY = {
     items: [
       it("halfpipe", -0.77, 0.85, 0.85, "ocean", { turn: [0, 0.2, 0.3] }),
       it("orb", 0.76, 0.87, 0.36, "lime"),
-      it("star", 0.82, 0.27, 0.22, "chrome", { spin: 1 }),
-      deep("blob", -0.86, 0.05, -0.5, 0.32, "magenta"),
       it("capsule", -0.81, -0.85, 0.8, "aurora", { turn: [0, 0, 0.2] }),
       it("disc", 0.8, -0.86, 0.72, "candy", { turn: [0.2, 0.1, 0] }),
     ],
