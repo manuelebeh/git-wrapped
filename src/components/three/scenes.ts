@@ -124,6 +124,24 @@ const STORY = {
       it("capsule", 0.95, -0.3, 0.55, "magenta", { turn: [0, 0, 0.2] }),
       it("blob", -0.95, -0.38, 0.4, "ocean"),
     ],
+    wires: [
+      {
+        points: [
+          [-0.95, 0.55],
+          [-0.4, 0.6],
+          [-0.3, 0.98],
+        ],
+        nodes: true,
+      },
+      {
+        points: [
+          [0.95, -0.55],
+          [0.35, -0.58],
+          [0.25, -0.98],
+        ],
+        nodes: true,
+      },
+    ],
   },
   stack: {
     items: [
@@ -137,6 +155,16 @@ const STORY = {
       it("halfpipe", -0.45, -0.7, 1.15, "ocean", { turn: [0.02, 0.18, 0] }),
       it("star", 0.62, -0.62, 0.48, "chrome", { spin: 1 }),
       it("capsule", 0.95, -0.15, 0.45, "candy", { turn: [0, 0, 0.3] }),
+    ],
+    wires: [
+      {
+        points: [
+          [-0.95, 0.56],
+          [-0.2, 0.6],
+          [0.1, 0.9],
+        ],
+        nodes: true,
+      },
     ],
   },
   discs: {
@@ -157,6 +185,16 @@ const STORY = {
       it("blob", -0.95, -0.2, 0.36, "magenta"),
       it("star", 0.96, 0.2, 0.3, "chrome", { spin: 1 }),
     ],
+    wires: [
+      {
+        points: [
+          [0.95, 0.56],
+          [0.3, 0.6],
+          [0.2, 0.95],
+        ],
+        nodes: true,
+      },
+    ],
   },
   arch: {
     items: [
@@ -172,6 +210,16 @@ const STORY = {
         turn: [0.12, 0.1, 0],
         spin: 0.4,
       }),
+    ],
+    wires: [
+      {
+        points: [
+          [-0.95, -0.9],
+          [0.1, -0.95],
+          [0.95, -0.86],
+        ],
+        nodes: true,
+      },
     ],
   },
   tower: {
@@ -201,6 +249,21 @@ const STORY = {
       it("disc", 0.55, -0.78, 0.75, "candy", { turn: [0.2, 0.1, 0] }),
       it("star", 0, -0.95, 0.3, "chrome", { spin: 1 }),
     ],
+    wires: [
+      {
+        points: [
+          [-0.9, 0.56],
+          [0, 0.68],
+        ],
+        nodes: true,
+      },
+      {
+        points: [
+          [0.9, 0.56],
+          [0, 0.68],
+        ],
+      },
+    ],
   },
   grid: {
     items: [
@@ -212,6 +275,15 @@ const STORY = {
       ),
       it("orb", 0.92, 0.9, 0.3, "ocean", { glass: true }),
       it("star", -0.92, 0.92, 0.26, "chrome", { spin: 1 }),
+    ],
+    wires: [
+      {
+        points: [
+          [-0.95, 0.85],
+          [0.95, 0.75],
+        ],
+        nodes: true,
+      },
     ],
   },
   chain: {
@@ -250,6 +322,14 @@ const STORY = {
       it("orb", -0.85, 0.9, 0.2, "chrome"),
       it("star", 0.85, 0.55, 0.3, "chrome", { spin: 1 }),
     ],
+    wires: [
+      {
+        points: [
+          [-0.95, 0.52],
+          [0.95, 0.52],
+        ],
+      },
+    ],
   },
   cluster: {
     items: [
@@ -281,6 +361,16 @@ const STORY = {
       it("halfpipe", 0.45, -0.7, 1.1, "magenta", { turn: [0, -0.16, 0] }),
       it("cube", -0.55, -0.74, 0.44, "aurora", { turn: [0.08, 0.1, 0] }),
       it("star", -0.95, -0.3, 0.3, "chrome", { spin: 1 }),
+    ],
+    wires: [
+      {
+        points: [
+          [0.95, 0.56],
+          [0.1, 0.6],
+          [-0.1, 0.95],
+        ],
+        nodes: true,
+      },
     ],
   },
   star: {
@@ -325,6 +415,16 @@ const STORY = {
       }),
       it("cone", 0.5, -0.78, 0.5, "sunset", { spin: 0.3 }),
       it("star", 0.95, 0.3, 0.28, "chrome", { spin: 1 }),
+    ],
+    wires: [
+      {
+        points: [
+          [-0.95, -0.58],
+          [0.4, -0.62],
+          [0.95, -0.95],
+        ],
+        nodes: true,
+      },
     ],
   },
   podium: {

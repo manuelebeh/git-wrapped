@@ -72,7 +72,7 @@ Mona Sans is the primary face. Archivo and Geist stay on the page as fallbacks a
 
 **Inline assets** (`src/components/story/InlineAsset.tsx`): small lacquered pills and orbs carrying a GitHub Octicon (or a glowing `{ }`), the height of a capital, set inside a sentence like Universe's titles. Messages place them with empty tags (`<code></code>`, `<repo></repo>`…), so each language puts them where its sentence wants them. They also mark the rows of lists and the labels of the recap's cards. Decorative: hidden from screen readers.
 
-**Universe solids** (`src/components/three/`, three.js with React Three Fiber) are the art of each slide, in the poster language of GitHub Universe: stacked extrusions, half-pipes, arches, quarter discs, petals, orbs, four-point stars, rounded and glass cubes, rings and capsules, painted with vertical gradients (`PALETTES` in `scenes.ts`) under a glossy clear coat, with fine white wires and nodes on the title card and the landing hero (none on the slides: they grew across the text as a slide arrived).
+**Universe solids** (`src/components/three/`, three.js with React Three Fiber) are the art of each slide, in the poster language of GitHub Universe: stacked extrusions, half-pipes, arches, quarter discs, petals, orbs, four-point stars, rounded and glass cubes, rings and capsules, painted with vertical gradients (`PALETTES` in `scenes.ts`) under a glossy clear coat, with fine white wires and nodes.
 
 - Each slide picks a composition in `src/components/three/story-scenes.ts`. Compositions are data (`scenes.ts`), in canvas coordinates, so the same scene fits the story frame and the landing hero.
 - Solids sit in the top and bottom bands and run off the frame like the posters. The band `|y| < 0.3` stays clear for text.
@@ -109,7 +109,6 @@ Motion uses the `motion` package. Every slide plays in the same order:
 
 - **Counts:** a hero number counts from 0 on `ease-count`, whole numbers only, tabular figures so it does not jitter. The body fades in at about 75% of the count.
 - **Reading time:** 3 to 7 s per slide, set per slide; a slide with a count lasts at least the count plus 2 s. Pausing stops the segment and the counts.
-- **Chapter line:** on the first slide of a chapter after the first, a thin line of light crosses the middle of the frame once (800 ms, `ease-out`), in the new key, and fades. It is the only motion that is not an entrance.
 - No bounce, no spring wobble, no overshoot.
 - **`prefers-reduced-motion`:** no auto-advance (NFR-05), no push, no rise, no count: content appears at once, with at most a 150 ms opacity fade.
 
@@ -136,7 +135,7 @@ The empty year (US-14) is intro, a "quiet year" slide and the summary, in the Ac
 - Fun and kind; never mock a small number (US-12).
 - No exclamation mark in headlines: the humour comes from the wording.
 - **Sound** (`src/lib/sound/`): a generated score and a few cues, all synthesised with Web Audio: no file to license, nothing fetched from outside (CSP). Provisional sounds, for JP to review. Nothing in the story depends on audio.
-- **Few cues, each on a moment:** the intro's build and jump (§9), a chapter's line of light, a count ticking up the scale and landing on a chord, the persona's snare roll and reveal in its own chord, each trophy, and a copied or shared link. No sound on a plain slide change, a tap or a pause.
+- **Few cues, each on a moment:** the intro's build and jump (§9), a new chapter, a count ticking up the scale and landing on a chord, the persona's snare roll and reveal in its own chord, each trophy, and a copied or shared link. No sound on a plain slide change, a tap or a pause.
 - **The score** is in D major, so nothing clashes. Each chapter has its own four-chord progression and the slide sets how full the band is (pad, then arpeggio and bass, then hats, then kick): calm at the intro, fuller in Code. It drops to the pad before the persona, and the whole band comes in on the reveal. The summary resolves on the home chord. Paused or held, the music goes under water (low-pass) instead of stopping; a hidden tab stops the audio clock.
 - **On by default, never before a gesture.** Browsers start audio only after a gesture: the landing's submit, or the first tap on a shared link. The sound button sits left of pause (M toggles it); the choice is remembered.
 - **Packs** (`src/lib/sound/packs.ts`): the same cues and score on other instruments: `nebula` (default, glassy bells and soft synths), `arcade` (chiptune), `minimal` (cues only). `?sound=arcade` tries one and keeps it. A pack can name recordings in `public/sounds/` to replace any cue, or a loop to replace the score.

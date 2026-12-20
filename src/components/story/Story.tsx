@@ -232,18 +232,6 @@ export function Story({
             />
           ) : null}
 
-          {/* A line of light across the middle when a new chapter starts (design §6). */}
-          {!reduced && opensChapter ? (
-            <motion.div
-              key={`chapter-${slide.id}`}
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-x-0 top-1/2 h-[0.7cqw] bg-white shadow-[0_0_6cqw_1cqw_var(--key)]"
-              initial={{ opacity: 0, scaleX: 0.1 }}
-              animate={{ opacity: [1, 0], scaleX: [0.1, 1.3] }}
-              transition={{ duration: 0.8, ease: EASE.enter }}
-            />
-          ) : null}
-
           <AnimatePresence initial={false} custom={direction}>
             <motion.div
               key={slide.id}
