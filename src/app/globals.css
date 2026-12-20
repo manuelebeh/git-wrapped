@@ -433,7 +433,7 @@
 .sky-planet {
   position: absolute;
   left: -45%;
-  top: var(--planet-top, 60%);
+  top: 60%;
   width: 190%;
   aspect-ratio: 1;
   border-radius: 50%;
@@ -444,7 +444,6 @@
     var(--ground) 34%
   );
   box-shadow:
-    0 -3px 0 -1px color-mix(in oklab, var(--sky-a) 50%, white 30%),
     0 -24px 60px -10px color-mix(in oklab, var(--sky-a) 75%, transparent),
     0 -60px 140px 0 color-mix(in oklab, var(--sky-c) 22%, transparent);
 }

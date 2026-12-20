@@ -9,10 +9,6 @@ export interface SlideLook extends SkyLook {
   scene?: StoryScene;
 }
 
-/** Where the planet sky's horizon starts in the story, in % of the frame's height: low enough
- *  that its bright line stays under the last line of text (it read as a strikethrough at 60). */
-export const STORY_HORIZON = 72;
-
 const DEFAULT_LOOK: SlideLook = { sky: "aurora", hue: "violet" };
 
 const LOOKS: Record<string, SlideLook> = {

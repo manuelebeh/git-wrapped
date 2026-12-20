@@ -7,11 +7,7 @@ import type { StorySlide } from "@/components/story/Story";
 import { StoryContext } from "@/components/story/StoryContext";
 import { UniverseField } from "@/components/story/UniverseField";
 import { usePrefersReducedMotion } from "@/components/story/use-prefers-reduced-motion";
-import {
-  SLIDE_FALLBACK,
-  STORY_HORIZON,
-  slideLook,
-} from "@/components/three/story-scenes";
+import { SLIDE_FALLBACK, slideLook } from "@/components/three/story-scenes";
 import { Universe3D } from "@/components/three/Universe3D";
 import { DURATION, EASE } from "@/lib/design/motion";
 
@@ -75,12 +71,7 @@ export function StoryPreview({
                 exit={{ opacity: 0 }}
                 transition={{ duration: reduced ? 0 : 0.7 }}
               >
-                <CopilotSky
-                  sky={look.sky}
-                  hue={look.hue}
-                  paused={!playing}
-                  horizon={STORY_HORIZON}
-                />
+                <CopilotSky sky={look.sky} hue={look.hue} paused={!playing} />
               </motion.div>
             </AnimatePresence>
             {scene ? (

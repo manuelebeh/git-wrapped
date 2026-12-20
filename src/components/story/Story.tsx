@@ -15,7 +15,6 @@ import { CopilotSky } from "@/components/backdrop/CopilotSky";
 import { Grain } from "@/components/story/Grain";
 import {
   SLIDE_FALLBACK as FALLBACK,
-  STORY_HORIZON,
   slideLook,
 } from "@/components/three/story-scenes";
 import { Universe3D } from "@/components/three/Universe3D";
@@ -211,7 +210,6 @@ export function Story({
                 hue={look.hue}
                 paused={!playing}
                 grain={false}
-                horizon={STORY_HORIZON}
               />
             </motion.div>
           </AnimatePresence>
@@ -223,7 +221,6 @@ export function Story({
           {scene ? (
             <Universe3D
               scene={scene}
-              defer
               paused={!playing}
               reduced={reduced}
               className="absolute inset-0 z-[1] [mask-image:linear-gradient(to_bottom,transparent_0_8%,#000_16%_88%,transparent_97%)]"

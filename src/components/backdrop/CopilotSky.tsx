@@ -30,16 +30,12 @@ export function CopilotSky({
   hue = "violet",
   paused = false,
   grain = true,
-  horizon,
   className = "",
 }: {
   sky?: SkyVariant;
   hue?: SkyHue;
   paused?: boolean;
   grain?: boolean;
-  /** Planet sky: where the horizon starts, in % of the height (default 60). The story sets it
-   *  lower so the line stays under the text. */
-  horizon?: number;
   className?: string;
 }) {
   return (
@@ -49,11 +45,6 @@ export function CopilotSky({
       data-sky={sky}
       data-hue={hue}
       data-paused={paused || undefined}
-      style={
-        horizon === undefined
-          ? undefined
-          : ({ "--planet-top": `${horizon}%` } as React.CSSProperties)
-      }
     >
       <div className="sky-glow" />
       <div className="sky-core" />
