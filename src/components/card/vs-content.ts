@@ -18,8 +18,10 @@ export const VS_FORMATS = {
   story: { width: 1080, height: 1920 },
   /** Feeds. */
   square: { width: 1080, height: 1080 },
-  /** Link previews and posts. */
+  /** Posts: the card standing on the year. */
   wide: { width: 1440, height: 1080 },
+  /** Link previews (og:image): the 1.91:1 that X, LinkedIn and Facebook show uncropped. */
+  link: { width: 1200, height: 630 },
 } as const;
 
 export type VsFormat = keyof typeof VS_FORMATS;

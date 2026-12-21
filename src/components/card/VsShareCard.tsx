@@ -49,7 +49,14 @@ export function figureScale(left: string, right: string): number {
 }
 
 function Glow({ ink, format }: { ink: string; format: VsFormat }) {
-  const size = format === "story" ? 1100 : format === "square" ? 900 : 1000;
+  const size =
+    format === "story"
+      ? 1100
+      : format === "square"
+        ? 900
+        : format === "link"
+          ? 760
+          : 1000;
   return (
     <div
       style={{
@@ -470,6 +477,8 @@ export function VsShareCard({
     );
   }
 
+  if (format === "link") return <LinkCard content={content} />;
+
   // Wide: the year huge and faint behind, the card standing on it.
   return (
     <div
@@ -508,6 +517,70 @@ export function VsShareCard({
         }}
       >
         <Body content={content} s={0.56} info />
+      </div>
+    </div>
+  );
+}
+
+/**
+ * The link preview, 1200×630: the duel, the headline and the score on the left, the four rounds
+ * on the right. No informative rows: a preview is read in a second.
+ */
+function LinkCard({ content }: { content: VsCardContent }) {
+  const s = 0.62;
+  return (
+    <div style={{ ...frame, padding: "52px 64px", gap: 56 }}>
+      <Glow ink={content.ink} format="link" />
+      <div
+        style={{
+          display: "flex",
+          flexDirection: "column",
+          justifyContent: "space-between",
+          width: 470,
+        }}
+      >
+        <div
+          style={{
+            display: "flex",
+            justifyContent: "center",
+            ...bold,
+            fontSize: 22 * s,
+            letterSpacing: 5 * s,
+            textTransform: "uppercase",
+            color: white(0.6),
+          }}
+        >
+          {content.eyebrow}
+        </div>
+        <Duel content={content} s={s} />
+        <Headline content={content} s={s} />
+        <div
+          style={{
+            display: "flex",
+            justifyContent: "center",
+            ...text,
+            fontWeight: 700,
+            fontSize: 26 * s,
+            color: white(0.7),
+          }}
+        >
+          {`${content.brand} ${content.year}`}
+        </div>
+      </div>
+      <div
+        style={{
+          display: "flex",
+          flexDirection: "column",
+          justifyContent: "center",
+          flex: 1,
+          gap: 34 * s,
+          paddingLeft: 48,
+          borderLeft: `2px solid ${white(0.12)}`,
+        }}
+      >
+        {content.rows.map((row) => (
+          <Row key={row.id} row={row} ink={content.ink} s={s * 1.05} />
+        ))}
       </div>
     </div>
   );

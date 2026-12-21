@@ -16,7 +16,7 @@ import { computeStats } from "@/lib/stats/compute";
 import { isValidUsername } from "@/lib/username";
 import { vsYear } from "@/lib/year";
 
-// The head to head card as a PNG: /api/og/{locale}/vs/{left}/{right}/{story|square|wide}?hue=…&v=…
+// The head to head card as a PNG: /api/og/{locale}/vs/{left}/{right}/{story|square|wide|link}?hue=…&v=…
 // Public data only (NFR-01), from the same cache as the Wrapped. Never an error page: a pair
 // that cannot be shown gets the plain fallback card. Any other query string is redirected to the
 // canonical one (vs-url.ts), so junk parameters cannot make it draw the same card again.

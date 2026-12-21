@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { connection } from "next/server";
 import { hasLocale } from "next-intl";
 import { getFormatter, getTranslations } from "next-intl/server";
+import { VS_FORMATS } from "@/components/card/vs-content";
 import { vsCardPath } from "@/components/card/vs-url";
 import { ErrorPage } from "@/components/ErrorPage";
 import { VsShow } from "@/components/vs/VsShow";
@@ -44,9 +45,9 @@ export async function generateMetadata({
   const description = t("description", values);
   const href = `/vs/${left}/${right}`;
   const image = {
-    url: vsCardPath(locale, left, right, "wide"),
-    width: 1440,
-    height: 1080,
+    url: vsCardPath(locale, left, right, "link"),
+    width: VS_FORMATS.link.width,
+    height: VS_FORMATS.link.height,
     alt: t("imageAlt", values),
   };
   return {
