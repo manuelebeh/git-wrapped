@@ -2,7 +2,7 @@
 
 One file per decision, numbered in order. A decision is never rewritten once accepted: a new record supersedes it, and the old one gets the status `Superseded by ADR-xxxx`.
 
-A new decision starts as a **Decision** issue for the discussion, then lands here in the pull request that applies it.
+A new decision starts as an issue labeled `type:decision` for the discussion, then lands here in the pull request that applies it.
 
 | ADR                                            | Decision                                               | Status                 |
 | ---------------------------------------------- | ------------------------------------------------------ | ---------------------- |

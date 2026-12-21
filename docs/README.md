@@ -14,4 +14,4 @@
 - Stable IDs, never reused: user stories `US-xx`, quality requirements `NFR-xx`, stats `S-xx`, persona rules `P-xx`, open questions `OQ-xx`, decisions `ADR-xxxx`.
 - When the code and a doc disagree, open an issue: either the code has a bug or the doc is outdated. Fix one or the other in the same PR as the change.
 - A change of scope, of a stat definition or of a decision goes through a pull request reviewed like code.
-- Open questions are tracked as GitHub issues (Spike or Decision forms) and linked from the doc.
+- Open questions are tracked as GitHub issues (labeled `type:spike` or `type:decision`) and linked from the doc.

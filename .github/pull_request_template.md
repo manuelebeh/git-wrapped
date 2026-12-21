@@ -17,6 +17,7 @@
 - [ ] Verified on the preview deployment, not only locally
 - [ ] The server token never reaches the client, a log or a cache key
 - [ ] Tests for new logic in `src/lib/stats` or persona rules
+- [ ] Bug fix: root cause described above, regression test added when practical
 - [ ] Strings in every locale, keyboard and screen reader support, `prefers-reduced-motion` respected (UI)
 - [ ] New env var added to `.env.example`
 - [ ] Docs updated if behavior or a decision changes

@@ -6,7 +6,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        Anything that needs sign-in, private data, stored user data or a database needs a **Decision** first.
+        Anything that needs sign-in, private data, stored user data or a database needs to be discussed and agreed first.
 
   - type: textarea
     id: problem
@@ -37,13 +37,13 @@ body:
     id: acceptance
     attributes:
       label: Acceptance criteria
-      description: Given/When/Then scenarios.
+      description: How we would know it works, if you already have an idea.
       placeholder: |
         Given a user with at least 3 languages in the year
         When they reach the languages slide
         Then their top 5 languages are shown with their share, in their locale
     validations:
-      required: true
+      required: false
 
   - type: textarea
     id: non_goals
@@ -51,17 +51,6 @@ body:
       label: Out of scope
     validations:
       required: false
-
-  - type: dropdown
-    id: priority
-    attributes:
-      label: Priority
-      options:
-        - 'P0: required for the launch'
-        - 'P1: should be in the launch'
-        - 'P2: can come after the launch'
-    validations:
-      required: true
 
   - type: dropdown
     id: area
@@ -74,7 +63,7 @@ body:
         - 'data: GitHub queries, fetching, cache'
         - 'stats: stats computation, persona rules'
         - 'share: share card, OG image, share links'
-        - 'i18n: locales, routing, FR/EN messages'
+        - 'i18n: locales, routing, messages'
         - 'ci: workflows, tooling, dependencies, deployment'
     validations:
       required: true
@@ -83,23 +72,9 @@ body:
     id: constraints
     attributes:
       label: Product constraints
-      description: Tick what holds. Anything left unticked needs a decision first.
+      description: Tick what holds. Anything left unticked needs to be discussed first.
       options:
         - label: Uses public GitHub data only, read with the server token (no sign-in)
         - label: The server token never reaches the client, a log or a cache key
         - label: Fits the GitHub API rate limit (cost of the queries checked)
         - label: No user data stored server-side
-
-  - type: textarea
-    id: done
-    attributes:
-      label: Definition of Done
-      description: Keep this list; it is checked before closing.
-      value: |
-        - [ ] Acceptance criteria checked on a preview deployment, not only locally
-        - [ ] Tests for new logic in `src/lib/stats` or persona rules
-        - [ ] FR/EN strings, keyboard and screen reader support, `prefers-reduced-motion` respected
-        - [ ] Checked on mobile and desktop
-        - [ ] Docs updated if behavior or a decision changes
-    validations:
-      required: true
