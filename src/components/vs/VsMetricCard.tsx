@@ -65,7 +65,7 @@ export function VsMetricCard({
       }}
       className="recap-card recap-card-flat relative overflow-hidden rounded-3xl p-px transition-transform duration-300 hover:-translate-y-1 motion-reduce:hover:translate-y-0"
     >
-      <div className="relative flex h-full min-h-44 flex-col overflow-hidden rounded-[calc(1.5rem-1px)] bg-ground p-5 sm:p-6">
+      <div className="@container relative flex h-full min-h-44 flex-col overflow-hidden rounded-[calc(1.5rem-1px)] bg-ground p-5 sm:p-6">
         {skyMounted ? (
           <div
             aria-hidden="true"
@@ -106,6 +106,7 @@ export function VsMetricCard({
 
         <div className="relative mt-5 grid grid-cols-2 gap-4">
           <Side
+            size={figureSize(left, right)}
             value={left}
             login={leftLogin}
             wins={winner === "left"}
@@ -113,6 +114,7 @@ export function VsMetricCard({
             gap={winner === "left" ? gap : null}
           />
           <Side
+            size={figureSize(left, right)}
             value={right}
             login={rightLogin}
             wins={winner === "right"}
@@ -142,7 +144,18 @@ export function VsMetricCard({
   );
 }
 
+/**
+ * The font size of a round's two figures: from the card's width (cqi), so they fit at every
+ * breakpoint, and smaller past 6 characters ("686 324", "1,234,567"), both sides together so the
+ * round stays even.
+ */
+export function figureSize(left: string, right: string): string {
+  const scale = Math.min(1, 6 / Math.max(left.length, right.length, 1));
+  return `calc(clamp(1.6rem, 9cqi, 2.9rem) * ${scale.toFixed(3)})`;
+}
+
 function Side({
+  size,
   value,
   login,
   wins,
@@ -150,6 +163,7 @@ function Side({
   gap,
   end = false,
 }: {
+  size: string;
   value: string;
   login: string;
   wins: boolean;
@@ -163,7 +177,8 @@ function Side({
       aria-hidden="true"
     >
       <p
-        className={`type-display truncate text-[clamp(1.6rem,4.6vw,2.9rem)] leading-none tabular-nums ${
+        style={{ fontSize: size }}
+        className={`type-display truncate leading-none tabular-nums ${
           dim ? "text-white/50" : "text-white"
         }`}
       >
