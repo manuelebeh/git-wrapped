@@ -284,7 +284,7 @@ function Row({ row, ink, s }: { row: VsCardRow; ink: string; s: number }) {
           style={{
             ...number,
             justifyContent: "flex-end",
-            color: row.winner === "right" ? white(0.4) : COLOURS.white,
+            color: row.winner === "right" ? white(0.5) : COLOURS.white,
           }}
         >
           {row.left}
@@ -294,7 +294,7 @@ function Row({ row, ink, s }: { row: VsCardRow; ink: string; s: number }) {
           style={{
             ...number,
             justifyContent: "flex-start",
-            color: row.winner === "left" ? white(0.4) : COLOURS.white,
+            color: row.winner === "left" ? white(0.5) : COLOURS.white,
           }}
         >
           {row.right}

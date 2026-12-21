@@ -36,13 +36,13 @@ export function VsDuel({
         >
           <p className="type-display flex items-baseline gap-3 text-[clamp(4rem,14vw,8.5rem)] leading-none tabular-nums">
             <span
-              className={winner === "right" ? "text-white/35" : "text-white"}
+              className={winner === "right" ? "text-white/45" : "text-white"}
             >
               {leftWins}
             </span>
             <span className="text-[0.4em] text-white/30">–</span>
             <span
-              className={winner === "left" ? "text-white/35" : "text-white"}
+              className={winner === "left" ? "text-white/45" : "text-white"}
             >
               {rightWins}
             </span>

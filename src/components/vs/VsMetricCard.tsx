@@ -164,7 +164,7 @@ function Side({
     >
       <p
         className={`type-display truncate text-[clamp(1.6rem,4.6vw,2.9rem)] leading-none tabular-nums ${
-          dim ? "text-white/40" : "text-white"
+          dim ? "text-white/50" : "text-white"
         }`}
       >
         {value}
