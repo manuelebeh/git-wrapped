@@ -29,6 +29,20 @@ export const LENS_STRONG: LensParams = {
   radius: 0.1,
 };
 
+/**
+ * A gentler rim for a share card's preview. The card carries text right up to its edges (the
+ * story's last rows, the headline), so the safe zone is wide and the stretch light: it has to
+ * stay readable in every format, tall or wide.
+ */
+export const LENS_CARD: LensParams = {
+  safeZone: 0.86,
+  falloff: 0.5,
+  distortion: 0.26,
+  chroma: 0.05,
+  blur: 0.02,
+  radius: 0.1,
+};
+
 type Vec = readonly [number, number];
 
 /** Exponent of the rim ramp. Larger falloff spreads the same curve wider. */
@@ -45,6 +59,20 @@ export function lensForSpeed(speed: number): LensParams {
     distortion: LENS_STRONG.distortion * (0.84 + 0.16 * t),
     chroma: LENS_STRONG.chroma * (0.8 + 0.2 * t),
     blur: LENS_STRONG.blur * (0.75 + 0.25 * t),
+  };
+}
+
+/**
+ * The lens on a share card's preview: `intensity` from 0 (flat) to 1 (the card rim, LENS_CARD).
+ * The safe zone and the corner radius stay, so the centre of the card is never touched.
+ */
+export function lensForCard(intensity: number): LensParams {
+  const k = Math.min(1, Math.max(0, intensity));
+  return {
+    ...LENS_CARD,
+    distortion: LENS_CARD.distortion * k,
+    chroma: LENS_CARD.chroma * k,
+    blur: LENS_CARD.blur * k,
   };
 }
 

@@ -1,6 +1,7 @@
 "use client";
 
 import { Grain } from "@/components/story/Grain";
+import { SKY_HUES, type SkyHue } from "@/lib/design/sky";
 
 // The skies behind the story and the pages (docs/design.md §5), after GitHub's own: the
 // Copilot hero (aurora streaks on the horizon, a glow from the top), Copilot's purple arcs,
@@ -17,8 +18,7 @@ export const SKY_VARIANTS = [
 ] as const;
 export type SkyVariant = (typeof SKY_VARIANTS)[number];
 
-export const SKY_HUES = ["violet", "blue", "magenta", "teal", "ember"] as const;
-export type SkyHue = (typeof SKY_HUES)[number];
+export { SKY_HUES, type SkyHue };
 
 export interface SkyLook {
   sky: SkyVariant;

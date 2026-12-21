@@ -56,6 +56,9 @@ export interface RawGitHubData {
   previousTotal: number;
   /** null when the user owns no public repository, or the year is too old for the star history (S-18). */
   stars: RawRepositoryStars[] | null;
+  /** S-27: all-time stars summed over the (at most 5) most starred owned public repositories, not
+   * every repository. Absent on older fixtures. */
+  topStars?: number | null;
   /** Oldest public repository we can see. Absent on fixtures recorded before it. */
   firstRepository?: RawFirstRepository | null;
   /** Public push events still listed by GitHub. Absent when not fetched. */

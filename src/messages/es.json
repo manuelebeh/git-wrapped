@@ -7,6 +7,16 @@
     "usernamePlaceholder": "octocat",
     "yearLabel": "Año",
     "submit": "Ver mi Wrapped",
+    "vsEyebrow": "Cara a cara",
+    "vsDescription": "Pon tu {year} junto al de un amigo o una amiga: commits, rachas, días activos y estrellas.",
+    "vsYouLabel": "Tú",
+    "vsFriendLabel": "Amigo/a",
+    "vsUsernameHint": "usuario de GitHub",
+    "vsYouPlaceholder": "octocat",
+    "vsFriendPlaceholder": "monalisa",
+    "vsVersus": "vs",
+    "vsCompare": "Comparar",
+    "vsSameUser": "Elige dos usuarios de GitHub distintos.",
     "invalidUsername": "Esto no es un usuario de GitHub: letras, números y guiones simples, 39 caracteres como máximo.",
     "privateTipShort": "Tu actividad privada también cuenta si la activas en <link>tu configuración de GitHub</link>.",
     "privateContributionsTip": "¿Quieres que cuente tu actividad privada? Activa “Include private contributions on my profile” en <link>la configuración de tu perfil de GitHub</link>. Tu Wrapped se actualiza en unas horas.",
@@ -231,6 +241,78 @@
     "created": "{count, plural, one {# repositorio} other {# repositorios}}",
     "starsLabel": "Estrellas ganadas",
     "stars": "{count, plural, one {# estrella} other {# estrellas}}"
+  },
+  "Vs": {
+    "brand": "Git Wrapped {year}",
+    "getYours": "Consigue el tuyo",
+    "eyebrow": "Cara a cara · {year}",
+    "vsMark": "vs",
+    "winnerBadge": "Victoria",
+    "headlineWin": "@{login} gana",
+    "headlineTie": "Todo igual",
+    "score": "{left}–{right} en cuatro rondas",
+    "scoreboard": "El marcador",
+    "metrics": {
+      "commits": "Commits",
+      "streak": "Racha más larga",
+      "actionDays": "Días activos",
+      "stars": "Estrellas"
+    },
+    "streakValue": "{count} d",
+    "info": {
+      "busiestMonth": "Mes más activo",
+      "topLanguage": "Lenguaje principal"
+    },
+    "none": "—",
+    "note": "Cuentan cuatro rondas: commits, racha, días activos y estrellas. Las estrellas son de todos los tiempos, sobre los repositorios principales de cada persona.",
+    "barLabel": "{label}: {left} para @{leftLogin}, {right} para @{rightLogin}",
+    "roundWin": "@{login} gana esta ronda por {gap}.",
+    "roundTie": "Esta ronda queda igualada.",
+    "profilesTitle": "Detrás de los números",
+    "profilesHint": "Elige un perfil para abrir todo su año.",
+    "profileOpen": "Ver su año",
+    "profileStory": "Abrir la story completa de @{login}",
+    "recapLabel": "El año de @{login} en tarjetas",
+    "metadata": {
+      "siteName": "Git Wrapped",
+      "title": "@{left} vs @{right} · {year}",
+      "description": "¿Quién tuvo el mejor {year} en GitHub, @{left} o @{right}? Commits, rachas, días activos y estrellas.",
+      "imageAlt": "Tarjeta cara a cara de @{left} y @{right}, {year}"
+    },
+    "share": {
+      "title": "Compartir el duelo",
+      "hint": "Elige un color y un tamaño. Luego guarda la imagen o publica el enlace.",
+      "previewAlt": "Vista previa de la tarjeta cara a cara de @{left} y @{right}, {year}",
+      "hueLabel": "Color",
+      "formatLabel": "Tamaño",
+      "formats": {
+        "story": "Story",
+        "square": "Cuadrado",
+        "wide": "Panorámico"
+      },
+      "download": "Descargar imagen {format}",
+      "send": "Enviar a una app…",
+      "copy": "Copiar enlace",
+      "copied": "Enlace copiado",
+      "networks": "Compartir en",
+      "newTab": "(se abre en una pestaña nueva)",
+      "text": "@{left} vs @{right} en GitHub en {year}. ¿Quién gana?",
+      "hue": {
+        "violet": "Violeta",
+        "blue": "Azul",
+        "magenta": "Magenta",
+        "teal": "Turquesa",
+        "ember": "Brasa"
+      }
+    },
+    "scoreCaption": "en cuatro rondas",
+    "scoreSpoken": "Marcador: @{left} {leftWins}, @{right} {rightWins}, en cuatro rondas.",
+    "level": "Igualados",
+    "notFound": "No encontramos a @{login} en GitHub. Revisa el nombre e inténtalo de nuevo.",
+    "sameUser": {
+      "title": "La misma persona dos veces",
+      "message": "Un cara a cara necesita dos usuarios de GitHub distintos."
+    }
   },
   "Metadata": {
     "siteName": "Git Wrapped",
