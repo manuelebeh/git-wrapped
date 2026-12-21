@@ -32,14 +32,3 @@ body:
       label: Proposed change
     validations:
       required: false
-
-  - type: textarea
-    id: done
-    attributes:
-      label: Definition of Done
-      description: Keep this list; it is checked before closing.
-      value: |
-        - [ ] Docs match the code
-        - [ ] Links still valid
-    validations:
-      required: true

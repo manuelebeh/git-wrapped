@@ -4,13 +4,13 @@ Thanks for your interest in Git Wrapped! Issues and pull requests are welcome.
 
 ## Before you start
 
-Every issue starts from a form: **Bug**, **Feature**, **Copy** (wording, translations, personas), **Task**, **Spike**, **Decision** or **Docs**. Each one ends with a Definition of Done that is checked before closing.
+Every issue starts from a form: **Bug**, **Feature**, **Copy** (wording, translations, personas) or **Docs**.
 
 - **Features**: open an issue first to discuss the idea before writing code.
 - **Looking for something to do?** Pick an issue labeled [`good first issue`](../../labels/good%20first%20issue) or [`help wanted`](../../labels/help%20wanted).
 - **Security issues**: do **not** open a public issue, see [SECURITY.md](SECURITY.md).
 
-Labels follow `type:`, `area:`, `priority:` (P0 to P2), `severity:` (S0 to S3) and `status:`. They are defined in [`.github/labels.json`](.github/labels.json), and the Area, Priority and Severity answers of the forms are applied automatically.
+Labels follow `type:`, `area:`, `priority:` (P0 to P2), `severity:` (S0 to S3) and `status:`. They are defined in [`.github/labels.json`](.github/labels.json), and the Area and Severity answers of the forms are applied automatically.
 
 ## Setup
 

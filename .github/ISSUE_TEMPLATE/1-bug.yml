@@ -58,7 +58,7 @@ body:
         - 'data: GitHub queries, fetching, cache'
         - 'stats: stats computation, persona rules'
         - 'share: share card, OG image, share links'
-        - 'i18n: locales, routing, FR/EN messages'
+        - 'i18n: locales, routing, messages'
         - 'ci: workflows, tooling, dependencies, deployment'
     validations:
       required: true
@@ -100,16 +100,3 @@ body:
       description: Redact tokens, cookies and private stats.
     validations:
       required: false
-
-  - type: textarea
-    id: done
-    attributes:
-      label: Definition of Done
-      description: Keep this list; it is checked before closing.
-      value: |
-        - [ ] Root cause identified and described in the PR
-        - [ ] Regression test added when practical (always for `src/lib/stats` and persona rules)
-        - [ ] `pnpm lint`, `pnpm typecheck` and `pnpm test` green
-        - [ ] Fix verified on a preview deployment
-    validations:
-      required: true
