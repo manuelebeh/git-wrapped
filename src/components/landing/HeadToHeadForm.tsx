@@ -66,12 +66,16 @@ export function HeadToHeadForm() {
     <form onSubmit={onSubmit} noValidate className="w-full">
       <div className="flex flex-col items-stretch gap-3 sm:flex-row sm:items-center">
         <div className={PILL}>
-          <label htmlFor={`${id}-left`} className="sr-only">
+          <label
+            htmlFor={`${id}-left`}
+            className="type-text shrink-0 cursor-text text-xs font-bold uppercase tracking-[0.16em] text-white/60"
+          >
             {t("vsYouLabel")}
+            <span className="sr-only">, {t("vsUsernameHint")}</span>
           </label>
           <span
             aria-hidden="true"
-            className="type-text text-base text-white/45 sm:text-lg"
+            className="type-text ml-1 text-base text-white/45 sm:text-lg"
           >
             @
           </span>
@@ -98,12 +102,16 @@ export function HeadToHeadForm() {
           {t("vsVersus")}
         </span>
         <div className={PILL}>
-          <label htmlFor={`${id}-right`} className="sr-only">
+          <label
+            htmlFor={`${id}-right`}
+            className="type-text shrink-0 cursor-text text-xs font-bold uppercase tracking-[0.16em] text-white/60"
+          >
             {t("vsFriendLabel")}
+            <span className="sr-only">, {t("vsUsernameHint")}</span>
           </label>
           <span
             aria-hidden="true"
-            className="type-text text-base text-white/45 sm:text-lg"
+            className="type-text ml-1 text-base text-white/45 sm:text-lg"
           >
             @
           </span>
