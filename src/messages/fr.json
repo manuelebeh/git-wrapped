@@ -249,8 +249,7 @@
     "winnerBadge": "Gagnant",
     "headlineWin": "@{login} gagne",
     "headlineTie": "Match nul",
-    "scoreWin": "{winner}–{loser} sur quatre manches",
-    "scoreTie": "{score}–{score} sur quatre manches",
+    "score": "{left}–{right} sur quatre manches",
     "scoreboard": "Le tableau des scores",
     "metrics": {
       "commits": "Commits",

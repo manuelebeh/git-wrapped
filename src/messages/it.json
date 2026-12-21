@@ -249,8 +249,7 @@
     "winnerBadge": "Vincitore",
     "headlineWin": "@{login} vince",
     "headlineTie": "Tutto pari",
-    "scoreWin": "{winner}–{loser} in quattro round",
-    "scoreTie": "{score}–{score} in quattro round",
+    "score": "{left}–{right} in quattro round",
     "scoreboard": "Il tabellone",
     "metrics": {
       "commits": "Commit",

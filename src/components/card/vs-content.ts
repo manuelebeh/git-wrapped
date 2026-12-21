@@ -74,8 +74,6 @@ export function vsCardContent(
 ): VsCardContent {
   const comparison = compareWrapped(left, right);
   const { winner, leftWins, rightWins } = comparison;
-  const high = Math.max(leftWins, rightWins);
-  const low = Math.min(leftWins, rightWins);
   const value = (id: VsMetricId, count: number) =>
     id === "streak" ? t("Vs.streakValue", { count }) : format.number(count);
   const month = (index: number | null) =>
@@ -102,10 +100,8 @@ export function vsCardContent(
         : t("Vs.headlineWin", {
             login: (winner === "left" ? left : right).username,
           }),
-    score:
-      winner === "tie"
-        ? t("Vs.scoreTie", { score: high })
-        : t("Vs.scoreWin", { winner: high, loser: low }),
+    // Left then right, like the page's score (not the winner's first).
+    score: t("Vs.score", { left: leftWins, right: rightWins }),
     rows: comparison.metrics.map((row) => ({
       id: row.id,
       label: t(`Vs.metrics.${row.id}` as "Vs.metrics.commits"),

@@ -249,8 +249,7 @@
     "winnerBadge": "Vencedor",
     "headlineWin": "@{login} vence",
     "headlineTie": "Tudo igual",
-    "scoreWin": "{winner}–{loser} em quatro rodadas",
-    "scoreTie": "{score}–{score} em quatro rodadas",
+    "score": "{left}–{right} em quatro rodadas",
     "scoreboard": "O placar",
     "metrics": {
       "commits": "Commits",

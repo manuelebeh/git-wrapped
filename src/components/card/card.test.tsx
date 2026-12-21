@@ -180,6 +180,20 @@ describe("vsCardContent", () => {
     expect(card.info).toHaveLength(2);
   });
 
+  it("gives the score left then right, like the page, whoever wins", () => {
+    const card = vsCardContent(
+      right,
+      left,
+      { left: null, right: null },
+      tEn,
+      createFormatter({ locale: "en" }),
+      "blue",
+    );
+    expect(card.winner).toBe("right");
+    const [first, second] = card.score.split(" ")[0].split("–").map(Number);
+    expect(first).toBeLessThan(second);
+  });
+
   it("takes its ink from the sky colour", () => {
     expect(make("ember").ink).toBe(COLOURS.amber);
     expect(make("blue").ink).toBe(COLOURS.cyan);

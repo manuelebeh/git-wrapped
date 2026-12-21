@@ -249,8 +249,7 @@
     "winnerBadge": "Winner",
     "headlineWin": "@{login} wins",
     "headlineTie": "All square",
-    "scoreWin": "{winner}–{loser} over four rounds",
-    "scoreTie": "{score}–{score} over four rounds",
+    "score": "{left}–{right} over four rounds",
     "scoreboard": "The scoreboard",
     "metrics": {
       "commits": "Commits",

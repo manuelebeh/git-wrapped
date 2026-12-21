@@ -249,8 +249,7 @@
     "winnerBadge": "Sieger",
     "headlineWin": "@{login} gewinnt",
     "headlineTie": "Unentschieden",
-    "scoreWin": "{winner}:{loser} in vier Runden",
-    "scoreTie": "{score}:{score} in vier Runden",
+    "score": "{left}:{right} in vier Runden",
     "scoreboard": "Die Wertung",
     "metrics": {
       "commits": "Commits",

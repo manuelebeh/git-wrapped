@@ -249,8 +249,7 @@
     "winnerBadge": "Ganador",
     "headlineWin": "@{login} gana",
     "headlineTie": "Todo igual",
-    "scoreWin": "{winner}–{loser} en cuatro rondas",
-    "scoreTie": "{score}–{score} en cuatro rondas",
+    "score": "{left}–{right} en cuatro rondas",
     "scoreboard": "El marcador",
     "metrics": {
       "commits": "Commits",
