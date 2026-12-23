@@ -36,6 +36,8 @@ const languages = await Promise.all(
   }),
 );
 const active = computeStats(loadFixture("active-year").data, null);
+// Over a thousand: the separator depends on the language.
+const busy = computeStats(loadFixture("current-year").data, null);
 const quiet = computeStats(loadFixture("quiet-year").data, null);
 const empty = computeStats(loadFixture("empty-year").data, null);
 const AVATAR = "data:image/png;base64,";
@@ -76,7 +78,7 @@ describe("card look", () => {
       .map((file) => readFileSync(join(dir, file)));
     const cards = (Object.keys(CARD_FORMATS) as CardFormat[]).flatMap((size) =>
       languages.flatMap(({ t, format }) =>
-        [active, quiet, empty].flatMap((stats) =>
+        [active, busy, quiet, empty].flatMap((stats) =>
           [AVATAR, null].map((image) => (
             <ShareCard
               key={size}
@@ -100,7 +102,7 @@ describe("card look", () => {
           <VsShareCard
             key={size}
             content={vsCardContent(
-              active,
+              busy,
               quiet,
               { left: image, right: image },
               t,
