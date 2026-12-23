@@ -195,6 +195,7 @@ A disc notched by a tilted bookmark. The shape is the designer's and is used as 
 
 - Files (SVG and 1024 px PNG): `docs/assets/logo/`.
 - Favicon and home-screen icon: the brand version on a `sky-1` square (`src/app/icon.svg`, `favicon.ico`, `apple-icon.png`).
+- Link preview of the landing (`src/components/landing/link-preview.png`, 1200 × 630): the translucent version over the name in Mona Sans 900, on `ground` with a `sky-2` glow from the top and a `sky-3` glow from the bottom. No other text, so one picture serves every locale. Provisional look for JP.
 
 **Opening** (landing only, once per visit, `LogoSplash.tsx`). Only the sky is on screen with it:
 

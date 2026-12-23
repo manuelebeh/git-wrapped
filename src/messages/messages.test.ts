@@ -2,6 +2,7 @@ import { readFileSync } from "node:fs";
 import { type AbstractIntlMessages, createTranslator } from "next-intl";
 import { describe, expect, it } from "vitest";
 import { routing } from "@/i18n/routing";
+import { localizedPath } from "@/i18n/seo";
 
 // Every locale has the same messages as English, with the same arguments and tags, and each
 // one parses and formats. Catches a missing key, a renamed {argument} or a broken plural.
@@ -62,6 +63,12 @@ describe.each(routing.locales)("messages %s", (locale) => {
     for (const [key, message] of english) {
       expect(slots(own.get(key) ?? ""), key).toEqual(slots(message));
     }
+  });
+
+  it("gives the address of a Wrapped as this locale writes it (ADR-0013)", () => {
+    const address = own.get("Errors.pageNotFound.message")?.match(/\/\S+/)?.[0];
+    const [user, year] = address?.replace(/\.$/, "").split("/").slice(-2) ?? [];
+    expect(address).toBe(`${localizedPath(locale, `/${user}/${year}`)}.`);
   });
 
   it("formats every message", () => {

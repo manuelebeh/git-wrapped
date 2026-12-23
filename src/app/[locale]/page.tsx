@@ -12,6 +12,7 @@ import { Enter } from "@/components/landing/Enter";
 import { HeadToHead } from "@/components/landing/HeadToHead";
 import { HeroSolids } from "@/components/landing/HeroSolids";
 import { LocaleSwitcher } from "@/components/landing/LocaleSwitcher";
+import linkPreview from "@/components/landing/link-preview.png";
 import { WrappedForm } from "@/components/landing/WrappedForm";
 import { ASSET_TAGS } from "@/components/story/InlineAsset";
 import { routing } from "@/i18n/routing";
@@ -44,19 +45,31 @@ export async function generateMetadata({
   const t = await getTranslations({ locale, namespace: "Metadata" });
   const title = t("homeTitle");
   const description = t("siteDescription");
+  // The logo and the name only, so one picture serves every locale (docs/design.md §12).
+  const image = {
+    url: linkPreview.src,
+    width: linkPreview.width,
+    height: linkPreview.height,
+    alt: t("siteName"),
+  };
   return {
     title,
     description,
     alternates: localizedAlternates(locale, "/"),
-    // The preview image comes with the landing design (#53).
     openGraph: {
       type: "website",
       siteName: t("siteName"),
       title,
       description,
       url: localizedPath(locale, "/"),
+      images: [image],
     },
-    twitter: { card: "summary", title, description },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+      images: [image],
+    },
   };
 }
 
