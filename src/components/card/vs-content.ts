@@ -7,6 +7,7 @@ import {
   type VsSide,
 } from "@/lib/stats/compare";
 import type { WrappedStats } from "@/lib/stats/types";
+import { cardNumber } from "./card-number";
 
 // What the head to head card shows, as plain data: the layout is in VsShareCard.tsx.
 
@@ -77,7 +78,9 @@ export function vsCardContent(
   const comparison = compareWrapped(left, right);
   const { winner, leftWins, rightWins } = comparison;
   const value = (id: VsMetricId, count: number) =>
-    id === "streak" ? t("Vs.streakValue", { count }) : format.number(count);
+    id === "streak"
+      ? t("Vs.streakValue", { count })
+      : cardNumber(format, count);
   const month = (index: number | null) =>
     index === null
       ? t("Vs.none")
