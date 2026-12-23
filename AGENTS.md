@@ -4,7 +4,8 @@
 
 - One file: `pnpm exec vitest run src/lib/persona.test.ts`; one test: add `-t "night"`.
 - Fast tests (3 s): `pnpm exec vitest run --exclude '**/card.test.tsx'`. That file draws real PNGs and takes 20 s: run it when you touch `src/components/card`, `src/messages` or the personas.
-- Everything CI runs, before a commit: `pnpm check`.
+- Format, lint, types and all tests, silent when they pass: `./test.sh`.
+- Everything CI runs, with the build: `pnpm check`.
 - Tests and build need no `GITHUB_TOKEN`. Without it, `"error":"unauthorized"` in the build log and 503 from `/api/account` and `/api/og` are expected.
 - `pnpm dev` reads the token from `.env.local`. Do not open that file: if real GitHub data is missing, ask the user.
 
@@ -28,7 +29,7 @@
 
 ## Done means
 
-- `pnpm check` passes, and you show its output.
+- `./test.sh` exits 0, and so does `pnpm build` if a route, config or dependency changed. Show the commands and their exit codes.
 - A visual change was looked at in the running site, on mobile and desktop widths, before you report it.
 - What you could not verify is listed under "Not verified" in the pull request.
 
