@@ -10,7 +10,7 @@ import { type PopProps, SHAPES } from "../persona/persona-shapes";
 import type { CardContent, CardNumber } from "./card-content";
 
 // The share card, drawn by next/og (Satori): inline styles, flexbox only, every element with
-// several children is display: flex. Provisional layout with the design tokens (#43).
+// several children is display: flex. Values: docs/design.md §13.
 
 export const CARD_FORMATS = {
   /** To download and post in stories. */
