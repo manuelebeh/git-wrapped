@@ -11,7 +11,7 @@
 
 ## Traps
 
-- The look of a share card changed: raise `CARD_VERSION` or `VS_CARD_VERSION` (`src/components/card/card-version.ts`), or browsers and the CDN keep the old image.
+- The look of a share card changed: raise `CARD_VERSION` or `VS_CARD_VERSION` (`src/components/card/card-version.ts`), or browsers and the CDN keep the old image. `card-look.test.tsx` fails until you do.
 - A persona scene changed in `src/components/three/scenes.ts`: the card shows a picture drawn ahead of time (`src/components/card/persona/*.png`), which must be rendered again.
 - New config file or source folder at the root: add it to `.dockerignore`, an allowlist. The local build and CI pass without it; the production image does not.
 - Inside `"use cache"`, return expected failures as values. A thrown error loses its class in production.
