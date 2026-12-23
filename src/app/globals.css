@@ -769,3 +769,45 @@ body {
     animation: enter-fade 150ms linear both;
   }
 }
+
+/* §12 The opening logo (LogoSplash.tsx). Only with motion allowed, scripts on and not yet seen
+   this visit: otherwise the landing shows at once. While it plays, everything else waits, and
+   its animations start once it is gone. If the script never arrives, it all shows after 8 s. */
+.logo-splash {
+  display: none;
+}
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  :root:not([data-logo-seen]) .logo-splash {
+    display: flex;
+  }
+  :root:not([data-logo-seen]) .logo-splash:not([data-live]) {
+    animation: splash-leave 0s 8s forwards;
+  }
+  .landing [data-after-logo] {
+    animation: enter-fade var(--dur-enter) var(--ease-enter) backwards;
+  }
+  :root:not([data-logo-seen])
+    .landing:has([data-splash])
+    :is(.enter, [data-logo-slot], [data-after-logo]) {
+    animation: none;
+    opacity: 0;
+  }
+  :root:not([data-logo-seen]) .landing:has([data-splash]) .inline-asset {
+    animation: none;
+  }
+  :root:not([data-logo-seen])
+    .landing:has([data-splash]:not([data-live]))
+    :is(.enter, [data-logo-slot], [data-after-logo]) {
+    animation: splash-release 0s 8s forwards;
+  }
+}
+@keyframes splash-leave {
+  to {
+    visibility: hidden;
+  }
+}
+@keyframes splash-release {
+  to {
+    opacity: 1;
+  }
+}

@@ -3,6 +3,8 @@ import { cacheLife } from "next/cache";
 import { hasLocale } from "next-intl";
 import { getTranslations } from "next-intl/server";
 import type { ReactNode } from "react";
+import { Logo } from "@/components/brand/Logo";
+import { LogoSplash } from "@/components/brand/LogoSplash";
 import { AboutDialog } from "@/components/landing/AboutDialog";
 import { Backdrop } from "@/components/landing/Backdrop";
 import { Community } from "@/components/landing/Community";
@@ -87,14 +89,22 @@ export default async function HomePage() {
   return (
     <>
       <Backdrop />
-      <div className="flex min-h-dvh flex-col overflow-clip">
+      <div className="landing flex min-h-dvh flex-col overflow-clip">
+        <LogoSplash />
         <header
           className={`${WRAP} flex flex-wrap items-center justify-between gap-4 py-4 lg:py-5`}
         >
-          <p className="type-display text-base text-white">
-            {t("eyebrow", { year: years[0] })}
-          </p>
-          <Community />
+          <div className="flex items-center gap-3">
+            <span data-logo-slot="" className="block w-10">
+              <Logo className="block w-full" />
+            </span>
+            <p data-after-logo="" className="type-display text-base text-white">
+              {t("eyebrow", { year: years[0] })}
+            </p>
+          </div>
+          <div data-after-logo="">
+            <Community />
+          </div>
         </header>
 
         <main
@@ -147,11 +157,11 @@ export default async function HomePage() {
           </div>
         </main>
 
-        <div className={WRAP}>
+        <div data-after-logo="" className={WRAP}>
           <HeadToHead year={duelYear} />
         </div>
 
-        <footer className={WRAP}>
+        <footer data-after-logo="" className={WRAP}>
           <div className="flex items-center justify-between gap-4 py-2">
             <AboutDialog title={t("aboutTitle")} closeLabel={t("aboutClose")}>
               <p className="text-pretty">{t("about")}</p>

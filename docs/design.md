@@ -10,7 +10,7 @@ The art direction follows GitHub's own visual language: the 3D poster solids of 
 2. **One key colour per chapter.** Headlines, numbers, body and charts of a slide take the chapter's `key`. A chapter keeps its key until it ends (§2).
 3. **White is for the frame.** White is for controls, the progress bar and hints, never for a headline.
 4. **Colour lives in the solids, at the edges.** The 3D solids stay in the top band, the bottom band or the corners. The middle third is ground, and text goes there (§5).
-5. **Things arrive, then hold still.** Text fades and rises once, with no bounce, then does not move. Only the art and the grain keep moving (§6).
+5. **Things arrive, then hold still.** Text fades and rises once, with no bounce, then does not move. Only the art and the grain keep moving (§6). The logo's opening settles with a give that is barely seen (§12).
 
 ## 2. Colour
 
@@ -109,7 +109,7 @@ Motion uses the `motion` package. Every slide plays in the same order:
 
 - **Counts:** a hero number counts from 0 on `ease-count`, whole numbers only, tabular figures so it does not jitter. The body fades in at about 75% of the count.
 - **Reading time:** 3 to 7 s per slide, set per slide; a slide with a count lasts at least the count plus 2 s. Pausing stops the segment and the counts.
-- No bounce, no spring wobble, no overshoot.
+- No bounce, no spring wobble, no overshoot. The only exception is the logo's opening, whose give stays under 2% (§12).
 - **`prefers-reduced-motion`:** no auto-advance (NFR-05), no push, no rise, no count: content appears at once, with at most a 150 ms opacity fade.
 
 ## 7. Slides
@@ -174,3 +174,30 @@ The recap after the story, and the profile details of the head to head (§11), u
 5. **The card** (`/api/og/{locale}/vs/{left}/{right}/{format}?hue=`) is drawn like the share card (next/og, same fonts) with the avatars, the same rows and bars, and the colour as ink and glow. The wide format stands the card, narrower, on the ground over the year in the ink at 13%. The link preview (`og:image`) has its own 1200×630 format, the 1.91:1 that X, LinkedIn and Facebook show uncropped: the duel, headline and score on the left, the four rounds on the right, no informative rows.
 6. **Edge lens:** the preview of the card in the share panel goes through the same lens as the opening sequence (§9): the rim stretches with a chromatic fringe, the centre stays sharp. It is strongest as the image arrives and while the pointer is on it, then rests at about half. The card lens is gentler than the opening's (wide safe zone, light stretch), because the card has text up to its edges. The downloaded image is never distorted. Without WebGL, or before the image has loaded, the plain image shows.
 7. **Landing:** a strip between the hero and the footer, with a line of copy on the left and, on the right, two login pills around "vs" and a _Compare_ button. Each pill starts with a short visible label (_You_, _Friend_) before the "@"; the placeholders are example logins.
+
+## 12. Logo
+
+A disc notched by a tilted bookmark. The shape is the designer's and is used as drawn (`src/components/brand/logo-paths.ts`): never redrawn, rounded or re-proportioned.
+
+| Version     | Disc      | Bookmark  | For                            |
+| ----------- | --------- | --------- | ------------------------------ |
+| Original    | `#CCCCCC` | `#000000` | Light backgrounds, print       |
+| White       | `#666666` | `#FFFFFF` | One-colour use on dark         |
+| Brand       | `sky-4`   | `sky-3`   | The 3D opening, the icons      |
+| On blue     | `sky-1`   | `sky-4`   | On a `sky-3` ground            |
+| Translucent | white 40% | white 95% | The app's header, over the sky |
+
+- Files (SVG and 1024 px PNG): `docs/assets/logo/`.
+- Favicon and home-screen icon: the brand version on a `sky-1` square (`src/app/icon.svg`, `favicon.ico`, `apple-icon.png`).
+
+**Opening** (landing only, once per visit, `LogoSplash.tsx`). Only the sky is on screen with it:
+
+1. **Appearance (0 to 1 s):** the logo comes up softly in 3D, a short way behind, blurred, in its colours (green disc, blue bookmark). It glides into place and clears.
+2. **Settle (0.75 to 1.35 s):** no bounce. A give of at most 2%, barely seen, like a system animation on an Apple device (`logo-motion.ts`).
+3. **To white (1.3 to 1.9 s):** white bookmark on a see-through disc, turned so its depth shows. It holds, then turns to face front (2.3 s).
+4. **Flight (800 ms):** it becomes the flat white mark, which flies to the header.
+5. **Then the page:** the title, the form, the header, the 3D solids and the rest come in (§6).
+
+"Once per visit" is a flag in the tab's `sessionStorage`, read before the first paint; it holds no data about the visitor.
+
+The 3D shapes are extruded from the flat paths, with no bevel, so the outline is the designer's. A click or a key ends the opening at once. With `prefers-reduced-motion`, without scripts or without WebGL, there is none. **Trade-off:** the title is painted about 3 s after the page, which raises the landing's LCP.

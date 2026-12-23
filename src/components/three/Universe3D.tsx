@@ -12,7 +12,7 @@ import type { SceneName } from "./scenes";
 const SceneCanvas = dynamic(() => import("./SceneCanvas"), { ssr: false });
 
 let webgl: boolean | null = null;
-function hasWebGL(): boolean {
+export function hasWebGL(): boolean {
   if (webgl === null) {
     try {
       const canvas = document.createElement("canvas");
