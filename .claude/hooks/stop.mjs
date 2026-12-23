@@ -1,8 +1,10 @@
 #!/usr/bin/env node
-// When the agent wants to stop (Claude Code and Codex): runs test.sh if a file changed since the
-// session started or since the last pass. A failure sends the agent back to work once. On the
-// second stop (`stop_hook_active`) it never blocks, so it cannot loop: it warns the user instead.
-// A tool that does not say whether this is a second stop is sent back once until the next pass.
+// When the agent wants to stop (Claude Code, Codex, Grok Build, Antigravity): runs test.sh if a
+// file changed since the session started or since the last pass. A failure sends the agent back to
+// work once. On the second stop (`stop_hook_active`) it never blocks, so it cannot loop: it warns
+// the user instead. A tool that does not say whether this is a second stop is sent back once until
+// the next pass. Antigravity ignores a hook that fails: with --antigravity, the agent is sent back
+// by a JSON decision and exit 0.
 // `stop.mjs --baseline` runs when a session starts and only records the state of the files.
 
 import { spawnSync } from "node:child_process";
@@ -11,11 +13,21 @@ import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { stripVTControlCharacters } from "node:util";
 
 const ROOT = fileURLToPath(new URL("../..", import.meta.url));
+const antigravity = process.argv.includes("--antigravity");
 const input = JSON.parse(readFileSync(0, "utf8"));
+// Antigravity also calls this when the user cancels or after an error: do not restart the agent.
+if (input.terminationReason && input.terminationReason !== "NO_TOOL_CALL") {
+  process.exit(0);
+}
 const session = String(
-  input.session_id ?? input.sessionId ?? input.conversation_id ?? "unknown",
+  input.session_id ??
+    input.sessionId ??
+    input.conversation_id ??
+    input.conversationId ??
+    "unknown",
 ).replace(/[^\w-]/g, "");
 const dir = join(tmpdir(), "git-wrapped-agent");
 const stateFile = join(
@@ -67,6 +79,7 @@ const state = read();
 /** Whether the tool says that this is a second stop; undefined when it does not say. */
 const told =
   input.stop_hook_active ??
+  input.continuationActive ??
   (typeof input.loop_count === "number" ? input.loop_count > 0 : undefined);
 if (process.argv.includes("--baseline")) {
   // Not on resume: files left broken before it must still be checked.
@@ -85,15 +98,23 @@ if (process.argv.includes("--baseline")) {
   if (status === 0) {
     save({ passed: now });
   } else if (!sendBack()) {
+    const warning = "./test.sh still fails: this work is not finished.";
     console.log(
-      JSON.stringify({
-        systemMessage: "./test.sh still fails: this work is not finished.",
-      }),
+      JSON.stringify(
+        antigravity
+          ? { decision: "stop", reason: warning }
+          : { systemMessage: warning },
+      ),
     );
   } else {
-    console.error(
-      `./test.sh fails. Fix the cause, never the test, then finish. If you cannot, say so.\n${`${stdout}${stderr}`.slice(-8000)}`,
-    );
-    process.exit(2);
+    // Some tools force colours on: their codes are noise for the agent.
+    const output = stripVTControlCharacters(`${stdout}${stderr}`).slice(-8000);
+    const reason = `./test.sh fails. Fix the cause, never the test, then finish. If you cannot, say so.\n${output}`;
+    if (antigravity) {
+      console.log(JSON.stringify({ decision: "continue", reason }));
+    } else {
+      console.error(reason);
+      process.exit(2);
+    }
   }
 }

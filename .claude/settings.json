@@ -32,7 +32,7 @@
     ],
     "filesystem": {
       "allowRead": ["./.env.example"],
-      "denyWrite": ["./test.sh", "./.codex"]
+      "denyWrite": ["./test.sh", "./.codex", "./.agents/hooks.json"]
     },
     "network": {
       "allowLocalBinding": true
