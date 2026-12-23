@@ -124,8 +124,14 @@ Motion uses the `motion` package. Every slide plays in the same order:
 | 6   | Time         | US-08 | Rhythm   | Hero count (hours), then streak and days off in a divided list                 |
 | 7   | Languages    | US-10 | Code     | Ranked list of 5 with shares                                                   |
 | 8   | Repositories | US-11 | Code     | Ranked list, repositories created, stars                                       |
-| 9   | Persona      | US-12 | You      | Reveal: name, pop shapes, one line                                             |
-| 10  | Summary      | US-13 | You      | Share card and share buttons                                                   |
+| 9   | Obsession    | —     | Code     | Reveal: the repository with the most commits, one line with its share (S-21)   |
+| 10  | Kinds        | —     | Code     | Ranked list of up to 4 project kinds, then the uncommon projects (S-22, S-23)  |
+| 11  | Origin       | —     | You      | Reveal: the first public repository and its date (S-26)                        |
+| 12  | Trophies     | —     | You      | Two-column grid of up to 6 GitHub achievements (S-25)                          |
+| 13  | Persona      | US-12 | You      | Reveal: name, pop shapes, one line                                             |
+| 14  | Summary      | US-13 | You      | Share card and share buttons                                                   |
+
+A slide with nothing to show is left out.
 
 The empty year (US-14) is intro, a "quiet year" slide and the summary, in the Activity chapter.
 
