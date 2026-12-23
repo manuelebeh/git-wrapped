@@ -5,7 +5,7 @@ import {
   createTranslator,
 } from "next-intl";
 import { isValidElement, type ReactElement, type ReactNode } from "react";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { routing } from "@/i18n/routing";
 import { COLOURS } from "@/lib/design/chapters";
 import { type FixtureName, loadFixture } from "@/lib/github/__fixtures__";
@@ -146,6 +146,26 @@ describe("ShareCard", () => {
       (await render(<FallbackCard {...fallbackContent(t)} />, "link")).length,
     ).toBeGreaterThan(0);
   }, 60_000);
+});
+
+describe("fallbackContent", () => {
+  it.each(routing.locales)("has a readable title in %s", async (locale) => {
+    const messages: AbstractIntlMessages = (
+      await import(`@/messages/${locale}.json`)
+    ).default;
+    const onError = vi.fn();
+    const { tagline } = fallbackContent(
+      createTranslator({ locale, messages, onError }),
+    );
+    // The landing's title holds a tag for its icon: the card has no icon to put there.
+    expect(onError).not.toHaveBeenCalled();
+    expect(tagline).not.toMatch(/Home\.title|[<>]| {2}/);
+  });
+
+  it("is the landing's title, without its icon", () => {
+    const t = createTranslator({ locale: "en", messages: en });
+    expect(fallbackContent(t).tagline).toBe("Your year in code");
+  });
 });
 
 describe("vsCardContent", () => {

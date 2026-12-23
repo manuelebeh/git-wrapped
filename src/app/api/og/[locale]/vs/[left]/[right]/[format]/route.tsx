@@ -1,6 +1,7 @@
 import { ImageResponse } from "next/og";
 import { connection } from "next/server";
 import { createFormatter, createTranslator, hasLocale } from "next-intl";
+import { fallbackContent } from "@/components/card/card-content";
 import { CARD_FONTS } from "@/components/card/fonts";
 import { VsShareCard } from "@/components/card/VsShareCard";
 import {
@@ -53,15 +54,12 @@ export async function GET(
   const t = createTranslator({ locale, messages });
 
   const fallback = (status: number) =>
-    new ImageResponse(
-      <Fallback brand={t("Card.brand")} tagline={t("Home.title")} />,
-      {
-        ...size,
-        fonts: [...CARD_FONTS],
-        status,
-        headers: { "Cache-Control": SHORT },
-      },
-    );
+    new ImageResponse(<Fallback {...fallbackContent(t)} />, {
+      ...size,
+      fonts: [...CARD_FONTS],
+      status,
+      headers: { "Cache-Control": SHORT },
+    });
 
   if (!isValidUsername(left) || !isValidUsername(right)) return fallback(404);
   if (left.toLowerCase() === right.toLowerCase()) return fallback(404);
