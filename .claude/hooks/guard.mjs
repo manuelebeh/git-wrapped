@@ -1,6 +1,8 @@
 #!/usr/bin/env node
-// Before a tool runs (Claude Code and Codex): refuses destructive git commands, reads of secret
-// files, and edits of the checks themselves. Exit 2 blocks, and stderr goes to the agent.
+// Before a tool runs (Claude Code, Codex, Grok Build, Antigravity): refuses destructive git
+// commands, reads of secret files, and edits of the checks themselves. Exit 2 blocks, and stderr
+// goes to the agent. Antigravity ignores a hook that fails: with --antigravity, the answer is a
+// JSON decision and exit 0.
 // A guardrail against mistakes, not a security boundary: a script can still get around it.
 
 import { existsSync, readFileSync, realpathSync } from "node:fs";
@@ -28,7 +30,7 @@ export function fromRoot(path, cwd = ROOT) {
 // The checks and the guardrails: only the user changes them. No difference between upper and
 // lower case, like the file system of macOS.
 const PROTECTED =
-  /^(test\.sh|\.claude\/settings\.json|\.claude\/hooks(\/.*)?|\.codex(\/.*)?)$/i;
+  /^(test\.sh|\.claude\/settings\.json|\.claude\/hooks(\/.*)?|\.codex(\/.*)?|\.agents\/hooks\.json)$/i;
 /** What a deletion or a move must not take away: the checks, and every folder above them. */
 const PROTECTED_PATHS = [
   "test.sh",
@@ -36,6 +38,8 @@ const PROTECTED_PATHS = [
   ".claude/settings.json",
   ".claude/hooks",
   ".codex",
+  ".agents",
+  ".agents/hooks.json",
 ].map((path) => join(ROOT, path));
 for (let folder = resolve(ROOT); ; folder = dirname(folder)) {
   PROTECTED_PATHS.push(folder);
@@ -296,18 +300,32 @@ export function checkCommand(line, cwd = ROOT, previous = []) {
   return null;
 }
 
-/** The tool and its input: Grok Build writes some names differently. */
+/** Bash: Claude Code, Codex. Shell: Grok Build's documentation; the next one: what it sends. */
+const COMMAND_TOOLS = new Set([
+  "Bash",
+  "Shell",
+  "run_terminal_command",
+  "run_command", // Antigravity
+]);
+
+/** The tool and its input: Grok Build and Antigravity write the names differently. */
 export function readMessage(message) {
-  const tool = message.tool_name ?? message.toolName;
-  const input = message.tool_input ?? message.toolInput;
+  const tool = message.tool_name ?? message.toolName ?? message.toolCall?.name;
+  const input =
+    message.tool_input ?? message.toolInput ?? message.toolCall?.args;
   if (!tool || !input) throw new Error("no tool or no input");
   return { tool, input, cwd: message.cwd ?? ROOT };
 }
 
-/** Files named by an edit: one path (Claude Code) or a patch (Codex). */
+/** Files a tool names: one path (Claude Code, Grok Build, Antigravity) or a patch (Codex). */
 export function editedFiles(input) {
   const path =
-    input.file_path ?? input.filePath ?? input.notebook_path ?? input.path;
+    input.file_path ??
+    input.filePath ??
+    input.notebook_path ??
+    input.path ??
+    input.target_file ??
+    input.Path;
   if (path) return [path];
   const patch = String(input.command ?? input.patch ?? input.input ?? "");
   return [
@@ -319,14 +337,15 @@ export function editedFiles(input) {
 
 export function check(message) {
   const { tool, input, cwd: from } = readMessage(message);
-  if (tool === "Bash" || tool === "Shell") {
-    const line = Array.isArray(input.command)
-      ? input.command.at(-1)
-      : input.command;
+  if (COMMAND_TOOLS.has(tool)) {
+    const command = input.command ?? input.CommandLine;
+    const line = Array.isArray(command) ? command.at(-1) : command;
     if (typeof line !== "string") throw new Error("no command");
     return checkCommand(line, from);
   }
   const files = editedFiles(input);
+  // A name this file does not know. Letting it through turned the guard off, silently (#123).
+  if (files.length === 0) throw new Error(`no file in a call to ${tool}`);
   if (
     files.some((file) =>
       [ENV_FILE, KEY_FILE].some((secret) => secret.test(basename(file))),
@@ -350,9 +369,12 @@ if (real(process.argv[1] ?? "") === real(fileURLToPath(import.meta.url))) {
     reason = `the guard could not read the call (${error})`;
   }
   if (reason) {
-    console.error(
-      `Blocked by .claude/hooks/guard.mjs: ${reason}. Do not work around it: ask the user to do it.`,
-    );
-    process.exit(2);
+    const text = `Blocked by .claude/hooks/guard.mjs: ${reason}. Do not work around it: ask the user to do it.`;
+    if (process.argv.includes("--antigravity")) {
+      console.log(JSON.stringify({ decision: "deny", reason: text }));
+    } else {
+      console.error(text);
+      process.exit(2);
+    }
   }
 }
