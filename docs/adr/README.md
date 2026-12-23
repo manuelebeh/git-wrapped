@@ -21,6 +21,8 @@ A new decision starts as an issue labeled `type:decision` for the discussion, th
 | [0013](0013-english-without-locale-prefix.md)  | English without a locale prefix                        | Accepted               |
 | [0014](0014-name-and-domain.md)                | Name "Git Wrapped", domain gitwrapped.link             | Accepted               |
 | [0015](0015-cloudflare-web-analytics.md)       | Cloudflare Web Analytics to follow the launch          | Accepted               |
+| [0016](0016-3d-scenes-three-js.md)             | 3D scenes in three.js, loaded without delay            | Accepted               |
+| [0017](0017-head-to-head-in-scope.md)          | Head to head in the scope of v1                        | Accepted               |
 
 ## Template
 

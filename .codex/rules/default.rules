@@ -1,0 +1,22 @@
+# Commands an agent must never run here. Prefix match only: a flag placed later
+# (git push origin main --force) is not caught.
+prefix_rule(
+    pattern = ["git", "push", ["--force", "-f", "--force-with-lease"]],
+    decision = "forbidden",
+    justification = "Force pushes rewrite shared history. Ask the user.",
+)
+prefix_rule(
+    pattern = ["git", "reset", "--hard"],
+    decision = "forbidden",
+    justification = "Discards uncommitted work. Ask the user.",
+)
+prefix_rule(
+    pattern = ["git", "clean"],
+    decision = "forbidden",
+    justification = "Deletes untracked files. Ask the user.",
+)
+prefix_rule(
+    pattern = ["rm", ["-r", "-rf", "-fr", "-R"]],
+    decision = "prompt",
+    justification = "Recursive delete: needs the user's approval.",
+)

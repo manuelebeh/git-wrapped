@@ -1,0 +1,83 @@
+#!/usr/bin/env node
+// When the agent wants to stop (Claude Code and Codex): runs test.sh if a file changed since the
+// session started or since the last pass. A failure sends the agent back to work once. On the
+// second stop (`stop_hook_active`) it never blocks, so it cannot loop: it warns the user instead.
+// `stop.mjs --baseline` runs when a session starts and only records the state of the files.
+
+import { spawnSync } from "node:child_process";
+import { createHash } from "node:crypto";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const ROOT = fileURLToPath(new URL("../..", import.meta.url));
+const input = JSON.parse(readFileSync(0, "utf8"));
+const session = String(input.session_id ?? "unknown").replace(/[^\w-]/g, "");
+const dir = join(tmpdir(), "git-wrapped-agent");
+const stateFile = join(
+  dir,
+  `${createHash("sha256").update(ROOT).digest("hex").slice(0, 8)}-${session}`,
+);
+
+/** A hash of every tracked or new file: a commit alone does not change it. */
+function fingerprint() {
+  const list = spawnSync(
+    "git",
+    ["ls-files", "-z", "--cached", "--others", "--exclude-standard"],
+    { cwd: ROOT, encoding: "utf8", maxBuffer: 1e8 },
+  ).stdout;
+  const hash = createHash("sha256");
+  for (const file of [...new Set(list.split("\0"))].filter(Boolean).sort()) {
+    hash.update(`${file}\0`);
+    try {
+      hash.update(readFileSync(resolve(ROOT, file)));
+    } catch {
+      hash.update("missing");
+    }
+  }
+  return hash.digest("hex");
+}
+
+function read() {
+  try {
+    return readFileSync(stateFile, "utf8");
+  } catch {
+    return null;
+  }
+}
+
+function save(value) {
+  try {
+    mkdirSync(dir, { recursive: true });
+    writeFileSync(stateFile, value);
+  } catch {
+    // Without a saved state, the next stop runs the checks again.
+  }
+}
+
+const now = fingerprint();
+if (process.argv.includes("--baseline")) {
+  // Not on resume: files left broken before it must still be checked.
+  if (read() === null) save(now);
+} else if (read() !== now) {
+  const { status, stdout, stderr } = spawnSync(join(ROOT, "test.sh"), {
+    cwd: ROOT,
+    encoding: "utf8",
+    maxBuffer: 1e8,
+  });
+  if (status === 0) {
+    save(now);
+  } else if (input.stop_hook_active) {
+    console.log(
+      JSON.stringify({
+        systemMessage: "./test.sh still fails: this work is not finished.",
+      }),
+    );
+  } else {
+    console.error(
+      `./test.sh fails. Fix the cause, never the test, then finish. If you cannot, say so.\n${`${stdout}${stderr}`.slice(-8000)}`,
+    );
+    process.exit(2);
+  }
+}

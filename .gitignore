@@ -22,7 +22,13 @@
 
 # misc
 .DS_Store
+
+# keys and credentials
 *.pem
+*.key
+*.p12
+*.pfx
+credentials.json
 
 # debug
 npm-debug.log*
@@ -40,3 +46,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# personal agent settings (the shared ones are in .claude/settings.json)
+.claude/settings.local.json

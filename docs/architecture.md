@@ -4,7 +4,7 @@ How the app is built: routes, modules, how data flows, and what must never leak.
 
 ## 1. Stack
 
-Next.js 16 App Router with Cache Components and partial prerendering ([ADR-0001](adr/0001-nextjs-cache-components.md)), TypeScript 7, Tailwind 4, next-intl ([ADR-0006](adr/0006-i18n-next-intl.md)), Motion for animations, `next/og` for the share image, Vitest, Biome ([ADR-0007](adr/0007-biome.md)), pnpm ([ADR-0008](adr/0008-pnpm-supply-chain.md)). Production on a VPS, pull request previews on Vercel ([ADR-0012](adr/0012-vps-production-vercel-previews.md)). No database ([ADR-0005](adr/0005-no-database.md)) and no sign-in ([ADR-0011](adr/0011-no-sign-in-in-v1.md)).
+Next.js 16 App Router with Cache Components and partial prerendering ([ADR-0001](adr/0001-nextjs-cache-components.md)), TypeScript 7, Tailwind 4, next-intl ([ADR-0006](adr/0006-i18n-next-intl.md)), Motion for animations, three.js for the 3D scenes ([ADR-0016](adr/0016-3d-scenes-three-js.md)), `next/og` for the share image, Vitest, Biome ([ADR-0007](adr/0007-biome.md)), pnpm ([ADR-0008](adr/0008-pnpm-supply-chain.md)). Production on a VPS, pull request previews on Vercel ([ADR-0012](adr/0012-vps-production-vercel-previews.md)). No database ([ADR-0005](adr/0005-no-database.md)) and no sign-in ([ADR-0011](adr/0011-no-sign-in-in-v1.md)).
 
 ## 2. Routes
 
@@ -13,7 +13,9 @@ Next.js 16 App Router with Cache Components and partial prerendering ([ADR-0001]
 | `src/proxy.ts`                                | Locale routing: unprefixed English rewrite, `/en/…` redirect (next-intl, ADR-0013)                                                                      |
 | `/[locale]` (`/`, `/fr`, `/de`…)              | Landing: username and year, a story preview, how to include private contributions                                                                       |
 | `/[locale]/[username]/[year]`                 | The Wrapped (`/octocat/2025`, `/fr/octocat/2025`)                                                                                                       |
+| `/[locale]/vs/[left]/[right]`                 | Head to head: the current year of two users ([ADR-0017](adr/0017-head-to-head-in-scope.md))                                                             |
 | `/api/og/[locale]/[username]/[year]/[format]` | Share card image (PNG): `story` 1080 × 1920 to download, `link` 1200 × 630 for link previews                                                            |
+| `/api/og/[locale]/vs/[left]/[right]/[format]` | Head to head card (PNG): `story`, `square`, `wide` and `link`; `?hue=` picks the colour, any other query string is redirected to the canonical one      |
 | `/api/account/[username]`                     | `{ firstYear }`: the first year the landing form offers for a login (GitHub account creation year), from a light cached query; 404 for an unknown login |
 
 ## 3. Modules
@@ -24,7 +26,12 @@ src/lib/stats/       raw GitHub data → WrappedStats: pure functions, unit test
 src/lib/persona.ts   persona rules (stats §6)
 src/components/story/  story engine (client) and one component per slide
 src/components/persona/  persona names, keys and pop shapes, shared by the slide and the card
-src/components/card/   share card: content, layout for next/og, static fonts
+src/components/card/   share cards (Wrapped and head to head): content, layout for next/og, static fonts
+src/components/replay/  recap after the story, as a bento
+src/components/vs/     head to head page
+src/components/intro/  opening sequence and the edge lens (WebGL)
+src/components/three/  3D scenes, loaded in their own chunk
+src/lib/sound/         score and cues, synthesised in the browser
 ```
 
 Rules:
@@ -59,7 +66,7 @@ Measured on active public accounts: `fetchWrapped` 1.3 to 3.8 s, `fetchCommitSam
 - The server token (`GITHUB_TOKEN`, a fine-grained token with no permission) is only read in `lib/github`. It is never passed to a client component, logged, or put in a cache key.
 - Logs contain the query name, its cost and the status, never a token or a GitHub response body.
 - Every route validates the login (GitHub's login format) and the year before any GitHub request or cache key: the Wrapped page, its metadata and the share card route.
-- Security headers on every response (`src/lib/security/headers.ts`, set in `next.config.ts`): a Content-Security-Policy, `frame-ancestors 'none'` and `X-Frame-Options`, `nosniff`, a referrer policy, a permissions policy and, in production, HSTS. The policy has no nonce, because a nonce makes every page render at request time and turns off prerendering. Script tags therefore keep `'unsafe-inline'`, which Next's inline bootstrap and streamed page data need. Next's experimental Subresource Integrity was tried (#58): it hashes only the external script files, so without `'unsafe-inline'` the inline scripts are blocked and the page never hydrates. What the policy does block: inline event handlers (`script-src-attr 'none'`, the usual way an injected tag runs code), plugins, `<base>`, framing and other origins. The app loads no third-party script and renders GitHub data only as text.
+- Security headers on every response (`src/lib/security/headers.ts`, set in `next.config.ts`): a Content-Security-Policy, `frame-ancestors 'none'` and `X-Frame-Options`, `nosniff`, a referrer policy, a permissions policy and, in production, HSTS. The policy has no nonce, because a nonce makes every page render at request time and turns off prerendering. Script tags therefore keep `'unsafe-inline'`, which Next's inline bootstrap and streamed page data need. Next's experimental Subresource Integrity was tried (#58): it hashes only the external script files, so without `'unsafe-inline'` the inline scripts are blocked and the page never hydrates. What the policy does block: inline event handlers (`script-src-attr 'none'`, the usual way an injected tag runs code), plugins, `<base>`, framing and other origins. The only third-party script is Cloudflare's Web Analytics beacon ([ADR-0015](adr/0015-cloudflare-web-analytics.md)); GitHub data is rendered only as text.
 - No cookie (NFR-02): next-intl's locale cookie is off (`localeCookie: false`). The locale comes from the URL alone: English has no prefix, French is under `/fr`, `/en/…` redirects to the unprefixed URL, and `/` is always English, with no browser detection ([ADR-0013](adr/0013-english-without-locale-prefix.md)). Pages carry `canonical`, hreflang alternates and `x-default`, and `/sitemap.xml` lists the landing in each locale.
 - A Wrapped whose star history is rate limited still shows, without S-18, and is cached for minutes instead of hours so the stars come back.
 
