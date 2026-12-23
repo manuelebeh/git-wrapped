@@ -33,8 +33,9 @@ interface ContributorResponse {
 /**
  * Stars and contributors of the repository, or null while it is private or when GitHub
  * cannot be reached: the landing then shows nothing for them. Cached, so the landing stays
- * prerendered and never waits on GitHub. A failure is kept for a minute only, not for hours:
- * the stars would otherwise vanish from the landing for an hour after one failed call.
+ * prerendered and never waits on GitHub. A failure of either call is kept for a minute only,
+ * not for hours: the stars or the contributors would otherwise vanish from the landing for an
+ * hour after one failed call.
  */
 export async function repoStats(): Promise<RepoStats | null> {
   "use cache";
@@ -48,15 +49,20 @@ export async function repoStats(): Promise<RepoStats | null> {
       cacheLife("hours");
       return null;
     }
+    let complete = true;
     const people = await githubREST<ContributorResponse[]>({
       name: "repo-contributors",
       path: `/repos/${REPO}/contributors?per_page=100`,
-    }).catch(() => []);
+    }).catch(() => {
+      complete = false;
+      return [];
+    });
     const creators: readonly string[] = CREATORS;
     const contributors = people.filter(
       (person) => person.type === "User" && !creators.includes(person.login),
     ).length;
-    cacheLife("hours");
+    if (complete) cacheLife("hours");
+    else cacheLife("minutes");
     return { stars: repo.stargazers_count, contributors };
   } catch {
     cacheLife("minutes");

@@ -1,4 +1,5 @@
 import type { createFormatter, createTranslator } from "next-intl";
+import { ASSET_MARKUP, plain } from "@/components/story/InlineAsset";
 import { COLOURS } from "@/lib/design/chapters";
 import type { PersonaId, WrappedStats } from "@/lib/stats/types";
 import { PERSONA_KEYS } from "../persona/personas";
@@ -91,5 +92,7 @@ export function fallbackContent(t: Translator): {
   brand: string;
   tagline: string;
 } {
-  return { brand: t("Card.brand"), tagline: t("Home.title") };
+  // The landing's title holds a tag for its inline icon, which a card does not draw.
+  const tagline = plain(t.markup("Home.title", ASSET_MARKUP));
+  return { brand: t("Card.brand"), tagline };
 }
