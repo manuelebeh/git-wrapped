@@ -7,23 +7,18 @@ import { describe, expect, it } from "vitest";
 import { loadFixture } from "@/lib/github/__fixtures__";
 import { computeStats } from "@/lib/stats/compute";
 import messages from "@/messages/en.json";
-import { cardContent, fallbackContent } from "./card-content";
+import { cardContent } from "./card-content";
 import looks from "./card-look.json";
 import { CARD_VERSION, VS_CARD_VERSION } from "./card-version";
 import { CARD_FONTS } from "./fonts";
-import {
-  CARD_FORMATS,
-  type CardFormat,
-  FallbackCard,
-  ShareCard,
-  unfold,
-} from "./ShareCard";
+import { CARD_FORMATS, type CardFormat, ShareCard, unfold } from "./ShareCard";
 import { VsShareCard } from "./VsShareCard";
 import { VS_FORMATS, type VsFormat, vsCardContent } from "./vs-content";
 
 // Browsers and the CDN cache a card under its version: a new look under an old version keeps
 // showing the old image. This test keeps a hash of the look of each version (what is drawn, in
-// English, plus the fonts and persona pictures).
+// English, plus the fonts and persona pictures). The fallback card is left out: it is cached for
+// a minute only.
 
 const t = createTranslator({ locale: "en", messages });
 const format = createFormatter({ locale: "en", timeZone: "UTC" });
@@ -79,10 +74,7 @@ describe("card look", () => {
         )),
       ),
     );
-    const look = hash(
-      [...cards, <FallbackCard key="fallback" {...fallbackContent(t)} />],
-      [...fonts, ...pictures],
-    );
+    const look = hash(cards, [...fonts, ...pictures]);
     expectLook("card", "CARD_VERSION", CARD_VERSION, look);
   });
 

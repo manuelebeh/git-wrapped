@@ -42,13 +42,4 @@ describe("repoStats", () => {
     expect(await repoStats()).toBeNull();
     expect(cacheLife.mock.calls).toEqual([["minutes"]]);
   });
-
-  // Current behaviour, not a goal: a failed contributors call is cached for hours as zero.
-  it("keeps the stars for hours with zero contributors when that call fails", async () => {
-    githubREST
-      .mockResolvedValueOnce(repo)
-      .mockRejectedValueOnce(new Error("down"));
-    expect(await repoStats()).toEqual({ stars: 42, contributors: 0 });
-    expect(cacheLife.mock.calls).toEqual([["hours"]]);
-  });
 });

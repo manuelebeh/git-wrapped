@@ -27,6 +27,8 @@
 - No mention of an AI tool in commits or pull requests, including `Co-Authored-By`.
 - A change to a stat or a persona rule updates `docs/stats.md` in the same pull request.
 
+For a feature, a fix or a refactor, follow the `make-change` skill (`.agents/skills/make-change/SKILL.md`).
+
 ## Done means
 
 - `./test.sh` exits 0, and so does `pnpm build` if a route, config or dependency changed. Show the commands and their exit codes.

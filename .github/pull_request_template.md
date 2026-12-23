@@ -10,10 +10,14 @@
 
 <!-- Required for visual changes (slides, landing, share card), mobile and desktop. Delete otherwise. -->
 
+## Evidence
+
+<!-- For each thing this change must do: the test, command and result, or screenshot that shows it. -->
+
 ## Definition of Done
 
 - [ ] PR title and commits follow Conventional Commits: `type(scope): subject`
-- [ ] `pnpm lint`, `pnpm typecheck` and `pnpm test` green, `pnpm build` if config or routes change
+- [ ] `./test.sh` exits 0, and `pnpm build` if a route, the config or a dependency changes
 - [ ] Verified on the preview deployment, not only locally
 - [ ] The server token never reaches the client, a log or a cache key
 - [ ] Tests for new logic in `src/lib/stats` or persona rules
