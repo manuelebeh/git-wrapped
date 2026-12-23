@@ -4,18 +4,14 @@
 
 import { spawnSync } from "node:child_process";
 import { existsSync, readFileSync } from "node:fs";
-import { relative, resolve } from "node:path";
-import { fileURLToPath } from "node:url";
-import { editedFiles } from "./guard.mjs";
+import { resolve } from "node:path";
+import { editedFiles, fromRoot, ROOT, readMessage } from "./guard.mjs";
 
-const ROOT = fileURLToPath(new URL("../..", import.meta.url));
-const { tool_input: input = {}, cwd = ROOT } = JSON.parse(
-  readFileSync(0, "utf8"),
-);
+const { input, cwd } = readMessage(JSON.parse(readFileSync(0, "utf8")));
 const biome = resolve(ROOT, "node_modules/.bin/biome");
 const files = editedFiles(input)
-  .map((file) => resolve(cwd, file))
-  .filter((file) => existsSync(file) && !relative(ROOT, file).startsWith(".."));
+  .map((file) => fromRoot(file, cwd))
+  .filter((file) => !file.startsWith("..") && existsSync(resolve(ROOT, file)));
 
 if (files.length > 0 && existsSync(biome)) {
   // An import added before its first use must survive until the next edit.
