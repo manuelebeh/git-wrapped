@@ -49,6 +49,8 @@ export default async function RootLayout({
     <html
       lang={await locale()}
       className={`${monaSans.variable} h-full antialiased`}
+      // The landing's opening marks <html> before hydration (LogoSplash.tsx).
+      suppressHydrationWarning
     >
       <body className="min-h-full flex flex-col">
         <NextIntlClientProvider>
