@@ -71,7 +71,7 @@
     },
     "pageNotFound": {
       "title": "Page not found",
-      "message": "This page does not exist. A Wrapped's address is /en/username/year."
+      "message": "This page does not exist. A Wrapped's address is /username/year."
     }
   },
   "Slides": {
