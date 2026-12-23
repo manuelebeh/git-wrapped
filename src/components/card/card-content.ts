@@ -6,7 +6,7 @@ import { PERSONA_KEYS } from "../persona/personas";
 import { cardNumber } from "./card-number";
 
 // What the share card shows (US-13, US-14), as plain data: the layout is in ShareCard.tsx.
-// Provisional: the content and the look of the card are to be designed (#43).
+// Values and layouts: docs/design.md §13.
 
 type Translator = ReturnType<typeof createTranslator>;
 type Formatter = ReturnType<typeof createFormatter>;

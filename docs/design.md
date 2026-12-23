@@ -208,3 +208,36 @@ A disc notched by a tilted bookmark. The shape is the designer's and is used as 
 "Once per visit" is a flag in the tab's `sessionStorage`, read before the first paint; it holds no data about the visitor.
 
 The 3D shapes are extruded from the flat paths, with no bevel, so the outline is the designer's. A click or a key ends the opening at once. With `prefers-reduced-motion`, without scripts or without WebGL, there is none. **Trade-off:** the title is painted about 3 s after the page, which raises the landing's LCP.
+
+## 13. Share card
+
+One card per Wrapped (US-13, US-14), drawn by next/og (`src/components/card/ShareCard.tsx`, content in `card-content.ts`). Same content in two layouts. Provisional look, for JP to review.
+
+**Content**, the same in every locale:
+
+- Avatar, login, and the year: "2025 in code", or "2026 in code, so far" for the current year. An avatar that cannot be loaded is left out.
+- The persona: its picture (§5), a "Developer persona" label and its name.
+- Up to 3 numbers, in this order: contributions, longest streak (days in a row), top language. One without data is left out, and the others share the row.
+- The name, "Git Wrapped".
+
+**Layouts** (px):
+
+|                       | Story                           | Link                                         |
+| --------------------- | ------------------------------- | -------------------------------------------- |
+| Used for              | Download, stories               | Link preview (`og:image`)                    |
+| Size                  | 1080 × 1920 (9:16)              | 1200 × 630 (1.91:1)                          |
+| Margin                | 96                              | 56                                           |
+| Arrangement           | One column, the persona centred | Picture on the left, text column (672) right |
+| Persona picture       | 560                             | 360                                          |
+| Persona name          | Up to 150                       | Up to 93                                     |
+| Persona label         | 44                              | 27                                           |
+| Numbers / labels      | Up to 72 / 30, equal columns    | Up to 45 / 19, equal columns                 |
+| Avatar                | 112, ring 4                     | 78, ring 3                                   |
+| Login / year          | 40 / 36                         | 28 / 25                                      |
+| "Git Wrapped"         | 36, centred at the bottom       | 25, top right                                |
+| Empty year's headline | 96, centred                     | 60, on the left                              |
+
+- **Type:** Mona Sans, from static files: 900 for the persona name, the numbers, the headline and "Git Wrapped", 700 for the login, 400 for the rest. The persona name and the numbers shrink until their longest word fits.
+- **Colour:** `ground` under two round glows: `rgba(70, 90, 240, 0.55)` from the top, gone at 62%, and the persona's key at 30% from the bottom, gone at 55%. The persona name, numbers, login and headline are white; labels, year and "Git Wrapped" are white at 55%; the avatar's ring is white at 35%.
+- **Empty year** (US-14): no persona, no picture, no numbers. The headline of the "quiet year" slide takes their place ("2020 was a quiet year", or "2026 is off to a quiet start" for the current year), and the lower glow is white.
+- **No Wrapped to show** (unknown user, error, rate limit): "Git Wrapped" at 120 over the landing's title at 48, centred, with a `pink` lower glow.

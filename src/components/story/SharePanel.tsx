@@ -8,8 +8,8 @@ import type { Key } from "@/lib/design/chapters";
 import { sound } from "@/lib/sound/engine";
 import { Reveal } from "./primitives";
 
-// The summary slide's card and share buttons (US-13, docs/design.md §4). Provisional look
-// with the design tokens until the card is designed (#43).
+// The summary slide's card and share buttons (US-13, docs/design.md §4; the card
+// itself: §13). Provisional look for JP.
 
 const noSubscribe = () => () => {};
 
