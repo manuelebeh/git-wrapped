@@ -1,12 +1,16 @@
 import { createHash } from "node:crypto";
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
-import { createFormatter, createTranslator } from "next-intl";
+import {
+  type AbstractIntlMessages,
+  createFormatter,
+  createTranslator,
+} from "next-intl";
 import type { ReactNode } from "react";
 import { describe, expect, it } from "vitest";
+import { routing } from "@/i18n/routing";
 import { loadFixture } from "@/lib/github/__fixtures__";
 import { computeStats } from "@/lib/stats/compute";
-import messages from "@/messages/en.json";
 import { cardContent } from "./card-content";
 import looks from "./card-look.json";
 import { CARD_VERSION, VS_CARD_VERSION } from "./card-version";
@@ -16,12 +20,21 @@ import { VsShareCard } from "./VsShareCard";
 import { VS_FORMATS, type VsFormat, vsCardContent } from "./vs-content";
 
 // Browsers and the CDN cache a card under its version: a new look under an old version keeps
-// showing the old image. This test keeps a hash of the look of each version (what is drawn, in
-// English, plus the fonts and persona pictures). The fallback card is left out: it is cached for
-// a minute only.
+// showing the old image. This test keeps a hash of the look of each version: what is drawn in every
+// language, plus the fonts and persona pictures. The fallback card is left out: it is cached for a
+// minute only.
 
-const t = createTranslator({ locale: "en", messages });
-const format = createFormatter({ locale: "en", timeZone: "UTC" });
+const languages = await Promise.all(
+  routing.locales.map(async (locale) => {
+    const messages: AbstractIntlMessages = (
+      await import(`@/messages/${locale}.json`)
+    ).default;
+    return {
+      t: createTranslator({ locale, messages }),
+      format: createFormatter({ locale, timeZone: "UTC" }),
+    };
+  }),
+);
 const active = computeStats(loadFixture("active-year").data, null);
 const quiet = computeStats(loadFixture("quiet-year").data, null);
 const empty = computeStats(loadFixture("empty-year").data, null);
@@ -62,16 +75,18 @@ describe("card look", () => {
       .sort()
       .map((file) => readFileSync(join(dir, file)));
     const cards = (Object.keys(CARD_FORMATS) as CardFormat[]).flatMap((size) =>
-      [active, quiet, empty].flatMap((stats) =>
-        [AVATAR, null].map((image) => (
-          <ShareCard
-            key={size}
-            content={cardContent(stats, t, format)}
-            avatar={image}
-            art={image}
-            format={size}
-          />
-        )),
+      languages.flatMap(({ t, format }) =>
+        [active, quiet, empty].flatMap((stats) =>
+          [AVATAR, null].map((image) => (
+            <ShareCard
+              key={size}
+              content={cardContent(stats, t, format)}
+              avatar={image}
+              art={image}
+              format={size}
+            />
+          )),
+        ),
       ),
     );
     const look = hash(cards, [...fonts, ...pictures]);
@@ -80,20 +95,22 @@ describe("card look", () => {
 
   it("changes only with VS_CARD_VERSION, for the head to head", () => {
     const cards = (Object.keys(VS_FORMATS) as VsFormat[]).flatMap((size) =>
-      [AVATAR, null].map((image) => (
-        <VsShareCard
-          key={size}
-          content={vsCardContent(
-            active,
-            quiet,
-            { left: image, right: image },
-            t,
-            format,
-            "blue",
-          )}
-          format={size}
-        />
-      )),
+      languages.flatMap(({ t, format }) =>
+        [AVATAR, null].map((image) => (
+          <VsShareCard
+            key={size}
+            content={vsCardContent(
+              active,
+              quiet,
+              { left: image, right: image },
+              t,
+              format,
+              "blue",
+            )}
+            format={size}
+          />
+        )),
+      ),
     );
     expectLook("vs", "VS_CARD_VERSION", VS_CARD_VERSION, hash(cards, fonts));
   });

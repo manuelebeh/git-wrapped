@@ -31,7 +31,8 @@
       "git pull *"
     ],
     "filesystem": {
-      "allowRead": ["./.env.example"]
+      "allowRead": ["./.env.example"],
+      "denyWrite": ["./test.sh", "./.codex"]
     },
     "network": {
       "allowLocalBinding": true
