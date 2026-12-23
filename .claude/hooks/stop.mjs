@@ -2,6 +2,7 @@
 // When the agent wants to stop (Claude Code and Codex): runs test.sh if a file changed since the
 // session started or since the last pass. A failure sends the agent back to work once. On the
 // second stop (`stop_hook_active`) it never blocks, so it cannot loop: it warns the user instead.
+// A tool that does not say whether this is a second stop is sent back once until the next pass.
 // `stop.mjs --baseline` runs when a session starts and only records the state of the files.
 
 import { spawnSync } from "node:child_process";
@@ -13,7 +14,9 @@ import { fileURLToPath } from "node:url";
 
 const ROOT = fileURLToPath(new URL("../..", import.meta.url));
 const input = JSON.parse(readFileSync(0, "utf8"));
-const session = String(input.session_id ?? "unknown").replace(/[^\w-]/g, "");
+const session = String(
+  input.session_id ?? input.sessionId ?? input.conversation_id ?? "unknown",
+).replace(/[^\w-]/g, "");
 const dir = join(tmpdir(), "git-wrapped-agent");
 const stateFile = join(
   dir,
@@ -39,9 +42,10 @@ function fingerprint() {
   return hash.digest("hex");
 }
 
+/** `passed`: the files at the start or at the last pass. `sentBack`: since then, once already. */
 function read() {
   try {
-    return readFileSync(stateFile, "utf8");
+    return JSON.parse(readFileSync(stateFile, "utf8"));
   } catch {
     return null;
   }
@@ -50,25 +54,37 @@ function read() {
 function save(value) {
   try {
     mkdirSync(dir, { recursive: true });
-    writeFileSync(stateFile, value);
+    writeFileSync(stateFile, JSON.stringify(value));
+    return true;
   } catch {
     // Without a saved state, the next stop runs the checks again.
+    return false;
   }
 }
 
 const now = fingerprint();
+const state = read();
+/** Whether the tool says that this is a second stop; undefined when it does not say. */
+const told =
+  input.stop_hook_active ??
+  (typeof input.loop_count === "number" ? input.loop_count > 0 : undefined);
 if (process.argv.includes("--baseline")) {
   // Not on resume: files left broken before it must still be checked.
-  if (read() === null) save(now);
-} else if (read() !== now) {
+  if (state === null) save({ passed: now });
+} else if (state?.passed !== now) {
   const { status, stdout, stderr } = spawnSync(join(ROOT, "test.sh"), {
     cwd: ROOT,
     encoding: "utf8",
     maxBuffer: 1e8,
   });
+  // Sent back only when the next stop will know it: from the tool, or from the saved state.
+  const sendBack = () =>
+    told === undefined
+      ? !state?.sentBack && save({ ...state, sentBack: true })
+      : !told;
   if (status === 0) {
-    save(now);
-  } else if (input.stop_hook_active) {
+    save({ passed: now });
+  } else if (!sendBack()) {
     console.log(
       JSON.stringify({
         systemMessage: "./test.sh still fails: this work is not finished.",
