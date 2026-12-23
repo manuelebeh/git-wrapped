@@ -3,6 +3,7 @@ import { ASSET_MARKUP, plain } from "@/components/story/InlineAsset";
 import { COLOURS } from "@/lib/design/chapters";
 import type { PersonaId, WrappedStats } from "@/lib/stats/types";
 import { PERSONA_KEYS } from "../persona/personas";
+import { cardNumber } from "./card-number";
 
 // What the share card shows (US-13, US-14), as plain data: the layout is in ShareCard.tsx.
 // Provisional: the content and the look of the card are to be designed (#43).
@@ -58,14 +59,14 @@ export function cardContent(
 
   const numbers: CardNumber[] = [
     {
-      value: format.number(stats.totals.contributions),
+      value: cardNumber(format, stats.totals.contributions),
       label: t("Card.contributions", { count: stats.totals.contributions }),
     },
   ];
   const streak = stats.rhythm.longestStreak;
   if (streak) {
     numbers.push({
-      value: format.number(streak.days),
+      value: cardNumber(format, streak.days),
       label: t("Card.streak", { count: streak.days }),
     });
   }
