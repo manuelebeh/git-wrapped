@@ -5,7 +5,8 @@
 // the user instead. A tool that does not say whether this is a second stop is sent back once until
 // the next pass. Antigravity ignores a hook that fails: with --antigravity, the agent is sent back
 // by a JSON decision and exit 0.
-// `stop.mjs --baseline` runs when a session starts and only records the state of the files.
+// `stop.mjs --baseline` runs when a session starts and only records the state of the files. In
+// Antigravity it runs before each call to the model, and only the first one records.
 
 import { spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
@@ -74,17 +75,21 @@ function save(value) {
   }
 }
 
-const now = fingerprint();
 const state = read();
+if (process.argv.includes("--baseline")) {
+  // Not on resume, nor later in a session: files left broken before must still be checked.
+  if (state === null && !(input.invocationNum > 0)) {
+    save({ passed: fingerprint() });
+  }
+  process.exit(0);
+}
+const now = fingerprint();
 /** Whether the tool says that this is a second stop; undefined when it does not say. */
 const told =
   input.stop_hook_active ??
   input.continuationActive ??
   (typeof input.loop_count === "number" ? input.loop_count > 0 : undefined);
-if (process.argv.includes("--baseline")) {
-  // Not on resume: files left broken before it must still be checked.
-  if (state === null) save({ passed: now });
-} else if (state?.passed !== now) {
+if (state?.passed !== now) {
   const { status, stdout, stderr } = spawnSync(join(ROOT, "test.sh"), {
     cwd: ROOT,
     encoding: "utf8",

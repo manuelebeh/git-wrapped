@@ -1,6 +1,6 @@
 {
   "git-wrapped": {
-    "SessionStart": [
+    "PreInvocation": [
       {
         "type": "command",
         "command": "node \"$(git rev-parse --show-toplevel)/.claude/hooks/stop.mjs\" --baseline",
