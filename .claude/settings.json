@@ -31,7 +31,8 @@
       "git pull *"
     ],
     "filesystem": {
-      "allowRead": ["./.env.example"]
+      "allowRead": ["./.env.example"],
+      "denyWrite": ["./test.sh", "./.codex", "./.agents/hooks.json"]
     },
     "network": {
       "allowLocalBinding": true
@@ -51,7 +52,7 @@
     ],
     "PreToolUse": [
       {
-        "matcher": "Bash|Read|Edit|Write|NotebookEdit",
+        "matcher": "Bash|Read|Grep|Edit|Write|NotebookEdit",
         "hooks": [
           {
             "type": "command",

@@ -1,0 +1,21 @@
+# What the hooks refuse by reading a command, the system refuses here for scripts too: reading the
+# secret files, changing the checks. Codex ignores this file in a project that is not trusted, or
+# when a session sets --sandbox or sandbox_mode; the hooks remain in the second case.
+default_permissions = "git-wrapped"
+
+[permissions.git-wrapped]
+extends = ":workspace"
+
+[permissions.git-wrapped.filesystem.":workspace_roots"]
+".env" = "deny"
+".env.local" = "deny"
+".env.development" = "deny"
+".env.development.local" = "deny"
+".env.production" = "deny"
+".env.production.local" = "deny"
+".env.test" = "deny"
+".env.test.local" = "deny"
+"test.sh" = "read"
+".claude/hooks" = "read"
+".claude/settings.json" = "read"
+".agents/hooks.json" = "read"

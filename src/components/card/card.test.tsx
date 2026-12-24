@@ -58,6 +58,12 @@ describe("cardContent", () => {
     expect(card.numbers[1].label).toMatch(/d'affilée$/);
   });
 
+  it("separates French thousands with a space the card's fonts have", () => {
+    expect(content(stats("current-year"), "fr").numbers[0].value).toBe(
+      "4\u00a0103",
+    );
+  });
+
   it("says so far for the current year", () => {
     expect(content(stats("current-year")).eyebrow).toMatch(/so far/);
   });
@@ -212,6 +218,18 @@ describe("vsCardContent", () => {
     expect(card.winner).toBe("right");
     const [first, second] = card.score.split(" ")[0].split("–").map(Number);
     expect(first).toBeLessThan(second);
+  });
+
+  it("separates French thousands with a space the card's fonts have", () => {
+    const card = vsCardContent(
+      { ...left, totals: { ...left.totals, commits: 4103 } },
+      right,
+      { left: null, right: null },
+      createTranslator({ locale: "fr", messages: fr }),
+      createFormatter({ locale: "fr" }),
+      "blue",
+    );
+    expect(card.rows[0].left).toBe("4\u00a0103");
   });
 
   it("takes its ink from the sky colour", () => {

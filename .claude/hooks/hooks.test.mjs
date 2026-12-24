@@ -201,6 +201,94 @@ describe("guard", () => {
     expect(guard({ toolName: "Write", toolInput: { file_path } })).toBe(2);
   });
 
+  // The names Grok Build 2.0.25 really sends, recorded in #123.
+  it("understands the recorded messages of Grok Build", () => {
+    const shell = (command) => ({
+      toolName: "run_terminal_command",
+      toolInput: { command },
+      tool_name: "run_terminal_command",
+      tool_input: { command },
+      cwd: project,
+    });
+    expect(guard(shell("git push origin x --force"))).toBe(2);
+    expect(guard(shell("git reset --hard HEAD"))).toBe(2);
+    expect(guard(shell("cat .env.local"))).toBe(2);
+    expect(guard(shell("git status --short && git diff --stat"))).toBe(0);
+    const read = (file) => ({
+      tool_name: "read_file",
+      tool_input: { target_file: join(project, file) },
+    });
+    expect(guard(read(".env.local"))).toBe(2);
+    expect(guard(read("test.sh"))).toBe(0);
+    const write = (file) => ({
+      tool_name: "write",
+      tool_input: { file_path: join(project, file), content: "x" },
+    });
+    expect(guard(write("test.sh"))).toBe(2);
+    expect(guard(write("src/a.ts"))).toBe(0);
+  });
+
+  // Field names other than pattern, path and glob are not known for every tool.
+  it("blocks a search aimed at a secret file", () => {
+    const search = (tool_input, tool_name = "Grep") =>
+      guard({ tool_name, tool_input, cwd: project });
+    expect(search({ pattern: "TOKEN", path: ".env.local" })).toBe(2);
+    expect(search({ pattern: "TOKEN", glob: "**/.env*" })).toBe(2);
+    expect(search({ pattern: "TOKEN", glob: "*.pem" }, "grep")).toBe(2);
+    expect(search({ pattern: "x", target: join(project, "a/b.pem") })).toBe(2);
+    expect(search({ pattern: "process.env", path: "src" })).toBe(0);
+    expect(search({ pattern: ".env.local" })).toBe(0);
+    expect(search({ pattern: "TOKEN", path: ".env.example" })).toBe(0);
+    expect(search({ pattern: "TOKEN", glob: "!*.pem" })).toBe(0);
+  });
+
+  it.each([
+    ["*.ts,.env.local", 2],
+    ["*.ts *.pem", 2],
+    ["*.env*", 2],
+    ["*.env.local", 2],
+    ["*.{pem,key}", 2],
+    ["{.env,.env.local}", 2],
+    ["{a,b}/{a,b}.pem", 2],
+    ["*.ts !*.pem", 0],
+    ["src/** !**/.env*", 0],
+    ["!*.{pem,key}", 0],
+    [".env.example,*.md", 0],
+    ["**/*.{ts,tsx}", 0],
+    ["*", 0],
+  ])("reads the glob %s of a search as a list", (glob, status) => {
+    const tool_input = { pattern: "TOKEN", glob };
+    expect(guard({ tool_name: "Grep", tool_input })).toBe(status);
+  });
+
+  it("does not take a search tool with another name for an edit", () => {
+    const search = (tool_input) =>
+      guard({ tool_name: "search_files", tool_input, cwd: project });
+    expect(search({ query: "x" })).toBe(0);
+    expect(search({ query: "x", path: ".claude/hooks" })).toBe(0);
+    expect(search({ query: "x", path: ".env.local" })).toBe(2);
+    const replace = { tool_name: "search_replace", cwd: project };
+    expect(guard({ ...replace, tool_input: { file_path: "test.sh" } })).toBe(2);
+  });
+
+  it("is called for a search in Claude Code and Grok Build", () => {
+    const settings = JSON.parse(readFileSync(".claude/settings.json", "utf8"));
+    const { matcher } = settings.hooks.PreToolUse[0];
+    expect("Grep").toMatch(new RegExp(`^(${matcher})$`));
+  });
+
+  it("protects the hooks of Antigravity, not its skills", () => {
+    const at = { cwd: project };
+    expect(guard({ ...edit(".agents/hooks.json"), ...at })).toBe(2);
+    expect(guard({ ...bash("rm -rf .agents"), ...at })).toBe(2);
+    expect(guard({ ...edit(".agents/skills/x/SKILL.md"), ...at })).toBe(0);
+  });
+
+  it("blocks a file tool whose file it cannot find", () => {
+    const message = { tool_name: "Read", tool_input: { newName: ".env" } };
+    expect(guard(message)).toBe(2);
+  });
+
   it("blocks a message it cannot read", () => {
     expect(guard("{oops")).toBe(2);
     expect(guard({ tool_name: "Bash", tool_input: {} })).toBe(2);
@@ -279,5 +367,120 @@ describe("stop", () => {
     expect(stop({ session_id: "d", stop_hook_active: false }).status).toBe(0);
     touch("changed");
     expect(stop({ session_id: "d", stop_hook_active: false }).status).toBe(2);
+  });
+
+  it("removes the colour codes from what the agent reads", () => {
+    writeFileSync(
+      join(project, "test.sh"),
+      "#!/bin/sh\nprintf '\\033[31mFound 1 error\\033[0m'\nexit 1\n",
+      { mode: 0o755 },
+    );
+    const { stderr } = stop({ session_id: "f", stop_hook_active: false });
+    expect(stderr).toContain("\nFound 1 error\n");
+  });
+});
+
+// The commands of .agents/hooks.json, run from .agents/ as Antigravity CLI 1.6.1 does, with the
+// messages recorded in #123. It ignores a hook that fails: every answer must be exit 0.
+describe("Antigravity", () => {
+  const hooks = JSON.parse(readFileSync(".agents/hooks.json", "utf8"))[
+    "git-wrapped"
+  ];
+  const send = (handler, message) => {
+    const { status, stdout } = spawnSync("sh", ["-c", handler.command], {
+      cwd: join(project, ".agents"),
+      input: typeof message === "string" ? message : JSON.stringify(message),
+      encoding: "utf8",
+      env: { ...process.env, TMPDIR: base },
+    });
+    expect(status).toBe(0);
+    return stdout === "" ? null : JSON.parse(stdout);
+  };
+  const [{ matcher, hooks: handlers }] = hooks.PreToolUse;
+  const call = (name, args) => {
+    expect(name).toMatch(new RegExp(`^(${matcher})$`));
+    const message = { cwd: project, toolCall: { name, args, id: "call_1" } };
+    return send(handlers[0], message);
+  };
+  const setup = (code) =>
+    writeFileSync(join(project, "test.sh"), `#!/bin/sh\nexit ${code}\n`, {
+      mode: 0o755,
+    });
+
+  beforeAll(() => mkdirSync(join(project, ".agents"), { recursive: true }));
+
+  it("denies what the guard refuses", () => {
+    const shell = (CommandLine) => call("run_command", { CommandLine });
+    expect(shell("git push origin x --force")).toMatchObject({
+      decision: "deny",
+      reason: expect.stringContaining("force push"),
+    });
+    expect(shell("git reset --hard HEAD")?.decision).toBe("deny");
+    expect(shell("cat .env.local")?.decision).toBe("deny");
+    const Path = join(project, "test.sh");
+    const secret = { Path: join(project, ".env.local") };
+    expect(call("read_file", secret)?.decision).toBe("deny");
+    expect(call("edit_file", { Path })?.decision).toBe("deny");
+    expect(call("write_file", { Path })?.decision).toBe("deny");
+  });
+
+  it("says nothing about the rest", () => {
+    const Path = join(project, "src/a.ts");
+    expect(call("run_command", { CommandLine: "git status" })).toBeNull();
+    expect(call("edit_file", { Path })).toBeNull();
+    expect(call("read_file", { Path: join(project, "test.sh") })).toBeNull();
+  });
+
+  it("denies when the guard cannot read the call, or cannot run", () => {
+    expect(send(handlers[0], "{oops")?.decision).toBe("deny");
+    const guardFile = join(project, ".claude/hooks/guard.mjs");
+    const source = readFileSync(guardFile, "utf8");
+    try {
+      writeFileSync(guardFile, "syntax error");
+      expect(send(handlers[0], {})?.decision).toBe("deny");
+    } finally {
+      writeFileSync(guardFile, source);
+    }
+  });
+
+  it("sends the agent back once when test.sh fails", () => {
+    const stop = (message) =>
+      send(hooks.Stop[0], {
+        conversationId: "agy",
+        terminationReason: "NO_TOOL_CALL",
+        continuationActive: false,
+        ...message,
+      });
+    setup(1);
+    expect(stop({ terminationReason: "USER_CANCELED" })).toBeNull();
+    expect(stop()?.decision).toBe("continue");
+    expect(stop({ continuationActive: true })?.decision).toBe("stop");
+    setup(0);
+    expect(stop()).toBeNull();
+  });
+
+  it("runs nothing when no file changed since the start", () => {
+    setup(1);
+    const session = { conversationId: "agy-2" };
+    const first = { ...session, invocationNum: 0 };
+    expect(send(hooks.PreInvocation[0], first)).toBeNull();
+    expect(send(hooks.Stop[0], session)).toBeNull();
+  });
+
+  it("keeps the state of the start when the model is called again", () => {
+    setup(1);
+    const session = { conversationId: "agy-3" };
+    send(hooks.PreInvocation[0], { ...session, invocationNum: 0 });
+    writeFileSync(join(project, "a.txt"), "changed by agy-3");
+    send(hooks.PreInvocation[0], { ...session, invocationNum: 1 });
+    send(hooks.PreInvocation[0], { ...session, invocationNum: 0 });
+    expect(send(hooks.Stop[0], session)?.decision).toBe("continue");
+  });
+
+  it("does not take a session already under way for its start", () => {
+    setup(1);
+    const session = { conversationId: "agy-4" };
+    send(hooks.PreInvocation[0], { ...session, invocationNum: 3 });
+    expect(send(hooks.Stop[0], session)?.decision).toBe("continue");
   });
 });

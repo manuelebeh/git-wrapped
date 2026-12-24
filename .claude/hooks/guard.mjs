@@ -1,6 +1,8 @@
 #!/usr/bin/env node
-// Before a tool runs (Claude Code and Codex): refuses destructive git commands, reads of secret
-// files, and edits of the checks themselves. Exit 2 blocks, and stderr goes to the agent.
+// Before a tool runs (Claude Code, Codex, Grok Build, Antigravity): refuses destructive git
+// commands, reads of secret files, and edits of the checks themselves. Exit 2 blocks, and stderr
+// goes to the agent. Antigravity ignores a hook that fails: with --antigravity, the answer is a
+// JSON decision and exit 0.
 // A guardrail against mistakes, not a security boundary: a script can still get around it.
 
 import { existsSync, readFileSync, realpathSync } from "node:fs";
@@ -28,7 +30,7 @@ export function fromRoot(path, cwd = ROOT) {
 // The checks and the guardrails: only the user changes them. No difference between upper and
 // lower case, like the file system of macOS.
 const PROTECTED =
-  /^(test\.sh|\.claude\/settings\.json|\.claude\/hooks(\/.*)?|\.codex(\/.*)?)$/i;
+  /^(test\.sh|\.claude\/settings\.json|\.claude\/hooks(\/.*)?|\.codex(\/.*)?|\.agents\/hooks\.json)$/i;
 /** What a deletion or a move must not take away: the checks, and every folder above them. */
 const PROTECTED_PATHS = [
   "test.sh",
@@ -36,6 +38,8 @@ const PROTECTED_PATHS = [
   ".claude/settings.json",
   ".claude/hooks",
   ".codex",
+  ".agents",
+  ".agents/hooks.json",
 ].map((path) => join(ROOT, path));
 for (let folder = resolve(ROOT); ; folder = dirname(folder)) {
   PROTECTED_PATHS.push(folder);
@@ -296,18 +300,32 @@ export function checkCommand(line, cwd = ROOT, previous = []) {
   return null;
 }
 
-/** The tool and its input: Grok Build writes some names differently. */
+/** Bash: Claude Code, Codex. Shell: Grok Build's documentation; the next one: what it sends. */
+const COMMAND_TOOLS = new Set([
+  "Bash",
+  "Shell",
+  "run_terminal_command",
+  "run_command", // Antigravity
+]);
+
+/** The tool and its input: Grok Build and Antigravity write the names differently. */
 export function readMessage(message) {
-  const tool = message.tool_name ?? message.toolName;
-  const input = message.tool_input ?? message.toolInput;
+  const tool = message.tool_name ?? message.toolName ?? message.toolCall?.name;
+  const input =
+    message.tool_input ?? message.toolInput ?? message.toolCall?.args;
   if (!tool || !input) throw new Error("no tool or no input");
   return { tool, input, cwd: message.cwd ?? ROOT };
 }
 
-/** Files named by an edit: one path (Claude Code) or a patch (Codex). */
+/** Files a tool names: one path (Claude Code, Grok Build, Antigravity) or a patch (Codex). */
 export function editedFiles(input) {
   const path =
-    input.file_path ?? input.filePath ?? input.notebook_path ?? input.path;
+    input.file_path ??
+    input.filePath ??
+    input.notebook_path ??
+    input.path ??
+    input.target_file ??
+    input.Path;
   if (path) return [path];
   const patch = String(input.command ?? input.patch ?? input.input ?? "");
   return [
@@ -317,16 +335,56 @@ export function editedFiles(input) {
   ].map((match) => match[1].trim());
 }
 
+/** The patterns of a glob field: "*.ts !*.{pem,key}" is *.ts, !*.pem and !*.key. */
+function globs(text) {
+  const braces = (part) => {
+    const group = part.match(/\{([^{}]*)\}/);
+    if (!group) return [part];
+    const before = part.slice(0, group.index);
+    const after = part.slice(group.index + group[0].length);
+    return group[1].split(",").flatMap((one) => braces(before + one + after));
+  };
+  return (text.match(/(?:\{[^{}]*\}|[^\s,{])+/g) ?? []).flatMap(braces);
+}
+
+/**
+ * Whether a search is aimed at a secret file. It cannot see what a search of a folder finds.
+ * Every field counts but the text to find, since not all tools name the path the same way.
+ */
+function searchesSecret(input) {
+  return Object.entries(input)
+    .filter(([key]) => !["pattern", "query", "regex"].includes(key))
+    .flatMap(([key, value]) =>
+      [value]
+        .flat()
+        .filter((text) => typeof text === "string")
+        .flatMap((text) => (/glob/i.test(key) ? globs(text) : [text])),
+    )
+    .filter((text) => !text.startsWith("!"))
+    .some((text) => {
+      // In a glob, unlike in the shell, * also matches a dot at the start: *.env*
+      const name = basename(text).replace(/^\*+(?=\.env)/i, "");
+      return ENV_FILE.test(name) || KEY_FILE.test(name);
+    });
+}
+
 export function check(message) {
   const { tool, input, cwd: from } = readMessage(message);
-  if (tool === "Bash" || tool === "Shell") {
-    const line = Array.isArray(input.command)
-      ? input.command.at(-1)
-      : input.command;
+  if (COMMAND_TOOLS.has(tool)) {
+    const command = input.command ?? input.CommandLine;
+    const line = Array.isArray(command) ? command.at(-1) : command;
     if (typeof line !== "string") throw new Error("no command");
     return checkCommand(line, from);
   }
+  // The name of the search tool of Grok Build is not known; `search_replace` is its edit tool.
+  if (/^(grep|search(?!_replace))/i.test(tool)) {
+    return searchesSecret(input)
+      ? "it searches a secret file (.env, key or certificate)"
+      : null;
+  }
   const files = editedFiles(input);
+  // A name this file does not know. Letting it through turned the guard off, silently (#123).
+  if (files.length === 0) throw new Error(`no file in a call to ${tool}`);
   if (
     files.some((file) =>
       [ENV_FILE, KEY_FILE].some((secret) => secret.test(basename(file))),
@@ -350,9 +408,12 @@ if (real(process.argv[1] ?? "") === real(fileURLToPath(import.meta.url))) {
     reason = `the guard could not read the call (${error})`;
   }
   if (reason) {
-    console.error(
-      `Blocked by .claude/hooks/guard.mjs: ${reason}. Do not work around it: ask the user to do it.`,
-    );
-    process.exit(2);
+    const text = `Blocked by .claude/hooks/guard.mjs: ${reason}. Do not work around it: ask the user to do it.`;
+    if (process.argv.includes("--antigravity")) {
+      console.log(JSON.stringify({ decision: "deny", reason: text }));
+    } else {
+      console.error(text);
+      process.exit(2);
+    }
   }
 }
