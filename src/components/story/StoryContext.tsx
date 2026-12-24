@@ -7,6 +7,8 @@ export interface StoryPlayback {
   playing: boolean;
   /** prefers-reduced-motion: no movement, no count, no auto-advance. */
   reduced: boolean;
+  /** Pauses the story, for a slide the visitor is working with. */
+  pause?: () => void;
 }
 
 export const StoryContext = createContext<StoryPlayback>({

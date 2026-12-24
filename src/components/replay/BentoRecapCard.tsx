@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { type CSSProperties, useEffect, useRef, useState } from "react";
 import { CopilotSky, type SkyLook } from "@/components/backdrop/CopilotSky";
 import {
   type AssetIcon,
@@ -28,7 +28,8 @@ const SCENE_CLASS: Record<RecapSize, string> = {
  * decorations inside (the label pill, the inner frame, the divider) draw their hairline
  * borders. Awake (hover or a tap), the card fills: its mini sky fades in, its 3D solid rises, the
  * rim lights up and the hairlines melt away. Waking is decoration only, so the card is not a tab
- * stop: its text is read in order like the rest of the page.
+ * stop: its text is read in order like the rest of the page. `alwaysLit` (the recap on a phone)
+ * shows the sky without being woken, while the card is on screen; a tap still raises the solid.
  */
 export function BentoRecapCard({
   card,
@@ -38,6 +39,7 @@ export function BentoRecapCard({
   awake,
   scene,
   reduced,
+  alwaysLit = false,
   onWake,
   onSleep,
 }: {
@@ -49,19 +51,39 @@ export function BentoRecapCard({
   /** The solid shown while awake. */
   scene?: SceneName;
   reduced: boolean;
+  alwaysLit?: boolean;
   onWake: () => void;
   onSleep: () => void;
 }) {
-  // The sky mounts the first time the card wakes, then only fades in and out.
+  // Off screen, a lit card stops drawing its sky.
+  const root = useRef<HTMLElement>(null);
+  const [onScreen, setOnScreen] = useState(false);
+  useEffect(() => {
+    if (!alwaysLit || !root.current) return;
+    const observer = new IntersectionObserver(([entry]) =>
+      setOnScreen(entry.isIntersecting),
+    );
+    observer.observe(root.current);
+    return () => observer.disconnect();
+  }, [alwaysLit]);
+  const lit = awake || (alwaysLit && onScreen);
+  // The sky mounts the first time the card is lit, then only fades in and out.
   const [skyMounted, setSkyMounted] = useState(false);
-  if (awake && !skyMounted) setSkyMounted(true);
+  if (lit && !skyMounted) setSkyMounted(true);
   const withScene = awake && scene;
 
   return (
+    // biome-ignore lint/a11y/useKeyWithClickEvents: waking is decoration only
     <article
+      ref={root}
       data-chapter={card.chapter}
-      data-awake={awake || undefined}
-      onPointerEnter={onWake}
+      data-size={card.size}
+      data-awake={lit || undefined}
+      // On a lit card a swipe starts with a pointer too: only a tap raises the solid.
+      onPointerEnter={(event) => {
+        if (!alwaysLit || event.pointerType !== "touch") onWake();
+      }}
+      onClick={alwaysLit ? onWake : undefined}
       onPointerLeave={(event) => {
         // A lifted finger leaves at once: a tapped card stays awake.
         if (event.pointerType === "touch") return;
@@ -69,7 +91,7 @@ export function BentoRecapCard({
       }}
       className={`recap-card group relative overflow-hidden rounded-3xl p-px transition-transform duration-300 hover:-translate-y-1 motion-reduce:hover:translate-y-0 ${SIZE_CLASS[card.size]}`}
     >
-      <div className="relative flex h-full flex-col overflow-hidden rounded-[calc(1.5rem-1px)] bg-ground p-6">
+      <div className="recap-face relative flex h-full flex-col overflow-hidden rounded-[calc(1.5rem-1px)] bg-ground p-6">
         {skyMounted ? (
           <div
             aria-hidden="true"
@@ -79,7 +101,7 @@ export function BentoRecapCard({
               sky={look.sky}
               hue={look.hue}
               grain={false}
-              paused={reduced || !awake}
+              paused={reduced || !lit}
             />
             <span className="absolute inset-0 bg-[linear-gradient(180deg,rgb(10_11_30/0.55),transparent_55%)]" />
           </div>
@@ -111,7 +133,16 @@ export function BentoRecapCard({
           </span>
         </p>
         <p
-          className={`type-display relative mt-3 text-balance text-white ${
+          // On a phone's square tile the value is sized to its longest word (globals.css).
+          data-long={card.value.length > 24 || undefined}
+          style={
+            {
+              "--chars": Math.max(
+                ...card.value.split(/\s+/).map((word) => word.length),
+              ),
+            } as CSSProperties
+          }
+          className={`recap-value type-display relative mt-3 text-balance text-white ${
             card.size === "hero"
               ? "text-[clamp(3.2rem,8vw,6.5rem)] leading-none"
               : "text-[clamp(1.6rem,3vw,2.4rem)] leading-tight"

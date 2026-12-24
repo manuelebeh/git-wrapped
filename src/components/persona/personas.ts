@@ -1,3 +1,4 @@
+import type { createFormatter } from "next-intl";
 import type { Key } from "@/lib/design/chapters";
 import type { Persona, PersonaId, WrappedStats } from "@/lib/stats/types";
 
@@ -64,4 +65,29 @@ export function personaNumber(
     default:
       return { kind: "count", value: persona.value };
   }
+}
+
+/** The values the persona's message takes (`Slides.persona.lines.*`), for the user's locale. */
+export function personaLineValues(
+  persona: Persona,
+  stats: WrappedStats,
+  format: Pick<ReturnType<typeof createFormatter>, "number" | "dateTime">,
+) {
+  const number = personaNumber(persona, stats);
+  return {
+    value:
+      number.kind === "percent"
+        ? format.number(number.value, { style: "percent" })
+        : format.number(number.value, { maximumFractionDigits: 1 }),
+    count: number.value,
+    month:
+      number.kind === "percent" && number.month !== undefined
+        ? format.dateTime(new Date(Date.UTC(stats.year, number.month, 1)), {
+            month: "long",
+            timeZone: "UTC",
+          })
+        : "",
+    previous: stats.year - 1,
+    progress: stats.inProgress ? "yes" : "no",
+  };
 }

@@ -189,12 +189,13 @@
       "private": "Tu codes dans des repos privés ? Active « Include private contributions on my profile » dans tes réglages GitHub pour les compter."
     },
     "summary": {
-      "headline": "{progress, select, yes {Ton {year} jusqu'ici, en une carte} other {Ton {year} en une carte}}",
-      "label": "{progress, select, yes {Ton {year} jusqu'ici en une carte, à partager.} other {Ton {year} en une carte, à partager.}}",
+      "label": "{progress, select, yes {Ton {year} jusqu'ici en cartes, à partager.} other {Ton {year} en cartes, à partager.}}",
       "share": "Partager",
       "copy": "Copier le lien",
       "copied": "Lien copié",
-      "download": "Télécharger l'image"
+      "download": "Télécharger",
+      "cards": "Tes cartes",
+      "card": "Carte {current} sur {total}"
     }
   },
   "Card": {
@@ -202,7 +203,27 @@
     "persona": "Persona de dev",
     "contributions": "{count, plural, one {contribution} other {contributions}}",
     "streak": "{count, plural, one {jour d'affilée} other {jours d'affilée}}",
-    "language": "langage préféré"
+    "commits": "{count, plural, one {commit} other {commits}}",
+    "pullRequests": "{count, plural, one {pull request} other {pull requests}}",
+    "reviews": "{count, plural, one {revue de code} other {revues de code}}",
+    "stars": "{count, plural, one {étoile au total, dépôts phares} other {étoiles au total, dépôts phares}}",
+    "activeDays": "{count, plural, one {jour actif} other {jours actifs}}",
+    "issues": "{count, plural, one {issue} other {issues}}",
+    "busiestMonth": "mois le plus actif",
+    "busiestDay": "jour préféré",
+    "titles": {
+      "year": "Ton année en code",
+      "highlights": "Tes temps forts",
+      "persona": "Toi, côté code"
+    },
+    "topLanguages": "Top langages",
+    "topRepositories": "Top dépôts",
+    "favouriteRepository": "Dépôt préféré",
+    "favouriteDay": "Jour préféré",
+    "days": "{count, plural, one {# jour} other {# jours}}",
+    "starsLabel": "Étoiles",
+    "starsNote": "Dépôts phares, au total",
+    "why": "En une phrase"
   },
   "Replay": {
     "home": "Accueil",

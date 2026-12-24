@@ -7,6 +7,7 @@ import {
   type MouseEvent,
   type PointerEvent,
   type ReactNode,
+  useCallback,
   useEffect,
   useReducer,
   useRef,
@@ -49,7 +50,10 @@ export type ArtKind = "ripples" | "rings" | "blobs" | "cells";
 /** A press longer than this is a hold (pause), not a tap. */
 const HOLD_MS = 250;
 
-const INTERACTIVE = "a, button, input, select, textarea, [role='button']";
+// A fieldset too: a tap between two of its buttons must not move the story. Likewise
+// [data-interactive], on what is swiped or scrolled inside a slide.
+const INTERACTIVE =
+  "a, button, input, select, textarea, fieldset, [role='button'], [data-interactive]";
 
 // Story engine (US-03, docs/design.md §4 and §6): slides, progress bar, tap / keyboard
 // navigation, hold or Space to pause, vertical push between slides.
@@ -76,6 +80,7 @@ export function Story({
     initialStoryState,
   );
   const playing = isPlaying(state);
+  const pause = useCallback(() => dispatch({ type: "pause" }), []);
   useEffect(() => {
     if (state.finished) onFinished?.();
   }, [state.finished, onFinished]);
@@ -125,6 +130,11 @@ export function Story({
         sound.setEnabled(!sound.enabled());
         return;
       }
+      // Inside a part that is swiped, the arrows scroll it.
+      const swiped = (event.target as Element | null)?.closest?.(
+        "[data-interactive]",
+      );
+      if (swiped && event.key.startsWith("Arrow")) return;
       if (event.key === "ArrowRight") dispatch({ type: "next" });
       else if (event.key === "ArrowLeft") dispatch({ type: "previous" });
       else if (event.key === " ") {
@@ -173,7 +183,7 @@ export function Story({
   });
 
   return (
-    <StoryContext.Provider value={{ playing, reduced }}>
+    <StoryContext.Provider value={{ playing, reduced, pause }}>
       <MotionConfig reducedMotion="user">
         <StoryAmbient
           look={look}

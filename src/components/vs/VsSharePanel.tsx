@@ -2,12 +2,13 @@
 
 import { useLocale, useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
-import { HUE_INK, type VsFormat } from "@/components/card/vs-content";
+import { HuePicker } from "@/components/card/HuePicker";
+import type { VsFormat } from "@/components/card/vs-content";
 import { vsCardPath } from "@/components/card/vs-url";
 import { ImageLens } from "@/components/intro/ImageLens";
 import type { Locale } from "@/i18n/routing";
 import { localizedPath } from "@/i18n/seo";
-import { SKY_HUES, type SkyHue } from "@/lib/design/sky";
+import type { SkyHue } from "@/lib/design/sky";
 
 const FORMATS: { id: VsFormat; ratio: number; size: string }[] = [
   { id: "story", ratio: 9 / 16, size: "9:16 · 1080×1920" },
@@ -142,26 +143,7 @@ export function VsSharePanel({
         />
       </div>
 
-      <fieldset className="flex min-w-0 flex-wrap justify-center gap-3">
-        <legend className="sr-only">{t("hueLabel")}</legend>
-        {SKY_HUES.map((option) => (
-          <button
-            key={option}
-            type="button"
-            aria-pressed={hue === option}
-            aria-label={t(`hue.${option}`)}
-            onClick={() => setHue(option)}
-            className={`size-9 rounded-full ring-offset-2 ring-offset-ground transition focus-visible:outline-2 focus-visible:outline-white ${
-              hue === option
-                ? "scale-110 ring-2 ring-white"
-                : "ring-1 ring-white/30"
-            }`}
-            style={{
-              backgroundImage: `radial-gradient(circle at 30% 28%, rgba(255,255,255,0.55), ${HUE_INK[option]} 60%)`,
-            }}
-          />
-        ))}
-      </fieldset>
+      <HuePicker value={hue} onChange={setHue} />
 
       <fieldset className="grid min-w-0 grid-cols-3 gap-2">
         <legend className="sr-only">{t("formatLabel")}</legend>

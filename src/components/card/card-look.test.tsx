@@ -9,10 +9,13 @@ import {
 import type { ReactNode } from "react";
 import { describe, expect, it } from "vitest";
 import { routing } from "@/i18n/routing";
+import { SKY_HUES } from "@/lib/design/sky";
 import { loadFixture } from "@/lib/github/__fixtures__";
 import { computeStats } from "@/lib/stats/compute";
+import { backgroundPixels } from "./card-background";
 import { cardContent } from "./card-content";
 import looks from "./card-look.json";
+import { CARD_KINDS } from "./card-url";
 import { CARD_VERSION, VS_CARD_VERSION } from "./card-version";
 import { CARD_FONTS } from "./fonts";
 import { CARD_FORMATS, type CardFormat, ShareCard, unfold } from "./ShareCard";
@@ -79,19 +82,34 @@ describe("card look", () => {
     const cards = (Object.keys(CARD_FORMATS) as CardFormat[]).flatMap((size) =>
       languages.flatMap(({ t, format }) =>
         [active, busy, quiet, empty].flatMap((stats) =>
-          [AVATAR, null].map((image) => (
-            <ShareCard
-              key={size}
-              content={cardContent(stats, t, format)}
-              avatar={image}
-              art={image}
-              format={size}
-            />
-          )),
+          [AVATAR, null].flatMap((image) =>
+            // Only the story format has several cards.
+            (size === "story" ? CARD_KINDS : CARD_KINDS.slice(0, 1)).map(
+              (card) => (
+                <ShareCard
+                  key={card}
+                  content={cardContent(stats, t, format)}
+                  avatar={image}
+                  art={image}
+                  background={image}
+                  hue="violet"
+                  format={size}
+                  card={card}
+                  site="git-wrapped.example"
+                />
+              ),
+            ),
+          ),
         ),
       ),
     );
-    const look = hash(cards, [...fonts, ...pictures]);
+    // The backgrounds, as pixels: a compressed file could differ between zlib versions.
+    const skies = SKY_HUES.flatMap((hue) => [
+      backgroundPixels(hue, 54, 96),
+      backgroundPixels(hue, 96, 50),
+      backgroundPixels(hue, 54, 49, true),
+    ]);
+    const look = hash(cards, [...fonts, ...pictures, ...skies]);
     expectLook("card", "CARD_VERSION", CARD_VERSION, look);
   });
 

@@ -1,6 +1,6 @@
 import { getFormatter, getTranslations } from "next-intl/server";
 import { PersonaReveal } from "@/components/persona/PersonaReveal";
-import { PERSONA_KEYS, personaNumber } from "@/components/persona/personas";
+import { PERSONA_KEYS, personaLineValues } from "@/components/persona/personas";
 import { displaySize } from "@/lib/design/fit";
 import type { RawGitHubData } from "@/lib/github/types";
 import type { WrappedStats } from "@/lib/stats/types";
@@ -30,21 +30,6 @@ export async function personaSlide(
         {(sampled) => {
           const persona = sampled.persona;
           if (!persona) return null;
-          const number = personaNumber(persona, sampled);
-          const value =
-            number.kind === "percent"
-              ? format.number(number.value, { style: "percent" })
-              : format.number(number.value, { maximumFractionDigits: 1 });
-          const month =
-            number.kind === "percent" && number.month !== undefined
-              ? format.dateTime(
-                  new Date(Date.UTC(sampled.year, number.month, 1)),
-                  {
-                    month: "long",
-                    timeZone: "UTC",
-                  },
-                )
-              : "";
           const name = t(`names.${persona.id}`);
           const longestWord = Math.max(
             ...name.split(/\s+/).map((w) => w.length),
@@ -57,11 +42,7 @@ export async function personaSlide(
               name={name}
               nameSize={displaySize(longestWord, 13)}
               line={t.rich(`lines.${persona.id}`, {
-                value,
-                count: number.value,
-                month,
-                previous: sampled.year - 1,
-                progress,
+                ...personaLineValues(persona, sampled, format),
                 data: (chunks) => <Data>{chunks}</Data>,
               })}
             />

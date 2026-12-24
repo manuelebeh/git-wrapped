@@ -22,7 +22,8 @@ async function downloadAvatar(url: string): Promise<string | null> {
     if (avatar.protocol !== "https:" || avatar.hostname !== AVATAR_HOST) {
       return null;
     }
-    avatar.searchParams.set("s", "240");
+    // Large enough for the picture of the share card (design §13), about 700 px wide.
+    avatar.searchParams.set("s", "460");
     const response = await fetch(avatar, { signal: AbortSignal.timeout(3000) });
     if (!response.ok) return null;
     const type = response.headers.get("content-type") ?? "image/png";

@@ -650,6 +650,90 @@ body {
   }
 }
 
+/* The recap on a phone (docs/design.md §10): two rows swiped from left to right, every card
+   already in colour, as there is no pointer to wake it. */
+@media (max-width: 639px) {
+  .recap-rail {
+    --tile: min(62vw, 16rem);
+    grid-template-columns: none;
+    grid-template-rows: repeat(2, var(--tile));
+    grid-auto-columns: var(--tile);
+    grid-auto-flow: column dense;
+    gap: 0.75rem;
+    margin-inline: -1.25rem;
+    padding: 0.5rem 1.25rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 1.25rem;
+    scrollbar-width: none;
+  }
+  .recap-rail > .recap-card {
+    grid-column: auto;
+    grid-row: auto;
+    min-height: 0;
+    scroll-snap-align: start;
+  }
+  .recap-rail > .recap-card[data-size="hero"] {
+    grid-row: span 2;
+  }
+  /* The scroller would cut the halo into a straight edge: the rim alone lights up. */
+  .recap-rail > .recap-card[data-awake] {
+    box-shadow: none;
+  }
+  .recap-rail .recap-face {
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    text-align: center;
+    container-type: inline-size;
+  }
+  .recap-rail .recap-face > p {
+    align-self: center;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+  /* A square tile: the value shrinks so that its longest word fits. */
+  .recap-rail .recap-face > .recap-value {
+    font-size: clamp(1rem, 100cqw / (var(--chars) * 0.75), 1.6rem);
+    line-height: 1.15;
+  }
+  .recap-rail [data-size="hero"] .recap-face > .recap-value {
+    font-size: clamp(1rem, 100cqw / (var(--chars) * 0.75), 3.2rem);
+  }
+  .recap-rail .recap-face > .recap-value[data-long] {
+    font-size: 1.15rem;
+  }
+  .recap-rail .recap-face > .recap-decor-rule {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 4;
+    overflow: hidden;
+    margin-top: 0.5rem;
+    border-top-width: 0;
+    padding-top: 0;
+  }
+  /* The dark middle the text sits on; the colour stays at the edges. */
+  .recap-rail .recap-sky::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(closest-side, rgb(10 11 30 / 0.7), transparent);
+  }
+}
+/* The planet and spotlight skies hold still elsewhere: here every card on screen moves. */
+@media (max-width: 639px) and (prefers-reduced-motion: no-preference) {
+  .recap-rail .copilot-sky[data-sky="planet"]:not([data-paused]) .sky-planet,
+  .recap-rail .copilot-sky[data-sky="spotlight"]:not([data-paused]) .sky-glow {
+    animation: sky-breathe 6s ease-in-out infinite alternate;
+  }
+}
+/* A narrow window with a mouse keeps a bar to drag. */
+@media (max-width: 639px) and (hover: hover) and (pointer: fine) {
+  .recap-rail {
+    scrollbar-width: thin;
+  }
+}
+
 /* Inline assets (InlineAsset.tsx): a lacquered pill or orb in the line of text, carrying an
    Octicon. Gradient, a top highlight and a soft glow of its own hue; pops in once. */
 .inline-asset {

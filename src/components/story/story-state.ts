@@ -20,6 +20,7 @@ export type StoryAction =
   /** The current slide's reading time is over. */
   | { type: "ended" }
   | { type: "toggle-pause" }
+  | { type: "pause" }
   | { type: "hold"; holding: boolean }
   | { type: "visibility"; hidden: boolean };
 
@@ -58,6 +59,8 @@ export function storyReducer(
     case "ended":
       if (state.index < state.total - 1) return goTo(state, state.index + 1);
       return state.finished ? state : { ...state, finished: true };
+    case "pause":
+      return state.paused ? state : { ...state, paused: true };
     case "toggle-pause":
       return { ...state, paused: !state.paused };
     case "hold":

@@ -1,6 +1,6 @@
 # Design
 
-The look and motion of the story and the share card. Values here are the source of the design tokens (`src/app/globals.css`); change them here first.
+The look and motion of the story and the share cards. Values here are the source of the design tokens (`src/app/globals.css`); change them here first.
 
 The art direction follows GitHub's own visual language: the 3D poster solids of GitHub Universe, the night-blue Copilot sky, and Copilot-style bento cards for the recap. The shapes, palettes and compositions are our own, drawn in code; no artwork, logo or mascot is taken from GitHub's material.
 
@@ -31,7 +31,7 @@ A "syntax highlighting" palette on a night-blue ground, under a Copilot-blue sky
 - Green is kept to a minimum: the Activity chapter glows lilac-blue, not green.
 - Text on a `key` fill (a pill, a bar) is `ground`.
 - The sky has four tokens, `sky-1` to `sky-4` (indigo, violet-blue, Copilot blue, aurora green). Each key also has a `ramp` of 6 colours, used only by art (the opening sequence). A ramp never runs through its key's hue only: a green chapter glows with blue and gold at its cores, so slides do not look monochrome.
-- The persona slide and the share card take the persona's own key (US-12): one of the four chapter keys, or `lilac` or `coral`, which are never a chapter's key. It is set with `data-key` and listed in `src/components/persona/personas.ts`. It is the only slide whose colour depends on the data.
+- The persona slide takes the persona's own key (US-12; the share cards take the colour the user picks, §13): one of the four chapter keys, or `lilac` or `coral`, which are never a chapter's key. It is set with `data-key` and listed in `src/components/persona/personas.ts`. It is the only slide whose colour depends on the data.
 - Two keys never share a slide. Data charts (heatmap, hours, languages) use shades of the slide's key, from 20% to 100%.
 
 ## 3. Type
@@ -68,7 +68,7 @@ Mona Sans is the primary face. Archivo and Geist stay on the page as fallbacks a
 - Each slide has its own look (`story-scenes.ts`: sky, hue, composition), and consecutive slides never share one, so the story moves through several colours.
 - In the story the `planet` sky starts its horizon lower (`STORY_HORIZON`, 72 % of the frame instead of 60 %): the bright line would otherwise cross the last line of text and read as a strikethrough.
 - On desktop the ground around the frame is the same sky, blurred and dimmed, so the frame reads as a window onto it. The keys (← → space) sit in a glass pill under the frame.
-- The recap's cards each get a small sky of their own, in turn, but only while awake (§7).
+- The recap's cards each get a small sky of their own, in turn, while awake, or all of them on a phone (§10).
 
 **Inline assets** (`src/components/story/InlineAsset.tsx`): small lacquered pills and orbs carrying a GitHub Octicon (or a glowing `{ }`), the height of a capital, set inside a sentence like Universe's titles. Messages place them with empty tags (`<code></code>`, `<repo></repo>`…), so each language puts them where its sentence wants them. They also mark the rows of lists and the labels of the recap's cards. Decorative: hidden from screen readers.
 
@@ -84,7 +84,7 @@ Mona Sans is the primary face. Archivo and Geist stay on the page as fallbacks a
 - The opening title card rings the user's name with solids that burst out of the centre and settle.
 - The landing has a hero composition around the story preview; the persona slide has one composition per persona; the recap's key cards carry one solid each. A recap card is a dark glass at rest and wakes when hovered or tapped (below).
 - **Grain:** fine monochrome noise over the sky, re-rolled about 12 times a second, overlay blend, low strength. Never over the avatar.
-- The share card (next/og) cannot draw 3D: it shows the persona's 3D composition as a picture drawn ahead of time (`src/components/card/persona/*.png`, from `scenes.ts`; re-render them when a persona scene changes; the SVG shapes stand in if a file is missing), on the night sky drawn as two glows (Copilot blue from the top, the persona's key from below). Its text follows §2: white, with the light words at 55%; only the shapes and the glow take the key.
+- The share card (next/og) cannot draw 3D: it shows the persona's 3D composition as a picture drawn ahead of time (`src/components/card/persona/*.png`, from `scenes.ts`; re-render them when a persona scene changes; the SVG shapes stand in if a file is missing), over a sky seen through the edge lens (§13). Its text follows §2: white, with the light words at 55%.
 
 ## 6. Motion
 
@@ -129,7 +129,7 @@ Motion uses the `motion` package. Every slide plays in the same order:
 | 11  | Origin       | —     | You      | Reveal: the first public repository and its date (S-26)                        |
 | 12  | Trophies     | —     | You      | Two-column grid of up to 6 GitHub achievements (S-25)                          |
 | 13  | Persona      | US-12 | You      | Reveal: name, pop shapes, one line                                             |
-| 14  | Summary      | US-13 | You      | Share card and share buttons                                                   |
+| 14  | Summary      | US-13 | You      | The share cards, swiped from left to right, and the share buttons              |
 
 A slide with nothing to show is left out.
 
@@ -168,6 +168,7 @@ The recap after the story, and the profile details of the head to head (§11), u
 - **At rest:** the card is plain `ground`. Only its rim shines (a still highlight, never animated) and the decorations inside it, the label pill, the inner frame and the divider above the detail, draw a hairline border. No sky, no solid.
 - **Awake** (pointer on it, a tap): the mini sky fades in over 500 ms, a 3D solid rises in the card's corner (the card's own composition, or a random one), the rim lights up in the chapter key and the hairlines melt away. One card is awake at a time. The sky mounts the first time a card wakes and the solid only while it is awake, so a page holds at most one WebGL context for its cards. Waking is decoration: a card is not a tab stop, its text is read in order.
 - `prefers-reduced-motion`: nothing fades; the solid is drawn once in its final pose.
+- **On a phone** (the recap only, under 640 px): two rows of square tiles swiped from left to right, the contributions tile spanning both, contents centred. There is no pointer to wake a card with, so every card on screen shows its moving sky at once, over a darker middle; its halo is left out (the scroller would cut it), and a tap still raises a solid. A tile's value shrinks so that its longest word fits, and its detail stops at 4 lines; with a mouse (a narrow window) the scroll bar shows. A touch screen wider than that keeps the bento, with every card lit. Provisional look, for JP to review.
 
 ## 11. Head to head
 
@@ -208,3 +209,32 @@ A disc notched by a tilted bookmark. The shape is the designer's and is used as 
 "Once per visit" is a flag in the tab's `sessionStorage`, read before the first paint; it holds no data about the visitor.
 
 The 3D shapes are extruded from the flat paths, with no bevel, so the outline is the designer's. A click or a key ends the opening at once. With `prefers-reduced-motion`, without scripts or without WebGL, there is none. **Trade-off:** the title is painted about 3 s after the page, which raises the landing's LCP.
+
+## 13. Share cards
+
+Up to three cards per Wrapped (US-13, US-14) in the story format, and one picture for link previews, drawn by next/og (`src/components/card/ShareCard.tsx`, content in `card-content.ts`). Provisional look, for JP to review.
+
+**The three cards**, swiped from left to right under the card's title (`CardCarousel`): one in the middle, the edges of its neighbours dimmed beside it, a dot each. The page after the story shows them side by side on a wide screen. Share, download and the colour apply to the card in the middle.
+
+| Card (`?card=`) | Title               | Picture                                 | Below it                                                                                                                                                  |
+| --------------- | ------------------- | --------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `year`          | Your year in code   | The avatar, or the persona's 3D picture | Top 5 languages and top 5 repositories, ranked; contributions, commits                                                                                    |
+| `highlights`    | Your highlights     | The year by month, four across          | Favourite repository across both columns (its commits), longest streak (its dates), busiest month (its contributions), favourite weekday, active days     |
+| `persona`       | You, as a developer | The persona's 3D picture, in a disc     | The persona's name across both columns; up to 2 of pull requests, reviews, stars on the top repositories (all-time, S-27), issues; the persona's sentence |
+
+A value with nothing behind it is left out. The highlights card needs two of its first four facts. Repositories are named without their owner, unless two of them share a name.
+
+**One layout** (1080 × 1920): the picture (820 high) on the background; below, on the plain ground, the login and the year ("2025 in code", "… so far" for the current year), then the information in two columns (a small label at 55% over a large white value, and a note; a single long name shrinks to 48, then is cut with "…"); at the foot, the logo and the site's host. Margins 80.
+
+**Background** (`card-background.ts`): one of the five sky hues (§5), with arcs falling from the top and rising from the bottom, seen through the strong edge lens of the opening sequence (§9, `LENS_STRONG`). next/og runs no shader, so the picture is computed pixel by pixel at half size and stretched. **Only the background is distorted:** every word, number and chart is drawn on top of it, or below it. On the story cards it covers the top 980 px, brighter and with no calm middle, and fades into the ground before the text. On the link preview it covers the whole picture and its middle stays dark, so that white text keeps 7:1 (`card-background.test.ts`).
+
+**Colour choice:** `violet`, `blue`, `magenta`, `teal` or `ember`, picked for each card (`HuePicker`, the dots of §11). The cards start in `violet` (pink into blue), `ember` and `teal`. The choice is kept from the story to the page after it, and touching the cards or the dots pauses the story. The URLs are `…/story?card=…&hue=…&v=…` and `…/link?hue=…&v=…`; any other query string is redirected to the canonical one. A shared link's preview is in `violet`.
+
+**Two assets** at most on a card: its picture (or the chart) and the logo (§12).
+
+**Link preview** (`og:image`, 1200 × 630): the persona on the left (picture 300, name up to 72) on dark glass, and a column of 736 on the right: a header (avatar, login, year, logo), the contributions up to 112, up to 6 tiles in 3 columns (the first that are not zero of commits, pull requests, longest streak, busiest month, stars, reviews, active days, busiest weekday, issues) and the year's grid (cells 10, gap 3). Margin 40.
+
+- **Type:** Mona Sans, from static files: 900 for the numbers, the persona name, the headline and "Git Wrapped", 700 for the login, the ranked names and the persona's sentence, 400 for the rest. Names and numbers shrink until their longest word fits; a ranked name too long for its column is cut with "…".
+- **Colour:** text is white, labels and notes at 55%. The hue's ink colours only the year's grid.
+- **Empty year** (US-14): a single card, with no picture or numbers. The headline of the "quiet year" slide sits under the background (88).
+- **No Wrapped to show** (unknown user, error, rate limit): "Git Wrapped" at 120 over the landing's title at 48, centred, on `ground` under a blue and a `pink` glow.
