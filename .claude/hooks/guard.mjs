@@ -335,6 +335,39 @@ export function editedFiles(input) {
   ].map((match) => match[1].trim());
 }
 
+/** The patterns of a glob field: "*.ts !*.{pem,key}" is *.ts, !*.pem and !*.key. */
+function globs(text) {
+  const braces = (part) => {
+    const group = part.match(/\{([^{}]*)\}/);
+    if (!group) return [part];
+    const before = part.slice(0, group.index);
+    const after = part.slice(group.index + group[0].length);
+    return group[1].split(",").flatMap((one) => braces(before + one + after));
+  };
+  return (text.match(/(?:\{[^{}]*\}|[^\s,{])+/g) ?? []).flatMap(braces);
+}
+
+/**
+ * Whether a search is aimed at a secret file. It cannot see what a search of a folder finds.
+ * Every field counts but the text to find, since not all tools name the path the same way.
+ */
+function searchesSecret(input) {
+  return Object.entries(input)
+    .filter(([key]) => !["pattern", "query", "regex"].includes(key))
+    .flatMap(([key, value]) =>
+      [value]
+        .flat()
+        .filter((text) => typeof text === "string")
+        .flatMap((text) => (/glob/i.test(key) ? globs(text) : [text])),
+    )
+    .filter((text) => !text.startsWith("!"))
+    .some((text) => {
+      // In a glob, unlike in the shell, * also matches a dot at the start: *.env*
+      const name = basename(text).replace(/^\*+(?=\.env)/i, "");
+      return ENV_FILE.test(name) || KEY_FILE.test(name);
+    });
+}
+
 export function check(message) {
   const { tool, input, cwd: from } = readMessage(message);
   if (COMMAND_TOOLS.has(tool)) {
@@ -342,6 +375,12 @@ export function check(message) {
     const line = Array.isArray(command) ? command.at(-1) : command;
     if (typeof line !== "string") throw new Error("no command");
     return checkCommand(line, from);
+  }
+  // The name of the search tool of Grok Build is not known; `search_replace` is its edit tool.
+  if (/^(grep|search(?!_replace))/i.test(tool)) {
+    return searchesSecret(input)
+      ? "it searches a secret file (.env, key or certificate)"
+      : null;
   }
   const files = editedFiles(input);
   // A name this file does not know. Letting it through turned the guard off, silently (#123).

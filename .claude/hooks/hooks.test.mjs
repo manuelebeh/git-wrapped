@@ -228,6 +228,55 @@ describe("guard", () => {
     expect(guard(write("src/a.ts"))).toBe(0);
   });
 
+  // Field names other than pattern, path and glob are not known for every tool.
+  it("blocks a search aimed at a secret file", () => {
+    const search = (tool_input, tool_name = "Grep") =>
+      guard({ tool_name, tool_input, cwd: project });
+    expect(search({ pattern: "TOKEN", path: ".env.local" })).toBe(2);
+    expect(search({ pattern: "TOKEN", glob: "**/.env*" })).toBe(2);
+    expect(search({ pattern: "TOKEN", glob: "*.pem" }, "grep")).toBe(2);
+    expect(search({ pattern: "x", target: join(project, "a/b.pem") })).toBe(2);
+    expect(search({ pattern: "process.env", path: "src" })).toBe(0);
+    expect(search({ pattern: ".env.local" })).toBe(0);
+    expect(search({ pattern: "TOKEN", path: ".env.example" })).toBe(0);
+    expect(search({ pattern: "TOKEN", glob: "!*.pem" })).toBe(0);
+  });
+
+  it.each([
+    ["*.ts,.env.local", 2],
+    ["*.ts *.pem", 2],
+    ["*.env*", 2],
+    ["*.env.local", 2],
+    ["*.{pem,key}", 2],
+    ["{.env,.env.local}", 2],
+    ["{a,b}/{a,b}.pem", 2],
+    ["*.ts !*.pem", 0],
+    ["src/** !**/.env*", 0],
+    ["!*.{pem,key}", 0],
+    [".env.example,*.md", 0],
+    ["**/*.{ts,tsx}", 0],
+    ["*", 0],
+  ])("reads the glob %s of a search as a list", (glob, status) => {
+    const tool_input = { pattern: "TOKEN", glob };
+    expect(guard({ tool_name: "Grep", tool_input })).toBe(status);
+  });
+
+  it("does not take a search tool with another name for an edit", () => {
+    const search = (tool_input) =>
+      guard({ tool_name: "search_files", tool_input, cwd: project });
+    expect(search({ query: "x" })).toBe(0);
+    expect(search({ query: "x", path: ".claude/hooks" })).toBe(0);
+    expect(search({ query: "x", path: ".env.local" })).toBe(2);
+    const replace = { tool_name: "search_replace", cwd: project };
+    expect(guard({ ...replace, tool_input: { file_path: "test.sh" } })).toBe(2);
+  });
+
+  it("is called for a search in Claude Code and Grok Build", () => {
+    const settings = JSON.parse(readFileSync(".claude/settings.json", "utf8"));
+    const { matcher } = settings.hooks.PreToolUse[0];
+    expect("Grep").toMatch(new RegExp(`^(${matcher})$`));
+  });
+
   it("protects the hooks of Antigravity, not its skills", () => {
     const at = { cwd: project };
     expect(guard({ ...edit(".agents/hooks.json"), ...at })).toBe(2);
@@ -413,7 +462,25 @@ describe("Antigravity", () => {
   it("runs nothing when no file changed since the start", () => {
     setup(1);
     const session = { conversationId: "agy-2" };
-    expect(send(hooks.SessionStart[0], session)).toBeNull();
+    const first = { ...session, invocationNum: 0 };
+    expect(send(hooks.PreInvocation[0], first)).toBeNull();
     expect(send(hooks.Stop[0], session)).toBeNull();
+  });
+
+  it("keeps the state of the start when the model is called again", () => {
+    setup(1);
+    const session = { conversationId: "agy-3" };
+    send(hooks.PreInvocation[0], { ...session, invocationNum: 0 });
+    writeFileSync(join(project, "a.txt"), "changed by agy-3");
+    send(hooks.PreInvocation[0], { ...session, invocationNum: 1 });
+    send(hooks.PreInvocation[0], { ...session, invocationNum: 0 });
+    expect(send(hooks.Stop[0], session)?.decision).toBe("continue");
+  });
+
+  it("does not take a session already under way for its start", () => {
+    setup(1);
+    const session = { conversationId: "agy-4" };
+    send(hooks.PreInvocation[0], { ...session, invocationNum: 3 });
+    expect(send(hooks.Stop[0], session)?.decision).toBe("continue");
   });
 });
