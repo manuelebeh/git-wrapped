@@ -1,4 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { CARD_VERSION } from "@/components/card/card-version";
 import { loadFixture } from "@/lib/github/__fixtures__";
 import type { WrappedResult } from "@/lib/github/types";
 
@@ -22,9 +23,9 @@ const { GET } = await import("./route");
 const { data, commitDates } = loadFixture("active-year");
 const YEAR = data.period.from.slice(0, 4);
 
-function get(path: string) {
+function get(path: string, search = `hue=violet&v=${CARD_VERSION}`) {
   const [locale, username, year, format] = path.split("/");
-  return GET(new Request(`http://localhost/api/og/${path}`), {
+  return GET(new Request(`http://localhost/api/og/${path}?${search}`), {
     params: Promise.resolve({ locale, username, year, format }),
   });
 }
@@ -65,6 +66,48 @@ describe("share card route", () => {
     );
     expect(fetchWrapped).toHaveBeenCalledWith("octocat", Number(YEAR));
   }, 30_000);
+
+  it.each(["", `hue=teal&v=${CARD_VERSION}&x=1`, "hue=pink&v=1"])(
+    "redirects the query string %j to the canonical one",
+    async (search) => {
+      const response = await get(`en/octocat/${YEAR}/link`, search);
+      const hue = search.includes("teal") ? "teal" : "violet";
+      expect(response.status).toBe(308);
+      expect(response.headers.get("location")).toBe(
+        `/api/og/en/octocat/${YEAR}/link?hue=${hue}&v=${CARD_VERSION}`,
+      );
+      expect(fetchWrapped).not.toHaveBeenCalled();
+    },
+  );
+
+  it.each([
+    ["", `card=year&hue=violet&v=${CARD_VERSION}`],
+    ["card=persona", `card=persona&hue=teal&v=${CARD_VERSION}`],
+    ["card=other&hue=blue", `card=year&hue=blue&v=${CARD_VERSION}`],
+  ])(
+    "redirects the story query %j to the one naming its card",
+    async (search, canonical) => {
+      const response = await get(`en/octocat/${YEAR}/story`, search);
+      expect(response.status).toBe(308);
+      expect(response.headers.get("location")).toBe(
+        `/api/og/en/octocat/${YEAR}/story?${canonical}`,
+      );
+    },
+  );
+
+  it("draws the card of the story that the query names", async () => {
+    const draw = async (card: string) => {
+      const response = await get(
+        `en/octocat/${YEAR}/story`,
+        `card=${card}&hue=ember&v=${CARD_VERSION}`,
+      );
+      expect(response.status, card).toBe(200);
+      expect(response.headers.get("content-type")).toBe("image/png");
+      return Buffer.from(await response.arrayBuffer());
+    };
+    const [year, highlights] = [await draw("year"), await draw("highlights")];
+    expect(year.equals(highlights)).toBe(false);
+  }, 60_000);
 
   it("still draws the card when the commit sample fails", async () => {
     fetchCommitSample.mockResolvedValue({ status: "error" });

@@ -8,15 +8,15 @@ Next.js 16 App Router with Cache Components and partial prerendering ([ADR-0001]
 
 ## 2. Routes
 
-| Route                                         | Role                                                                                                                                                    |
-| --------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `src/proxy.ts`                                | Locale routing: unprefixed English rewrite, `/en/…` redirect (next-intl, ADR-0013)                                                                      |
-| `/[locale]` (`/`, `/fr`, `/de`…)              | Landing: username and year, a story preview, how to include private contributions                                                                       |
-| `/[locale]/[username]/[year]`                 | The Wrapped (`/octocat/2025`, `/fr/octocat/2025`)                                                                                                       |
-| `/[locale]/vs/[left]/[right]`                 | Head to head: the current year of two users ([ADR-0017](adr/0017-head-to-head-in-scope.md))                                                             |
-| `/api/og/[locale]/[username]/[year]/[format]` | Share card image (PNG): `story` 1080 × 1920 to download, `link` 1200 × 630 for link previews                                                            |
-| `/api/og/[locale]/vs/[left]/[right]/[format]` | Head to head card (PNG): `story`, `square`, `wide` and `link`; `?hue=` picks the colour, any other query string is redirected to the canonical one      |
-| `/api/account/[username]`                     | `{ firstYear }`: the first year the landing form offers for a login (GitHub account creation year), from a light cached query; 404 for an unknown login |
+| Route                                         | Role                                                                                                                                                                                                                               |
+| --------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `src/proxy.ts`                                | Locale routing: unprefixed English rewrite, `/en/…` redirect (next-intl, ADR-0013)                                                                                                                                                 |
+| `/[locale]` (`/`, `/fr`, `/de`…)              | Landing: username and year, a story preview, how to include private contributions                                                                                                                                                  |
+| `/[locale]/[username]/[year]`                 | The Wrapped (`/octocat/2025`, `/fr/octocat/2025`)                                                                                                                                                                                  |
+| `/[locale]/vs/[left]/[right]`                 | Head to head: the current year of two users ([ADR-0017](adr/0017-head-to-head-in-scope.md))                                                                                                                                        |
+| `/api/og/[locale]/[username]/[year]/[format]` | Share card image (PNG): `story` 1080 × 1920 to download, `?card=` picking one of its three cards, and `link` 1200 × 630 for link previews; `?hue=` picks the background, any other query string is redirected to the canonical one |
+| `/api/og/[locale]/vs/[left]/[right]/[format]` | Head to head card (PNG): `story`, `square`, `wide` and `link`; `?hue=` picks the colour, any other query string is redirected to the canonical one                                                                                 |
+| `/api/account/[username]`                     | `{ firstYear }`: the first year the landing form offers for a login (GitHub account creation year), from a light cached query; 404 for an unknown login                                                                            |
 
 ## 3. Modules
 

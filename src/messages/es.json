@@ -189,12 +189,13 @@
       "private": "¿Programas en repositorios privados? Activa “Include private contributions on my profile” en tu configuración de GitHub para contarlos."
     },
     "summary": {
-      "headline": "{progress, select, yes {Tu {year} hasta ahora, en una tarjeta} other {Tu {year}, en una tarjeta}}",
-      "label": "{progress, select, yes {Tu {year} hasta ahora, en una tarjeta para compartir.} other {Tu {year}, en una tarjeta para compartir.}}",
+      "label": "{progress, select, yes {Tu {year} hasta ahora, en tarjetas para compartir.} other {Tu {year}, en tarjetas para compartir.}}",
       "share": "Compartir",
       "copy": "Copiar enlace",
       "copied": "Enlace copiado",
-      "download": "Descargar imagen"
+      "download": "Descargar",
+      "cards": "Tus tarjetas",
+      "card": "Tarjeta {current} de {total}"
     }
   },
   "Card": {
@@ -202,7 +203,27 @@
     "persona": "Persona de dev",
     "contributions": "{count, plural, one {contribución} other {contribuciones}}",
     "streak": "{count, plural, one {día seguido} other {días seguidos}}",
-    "language": "lenguaje favorito"
+    "commits": "{count, plural, one {commit} other {commits}}",
+    "pullRequests": "{count, plural, one {pull request} other {pull requests}}",
+    "reviews": "{count, plural, one {revisión de código} other {revisiones de código}}",
+    "stars": "{count, plural, one {estrella en total, mejores repos} other {estrellas en total, mejores repos}}",
+    "activeDays": "{count, plural, one {día activo} other {días activos}}",
+    "issues": "{count, plural, one {issue} other {issues}}",
+    "busiestMonth": "mes más activo",
+    "busiestDay": "día más activo",
+    "titles": {
+      "year": "Tu año en código",
+      "highlights": "Tus momentos fuertes",
+      "persona": "Tú, en código"
+    },
+    "topLanguages": "Top lenguajes",
+    "topRepositories": "Top repos",
+    "favouriteRepository": "Repo favorito",
+    "favouriteDay": "Día favorito",
+    "days": "{count, plural, one {# día} other {# días}}",
+    "starsLabel": "Estrellas",
+    "starsNote": "Mejores repos, en total",
+    "why": "En una frase"
   },
   "Replay": {
     "home": "Inicio",

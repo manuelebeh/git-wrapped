@@ -4,8 +4,7 @@ import {
   createTranslator,
 } from "next-intl";
 import { getLocale, getMessages, getTranslations } from "next-intl/server";
-import { cardContent } from "@/components/card/card-content";
-import { CARD_VERSION } from "@/components/card/card-version";
+import { cardContent, cardPreviews } from "@/components/card/card-content";
 import { PERSONA_KEYS } from "@/components/persona/personas";
 import type { RawGitHubData } from "@/lib/github/types";
 import type { WrappedStats } from "@/lib/stats/types";
@@ -14,8 +13,8 @@ import { SharePanel } from "../SharePanel";
 import type { StorySlide } from "../Story";
 import { WithCommitSample } from "../WithCommitSample";
 
-// Slide 10 (US-13), last of both stories: the share card and the share buttons. The card
-// shows the persona chosen with the commit sample, so its key and description wait for it.
+// Slide 10 (US-13), last of both stories: the share cards and the share buttons. They show
+// the persona chosen with the commit sample, so its key and description wait for it.
 export async function summarySlide(
   stats: WrappedStats,
   data: RawGitHubData,
@@ -31,31 +30,18 @@ export async function summarySlide(
   const progress = stats.inProgress ? "yes" : "no";
   const empty = stats.totals.contributions === 0;
 
-  const panel = (sampled: WrappedStats) => {
-    const content = cardContent(sampled, card, format);
-    const alt = [
-      content.eyebrow,
-      ...(content.persona
-        ? [content.persona.label, content.persona.name]
-        : [content.quiet]),
-      ...content.numbers.map((number) => `${number.value} ${number.label}`),
-    ].join(". ");
-    return (
-      <SharePanel
-        colour={sampled.persona ? PERSONA_KEYS[sampled.persona.id] : "green"}
-        login={sampled.username}
-        year={sampled.year}
-        imageUrl={`/api/og/${locale}/${sampled.username}/${sampled.year}/story?v=${CARD_VERSION}`}
-        alt={`${alt}.`}
-        fileName={`git-wrapped-${sampled.username}-${sampled.year}.png`}
-        title={story("title", {
-          username: sampled.username,
-          year: sampled.year,
-        })}
-        headline={t("headline", { year: sampled.year, progress })}
-      />
-    );
-  };
+  const panel = (sampled: WrappedStats) => (
+    <SharePanel
+      colour={sampled.persona ? PERSONA_KEYS[sampled.persona.id] : "green"}
+      login={sampled.username}
+      year={sampled.year}
+      cards={cardPreviews(cardContent(sampled, card, format))}
+      title={story("title", {
+        username: sampled.username,
+        year: sampled.year,
+      })}
+    />
+  );
 
   return {
     id: "summary",

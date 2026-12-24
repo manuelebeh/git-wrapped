@@ -189,12 +189,13 @@
       "private": "Programa em repositórios privados? Ative “Include private contributions on my profile” nas configurações do GitHub para contá-los."
     },
     "summary": {
-      "headline": "{progress, select, yes {Seu {year} até agora, em um card} other {Seu {year}, em um card}}",
-      "label": "{progress, select, yes {Seu {year} até agora, em um card para compartilhar.} other {Seu {year}, em um card para compartilhar.}}",
+      "label": "{progress, select, yes {Seu {year} até agora, em cards para compartilhar.} other {Seu {year}, em cards para compartilhar.}}",
       "share": "Compartilhar",
       "copy": "Copiar link",
       "copied": "Link copiado",
-      "download": "Baixar imagem"
+      "download": "Baixar",
+      "cards": "Seus cards",
+      "card": "Card {current} de {total}"
     }
   },
   "Card": {
@@ -202,7 +203,27 @@
     "persona": "Persona dev",
     "contributions": "{count, plural, one {contribuição} other {contribuições}}",
     "streak": "{count, plural, one {dia seguido} other {dias seguidos}}",
-    "language": "linguagem favorita"
+    "commits": "{count, plural, one {commit} other {commits}}",
+    "pullRequests": "{count, plural, one {pull request} other {pull requests}}",
+    "reviews": "{count, plural, one {revisão de código} other {revisões de código}}",
+    "stars": "{count, plural, one {estrela no total, principais repos} other {estrelas no total, principais repos}}",
+    "activeDays": "{count, plural, one {dia ativo} other {dias ativos}}",
+    "issues": "{count, plural, one {issue} other {issues}}",
+    "busiestMonth": "mês mais ativo",
+    "busiestDay": "dia mais ativo",
+    "titles": {
+      "year": "Seu ano em código",
+      "highlights": "Seus destaques",
+      "persona": "Você, como dev"
+    },
+    "topLanguages": "Top linguagens",
+    "topRepositories": "Top repos",
+    "favouriteRepository": "Repo favorito",
+    "favouriteDay": "Dia favorito",
+    "days": "{count, plural, one {# dia} other {# dias}}",
+    "starsLabel": "Estrelas",
+    "starsNote": "Principais repos, no total",
+    "why": "Em uma frase"
   },
   "Replay": {
     "home": "Início",

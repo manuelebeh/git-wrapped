@@ -1,7 +1,7 @@
 "use client";
 
 import { useFormatter, useTranslations } from "next-intl";
-import { useState } from "react";
+import { useState, useSyncExternalStore } from "react";
 import {
   SKY_HUES,
   type SkyLook,
@@ -54,19 +54,40 @@ export const cardLook = (index: number): SkyLook => ({
 const randomScene = (): SceneName =>
   BENTO_POOL[Math.floor(Math.random() * BENTO_POOL.length)];
 
+/** A small screen, or no pointer to wake a card with. */
+const NO_HOVER = "(max-width: 639px), (hover: none)";
+
+function subscribeNoHover(onChange: () => void) {
+  const media = window.matchMedia(NO_HOVER);
+  media.addEventListener("change", onChange);
+  return () => media.removeEventListener("change", onChange);
+}
+
+function useNoHover(): boolean {
+  return useSyncExternalStore(
+    subscribeNoHover,
+    () => window.matchMedia(NO_HOVER).matches,
+    () => false,
+  );
+}
+
 /**
- * Every point of a year as a bento of recap cards (design §7), one awake at a time. Shared by
- * the recap after the story and by the head to head's profile details.
+ * Every point of a year as a bento of recap cards (design §10), one awake at a time. Shared by
+ * the recap after the story and by the head to head's profile details. With `rail` (the recap),
+ * a phone shows it as two rows swiped from left to right, every card in colour.
  */
 export function RecapBento({
   stats,
   label,
   className = "grid grid-flow-dense grid-cols-2 gap-4 lg:grid-cols-4",
+  rail = false,
 }: {
   stats: WrappedStats;
   label: string;
   className?: string;
+  rail?: boolean;
 }) {
+  const lit = useNoHover() && rail;
   const t = useTranslations("Replay");
   const tone = useTranslations("Slides.time");
   const format = useFormatter();
@@ -88,7 +109,10 @@ export function RecapBento({
   });
 
   return (
-    <section aria-label={label} className={className}>
+    <section
+      aria-label={label}
+      className={rail ? `recap-rail ${className}` : className}
+    >
       {cards.map((card, index) => {
         const [icon, assetTone] = ICON[card.id] ?? ["sparkle", "violet"];
         const awake = hover?.id === card.id;
@@ -102,6 +126,7 @@ export function RecapBento({
             awake={awake}
             scene={awake ? (card.scene ?? hover.scene) : undefined}
             reduced={reduced}
+            alwaysLit={lit}
             onWake={() => wake(card.id)}
             onSleep={() =>
               setHover((current) => (current?.id === card.id ? null : current))

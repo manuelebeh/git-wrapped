@@ -1,9 +1,11 @@
 "use client";
 
-import { useLocale, useTranslations } from "next-intl";
+import { useFormatter, useLocale, useTranslations } from "next-intl";
 import { useState } from "react";
 import { CopilotSky } from "@/components/backdrop/CopilotSky";
-import { CARD_VERSION } from "@/components/card/card-version";
+import { CardCarousel, useCardChoice } from "@/components/card/CardCarousel";
+import { cardContent, cardPreviews } from "@/components/card/card-content";
+import { HuePicker } from "@/components/card/HuePicker";
 import { usePrefersReducedMotion } from "@/components/story/use-prefers-reduced-motion";
 import { Link } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
@@ -57,68 +59,83 @@ export function Replay({
           </div>
         </header>
 
-        <RecapBento stats={stats} label={t("title", { year: stats.year })} />
+        <RecapBento
+          stats={stats}
+          label={t("title", { year: stats.year })}
+          rail
+        />
 
-        <ShareRow login={stats.username} year={stats.year} />
+        <ShareRow stats={stats} />
       </div>
     </main>
   );
 }
 
-function ShareRow({ login, year }: { login: string; year: number }) {
+function ShareRow({ stats }: { stats: WrappedStats }) {
   const t = useTranslations("Slides.summary");
   const locale = useLocale();
   const [copied, setCopied] = useState(false);
+  const { username: login, year } = stats;
+  const cards = cardPreviews(
+    cardContent(stats, useTranslations(), useFormatter()),
+  );
+  const choice = useCardChoice(cards, login, year);
   const href = () =>
     new URL(
       localizedPath(locale as Locale, `/${login}/${year}`),
       window.location.origin,
     ).toString();
-  const image = `/api/og/${locale}/${login}/${year}/story?v=${CARD_VERSION}`;
   const button =
     "type-text rounded-full bg-white/10 px-5 py-2 text-sm font-bold text-white ring-1 ring-white/25 backdrop-blur transition hover:bg-white/20";
 
   return (
-    <div className="flex flex-wrap gap-3">
-      <button
-        type="button"
-        className={button}
-        onClick={async () => {
-          try {
-            if (navigator.share) {
-              await navigator.share({ title: `Wrapped ${year}`, url: href() });
-            } else {
+    <section
+      aria-label={t("cards")}
+      className="flex min-w-0 flex-col items-center gap-4"
+    >
+      <h2 className="type-display-light text-2xl">{choice.card.title}</h2>
+      <CardCarousel cards={cards} choice={choice} width="15rem" spread />
+      <HuePicker value={choice.hue} onChange={choice.pick} />
+      <div className="flex flex-wrap justify-center gap-3">
+        <button
+          type="button"
+          className={button}
+          onClick={async () => {
+            try {
+              if (navigator.share) {
+                await navigator.share({
+                  title: `Wrapped ${year}`,
+                  url: href(),
+                });
+              } else {
+                await navigator.clipboard.writeText(href());
+                setCopied(true);
+              }
+            } catch {
+              setCopied(false);
+            }
+          }}
+        >
+          {t("share")}
+        </button>
+        <button
+          type="button"
+          className={button}
+          onClick={async () => {
+            try {
               await navigator.clipboard.writeText(href());
               setCopied(true);
+            } catch {
+              setCopied(false);
             }
-          } catch {
-            setCopied(false);
-          }
-        }}
-      >
-        {t("share")}
-      </button>
-      <button
-        type="button"
-        className={button}
-        onClick={async () => {
-          try {
-            await navigator.clipboard.writeText(href());
-            setCopied(true);
-          } catch {
-            setCopied(false);
-          }
-        }}
-      >
-        {copied ? t("copied") : t("copy")}
-      </button>
-      <a
-        href={image}
-        download={`git-wrapped-${login}-${year}.png`}
-        className={button}
-      >
-        {t("download")}
-      </a>
-    </div>
+          }}
+        >
+          {copied ? t("copied") : t("copy")}
+        </button>
+        <a href={choice.image} download={choice.fileName} className={button}>
+          {t("download")}
+        </a>
+      </div>
+    </section>
   );
 }

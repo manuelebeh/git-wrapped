@@ -189,12 +189,13 @@
       "private": "Coding in private repositories? Enable “Include private contributions on my profile” in your GitHub settings to count them."
     },
     "summary": {
-      "headline": "{progress, select, yes {Your {year} so far, in one card} other {Your {year}, in one card}}",
-      "label": "{progress, select, yes {Your {year} so far, in one card, to share.} other {Your {year}, in one card, to share.}}",
+      "label": "{progress, select, yes {Your {year} so far, in cards to share.} other {Your {year}, in cards to share.}}",
       "share": "Share",
       "copy": "Copy link",
       "copied": "Link copied",
-      "download": "Download image"
+      "download": "Download",
+      "cards": "Your cards",
+      "card": "Card {current} of {total}"
     }
   },
   "Card": {
@@ -202,7 +203,27 @@
     "persona": "Developer persona",
     "contributions": "{count, plural, one {contribution} other {contributions}}",
     "streak": "{count, plural, one {day in a row} other {days in a row}}",
-    "language": "top language"
+    "commits": "{count, plural, one {commit} other {commits}}",
+    "pullRequests": "{count, plural, one {pull request} other {pull requests}}",
+    "reviews": "{count, plural, one {code review} other {code reviews}}",
+    "stars": "{count, plural, one {all-time star, top repos} other {all-time stars, top repos}}",
+    "activeDays": "{count, plural, one {active day} other {active days}}",
+    "issues": "{count, plural, one {issue} other {issues}}",
+    "busiestMonth": "busiest month",
+    "busiestDay": "busiest day",
+    "titles": {
+      "year": "Your year in code",
+      "highlights": "Your highlights",
+      "persona": "You, as a developer"
+    },
+    "topLanguages": "Top languages",
+    "topRepositories": "Top repositories",
+    "favouriteRepository": "Favourite repository",
+    "favouriteDay": "Favourite day",
+    "days": "{count, plural, one {# day} other {# days}}",
+    "starsLabel": "Stars",
+    "starsNote": "Top repos, all-time",
+    "why": "In one line"
   },
   "Replay": {
     "home": "Home",

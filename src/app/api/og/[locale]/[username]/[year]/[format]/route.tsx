@@ -1,7 +1,9 @@
 import { ImageResponse } from "next/og";
 import { connection } from "next/server";
 import { createFormatter, createTranslator, hasLocale } from "next-intl";
+import { cardBackground } from "@/components/card/card-background";
 import { cardContent, fallbackContent } from "@/components/card/card-content";
+import { readCardSearch } from "@/components/card/card-url";
 import { CARD_FONTS } from "@/components/card/fonts";
 import { personaArt } from "@/components/card/persona-art";
 import {
@@ -9,15 +11,18 @@ import {
   type CardFormat,
   FallbackCard,
   ShareCard,
+  STORY_SKY,
 } from "@/components/card/ShareCard";
 import { routing } from "@/i18n/routing";
 import { loadAvatar } from "@/lib/github/avatar";
 import { fetchCommitSample, fetchWrapped } from "@/lib/github/fetch-wrapped";
+import { siteUrl } from "@/lib/site";
 import { computeStatsWithSample } from "@/lib/stats/compute";
 import { isValidUsername } from "@/lib/username";
 import { checkYear, resolveYear } from "@/lib/year";
 
-// The share card as a PNG (US-13): /api/og/{locale}/{username}/{year}/{story|link}.
+// The share cards as PNGs (US-13): /api/og/{locale}/{username}/{year}/story?card=…&hue=…&v=…
+// and …/link?hue=…&v=…. Any other query string is redirected to the canonical one (card-url.ts).
 // Public data only (NFR-01), from the same cache as the story, with the persona chosen
 // with the commit sample, so the card matches the story. Never an error page: a Wrapped
 // that cannot be shown gets the plain fallback card.
@@ -29,12 +34,21 @@ const CACHED =
 const SHORT = "public, max-age=60, s-maxage=60";
 
 export async function GET(
-  _request: Request,
+  request: Request,
   { params }: RouteContext<"/api/og/[locale]/[username]/[year]/[format]">,
 ) {
   const { locale, username, year: yearParam, format } = await params;
   if (!hasLocale(routing.locales, locale) || !isFormat(format)) {
     return new Response("Not found", { status: 404 });
+  }
+  const url = new URL(request.url);
+  const { card, hue, canonical } = readCardSearch(url.searchParams, format);
+  if (canonical) {
+    url.search = canonical;
+    return new Response(null, {
+      status: 308,
+      headers: { Location: url.pathname + url.search, "Cache-Control": CACHED },
+    });
   }
   const size = CARD_FORMATS[format];
   const messages = (await import(`@/messages/${locale}.json`)).default;
@@ -74,7 +88,18 @@ export async function GET(
   const content = cardContent(stats, t, createFormatter({ locale }));
   const art = content.persona ? await personaArt(content.persona.id) : null;
   return new ImageResponse(
-    <ShareCard content={content} avatar={avatar} art={art} format={format} />,
+    <ShareCard
+      content={content}
+      avatar={avatar}
+      art={art}
+      background={
+        await cardBackground(hue, format === "story" ? STORY_SKY : size)
+      }
+      hue={hue}
+      format={format}
+      card={card}
+      site={new URL(siteUrl()).host}
+    />,
     {
       ...size,
       fonts: [...CARD_FONTS],

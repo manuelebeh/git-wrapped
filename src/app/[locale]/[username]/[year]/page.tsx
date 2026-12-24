@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { connection } from "next/server";
 import { hasLocale } from "next-intl";
 import { getFormatter, getLocale, getTranslations } from "next-intl/server";
-import { CARD_VERSION } from "@/components/card/card-version";
+import { cardPath } from "@/components/card/card-url";
 import { ErrorPage } from "@/components/ErrorPage";
 import { IntroGate } from "@/components/intro/IntroProvider";
 import { WrappedShow } from "@/components/replay/WrappedShow";
@@ -11,8 +11,8 @@ import { buildSlides } from "@/components/story/slides";
 import { Link, redirect } from "@/i18n/navigation";
 import { type Locale, routing } from "@/i18n/routing";
 import { localizedAlternates, localizedPath } from "@/i18n/seo";
-import { fetchWrapped } from "@/lib/github/fetch-wrapped";
-import { computeStats } from "@/lib/stats/compute";
+import { fetchCommitSample, fetchWrapped } from "@/lib/github/fetch-wrapped";
+import { computeStats, computeStatsWithSample } from "@/lib/stats/compute";
 import { isValidUsername } from "@/lib/username";
 import { checkYear, resolveYear } from "@/lib/year";
 
@@ -66,7 +66,7 @@ export async function generateMetadata({
       : t("description", values);
   const href = `/${login}/${stats.year}`;
   const image = {
-    url: `/api/og/${locale}/${login}/${stats.year}/link?v=${CARD_VERSION}`,
+    url: cardPath(locale, login, stats.year, "link"),
     width: 1200,
     height: 630,
     alt: t("imageAlt", values),
@@ -158,12 +158,17 @@ export default async function WrappedPage({
     return redirect({ href: `/${username}/${resolved.redirectTo}`, locale });
   }
   const stats = computeStats(result.data, null);
+  // Not awaited: the story starts at once.
+  const persona = fetchCommitSample(result.data).then(
+    (sample) => computeStatsWithSample(result.data, sample).persona,
+  );
   const story = await getTranslations("Story");
   return (
     <IntroGate>
       <WrappedShow
         slides={await buildSlides(stats, result.data)}
         stats={stats}
+        persona={persona}
         login={stats.username}
         avatarUrl={stats.avatarUrl}
         title={story("title", { username: stats.username, year })}

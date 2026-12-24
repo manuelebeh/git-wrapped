@@ -1,6 +1,7 @@
 "use client";
 
-import { useCallback, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
+import { CardHueProvider } from "@/components/card/CardHue";
 import type { StorySlide } from "@/components/story/Story";
 import { Story } from "@/components/story/Story";
 import { StoryFrame } from "@/components/story/StoryFrame";
@@ -11,12 +12,15 @@ import { Replay } from "./Replay";
 export function WrappedShow({
   slides,
   stats,
+  persona,
   login,
   avatarUrl,
   title,
 }: {
   slides: StorySlide[];
   stats: WrappedStats;
+  /** The persona with the commit sample (S-15), as the share card names it. */
+  persona: Promise<WrappedStats["persona"]>;
   login: string;
   avatarUrl: string;
   title: string;
@@ -24,17 +28,27 @@ export function WrappedShow({
   const [reel, setReel] = useState(true);
   const finish = useCallback(() => setReel(false), []);
   const replay = useCallback(() => setReel(true), []);
+  // It arrives after the story has started: the recap takes it when it is there.
+  const [named, setNamed] = useState(stats.persona);
+  useEffect(() => {
+    Promise.resolve(persona).then(setNamed);
+  }, [persona]);
 
-  if (!reel) return <Replay stats={stats} onReplay={replay} />;
   return (
-    <StoryFrame>
-      <Story
-        slides={slides}
-        login={login}
-        avatarUrl={avatarUrl}
-        title={title}
-        onFinished={finish}
-      />
-    </StoryFrame>
+    <CardHueProvider>
+      {reel ? (
+        <StoryFrame>
+          <Story
+            slides={slides}
+            login={login}
+            avatarUrl={avatarUrl}
+            title={title}
+            onFinished={finish}
+          />
+        </StoryFrame>
+      ) : (
+        <Replay stats={{ ...stats, persona: named }} onReplay={replay} />
+      )}
+    </CardHueProvider>
   );
 }

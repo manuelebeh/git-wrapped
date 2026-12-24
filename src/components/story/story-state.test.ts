@@ -64,3 +64,11 @@ describe("storyReducer", () => {
     expect(storyReducer(start, { type: "go", index: 0 })).toBe(start);
   });
 });
+
+describe("pause", () => {
+  it("pauses, and stays paused when asked again", () => {
+    const paused = storyReducer(initialStoryState(3), { type: "pause" });
+    expect(paused.paused).toBe(true);
+    expect(storyReducer(paused, { type: "pause" })).toBe(paused);
+  });
+});

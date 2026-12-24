@@ -189,12 +189,13 @@
       "private": "Du codest in privaten Repositorys? Aktiviere „Include private contributions on my profile“ in deinen GitHub-Einstellungen, damit sie zählen."
     },
     "summary": {
-      "headline": "{progress, select, yes {Dein {year} bis jetzt, auf einer Karte} other {Dein {year} auf einer Karte}}",
-      "label": "{progress, select, yes {Dein {year} bis jetzt auf einer Karte, zum Teilen.} other {Dein {year} auf einer Karte, zum Teilen.}}",
+      "label": "{progress, select, yes {Dein {year} bis jetzt auf Karten, zum Teilen.} other {Dein {year} auf Karten, zum Teilen.}}",
       "share": "Teilen",
       "copy": "Link kopieren",
       "copied": "Link kopiert",
-      "download": "Bild herunterladen"
+      "download": "Herunterladen",
+      "cards": "Deine Karten",
+      "card": "Karte {current} von {total}"
     }
   },
   "Card": {
@@ -202,7 +203,27 @@
     "persona": "Dev-Persona",
     "contributions": "{count, plural, one {Beitrag} other {Beiträge}}",
     "streak": "{count, plural, one {Tag am Stück} other {Tage am Stück}}",
-    "language": "Lieblingssprache"
+    "commits": "{count, plural, one {Commit} other {Commits}}",
+    "pullRequests": "{count, plural, one {Pull Request} other {Pull Requests}}",
+    "reviews": "{count, plural, one {Code-Review} other {Code-Reviews}}",
+    "stars": "{count, plural, one {Stern insgesamt, Top-Repos} other {Sterne insgesamt, Top-Repos}}",
+    "activeDays": "{count, plural, one {aktiver Tag} other {aktive Tage}}",
+    "issues": "{count, plural, one {Issue} other {Issues}}",
+    "busiestMonth": "aktivster Monat",
+    "busiestDay": "aktivster Wochentag",
+    "titles": {
+      "year": "Dein Jahr in Code",
+      "highlights": "Deine Highlights",
+      "persona": "Du, als Dev"
+    },
+    "topLanguages": "Top-Sprachen",
+    "topRepositories": "Top-Repos",
+    "favouriteRepository": "Lieblings-Repo",
+    "favouriteDay": "Lieblingstag",
+    "days": "{count, plural, one {# Tag} other {# Tage}}",
+    "starsLabel": "Sterne",
+    "starsNote": "Top-Repos, insgesamt",
+    "why": "In einem Satz"
   },
   "Replay": {
     "home": "Start",
