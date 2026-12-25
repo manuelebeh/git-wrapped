@@ -132,27 +132,39 @@ export async function loadCommitSample(
   period: Period,
   repositories: string[],
 ): Promise<CommitSampleResult> {
-  try {
-    const [pullRequestCommits, repositoryCommits] = await Promise.all([
-      loadPullRequestCommits(login, period),
-      loadRepositoryCommits(
-        authorId,
-        repositories.slice(0, HOURS_REPOSITORIES),
-        period,
-      ),
-    ]);
-    return {
-      status: "ok",
-      commitDates: sampleCommitDates(
-        login,
-        period,
-        repositoryCommits,
-        pullRequestCommits,
-      ),
-    };
-  } catch (error) {
-    return failure(error);
+  const [prResult, repoResult] = await Promise.allSettled([
+    loadPullRequestCommits(login, period),
+    loadRepositoryCommits(
+      authorId,
+      repositories.slice(0, HOURS_REPOSITORIES),
+      period,
+    ),
+  ]);
+  const rejections = [prResult, repoResult].filter(
+    (result): result is PromiseRejectedResult => result.status === "rejected",
+  );
+  for (const rejection of rejections) {
+    if (!(rejection.reason instanceof GitHubError)) throw rejection.reason;
   }
+  if (rejections.length === 2) {
+    const rateLimit = rejections.find(
+      (rejection) => rejection.reason instanceof GitHubRateLimitError,
+    );
+    return failure((rateLimit ?? rejections[0]).reason);
+  }
+  const pullRequestCommits =
+    prResult.status === "fulfilled" ? prResult.value : [];
+  const repositoryCommits =
+    repoResult.status === "fulfilled" ? repoResult.value : [];
+  return {
+    status: "ok",
+    commitDates: sampleCommitDates(
+      login,
+      period,
+      repositoryCommits,
+      pullRequestCommits,
+    ),
+  };
 }
 
 function failure(
@@ -354,6 +366,7 @@ async function loadRepositoryCommits(
     name: "repository-commits",
     query,
     variables,
+    allowPartial: true,
   });
   return repositories.flatMap((_repository, i) => {
     const target = response[`r${i}`]?.defaultBranchRef?.target;
