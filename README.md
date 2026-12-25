@@ -83,22 +83,30 @@ Then open <http://localhost:3000>.
 ```
 src/
   app/
-    [locale]/page.tsx                    landing
-    [locale]/[username]/[year]/          the Wrapped
-    api/og/[locale]/[username]/[year]/   share card images
+    [locale]/page.tsx                      landing
+    [locale]/[username]/[year]/            the Wrapped
+    [locale]/vs/[left]/[right]/            head to head comparison
+    api/account/[username]/                account creation year lookup
+    api/og/[locale]/[username]/[year]/     share card images
+    api/og/[locale]/vs/                    head to head share card images
   components/
-    landing/                             form, story preview, language menu
-    story/                               story engine and one file per slide
-    card/                                share card
-    persona/                             persona reveal and shapes
+    landing/                               form, head to head form, language menu
+    story/                                 story engine and one file per slide
+    replay/                                recap bento after the story
+    vs/                                    head to head page and share panel
+    intro/                                 opening sequence and edge lens
+    three/                                 3D scenes, loaded in their own chunk
+    card/                                  share cards
+    persona/                               persona reveal and shapes
   lib/
-    github/                              GraphQL client, queries, fetching
-    stats/                               raw data → WrappedStats (pure, tested)
-    persona.ts                           persona rules
-  i18n/                                  routing, request config, SEO helpers
-  messages/{locale}.json                 translations, one file per language
-  proxy.ts                               locale routing
-docs/                                    product, stats, design, architecture, ADRs
+    github/                                GraphQL/REST client, queries, fetching
+    stats/                                 raw data → WrappedStats (pure, tested)
+    sound/                                 synthesised score and cues
+    persona.ts                             persona rules
+  i18n/                                    routing, request config, SEO helpers
+  messages/{locale}.json                   translations, one file per language
+  proxy.ts                                 locale routing
+docs/                                      product, stats, design, architecture, ADRs
 ```
 
 ## Contributing

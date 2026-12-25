@@ -36,14 +36,14 @@ A "syntax highlighting" palette on a night-blue ground, under a Copilot-blue sky
 
 ## 3. Type
 
-| Role          | Family                                     | Settings                        | Used for                                        |
-| ------------- | ------------------------------------------ | ------------------------------- | ----------------------------------------------- |
-| Display       | Mona Sans (variable), Archivo still loaded | width 125%, weight 800          | Headlines, numbers, list rows                   |
-| Display light | Mona Sans, Archivo as fallback             | width 125%, weight 420          | The non-data words of a stat headline, eyebrows |
-| Hero numeral  | Mona Sans, Archivo as fallback             | width 110%, weight 800, tabular | The giant count of a slide                      |
-| Text          | Mona Sans, Geist still loaded              | weight 450, 700 for data        | Body, hints, captions                           |
+| Role          | Family               | Settings                        | Used for                                        |
+| ------------- | -------------------- | ------------------------------- | ----------------------------------------------- |
+| Display       | Mona Sans (variable) | width 125%, weight 800          | Headlines, numbers, list rows                   |
+| Display light | Mona Sans (variable) | width 125%, weight 420          | The non-data words of a stat headline, eyebrows |
+| Hero numeral  | Mona Sans (variable) | width 110%, weight 800, tabular | The giant count of a slide                      |
+| Text          | Mona Sans (variable) | weight 450, 700 for data        | Body, hints, captions                           |
 
-Mona Sans is the primary face. Archivo and Geist stay on the page as fallbacks and remain registered for the share card.
+Mona Sans is the only loaded face; static instances of Mona Sans are registered for the share card (`src/components/card/fonts/`).
 
 - Sizes scale with the frame width (§4): hero numeral about 50% of the width, headline about 6%, body 4%.
 - In a sentence headline, the data is weight 900 and the rest is display light: same colour, same size.
@@ -82,7 +82,7 @@ Mona Sans is the primary face. Archivo and Geist stay on the page as fallbacks a
 - Without WebGL, the CSS solids (`UniverseField.tsx`) stand in on the slides, and the SVG shapes on the persona.
 - Slides that fill the frame (lists, bars) take a `corners` composition, whose solids keep to the corners only: none on the edge, level with the rows, where it would touch an icon or a number.
 - The opening title card rings the user's name with solids that burst out of the centre and settle.
-- The landing has a hero composition around the story preview; the persona slide has one composition per persona; the recap's key cards carry one solid each. A recap card is a dark glass at rest and wakes when hovered or tapped (below).
+- The landing has a hero composition framing the form; the persona slide has one composition per persona; the recap's key cards carry one solid each. A recap card is a dark glass at rest and wakes when hovered or tapped (below).
 - **Grain:** fine monochrome noise over the sky, re-rolled about 12 times a second, overlay blend, low strength. Never over the avatar.
 - The share card (next/og) cannot draw 3D: it shows the persona's 3D composition as a picture drawn ahead of time (`src/components/card/persona/*.png`, from `scenes.ts`; re-render them when a persona scene changes; the SVG shapes stand in if a file is missing), over a sky seen through the edge lens (§13). Its text follows §2: white, with the light words at 55%.
 

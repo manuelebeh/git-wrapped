@@ -36,7 +36,7 @@ export const CARD_FORMATS = {
 
 export type CardFormat = keyof typeof CARD_FORMATS;
 
-/** Largest size, up to `max` px, at which the longest word fits `line` px (Archivo 900 at 125%). */
+/** Largest size, up to `max` px, at which the longest word fits `line` px (Mona Sans 900). */
 function fitPixels(text: string, max: number, line: number): number {
   const longest = Math.max(1, ...text.split(/\s+/).map((word) => word.length));
   return Math.min(max, Math.floor(line / (longest * 0.8)));

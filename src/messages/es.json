@@ -26,7 +26,6 @@
     "trustPublic": "Solo datos públicos",
     "trustAccount": "Sin cuenta",
     "trustCookie": "Sin cookies",
-    "previewLabel": "Un Wrapped de ejemplo, con un año inventado",
     "languageLabel": "Idioma: {name}",
     "star": "Estrella en GitHub",
     "madeBy": "Hecho por el equipo",
@@ -186,7 +185,7 @@
     "quiet": {
       "headline": "{progress, select, yes {<data>{year}</data> empieza con calma} other {<data>{year}</data> fue un año tranquilo}}",
       "body": "{progress, select, yes {Aún no hay contribuciones públicas. El año no ha terminado.} other {Ninguna contribución pública este año. Descansar también cuenta.}}",
-      "private": "¿Programas en repositorios privados? Activa “Include private contributions on my profile” en tu configuración de GitHub para contarlos."
+      "private": "¿Quieres que cuente tu actividad privada? Activa “Include private contributions on my profile” en <link>la configuración de tu perfil de GitHub</link>. Tu Wrapped se actualiza en unas horas."
     },
     "summary": {
       "label": "{progress, select, yes {Tu {year} hasta ahora, en tarjetas para compartir.} other {Tu {year}, en tarjetas para compartir.}}",

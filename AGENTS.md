@@ -16,7 +16,6 @@
 - New config file or source folder at the root: add it to `.dockerignore`, an allowlist. The local build and CI pass without it; the production image does not.
 - Inside `"use cache"`, return expected failures as values. A thrown error loses its class in production.
 - Keep failures cached for seconds or minutes, never for hours (`cacheLife`).
-- `StoryPreview.tsx`, `preview-slides.ts` and `sample-stats.ts` in `src/components/landing` are used by nothing. Do not copy or maintain them.
 - Animate with Motion. `gsap` is only there for `UniverseField.tsx`.
 - ADR-0002 to 0004 (sign-in, session) are superseded: the app has no authentication.
 

@@ -18,12 +18,12 @@ export function fitSize(
   return `${Math.min(max, Math.floor(fit))}cqw`;
 }
 
-/** Hero numeral (Archivo 900, width 100%: about 0.64 em a figure), half the frame at most. */
+/** Hero numeral (Mona Sans 800, width 110%: about 0.64 em a figure), half the frame at most. */
 export function heroSize(characters: number): string {
   return fitSize(characters, 50, 0.64);
 }
 
-/** Display line (Archivo 900, width 125%: about 0.8 em a character). */
+/** Display line (Mona Sans 800, width 125%: about 0.8 em a character). */
 export function displaySize(characters: number, max = 14): string {
   return fitSize(characters, max, 0.8);
 }
