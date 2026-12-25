@@ -11,7 +11,7 @@ Next.js 16 App Router with Cache Components and partial prerendering ([ADR-0001]
 | Route                                         | Role                                                                                                                                                                                                                               |
 | --------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `src/proxy.ts`                                | Locale routing: unprefixed English rewrite, `/en/…` redirect (next-intl, ADR-0013)                                                                                                                                                 |
-| `/[locale]` (`/`, `/fr`, `/de`…)              | Landing: username and year, a story preview, how to include private contributions                                                                                                                                                  |
+| `/[locale]` (`/`, `/fr`, `/de`…)              | Landing: username and year, head to head form, how to include private contributions                                                                                                                                                |
 | `/[locale]/[username]/[year]`                 | The Wrapped (`/octocat/2025`, `/fr/octocat/2025`)                                                                                                                                                                                  |
 | `/[locale]/vs/[left]/[right]`                 | Head to head: the current year of two users ([ADR-0017](adr/0017-head-to-head-in-scope.md))                                                                                                                                        |
 | `/api/og/[locale]/[username]/[year]/[format]` | Share card image (PNG): `story` 1080 × 1920 to download, `?card=` picking one of its three cards, and `link` 1200 × 630 for link previews; `?hue=` picks the background, any other query string is redirected to the canonical one |
@@ -37,10 +37,10 @@ src/lib/sound/         score and cues, synthesised in the browser
 Rules:
 
 - `lib/github` imports `server-only`: it can never end up in the client bundle, and neither can the server token.
-- All GitHub calls go through `githubGraphQL()` or `githubREST()` (`lib/github/client.ts`). It throws typed errors (`lib/github/errors.ts`): not found, rate limited (with the reset time), unauthorized (server token missing or rejected), API error (network, timeout after 15 s, HTTP or GraphQL error). Pages turn them into the cases of §6. No automatic retry.
+- API calls go through `githubGraphQL()` or `githubREST()` (`lib/github/client.ts`), except `loadTrophies()` in `lib/github/load-wrapped.ts`, which fetches the user's public GitHub profile HTML to parse achievements (S-25). `client.ts` throws typed errors (`lib/github/errors.ts`): not found, rate limited (with the reset time), unauthorized (server token missing or rejected), API error (network, timeout after 15 s, HTTP or GraphQL error). Pages turn them into the cases of §6. No automatic retry.
 - `lib/stats` and `persona.ts` are pure: no fetch, no clock, no time zone of the machine. Everything they need is passed in, so they are tested with fixtures.
 - A Wrapped's link preview comes from `generateMetadata` on its page: title, description, `og:image` and `twitter:image` (the `link` card), canonical and language alternates. Link preview bots get it in the head (Next's blocking metadata for bots). Absolute URLs use `siteUrl()` (`src/lib/site.ts`): `SITE_URL`, else the Vercel deployment's address, else localhost.
-- The share card is drawn by `next/og` (Satori): flexbox and inline styles only, no CSS variables (colours come from `COLOURS` in `src/lib/design/chapters.ts`), only SVG elements inside `<svg>` (the persona shapes are unfolded first), and static fonts: Satori cannot read the variable Archivo of the story, so the card ships static instances of it (OFL, `src/components/card/fonts/`).
+- The share card is drawn by `next/og` (Satori): flexbox and inline styles only, no CSS variables (colours come from `COLOURS` in `src/lib/design/chapters.ts`), only SVG elements inside `<svg>` (the persona shapes are unfolded first), and static fonts: Satori cannot read the variable Mona Sans of the story, so the card ships static instances of it (OFL at `src/fonts/OFL.txt`, files in `src/components/card/fonts/`).
 - Slides receive a `WrappedStats` object (`src/lib/stats/types.ts`): plain, serializable data, already computed on the server.
 
 ## 4. Data flow
@@ -74,18 +74,18 @@ Measured on active public accounts: `fetchWrapped` 1.3 to 3.8 s, `fetchCommitSam
 
 Measured on the dev server from the `github.api` log events (#49), December 2026:
 
-| Wrapped                                         | GraphQL (points) | REST (star history) |
-| ----------------------------------------------- | ---------------- | ------------------- |
-| Very active, 5 starred repos (2025)             | 3                | 20                  |
-| Very active, 4 starred repos (2025)             | 3                | 16                  |
-| Current year, 3 starred repos (2026)            | 3                | 6                   |
-| Average or small, 1 starred repo (2025)         | 3                | 4                   |
-| Empty year                                      | 2                | 0                   |
-| Unknown login or organization                   | 2                | 0                   |
-| Same Wrapped again, its cards, its link preview | 0                | 0                   |
+| Wrapped                                         | GraphQL (points) | REST (star history + events) | HTML (trophies) |
+| ----------------------------------------------- | ---------------- | ---------------------------- | --------------- |
+| Very active, 5 starred repos (2025)             | 3                | 20 + up to 3                 | 1               |
+| Very active, 4 starred repos (2025)             | 3                | 16 + up to 3                 | 1               |
+| Current year, 3 starred repos (2026)            | 3                | 6 + up to 3                  | 1               |
+| Average or small, 1 starred repo (2025)         | 3                | 4 + up to 3                  | 1               |
+| Empty year                                      | 2                | up to 3                      | 1               |
+| Unknown login or organization                   | 2                | 0                            | 0               |
+| Same Wrapped again, its cards, its link preview | 0                | 0                            | 0               |
 
 - **GraphQL:** the main query, then the two commit sample queries, 1 point each. The empty year has no stat slide; its card reads the sample (1 point). An unknown login adds the owner check.
-- **REST:** starred repositories (at most 5) × pages of star history: 2 for the current year, 4 for the year before, 6 for the one before that, none for older years. So 0 to 30.
+- **REST:** starred repositories (at most 5) × pages of star history: 2 for the current year, 4 for the year before, 6 for the one before that, none for older years (0 to 30). Plus up to 3 pages of `/users/{login}/events/public` for S-24 (recent pushes), for a total of 0 to 33 REST requests (plus 1 public profile HTML fetch in `loadTrophies()` for S-25).
 - **One token per hour:** 5,000 GraphQL points is about 1,600 uncached Wrappeds. 5,000 REST requests is 250 Wrappeds at 20 requests, 166 at the worst case of 30. **The REST limit runs out first.** After that, Wrappeds keep showing without their stars until the GraphQL limit.
 - **Secondary limits** (GitHub's docs): at most 100 concurrent requests and 900 REST points a minute per token. A Wrapped sends up to 30 star history requests at once, so about 3 uncached Wrappeds starting at the same moment reach the concurrency limit. The star history then fails as rate limited, and the Wrappeds show without stars.
 - **Cache in production:** `"use cache"` keeps entries in the memory of each server instance. On a serverless host they are often not reused between requests (Next docs, `use cache`, runtime caching), so the measured "0 the second time" holds on one long-lived server, not necessarily on Vercel. There, each visit, card and link preview could cost a full Wrapped. `"use cache: remote"` stores the entries in the platform's shared cache instead (Vercel provides it; without a handler it falls back to memory). See the recommendation in #49 and the deploy check in #48.
