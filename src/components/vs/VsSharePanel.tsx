@@ -3,6 +3,11 @@
 import { useLocale, useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
 import { HuePicker } from "@/components/card/HuePicker";
+import {
+  useCanShare,
+  useCopied,
+  useShareFile,
+} from "@/components/card/use-share";
 import type { VsFormat } from "@/components/card/vs-content";
 import { vsCardPath } from "@/components/card/vs-url";
 import { ImageLens } from "@/components/intro/ImageLens";
@@ -72,21 +77,19 @@ export function VsSharePanel({
 }) {
   const t = useTranslations("Vs.share");
   const locale = useLocale() as Locale;
+  const canShare = useCanShare();
   const [format, setFormat] = useState<VsFormat>("wide");
   const [hue, setHue] = useState<SkyHue>("blue");
-  const [copied, setCopied] = useState(false);
+  const [copied, setCopied] = useCopied();
   // The address bar's origin wins once known (a custom domain, a preview deployment).
   const [origin, setOrigin] = useState(siteUrl);
 
   useEffect(() => setOrigin(window.location.origin), []);
-  useEffect(() => {
-    if (!copied) return;
-    const timer = setTimeout(() => setCopied(false), 2500);
-    return () => clearTimeout(timer);
-  }, [copied]);
 
   const current = FORMATS.find((item) => item.id === format) ?? FORMATS[2];
   const image = vsCardPath(locale, left, right, format, hue);
+  const fileName = `git-wrapped-vs-${left}-${right}-${format}.png`;
+  const file = useShareFile(canShare, image, fileName);
   const link = new URL(
     localizedPath(locale, `/vs/${left}/${right}`),
     origin,
@@ -95,12 +98,12 @@ export function VsSharePanel({
 
   async function send() {
     try {
-      if (navigator.share) {
-        await navigator.share({ title: text, text, url: link });
-      } else {
-        await navigator.clipboard.writeText(link);
-        setCopied(true);
-      }
+      await navigator.share({
+        title: text,
+        text,
+        url: link,
+        ...(file ? { files: [file] } : {}),
+      });
     } catch {
       // A closed share sheet is not an error.
     }
@@ -173,20 +176,22 @@ export function VsSharePanel({
 
       <a
         href={image}
-        download={`git-wrapped-vs-${left}-${right}-${format}.png`}
+        download={fileName}
         className={`${PILL} bg-white py-3.5 text-base text-ground hover:bg-white/90`}
       >
         {t("download", { format: t(`formats.${current.id}`).toLowerCase() })}
       </a>
 
-      <div className="grid grid-cols-2 gap-2">
-        <button
-          type="button"
-          onClick={send}
-          className={`${PILL} border border-white/40 text-white hover:border-white`}
-        >
-          {t("send")}
-        </button>
+      <div className={canShare ? "grid grid-cols-2 gap-2" : "grid grid-cols-1"}>
+        {canShare ? (
+          <button
+            type="button"
+            onClick={send}
+            className={`${PILL} border border-white/40 text-white hover:border-white`}
+          >
+            {t("send")}
+          </button>
+        ) : null}
         <button
           type="button"
           onClick={copy}
