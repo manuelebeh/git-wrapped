@@ -15,11 +15,11 @@ export function StoryFrame({
   children: ReactNode;
 }) {
   return (
-    <div className="relative isolate flex min-h-dvh flex-1 items-center justify-center overflow-hidden bg-ground">
+    <main className="relative isolate flex min-h-dvh flex-1 items-center justify-center overflow-hidden bg-ground">
       <div id={AMBIENT_ID} className="absolute inset-0 -z-10" />
       <div className="story-frame" data-chapter={chapter}>
         {children}
       </div>
-    </div>
+    </main>
   );
 }

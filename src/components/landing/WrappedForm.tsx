@@ -4,7 +4,7 @@ import { useTranslations } from "next-intl";
 import { type FormEvent, useEffect, useId, useRef, useState } from "react";
 import { useIntro } from "@/components/intro/IntroProvider";
 import { isValidUsername, normalizeUsername } from "@/lib/username";
-import { yearsFrom } from "@/lib/year";
+import { yearsBetween } from "@/lib/year";
 
 /** Wait after the last keystroke before asking which years the account has. */
 const LOOKUP_DELAY_MS = 400;
@@ -33,7 +33,7 @@ export function WrappedForm({ years }: { years: number[] }) {
     }
     const cached = known.current.get(name.toLowerCase());
     if (cached !== undefined) {
-      setAvailable(yearsFrom(cached));
+      setAvailable(yearsBetween(cached, current));
       return;
     }
     const controller = new AbortController();
@@ -45,7 +45,7 @@ export function WrappedForm({ years }: { years: number[] }) {
         if (!response.ok) return setAvailable([current]);
         const { firstYear } = (await response.json()) as { firstYear: number };
         known.current.set(name.toLowerCase(), firstYear);
-        setAvailable(yearsFrom(firstYear));
+        setAvailable(yearsBetween(firstYear, current));
       } catch {
         // Offline or aborted: the list stays as it is, and the route checks the year.
       }

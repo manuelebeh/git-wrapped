@@ -57,13 +57,13 @@ export async function repositoriesSlide(
         {repositories.length > 0 ? (
           <ol className="mt-[8cqw] w-full">
             {repositories.map((repo, i) => (
-              <Reveal key={repo.nameWithOwner} order={i + 1}>
-                <RankRow
-                  rank={i + 1}
-                  name={display(repo.nameWithOwner)}
-                  value={t("commits", { count: repo.commits })}
-                />
-              </Reveal>
+              <RankRow
+                key={repo.nameWithOwner}
+                order={i + 1}
+                rank={i + 1}
+                name={display(repo.nameWithOwner)}
+                value={t("commits", { count: repo.commits })}
+              />
             ))}
           </ol>
         ) : null}

@@ -1,5 +1,11 @@
 import { describe, expect, it } from "vitest";
-import { checkYear, resolveYear, vsYear, yearsFrom } from "./year";
+import {
+  checkYear,
+  resolveYear,
+  vsYear,
+  yearsBetween,
+  yearsFrom,
+} from "./year";
 
 const now = new Date("2026-12-05T10:00:00Z");
 const createdAt = "2015-06-01T00:00:00Z";
@@ -19,6 +25,22 @@ describe("checkYear", () => {
   it("sends years before 2008 to 2008", () => {
     expect(checkYear("2007", now)).toEqual({ redirectTo: 2008 });
     expect(checkYear("0", now)).toEqual({ redirectTo: 2008 });
+    expect(checkYear("0000", now)).toEqual({ redirectTo: 2008 });
+    expect(checkYear("02099", now)).toEqual({ redirectTo: 2026 });
+  });
+  it("permanently redirects zero-padded valid years to canonical form", () => {
+    expect(checkYear("02025", now)).toEqual({
+      redirectTo: 2025,
+      permanent: true,
+    });
+    expect(checkYear("002026", now)).toEqual({
+      redirectTo: 2026,
+      permanent: true,
+    });
+    expect(checkYear("02008", now)).toEqual({
+      redirectTo: 2008,
+      permanent: true,
+    });
   });
   it("uses the UTC year at the turn of the year", () => {
     expect(checkYear("2027", new Date("2026-12-31T23:59:59Z"))).toEqual({
@@ -55,6 +77,23 @@ describe("resolveYear", () => {
     expect(
       resolveYear("2007", { createdAt: "2005-01-01T00:00:00Z", now }),
     ).toEqual({ redirectTo: 2008 });
+  });
+  it("permanently redirects zero-padded valid years to canonical form", () => {
+    expect(resolveYear("02025", { createdAt, now })).toEqual({
+      redirectTo: 2025,
+      permanent: true,
+    });
+    expect(resolveYear("02010", { createdAt, now })).toEqual({
+      redirectTo: 2015,
+    });
+  });
+});
+
+describe("yearsBetween", () => {
+  it("builds years against an explicit current year without reading the clock", () => {
+    expect(yearsBetween(2024, 2026)).toEqual([2026, 2025, 2024]);
+    expect(yearsBetween(1999, 2026).at(-1)).toBe(2008);
+    expect(yearsBetween(2031, 2026)).toEqual([2026]);
   });
 });
 

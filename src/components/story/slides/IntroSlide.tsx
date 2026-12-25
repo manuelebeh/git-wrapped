@@ -9,7 +9,7 @@ import type { StorySlide } from "../Story";
 // Slide 1 (US-04): who and which year; "so far" for the current year.
 export async function introSlide(stats: WrappedStats): Promise<StorySlide> {
   const t = await getTranslations("Slides.intro");
-  const name = stats.name ?? stats.username;
+  const name = stats.name?.trim() || stats.username;
   const longestWord = Math.max(...name.split(/\s+/).map((word) => word.length));
   const values = {
     name,

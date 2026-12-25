@@ -17,17 +17,20 @@ const seconds = (ms: number) => ms / 1000;
 
 /** Fades and rises once, `order` steps after the hero (order 0). */
 export function Reveal({
+  as = "div",
   order = 0,
   className,
   children,
 }: {
+  as?: "div" | "li";
   order?: number;
   className?: string;
   children: ReactNode;
 }) {
   const { reduced } = useStoryPlayback();
+  const MotionTag = as === "li" ? motion.li : motion.div;
   return (
-    <motion.div
+    <MotionTag
       className={className}
       initial={reduced ? { opacity: 0 } : { opacity: 0, y: RISE }}
       animate={{ opacity: 1, y: 0 }}
@@ -42,7 +45,7 @@ export function Reveal({
       }
     >
       {children}
-    </motion.div>
+    </MotionTag>
   );
 }
 
@@ -152,21 +155,41 @@ export function Waiting() {
   );
 }
 
+/** Announces streamed slide details to screen readers via Story's polite live region. */
+export function LiveAnnouncement({
+  slideId,
+  text,
+}: {
+  slideId: string;
+  text: string;
+}) {
+  const { announce } = useStoryPlayback();
+  useEffect(() => {
+    announce?.(slideId, text);
+  }, [announce, slideId, text]);
+  return null;
+}
+
 /** A ranked row (design §3: left-aligned inside lists): rank, name, then a value. */
 export function RankRow({
   rank,
   name,
   value,
   detail,
+  order,
 }: {
   rank: number;
   name: string;
   value: string;
   /** Under the name: a bar or a second line. */
   detail?: ReactNode;
+  /** Stagger step when animating the list item directly inside an <ol>. */
+  order?: number;
 }) {
-  return (
-    <li className="grid grid-cols-[7cqw_1fr_auto] items-baseline gap-x-[3cqw] py-[2.6cqw]">
+  const className =
+    "grid grid-cols-[7cqw_1fr_auto] items-baseline gap-x-[3cqw] py-[2.6cqw]";
+  const content = (
+    <>
       <span className="type-display text-body text-white/40 tabular-nums">
         {rank}
       </span>
@@ -179,6 +202,14 @@ export function RankRow({
       <span className="type-text text-body font-bold text-white/60 tabular-nums">
         {value}
       </span>
-    </li>
+    </>
   );
+  if (order !== undefined) {
+    return (
+      <Reveal as="li" order={order} className={className}>
+        {content}
+      </Reveal>
+    );
+  }
+  return <li className={className}>{content}</li>;
 }

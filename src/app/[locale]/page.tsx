@@ -1,7 +1,11 @@
 import type { Metadata } from "next";
 import { cacheLife } from "next/cache";
-import { hasLocale } from "next-intl";
-import { getTranslations } from "next-intl/server";
+import {
+  type AbstractIntlMessages,
+  hasLocale,
+  NextIntlClientProvider,
+} from "next-intl";
+import { getMessages, getTranslations } from "next-intl/server";
 import type { ReactNode } from "react";
 import { Logo } from "@/components/brand/Logo";
 import { LogoSplash } from "@/components/brand/LogoSplash";
@@ -15,6 +19,7 @@ import { LocaleSwitcher } from "@/components/landing/LocaleSwitcher";
 import linkPreview from "@/components/landing/link-preview.png";
 import { WrappedForm } from "@/components/landing/WrappedForm";
 import { ASSET_TAGS } from "@/components/story/InlineAsset";
+import { pickMessages } from "@/i18n/pick-messages";
 import { routing } from "@/i18n/routing";
 import { localizedAlternates, localizedPath } from "@/i18n/seo";
 import { currentYear, FIRST_YEAR, vsYear } from "@/lib/year";
@@ -92,15 +97,21 @@ const WRAP = "mx-auto w-full max-w-[100rem] px-6 lg:px-12 2xl:px-16";
 // Landing: username and year, and how to include private contributions (US-01, US-02).
 // One screen: centered pitch and form framed by the 3D solids, then a quiet footer.
 export default async function HomePage() {
-  const [t, years, duelYear] = await Promise.all([
+  const [t, years, duelYear, messages] = await Promise.all([
     getTranslations("Home"),
     formYears(),
     headToHeadYear(),
+    getMessages(),
   ]);
+  const clientMessages = pickMessages(messages, [
+    "Home",
+    "Story",
+    "Errors",
+  ]) as AbstractIntlMessages;
   const link = settingsLink(t("newTab"));
   const trust = ["trustPublic", "trustAccount", "trustCookie"] as const;
   return (
-    <>
+    <NextIntlClientProvider messages={clientMessages}>
       <Backdrop />
       <div className="landing flex min-h-dvh flex-col overflow-clip">
         <LogoSplash />
@@ -186,6 +197,6 @@ export default async function HomePage() {
           </div>
         </footer>
       </div>
-    </>
+    </NextIntlClientProvider>
   );
 }

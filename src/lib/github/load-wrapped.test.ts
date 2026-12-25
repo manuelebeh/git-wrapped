@@ -325,6 +325,69 @@ describe("loadWrapped", () => {
     expect(result.status === "ok" && result.partial).toBeUndefined();
   });
 
+  it("skips public push events for periods outside the 90-day window", async () => {
+    graphQL.mockResolvedValueOnce(wrappedResponse());
+    const result = await loadWrapped("octocat", 2025, NOW);
+    expect(result.status === "ok" && result.data.pushes).toEqual({
+      count: 0,
+      complete: false,
+    });
+    expect(
+      rest.mock.calls.some(([request]) => request.name === "public-events"),
+    ).toBe(false);
+  });
+
+  it("stops paging public push events once a batch reaches period.from", async () => {
+    graphQL.mockResolvedValueOnce(wrappedResponse());
+    const fullPage = Array.from({ length: 100 }, (_, i) => ({
+      type: "PushEvent",
+      created_at: i === 99 ? "2025-12-31T23:00:00Z" : "2026-11-01T12:00:00Z",
+    }));
+    rest.mockResolvedValueOnce(fullPage);
+
+    const result = await loadWrapped("octocat", 2026, NOW);
+    const eventCalls = rest.mock.calls.filter(
+      ([request]) => request.name === "public-events",
+    );
+    expect(eventCalls).toHaveLength(1);
+    expect(result.status === "ok" && result.data.pushes).toEqual({
+      count: 99,
+      complete: true,
+    });
+  });
+
+  it("settles parallel push and trophy promises before rethrowing a non-GitHub error from loadStars", async () => {
+    graphQL.mockResolvedValueOnce(
+      wrappedResponse([
+        {
+          nameWithOwner: "octocat/hello",
+          stargazerCount: 10,
+          createdAt: "2020-01-01T00:00:00Z",
+        },
+      ]),
+    );
+    let pushesSettled = false;
+    let trophiesSettled = false;
+    rest.mockImplementation(async ({ name }) => {
+      if (name === "star-history") throw new TypeError("star bug");
+      await new Promise((resolve) => setTimeout(resolve, 10));
+      pushesSettled = true;
+      return [];
+    });
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async () => {
+        await new Promise((resolve) => setTimeout(resolve, 10));
+        trophiesSettled = true;
+        return new Response("<html></html>", { status: 200 });
+      }),
+    );
+
+    await expect(loadWrapped("octocat", 2026, NOW)).rejects.toThrow("star bug");
+    expect(pushesSettled).toBe(true);
+    expect(trophiesSettled).toBe(true);
+  });
+
   it.each([
     ["Organization", "organization"],
     ["Bot", "not-found"],
@@ -423,6 +486,7 @@ describe("loadCommitSample", () => {
     const repositoryQuery = graphQL.mock.calls.find(
       ([request]) => request.name === "repository-commits",
     );
+    expect(repositoryQuery?.[0].allowPartial).toBe(true);
     expect(repositoryQuery?.[0].variables).toMatchObject({
       author: "U_1",
       owner0: "octocat",
@@ -432,6 +496,85 @@ describe("loadCommitSample", () => {
       since0: "2025-01-01T00:00:00Z",
       until11: "2025-12-31T23:59:59Z",
     });
+  });
+
+  it("keeps pull request commits when repository commits fail, and vice versa", async () => {
+    graphQL.mockImplementation(async ({ name }) => {
+      if (name === "repository-commits") {
+        throw new GitHubNotFoundError(["r0"]);
+      }
+      return {
+        user: {
+          contributionsCollection: {
+            pullRequestContributions: {
+              nodes: [
+                {
+                  pullRequest: {
+                    commits: {
+                      nodes: [
+                        { commit: commit("p", "2025-05-01T22:00:00+02:00") },
+                      ],
+                    },
+                  },
+                },
+              ],
+            },
+          },
+        },
+      };
+    });
+    await expect(
+      loadCommitSample("octocat", "U_1", PERIOD_2025, ["octocat/a"]),
+    ).resolves.toEqual({
+      status: "ok",
+      commitDates: ["2025-05-01T22:00:00+02:00"],
+    });
+
+    graphQL.mockImplementation(async ({ name }) => {
+      if (name === "pull-request-commits") {
+        throw new GitHubApiError(502, "GitHub responded 502");
+      }
+      return {
+        r0: {
+          defaultBranchRef: {
+            target: {
+              m0: { nodes: [commit("r", "2025-01-10T07:00:00-08:00")] },
+            },
+          },
+        },
+      };
+    });
+    await expect(
+      loadCommitSample("octocat", "U_1", PERIOD_2025, ["octocat/a"]),
+    ).resolves.toEqual({
+      status: "ok",
+      commitDates: ["2025-01-10T07:00:00-08:00"],
+    });
+  });
+
+  it("prefers rate-limited when both commit sample queries fail", async () => {
+    graphQL.mockImplementation(async ({ name }) => {
+      if (name === "pull-request-commits") {
+        throw new GitHubApiError(502, "GitHub responded 502");
+      }
+      throw new GitHubRateLimitError(new Date("2026-12-05T13:00:00Z"));
+    });
+    await expect(
+      loadCommitSample("octocat", "U_1", PERIOD_2025, ["octocat/a"]),
+    ).resolves.toEqual({
+      status: "rate-limited",
+      resetAt: "2026-12-05T13:00:00.000Z",
+    });
+  });
+
+  it("rethrows unexpected errors from either commit sample query", async () => {
+    graphQL.mockImplementation(async ({ name }) => {
+      if (name === "repository-commits") throw new TypeError("bug");
+      return { user: null };
+    });
+    await expect(
+      loadCommitSample("octocat", "U_1", PERIOD_2025, ["octocat/a"]),
+    ).rejects.toThrow(TypeError);
   });
 
   it("skips the repository query without repositories, and maps errors", async () => {

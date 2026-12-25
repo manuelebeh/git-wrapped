@@ -47,6 +47,7 @@
       "soundOff": "Turn sound off"
     },
     "title": "{username}'s {year} Wrapped",
+    "subtitle": "Wrapped {year}",
     "waiting": "One moment…"
   },
   "Errors": {

@@ -1,4 +1,5 @@
 import type { RawGitHubData } from "@/lib/github/types";
+import { periodDays } from "./period";
 import type {
   Portrait,
   PortraitKind,
@@ -158,10 +159,9 @@ export function projectKind(language: string | null): ProjectKind {
 }
 
 export function computePortrait(raw: RawGitHubData): Portrait {
-  const calendar = raw.contributions.contributionCalendar.weeks.flatMap(
-    (week) =>
-      week.contributionDays.map((day) => ({ count: day.contributionCount })),
-  );
+  const calendar = periodDays(raw).map((day) => ({
+    count: day.contributionCount,
+  }));
   const contributions =
     raw.contributions.contributionCalendar.totalContributions;
   const estimatedHours = estimateHours(calendar);

@@ -1,6 +1,7 @@
 export const FIRST_YEAR = 2008; // GitHub launch
 
-export type YearResolution = { year: number } | { redirectTo: number };
+export type YearResolution =
+  { year: number } | { redirectTo: number; permanent?: boolean };
 
 /** The current year in UTC. The only place of this module that reads the clock. */
 export function currentYear(now: Date = new Date()): number {
@@ -30,6 +31,7 @@ export function checkYear(value: string, now: Date): YearResolution {
   const year = parseInteger(value);
   if (year === null || year > current) return { redirectTo: current };
   if (year < FIRST_YEAR) return { redirectTo: FIRST_YEAR };
+  if (value !== String(year)) return { redirectTo: year, permanent: true };
   return { year };
 }
 
@@ -43,12 +45,12 @@ export function resolveYear(
   const year = parseInteger(value);
   if (year === null || year > current) return { redirectTo: current };
   if (year < first) return { redirectTo: Math.min(first, current) };
+  if (value !== String(year)) return { redirectTo: year, permanent: true };
   return { year };
 }
 
-/** The years a Wrapped can exist for, newest first: from `first` to the current year. */
-export function yearsFrom(first: number, now: Date = new Date()): number[] {
-  const current = currentYear(now);
+/** The years a Wrapped can exist for, newest first: from `first` up to `current`. */
+export function yearsBetween(first: number, current: number): number[] {
   const years: number[] = [];
   for (
     let year = current;
@@ -58,4 +60,9 @@ export function yearsFrom(first: number, now: Date = new Date()): number[] {
     years.push(year);
   }
   return years;
+}
+
+/** The years a Wrapped can exist for, newest first: from `first` to the current year. */
+export function yearsFrom(first: number, now: Date = new Date()): number[] {
+  return yearsBetween(first, currentYear(now));
 }

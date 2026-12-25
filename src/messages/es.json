@@ -47,6 +47,7 @@
       "soundOff": "Silenciar"
     },
     "title": "Wrapped {year} de {username}",
+    "subtitle": "Wrapped {year}",
     "waiting": "Un momento…"
   },
   "Errors": {

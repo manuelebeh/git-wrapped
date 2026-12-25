@@ -1,9 +1,10 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import { locale } from "next/root-params";
-import { NextIntlClientProvider } from "next-intl";
-import { getTranslations } from "next-intl/server";
+import { type AbstractIntlMessages, NextIntlClientProvider } from "next-intl";
+import { getMessages, getTranslations } from "next-intl/server";
 import { IntroProvider } from "@/components/intro/IntroProvider";
+import { pickMessages } from "@/i18n/pick-messages";
 import { routing } from "@/i18n/routing";
 import "../globals.css";
 import { siteUrl } from "@/lib/site";
@@ -45,6 +46,11 @@ export function generateStaticParams() {
 export default async function RootLayout({
   children,
 }: LayoutProps<"/[locale]">) {
+  const messages = await getMessages();
+  const clientMessages = pickMessages(messages, [
+    "Story",
+    "Errors",
+  ]) as AbstractIntlMessages;
   return (
     <html
       lang={await locale()}
@@ -53,7 +59,7 @@ export default async function RootLayout({
       suppressHydrationWarning
     >
       <body className="min-h-full flex flex-col">
-        <NextIntlClientProvider>
+        <NextIntlClientProvider messages={clientMessages}>
           <IntroProvider>{children}</IntroProvider>
         </NextIntlClientProvider>
       </body>

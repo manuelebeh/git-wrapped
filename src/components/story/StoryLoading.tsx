@@ -7,7 +7,7 @@ export async function StoryLoading() {
   const t = await getTranslations("Story");
   return (
     <StoryFrame>
-      <main
+      <div
         data-story-pending=""
         className="relative flex h-full items-center justify-center p-[6cqw]"
       >
@@ -15,7 +15,7 @@ export async function StoryLoading() {
         <p className="type-display-light text-headline relative animate-pulse text-center">
           {t("loading")}
         </p>
-      </main>
+      </div>
     </StoryFrame>
   );
 }
