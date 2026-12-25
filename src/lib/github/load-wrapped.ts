@@ -207,7 +207,7 @@ async function load(
 
   // The REST limit runs out before the GraphQL one (architecture §5): without the star
   // history the Wrapped still shows, with S-18 missing.
-  const pushesPromise = loadPushes(user.login, period);
+  const pushesPromise = loadPushes(user.login, period, now);
   const trophiesPromise = loadTrophies(user.login);
 
   let stars: RawRepositoryStars[] | null = null;
@@ -215,7 +215,10 @@ async function load(
   try {
     stars = await loadStars(user.repositories.nodes, period, now);
   } catch (error) {
-    if (!(error instanceof GitHubRateLimitError)) throw error;
+    if (!(error instanceof GitHubRateLimitError)) {
+      await Promise.allSettled([pushesPromise, trophiesPromise]);
+      throw error;
+    }
     partial = true;
   }
   const [pushes, trophies] = await Promise.all([
@@ -376,6 +379,7 @@ async function loadRepositoryCommits(
 
 const EVENT_PAGES = 3;
 const EVENTS_PER_PAGE = 100;
+const EVENTS_RETENTION_DAYS = 90;
 
 function mapOrigin(node: OriginNode | null): RawFirstRepository | null {
   if (!node?.nameWithOwner || !node.createdAt || !node.url) return null;
@@ -391,9 +395,14 @@ function mapOrigin(node: OriginNode | null): RawFirstRepository | null {
 async function loadPushes(
   login: string,
   period: Period,
+  now: Date,
 ): Promise<{ count: number; complete: boolean } | null> {
   if (!isValidUsername(login)) return null;
+  if (now.getTime() - Date.parse(period.to) > EVENTS_RETENTION_DAYS * DAY_MS) {
+    return { count: 0, complete: false };
+  }
   try {
+    const from = Date.parse(period.from);
     const events: PushEventLike[] = [];
     let capped = false;
     for (let page = 1; page <= EVENT_PAGES; page++) {
@@ -403,6 +412,15 @@ async function loadPushes(
       });
       if (!Array.isArray(batch) || batch.length === 0) break;
       events.push(...batch);
+      if (
+        batch.some((event) => {
+          if (!event.created_at) return false;
+          const time = Date.parse(event.created_at);
+          return !Number.isNaN(time) && time <= from;
+        })
+      ) {
+        break;
+      }
       if (batch.length < EVENTS_PER_PAGE) break;
       if (page === EVENT_PAGES) capped = true;
     }
