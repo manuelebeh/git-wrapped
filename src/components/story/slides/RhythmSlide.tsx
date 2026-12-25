@@ -2,7 +2,14 @@ import { getFormatter, getTranslations } from "next-intl/server";
 import type { RawGitHubData } from "@/lib/github/types";
 import type { WrappedStats } from "@/lib/stats/types";
 import { ASSET_MARKUP, ASSET_TAGS, plain } from "../InlineAsset";
-import { Body, Data, Headline, Reveal, Waiting } from "../primitives";
+import {
+  Body,
+  Data,
+  Headline,
+  LiveAnnouncement,
+  Reveal,
+  Waiting,
+} from "../primitives";
 import type { StorySlide } from "../Story";
 import { WithCommitSample } from "../WithCommitSample";
 import { WeekBars } from "./WeekBars";
@@ -84,13 +91,23 @@ export async function rhythmSlide(
             const hours = sampled.rhythm.hours;
             if (!hours) return null;
             const peak = hours.indexOf(Math.max(...hours));
+            const peakHour = hourLabel(peak);
             return (
-              <Body delay={2200}>
-                {t.rich("peak", {
-                  hour: hourLabel(peak),
-                  data: (chunks) => <Data>{chunks}</Data>,
-                })}
-              </Body>
+              <>
+                <LiveAnnouncement
+                  slideId="rhythm"
+                  text={t.markup("peak", {
+                    hour: peakHour,
+                    data: (chunks) => chunks,
+                  })}
+                />
+                <Body delay={2200}>
+                  {t.rich("peak", {
+                    hour: peakHour,
+                    data: (chunks) => <Data>{chunks}</Data>,
+                  })}
+                </Body>
+              </>
             );
           }}
         </WithCommitSample>
