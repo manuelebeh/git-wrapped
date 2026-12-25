@@ -1,13 +1,19 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { connection } from "next/server";
-import { hasLocale } from "next-intl";
-import { getFormatter, getTranslations } from "next-intl/server";
+import {
+  type AbstractIntlMessages,
+  hasLocale,
+  NextIntlClientProvider,
+} from "next-intl";
+import { getFormatter, getMessages, getTranslations } from "next-intl/server";
 import { VS_FORMATS } from "@/components/card/vs-content";
 import { vsCardPath } from "@/components/card/vs-url";
 import { ErrorPage } from "@/components/ErrorPage";
+import { RetryButton } from "@/components/RetryButton";
 import { VsShow } from "@/components/vs/VsShow";
 import { Link, redirect } from "@/i18n/navigation";
+import { pickMessages } from "@/i18n/pick-messages";
 import { type Locale, routing } from "@/i18n/routing";
 import { localizedAlternates, localizedPath } from "@/i18n/seo";
 import { fetchWrapped } from "@/lib/github/fetch-wrapped";
@@ -136,11 +142,7 @@ export default async function VsPage({
       return (
         <ErrorPage
           title={t("error.title")}
-          action={
-            <Link href={`/vs/${leftParam}/${rightParam}`}>
-              {t("error.retry")}
-            </Link>
-          }
+          action={<RetryButton label={t("error.retry")} />}
         >
           {t("error.message")}
         </ErrorPage>
@@ -155,12 +157,20 @@ export default async function VsPage({
     return redirect({ href: `/vs/${left}/${right}`, locale });
   }
 
+  const messages = await getMessages();
+  const slidesMessages = messages.Slides as Record<string, unknown>;
+  const clientMessages = {
+    ...pickMessages(messages, ["Vs", "Replay", "Story", "Errors"]),
+    Slides: pickMessages(slidesMessages, ["time", "kinds", "persona"]),
+  } as AbstractIntlMessages;
   return (
-    <VsShow
-      year={year}
-      left={computeStats(leftResult.data, null)}
-      right={computeStats(rightResult.data, null)}
-      siteUrl={siteUrl()}
-    />
+    <NextIntlClientProvider messages={clientMessages}>
+      <VsShow
+        year={year}
+        left={computeStats(leftResult.data, null)}
+        right={computeStats(rightResult.data, null)}
+        siteUrl={siteUrl()}
+      />
+    </NextIntlClientProvider>
   );
 }

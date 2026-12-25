@@ -46,9 +46,8 @@ export function resolveYear(
   return { year };
 }
 
-/** The years a Wrapped can exist for, newest first: from `first` to the current year. */
-export function yearsFrom(first: number, now: Date = new Date()): number[] {
-  const current = currentYear(now);
+/** The years a Wrapped can exist for, newest first: from `first` up to `current`. */
+export function yearsBetween(first: number, current: number): number[] {
   const years: number[] = [];
   for (
     let year = current;
@@ -58,4 +57,9 @@ export function yearsFrom(first: number, now: Date = new Date()): number[] {
     years.push(year);
   }
   return years;
+}
+
+/** The years a Wrapped can exist for, newest first: from `first` to the current year. */
+export function yearsFrom(first: number, now: Date = new Date()): number[] {
+  return yearsBetween(first, currentYear(now));
 }
