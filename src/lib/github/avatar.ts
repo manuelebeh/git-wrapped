@@ -1,6 +1,14 @@
 import { cacheLife } from "next/cache";
 
 const AVATAR_HOST = "avatars.githubusercontent.com";
+export const MAX_AVATAR_BYTES = 1_048_576;
+const ALLOWED_AVATAR_TYPES = new Set([
+  "image/png",
+  "image/jpeg",
+  "image/webp",
+  "image/gif",
+  "image/avif",
+]);
 
 /**
  * The avatar as a data URL, so a slow or failed download leaves the card without it instead
@@ -16,7 +24,7 @@ export async function loadAvatar(url: string): Promise<string | null> {
   return avatar;
 }
 
-async function downloadAvatar(url: string): Promise<string | null> {
+export async function downloadAvatar(url: string): Promise<string | null> {
   try {
     const avatar = new URL(url);
     if (avatar.protocol !== "https:" || avatar.hostname !== AVATAR_HOST) {
@@ -24,13 +32,51 @@ async function downloadAvatar(url: string): Promise<string | null> {
     }
     // Large enough for the picture of the share card (design §13), about 700 px wide.
     avatar.searchParams.set("s", "460");
-    const response = await fetch(avatar, { signal: AbortSignal.timeout(3000) });
+    const response = await fetch(avatar, {
+      redirect: "error",
+      signal: AbortSignal.timeout(3000),
+    });
     if (!response.ok) return null;
-    const type = response.headers.get("content-type") ?? "image/png";
-    if (!type.startsWith("image/")) return null;
-    const bytes = Buffer.from(await response.arrayBuffer());
+    const rawType = response.headers.get("content-type") ?? "image/png";
+    const type = rawType.split(";")[0].trim().toLowerCase();
+    if (!ALLOWED_AVATAR_TYPES.has(type)) return null;
+    const declared = response.headers.get("content-length");
+    if (declared !== null) {
+      const length = Number(declared);
+      if (Number.isFinite(length) && length > MAX_AVATAR_BYTES) return null;
+    }
+    const bytes = await readBoundedBytes(response, MAX_AVATAR_BYTES);
+    if (!bytes) return null;
     return `data:${type};base64,${bytes.toString("base64")}`;
   } catch {
     return null;
+  }
+}
+
+async function readBoundedBytes(
+  response: Response,
+  maxBytes: number,
+): Promise<Buffer | null> {
+  if (!response.body) {
+    const buffer = Buffer.from(await response.arrayBuffer());
+    return buffer.byteLength <= maxBytes ? buffer : null;
+  }
+  const reader = response.body.getReader();
+  const chunks: Uint8Array[] = [];
+  let total = 0;
+  try {
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      total += value.byteLength;
+      if (total > maxBytes) {
+        await reader.cancel();
+        return null;
+      }
+      chunks.push(value);
+    }
+    return Buffer.concat(chunks, total);
+  } finally {
+    reader.releaseLock();
   }
 }

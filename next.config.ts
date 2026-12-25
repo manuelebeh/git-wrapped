@@ -5,6 +5,7 @@ import { securityHeaders } from "./src/lib/security/headers";
 const nextConfig: NextConfig = {
   // A self-contained server for the Docker image (ADR-0012).
   output: "standalone",
+  poweredByHeader: false,
   // The share card reads its fonts and persona pictures from disk at request time: name them,
   // so the standalone image (ADR-0012) always ships them.
   outputFileTracingIncludes: {
