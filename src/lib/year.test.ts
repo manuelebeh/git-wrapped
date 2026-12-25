@@ -1,5 +1,11 @@
 import { describe, expect, it } from "vitest";
-import { checkYear, resolveYear, vsYear, yearsFrom } from "./year";
+import {
+  checkYear,
+  resolveYear,
+  vsYear,
+  yearsBetween,
+  yearsFrom,
+} from "./year";
 
 const now = new Date("2026-12-05T10:00:00Z");
 const createdAt = "2015-06-01T00:00:00Z";
@@ -80,6 +86,14 @@ describe("resolveYear", () => {
     expect(resolveYear("02010", { createdAt, now })).toEqual({
       redirectTo: 2015,
     });
+  });
+});
+
+describe("yearsBetween", () => {
+  it("builds years against an explicit current year without reading the clock", () => {
+    expect(yearsBetween(2024, 2026)).toEqual([2026, 2025, 2024]);
+    expect(yearsBetween(1999, 2026).at(-1)).toBe(2008);
+    expect(yearsBetween(2031, 2026)).toEqual([2026]);
   });
 });
 

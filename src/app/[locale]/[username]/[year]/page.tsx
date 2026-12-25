@@ -1,14 +1,25 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { connection } from "next/server";
-import { hasLocale } from "next-intl";
-import { getFormatter, getLocale, getTranslations } from "next-intl/server";
+import {
+  type AbstractIntlMessages,
+  hasLocale,
+  NextIntlClientProvider,
+} from "next-intl";
+import {
+  getFormatter,
+  getLocale,
+  getMessages,
+  getTranslations,
+} from "next-intl/server";
 import { cardPath } from "@/components/card/card-url";
 import { ErrorPage } from "@/components/ErrorPage";
 import { IntroGate } from "@/components/intro/IntroProvider";
+import { RetryButton } from "@/components/RetryButton";
 import { WrappedShow } from "@/components/replay/WrappedShow";
 import { buildSlides } from "@/components/story/slides";
 import { Link, permanentRedirect, redirect } from "@/i18n/navigation";
+import { pickMessages } from "@/i18n/pick-messages";
 import { type Locale, routing } from "@/i18n/routing";
 import { localizedAlternates, localizedPath } from "@/i18n/seo";
 import { fetchCommitSample, fetchWrapped } from "@/lib/github/fetch-wrapped";
@@ -146,7 +157,7 @@ export default async function WrappedPage({
     return (
       <ErrorPage
         title={t("error.title")}
-        action={<Link href={`/${username}/${year}`}>{t("error.retry")}</Link>}
+        action={<RetryButton label={t("error.retry")} />}
       >
         {t("error.message")}
       </ErrorPage>
@@ -175,17 +186,27 @@ export default async function WrappedPage({
   const persona = fetchCommitSample(result.data).then(
     (sample) => computeStatsWithSample(result.data, sample).persona,
   );
-  const story = await getTranslations("Story");
+  const [story, messages] = await Promise.all([
+    getTranslations("Story"),
+    getMessages(),
+  ]);
+  const vsMessages = messages.Vs as Record<string, unknown>;
+  const clientMessages = {
+    ...pickMessages(messages, ["Story", "Slides", "Card", "Replay", "Errors"]),
+    Vs: { share: vsMessages.share },
+  } as AbstractIntlMessages;
   return (
-    <IntroGate>
-      <WrappedShow
-        slides={await buildSlides(stats, result.data)}
-        stats={stats}
-        persona={persona}
-        login={stats.username}
-        avatarUrl={stats.avatarUrl}
-        title={story("title", { username: stats.username, year })}
-      />
-    </IntroGate>
+    <NextIntlClientProvider messages={clientMessages}>
+      <IntroGate>
+        <WrappedShow
+          slides={await buildSlides(stats, result.data)}
+          stats={stats}
+          persona={persona}
+          login={stats.username}
+          avatarUrl={stats.avatarUrl}
+          title={story("title", { username: stats.username, year })}
+        />
+      </IntroGate>
+    </NextIntlClientProvider>
   );
 }
