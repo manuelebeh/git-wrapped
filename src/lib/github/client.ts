@@ -19,6 +19,8 @@ export interface GraphQLRequest {
   /** Select `rateLimit { cost }` at the root to have the cost logged. */
   query: string;
   variables?: Record<string, unknown>;
+  /** Return partial data when non-rate-limited errors are only NOT_FOUND or FORBIDDEN. */
+  allowPartial?: boolean;
 }
 
 export interface RestRequest {
@@ -51,6 +53,7 @@ export function githubGraphQL<T>({
   name,
   query,
   variables = {},
+  allowPartial = false,
 }: GraphQLRequest): Promise<T> {
   return call(
     { api: "graphql", name },
@@ -63,7 +66,16 @@ export function githubGraphQL<T>({
     (response, body) => {
       if (!body)
         throw new GitHubApiError(response.status, "Invalid GitHub response");
-      if (body.errors?.length) throw graphQLError(response, body);
+      if (body.errors?.length) {
+        const tolerable =
+          allowPartial &&
+          body.data != null &&
+          !isRateLimited(response, body) &&
+          body.errors.every(
+            (error) => error.type === "NOT_FOUND" || error.type === "FORBIDDEN",
+          );
+        if (!tolerable) throw graphQLError(response, body);
+      }
       if (body.data == null)
         throw new GitHubApiError(response.status, "Empty GitHub response");
       return { value: body.data as T, cost: readCost(body.data) };

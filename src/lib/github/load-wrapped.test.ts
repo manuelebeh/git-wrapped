@@ -423,6 +423,7 @@ describe("loadCommitSample", () => {
     const repositoryQuery = graphQL.mock.calls.find(
       ([request]) => request.name === "repository-commits",
     );
+    expect(repositoryQuery?.[0].allowPartial).toBe(true);
     expect(repositoryQuery?.[0].variables).toMatchObject({
       author: "U_1",
       owner0: "octocat",
@@ -432,6 +433,85 @@ describe("loadCommitSample", () => {
       since0: "2025-01-01T00:00:00Z",
       until11: "2025-12-31T23:59:59Z",
     });
+  });
+
+  it("keeps pull request commits when repository commits fail, and vice versa", async () => {
+    graphQL.mockImplementation(async ({ name }) => {
+      if (name === "repository-commits") {
+        throw new GitHubNotFoundError(["r0"]);
+      }
+      return {
+        user: {
+          contributionsCollection: {
+            pullRequestContributions: {
+              nodes: [
+                {
+                  pullRequest: {
+                    commits: {
+                      nodes: [
+                        { commit: commit("p", "2025-05-01T22:00:00+02:00") },
+                      ],
+                    },
+                  },
+                },
+              ],
+            },
+          },
+        },
+      };
+    });
+    await expect(
+      loadCommitSample("octocat", "U_1", PERIOD_2025, ["octocat/a"]),
+    ).resolves.toEqual({
+      status: "ok",
+      commitDates: ["2025-05-01T22:00:00+02:00"],
+    });
+
+    graphQL.mockImplementation(async ({ name }) => {
+      if (name === "pull-request-commits") {
+        throw new GitHubApiError(502, "GitHub responded 502");
+      }
+      return {
+        r0: {
+          defaultBranchRef: {
+            target: {
+              m0: { nodes: [commit("r", "2025-01-10T07:00:00-08:00")] },
+            },
+          },
+        },
+      };
+    });
+    await expect(
+      loadCommitSample("octocat", "U_1", PERIOD_2025, ["octocat/a"]),
+    ).resolves.toEqual({
+      status: "ok",
+      commitDates: ["2025-01-10T07:00:00-08:00"],
+    });
+  });
+
+  it("prefers rate-limited when both commit sample queries fail", async () => {
+    graphQL.mockImplementation(async ({ name }) => {
+      if (name === "pull-request-commits") {
+        throw new GitHubApiError(502, "GitHub responded 502");
+      }
+      throw new GitHubRateLimitError(new Date("2026-12-05T13:00:00Z"));
+    });
+    await expect(
+      loadCommitSample("octocat", "U_1", PERIOD_2025, ["octocat/a"]),
+    ).resolves.toEqual({
+      status: "rate-limited",
+      resetAt: "2026-12-05T13:00:00.000Z",
+    });
+  });
+
+  it("rethrows unexpected errors from either commit sample query", async () => {
+    graphQL.mockImplementation(async ({ name }) => {
+      if (name === "repository-commits") throw new TypeError("bug");
+      return { user: null };
+    });
+    await expect(
+      loadCommitSample("octocat", "U_1", PERIOD_2025, ["octocat/a"]),
+    ).rejects.toThrow(TypeError);
   });
 
   it("skips the repository query without repositories, and maps errors", async () => {
