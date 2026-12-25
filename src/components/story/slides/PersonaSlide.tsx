@@ -4,7 +4,7 @@ import { PERSONA_KEYS, personaLineValues } from "@/components/persona/personas";
 import { displaySize } from "@/lib/design/fit";
 import type { RawGitHubData } from "@/lib/github/types";
 import type { WrappedStats } from "@/lib/stats/types";
-import { Data, Waiting } from "../primitives";
+import { Data, LiveAnnouncement, Waiting } from "../primitives";
 import type { StorySlide } from "../Story";
 import { WithCommitSample } from "../WithCommitSample";
 
@@ -31,21 +31,32 @@ export async function personaSlide(
           const persona = sampled.persona;
           if (!persona) return null;
           const name = t(`names.${persona.id}`);
+          const values = personaLineValues(persona, sampled, format);
+          const plainLine = t.markup(`lines.${persona.id}`, {
+            ...values,
+            data: (chunks) => chunks,
+          });
           const longestWord = Math.max(
             ...name.split(/\s+/).map((w) => w.length),
           );
           return (
-            <PersonaReveal
-              id={persona.id}
-              colour={PERSONA_KEYS[persona.id]}
-              intro={t("intro", { progress })}
-              name={name}
-              nameSize={displaySize(longestWord, 13)}
-              line={t.rich(`lines.${persona.id}`, {
-                ...personaLineValues(persona, sampled, format),
-                data: (chunks) => <Data>{chunks}</Data>,
-              })}
-            />
+            <>
+              <LiveAnnouncement
+                slideId="persona"
+                text={`${name}. ${plainLine}`}
+              />
+              <PersonaReveal
+                id={persona.id}
+                colour={PERSONA_KEYS[persona.id]}
+                intro={t("intro", { progress })}
+                name={name}
+                nameSize={displaySize(longestWord, 13)}
+                line={t.rich(`lines.${persona.id}`, {
+                  ...values,
+                  data: (chunks) => <Data>{chunks}</Data>,
+                })}
+              />
+            </>
           );
         }}
       </WithCommitSample>

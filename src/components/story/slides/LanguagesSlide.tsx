@@ -41,22 +41,22 @@ export async function languagesSlide(
         </Reveal>
         <ol className="mt-[8cqw] w-full">
           {top.map((language, i) => (
-            <Reveal key={language.name} order={i + 1}>
-              <RankRow
-                rank={i + 1}
-                name={language.name}
-                value={percent(language.share)}
-                detail={
-                  <span
-                    aria-hidden="true"
-                    className="mt-[1.5cqw] block h-[1.4cqw] rounded-full bg-key"
-                    style={{
-                      width: `${Math.max(4, (language.share / best) * 100)}%`,
-                    }}
-                  />
-                }
-              />
-            </Reveal>
+            <RankRow
+              key={language.name}
+              order={i + 1}
+              rank={i + 1}
+              name={language.name}
+              value={percent(language.share)}
+              detail={
+                <span
+                  aria-hidden="true"
+                  className="mt-[1.5cqw] block h-[1.4cqw] rounded-full bg-key"
+                  style={{
+                    width: `${Math.max(4, (language.share / best) * 100)}%`,
+                  }}
+                />
+              }
+            />
           ))}
         </ol>
         {otherShare >= 0.01 ? (

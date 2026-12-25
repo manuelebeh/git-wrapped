@@ -11,6 +11,7 @@ import {
   useEffect,
   useReducer,
   useRef,
+  useState,
 } from "react";
 import { CopilotSky } from "@/components/backdrop/CopilotSky";
 import { Grain } from "@/components/story/Grain";
@@ -81,6 +82,17 @@ export function Story({
   );
   const playing = isPlaying(state);
   const pause = useCallback(() => dispatch({ type: "pause" }), []);
+  const [detail, setDetail] = useState<{
+    slideId: string;
+    text: string;
+  } | null>(null);
+  const announce = useCallback((slideId: string, text: string) => {
+    setDetail((current) =>
+      current && current.slideId === slideId && current.text === text
+        ? current
+        : { slideId, text },
+    );
+  }, []);
   useEffect(() => {
     if (state.finished) onFinished?.();
   }, [state.finished, onFinished]);
@@ -183,7 +195,7 @@ export function Story({
   });
 
   return (
-    <StoryContext.Provider value={{ playing, reduced, pause }}>
+    <StoryContext.Provider value={{ playing, reduced, pause, announce }}>
       <MotionConfig reducedMotion="user">
         <StoryAmbient
           look={look}
@@ -207,6 +219,7 @@ export function Story({
           onContextMenu={(event) => event.preventDefault()}
           onClick={onClick}
         >
+          <h1 className="sr-only">{title}</h1>
           <AnimatePresence initial={false}>
             <motion.div
               key={`${look.sky}-${look.hue}`}
@@ -313,7 +326,7 @@ export function Story({
               </ControlButton>
               <button
                 type="button"
-                className="sr-only focus:not-sr-only"
+                className="story-sr-nav sr-only focus:not-sr-only"
                 onClick={() => dispatch({ type: "previous" })}
                 disabled={state.index === 0}
               >
@@ -321,9 +334,8 @@ export function Story({
               </button>
               <button
                 type="button"
-                className="sr-only focus:not-sr-only"
+                className="story-sr-nav sr-only focus:not-sr-only"
                 onClick={() => dispatch({ type: "next" })}
-                disabled={state.index === slides.length - 1}
               >
                 {t("next")}
               </button>
@@ -346,7 +358,9 @@ export function Story({
           </header>
 
           <p className="sr-only" aria-live="polite">
-            {`${position}. ${slide.label}`}
+            {detail && detail.slideId === slide.id
+              ? `${position}. ${slide.label} ${detail.text}`
+              : `${position}. ${slide.label}`}
           </p>
         </section>
       </MotionConfig>
