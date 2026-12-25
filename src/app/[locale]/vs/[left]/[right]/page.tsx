@@ -7,7 +7,7 @@ import { VS_FORMATS } from "@/components/card/vs-content";
 import { vsCardPath } from "@/components/card/vs-url";
 import { ErrorPage } from "@/components/ErrorPage";
 import { VsShow } from "@/components/vs/VsShow";
-import { Link, redirect } from "@/i18n/navigation";
+import { Link, permanentRedirect } from "@/i18n/navigation";
 import { type Locale, routing } from "@/i18n/routing";
 import { localizedAlternates, localizedPath } from "@/i18n/seo";
 import { fetchWrapped } from "@/lib/github/fetch-wrapped";
@@ -30,16 +30,27 @@ const OG_LOCALES = {
 export async function generateMetadata({
   params,
 }: PageProps<"/[locale]/vs/[left]/[right]">): Promise<Metadata> {
-  const { locale, left, right } = await params;
+  const { locale, left: leftParam, right: rightParam } = await params;
   if (
     !hasLocale(routing.locales, locale) ||
-    !isValidUsername(left) ||
-    !isValidUsername(right)
+    !isValidUsername(leftParam) ||
+    !isValidUsername(rightParam) ||
+    leftParam.toLowerCase() === rightParam.toLowerCase()
   ) {
     return {};
   }
   await connection();
-  const values = { left, right, year: vsYear() };
+  const year = vsYear();
+  const [leftResult, rightResult] = await Promise.all([
+    fetchWrapped(leftParam, year),
+    fetchWrapped(rightParam, year),
+  ]);
+  if (leftResult.status !== "ok" || rightResult.status !== "ok") {
+    return {};
+  }
+  const left = leftResult.data.login;
+  const right = rightResult.data.login;
+  const values = { left, right, year };
   const t = await getTranslations({ locale, namespace: "Vs.metadata" });
   const title = t("title", values);
   const description = t("description", values);
@@ -62,6 +73,9 @@ export async function generateMetadata({
       description,
       url: localizedPath(locale, href),
       locale: OG_LOCALES[locale],
+      alternateLocale: routing.locales
+        .filter((other) => other !== locale)
+        .map((other) => OG_LOCALES[other]),
       images: [image],
     },
     twitter: {
@@ -152,7 +166,7 @@ export default async function VsPage({
   const { login: left } = leftResult.data;
   const { login: right } = rightResult.data;
   if (left !== leftParam || right !== rightParam) {
-    return redirect({ href: `/vs/${left}/${right}`, locale });
+    return permanentRedirect({ href: `/vs/${left}/${right}`, locale });
   }
 
   return (
