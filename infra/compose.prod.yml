@@ -13,6 +13,15 @@ services:
       SITE_URL: https://gitwrapped.link
     networks: [web]
     mem_limit: 512m
+    read_only: true
+    tmpfs:
+      - /tmp:size=64m,noexec,nosuid
+      - /app/.next/cache:size=128m,uid=1000,gid=1000,noexec,nosuid
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    pids_limit: 128
     labels:
       - 'traefik.enable=true'
       - 'traefik.http.routers.git-wrapped.rule=Host(`gitwrapped.link`) || Host(`www.gitwrapped.link`)'

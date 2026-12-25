@@ -10,6 +10,7 @@ export default getRequestConfig(async () => {
 
   return {
     locale: param,
+    timeZone: "UTC",
     messages: (await import(`../messages/${param}.json`)).default,
   };
 });
