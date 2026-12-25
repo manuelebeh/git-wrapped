@@ -48,6 +48,7 @@
       "soundOff": "Couper le son"
     },
     "title": "Wrapped {year} de {username}",
+    "subtitle": "Wrapped {year}",
     "waiting": "Encore un instant…"
   },
   "Errors": {

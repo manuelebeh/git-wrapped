@@ -91,7 +91,7 @@ export default function IntroOverlay({
             {target.login}
           </p>
           <p className="type-display-light text-[clamp(1.25rem,3.4vw,2.75rem)] text-white/55">
-            Wrapped {target.year}
+            {t("subtitle", { year: target.year })}
           </p>
         </motion.div>
       </div>

@@ -2,7 +2,7 @@
 
 import { Environment, Lightformer } from "@react-three/drei";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
-import { useMemo, useRef } from "react";
+import { useEffect, useMemo, useRef } from "react";
 import {
   Color,
   ExtrudeGeometry,
@@ -115,6 +115,15 @@ function Mark({ width, onSettled }: { width: number; onSettled: () => void }) {
       }),
     [],
   );
+
+  useEffect(() => {
+    return () => {
+      for (const part of parts) {
+        part.geometry.dispose();
+        part.material.dispose();
+      }
+    };
+  }, [parts]);
 
   // World units for one logo unit, so the mark at rest is `width` px wide.
   const scale = (width * viewport.width) / size.width / LOGO_UNITS;

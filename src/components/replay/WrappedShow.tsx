@@ -31,7 +31,16 @@ export function WrappedShow({
   // It arrives after the story has started: the recap takes it when it is there.
   const [named, setNamed] = useState(stats.persona);
   useEffect(() => {
-    Promise.resolve(persona).then(setNamed);
+    let cancelled = false;
+    Promise.resolve(persona).then(
+      (resolved) => {
+        if (!cancelled) setNamed(resolved);
+      },
+      () => {},
+    );
+    return () => {
+      cancelled = true;
+    };
   }, [persona]);
 
   return (
