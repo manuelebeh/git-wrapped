@@ -238,6 +238,10 @@
   .story-ambient {
     display: block;
   }
+
+  .story-sr-nav {
+    display: none;
+  }
 }
 
 @media (max-width: 430px) and (max-aspect-ratio: 9 / 16) {

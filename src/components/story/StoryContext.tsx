@@ -9,6 +9,8 @@ export interface StoryPlayback {
   reduced: boolean;
   /** Pauses the story, for a slide the visitor is working with. */
   pause?: () => void;
+  /** Updates the polite live region once streamed slide content resolves. */
+  announce?: (slideId: string, text: string) => void;
 }
 
 export const StoryContext = createContext<StoryPlayback>({

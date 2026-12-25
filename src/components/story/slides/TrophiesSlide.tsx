@@ -33,16 +33,19 @@ export async function trophiesSlide(
         </Reveal>
         <ul className="mt-[8cqw] grid w-full grid-cols-2 gap-[4cqw]">
           {trophies.map((trophy, i) => (
-            <Reveal key={trophy.slug} order={i + 1}>
+            <Reveal
+              as="li"
+              key={trophy.slug}
+              order={i + 1}
+              className="flex flex-col items-center text-center"
+            >
               <SoundCue cue="pop" index={i} delay={((i + 1) * 100) / 1000} />
-              <li className="flex flex-col items-center text-center">
-                <span className="type-display text-[4.4cqw] text-balance">
-                  {trophy.name}
-                </span>
-                <span className="type-text text-caption mt-[1.5cqw] opacity-80">
-                  {detail(trophy.tier ?? "default", trophy.times)}
-                </span>
-              </li>
+              <span className="type-display text-[4.4cqw] text-balance">
+                {trophy.name}
+              </span>
+              <span className="type-text text-caption mt-[1.5cqw] opacity-80">
+                {detail(trophy.tier ?? "default", trophy.times)}
+              </span>
             </Reveal>
           ))}
         </ul>
