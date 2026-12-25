@@ -52,13 +52,13 @@ export async function kindsSlide(
         </Reveal>
         <ol className="mt-[7cqw] w-full">
           {shown.map((kind, i) => (
-            <Reveal key={kind.id} order={i + 1}>
-              <RankRow
-                rank={i + 1}
-                name={kindName[kind.id]}
-                value={t("row", { count: kind.commits })}
-              />
-            </Reveal>
+            <RankRow
+              key={kind.id}
+              order={i + 1}
+              rank={i + 1}
+              name={kindName[kind.id]}
+              value={t("row", { count: kind.commits })}
+            />
           ))}
         </ol>
         <Body delay={1500}>

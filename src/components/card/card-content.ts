@@ -332,18 +332,22 @@ function cardMonths(
 }
 
 /** The whole year cut into weeks, Monday first; null for the cells outside the year. */
-function yearWeeks(
+export function yearWeeks(
   year: number,
   calendar: WrappedStats["rhythm"]["calendar"],
 ): (number | null)[][] {
+  const counts = new Map(calendar.map((day) => [day.date, day.count]));
   const thresholds = levelThresholds(calendar.map((day) => day.count));
   const offset = (new Date(Date.UTC(year, 0, 1)).getUTCDay() + 6) % 7;
   const length = (Date.UTC(year + 1, 0, 1) - Date.UTC(year, 0, 1)) / 86_400_000;
   const days = [
     ...Array<null>(offset).fill(null),
     ...Array.from({ length }, (_, i) => {
-      const day = calendar[i];
-      return day ? levelOf(day.count, thresholds) : -1;
+      const date = new Date(Date.UTC(year, 0, 1 + i))
+        .toISOString()
+        .slice(0, 10);
+      const count = counts.get(date);
+      return count === undefined ? -1 : levelOf(count, thresholds);
     }),
   ];
   return Array.from({ length: Math.ceil(days.length / 7) }, (_, week) =>

@@ -238,6 +238,78 @@ describe("githubGraphQL", () => {
     respond({ data: null });
     await expect(request()).rejects.toThrow(GitHubApiError);
   });
+
+  it("returns partial data for NOT_FOUND or FORBIDDEN errors when allowPartial is true", async () => {
+    respond({
+      data: { r0: { ok: true }, r1: null, r2: null, rateLimit: { cost: 1 } },
+      errors: [
+        { type: "NOT_FOUND", path: ["r1"], message: "Could not resolve r1" },
+        { type: "FORBIDDEN", path: ["r2"], message: "Forbidden secret-body" },
+      ],
+    });
+
+    await expect(
+      githubGraphQL<{
+        r0: { ok: boolean };
+        r1: null;
+        r2: null;
+        rateLimit: { cost: number };
+      }>({
+        name: "repository-commits",
+        query: "query { r0 { ok } }",
+        allowPartial: true,
+      }),
+    ).resolves.toEqual({
+      r0: { ok: true },
+      r1: null,
+      r2: null,
+      rateLimit: { cost: 1 },
+    });
+  });
+
+  it("still throws for rate limits, other errors, or null data when allowPartial is true", async () => {
+    respond(
+      {
+        data: { r0: { ok: true } },
+        errors: [{ type: "RATE_LIMITED", message: "API rate limit exceeded" }],
+      },
+      { headers: { "x-ratelimit-remaining": "0" } },
+    );
+    await expect(
+      githubGraphQL({
+        name: "repository-commits",
+        query: "query { r0 { ok } }",
+        allowPartial: true,
+      }),
+    ).rejects.toThrow(GitHubRateLimitError);
+
+    respond({
+      data: { r0: { ok: true } },
+      errors: [
+        { type: "NOT_FOUND", path: ["r1"] },
+        { type: "INTERNAL", message: "secret-body" },
+      ],
+    });
+    await expect(
+      githubGraphQL({
+        name: "repository-commits",
+        query: "query { r0 { ok } }",
+        allowPartial: true,
+      }),
+    ).rejects.toThrow(GitHubApiError);
+
+    respond({
+      data: null,
+      errors: [{ type: "NOT_FOUND", path: ["r0"] }],
+    });
+    await expect(
+      githubGraphQL({
+        name: "repository-commits",
+        query: "query { r0 { ok } }",
+        allowPartial: true,
+      }),
+    ).rejects.toThrow(GitHubNotFoundError);
+  });
 });
 
 describe("githubREST", () => {

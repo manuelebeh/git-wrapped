@@ -18,7 +18,7 @@ import { IntroGate } from "@/components/intro/IntroProvider";
 import { RetryButton } from "@/components/RetryButton";
 import { WrappedShow } from "@/components/replay/WrappedShow";
 import { buildSlides } from "@/components/story/slides";
-import { Link, redirect } from "@/i18n/navigation";
+import { Link, permanentRedirect, redirect } from "@/i18n/navigation";
 import { pickMessages } from "@/i18n/pick-messages";
 import { type Locale, routing } from "@/i18n/routing";
 import { localizedAlternates, localizedPath } from "@/i18n/seo";
@@ -123,7 +123,10 @@ export default async function WrappedPage({
   const now = new Date();
   const quick = checkYear(yearParam, now);
   if ("redirectTo" in quick) {
-    return redirect({ href: `/${username}/${quick.redirectTo}`, locale });
+    return (quick.permanent ? permanentRedirect : redirect)({
+      href: `/${username}/${quick.redirectTo}`,
+      locale,
+    });
   }
   const year = quick.year;
 
@@ -166,7 +169,17 @@ export default async function WrappedPage({
     now,
   });
   if ("redirectTo" in resolved) {
-    return redirect({ href: `/${username}/${resolved.redirectTo}`, locale });
+    return (resolved.permanent ? permanentRedirect : redirect)({
+      href: `/${result.data.login}/${resolved.redirectTo}`,
+      locale,
+    });
+  }
+  // One URL per Wrapped, in GitHub's own spelling of the login (/OCTOCAT/2025 → /octocat/2025).
+  if (result.data.login !== username) {
+    return permanentRedirect({
+      href: `/${result.data.login}/${year}`,
+      locale,
+    });
   }
   const stats = computeStats(result.data, null);
   // Not awaited: the story starts at once.

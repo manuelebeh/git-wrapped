@@ -1,11 +1,15 @@
 "use client";
 
 import { useFormatter, useLocale, useTranslations } from "next-intl";
-import { useState } from "react";
 import { CopilotSky } from "@/components/backdrop/CopilotSky";
 import { CardCarousel, useCardChoice } from "@/components/card/CardCarousel";
 import { cardContent, cardPreviews } from "@/components/card/card-content";
 import { HuePicker } from "@/components/card/HuePicker";
+import {
+  useCanShare,
+  useCopied,
+  useShareFile,
+} from "@/components/card/use-share";
 import { usePrefersReducedMotion } from "@/components/story/use-prefers-reduced-motion";
 import { Link } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
@@ -73,13 +77,17 @@ export function Replay({
 
 function ShareRow({ stats }: { stats: WrappedStats }) {
   const t = useTranslations("Slides.summary");
+  const story = useTranslations("Story");
   const locale = useLocale();
-  const [copied, setCopied] = useState(false);
+  const canShare = useCanShare();
+  const [copied, setCopied] = useCopied();
   const { username: login, year } = stats;
   const cards = cardPreviews(
     cardContent(stats, useTranslations(), useFormatter()),
   );
   const choice = useCardChoice(cards, login, year);
+  const file = useShareFile(canShare, choice.image, choice.fileName);
+  const shareTitle = story("title", { username: login, year });
   const href = () =>
     new URL(
       localizedPath(locale as Locale, `/${login}/${year}`),
@@ -97,27 +105,25 @@ function ShareRow({ stats }: { stats: WrappedStats }) {
       <CardCarousel cards={cards} choice={choice} width="15rem" spread />
       <HuePicker value={choice.hue} onChange={choice.pick} />
       <div className="flex flex-wrap justify-center gap-3">
-        <button
-          type="button"
-          className={button}
-          onClick={async () => {
-            try {
-              if (navigator.share) {
+        {canShare ? (
+          <button
+            type="button"
+            className={button}
+            onClick={async () => {
+              try {
                 await navigator.share({
-                  title: `Wrapped ${year}`,
+                  title: shareTitle,
                   url: href(),
+                  ...(file ? { files: [file] } : {}),
                 });
-              } else {
-                await navigator.clipboard.writeText(href());
-                setCopied(true);
+              } catch {
+                // Closed by the user, or refused: nothing to do.
               }
-            } catch {
-              setCopied(false);
-            }
-          }}
-        >
-          {t("share")}
-        </button>
+            }}
+          >
+            {t("share")}
+          </button>
+        ) : null}
         <button
           type="button"
           className={button}
@@ -136,6 +142,9 @@ function ShareRow({ stats }: { stats: WrappedStats }) {
           {t("download")}
         </a>
       </div>
+      <p className="sr-only" aria-live="polite">
+        {copied ? t("copied") : ""}
+      </p>
     </section>
   );
 }

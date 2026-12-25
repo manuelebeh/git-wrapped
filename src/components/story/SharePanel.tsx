@@ -1,13 +1,17 @@
 "use client";
 
 import { useLocale, useTranslations } from "next-intl";
-import { useEffect, useState, useSyncExternalStore } from "react";
 import {
   CardCarousel,
   type CardPreview,
   useCardChoice,
 } from "@/components/card/CardCarousel";
 import { HuePicker } from "@/components/card/HuePicker";
+import {
+  useCanShare,
+  useCopied,
+  useShareFile,
+} from "@/components/card/use-share";
 import type { Locale } from "@/i18n/routing";
 import { localizedPath } from "@/i18n/seo";
 import type { Key } from "@/lib/design/chapters";
@@ -17,17 +21,6 @@ import { useStoryPlayback } from "./StoryContext";
 
 // The summary slide's cards and share buttons (US-13, docs/design.md §4; the card
 // itself: §13). Provisional look for JP.
-
-const noSubscribe = () => () => {};
-
-/** The browser has a share sheet. Read after hydration: the server never has one. */
-function useCanShare() {
-  return useSyncExternalStore(
-    noSubscribe,
-    () => typeof navigator.share === "function",
-    () => false,
-  );
-}
 
 export function SharePanel({
   colour,
@@ -47,36 +40,12 @@ export function SharePanel({
   const t = useTranslations("Slides.summary");
   const locale = useLocale();
   const canShare = useCanShare();
-  const [copied, setCopied] = useState(false);
+  const [copied, setCopied] = useCopied();
   const choice = useCardChoice(cards, login, year);
   const { pause } = useStoryPlayback();
   const { image: imageUrl, fileName } = choice;
   // Fetched ahead: Safari opens the share sheet only right after the tap, not after a fetch.
-  const [file, setFile] = useState<File | null>(null);
-
-  useEffect(() => {
-    if (!canShare) return;
-    let cancelled = false;
-    // Never the previous card's picture in the share sheet.
-    setFile(null);
-    fetch(imageUrl)
-      .then((response) => (response.ok ? response.blob() : null))
-      .then((blob) => {
-        if (!blob || cancelled) return;
-        const image = new File([blob], fileName, { type: blob.type });
-        if (navigator.canShare?.({ files: [image] })) setFile(image);
-      })
-      .catch(() => {});
-    return () => {
-      cancelled = true;
-    };
-  }, [canShare, imageUrl, fileName]);
-
-  useEffect(() => {
-    if (!copied) return;
-    const timer = setTimeout(() => setCopied(false), 2500);
-    return () => clearTimeout(timer);
-  }, [copied]);
+  const file = useShareFile(canShare, imageUrl, fileName);
 
   const link = () =>
     new URL(
