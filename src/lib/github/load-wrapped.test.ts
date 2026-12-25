@@ -325,6 +325,69 @@ describe("loadWrapped", () => {
     expect(result.status === "ok" && result.partial).toBeUndefined();
   });
 
+  it("skips public push events for periods outside the 90-day window", async () => {
+    graphQL.mockResolvedValueOnce(wrappedResponse());
+    const result = await loadWrapped("octocat", 2025, NOW);
+    expect(result.status === "ok" && result.data.pushes).toEqual({
+      count: 0,
+      complete: false,
+    });
+    expect(
+      rest.mock.calls.some(([request]) => request.name === "public-events"),
+    ).toBe(false);
+  });
+
+  it("stops paging public push events once a batch reaches period.from", async () => {
+    graphQL.mockResolvedValueOnce(wrappedResponse());
+    const fullPage = Array.from({ length: 100 }, (_, i) => ({
+      type: "PushEvent",
+      created_at: i === 99 ? "2025-12-31T23:00:00Z" : "2026-11-01T12:00:00Z",
+    }));
+    rest.mockResolvedValueOnce(fullPage);
+
+    const result = await loadWrapped("octocat", 2026, NOW);
+    const eventCalls = rest.mock.calls.filter(
+      ([request]) => request.name === "public-events",
+    );
+    expect(eventCalls).toHaveLength(1);
+    expect(result.status === "ok" && result.data.pushes).toEqual({
+      count: 99,
+      complete: true,
+    });
+  });
+
+  it("settles parallel push and trophy promises before rethrowing a non-GitHub error from loadStars", async () => {
+    graphQL.mockResolvedValueOnce(
+      wrappedResponse([
+        {
+          nameWithOwner: "octocat/hello",
+          stargazerCount: 10,
+          createdAt: "2020-01-01T00:00:00Z",
+        },
+      ]),
+    );
+    let pushesSettled = false;
+    let trophiesSettled = false;
+    rest.mockImplementation(async ({ name }) => {
+      if (name === "star-history") throw new TypeError("star bug");
+      await new Promise((resolve) => setTimeout(resolve, 10));
+      pushesSettled = true;
+      return [];
+    });
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async () => {
+        await new Promise((resolve) => setTimeout(resolve, 10));
+        trophiesSettled = true;
+        return new Response("<html></html>", { status: 200 });
+      }),
+    );
+
+    await expect(loadWrapped("octocat", 2026, NOW)).rejects.toThrow("star bug");
+    expect(pushesSettled).toBe(true);
+    expect(trophiesSettled).toBe(true);
+  });
+
   it.each([
     ["Organization", "organization"],
     ["Bot", "not-found"],
