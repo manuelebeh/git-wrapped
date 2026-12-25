@@ -35,4 +35,36 @@ describe("computePortrait", () => {
     expect(portrait.firstRepository).toBeNull();
     expect(portrait.trophies).toEqual([]);
   });
+
+  it("ignores Sunday-aligned calendar days outside the Wrapped period", () => {
+    const base = loadFixture("active-year").data;
+    const raw = {
+      ...base,
+      period: {
+        from: "2025-01-01T00:00:00Z",
+        to: "2025-12-31T23:59:59Z",
+      },
+      contributions: {
+        ...base.contributions,
+        contributionCalendar: {
+          totalContributions: 2,
+          weeks: [
+            {
+              contributionDays: [
+                { date: "2024-12-29", contributionCount: 50, weekday: 0 },
+                { date: "2024-12-30", contributionCount: 50, weekday: 1 },
+                { date: "2024-12-31", contributionCount: 50, weekday: 2 },
+                { date: "2025-01-01", contributionCount: 2, weekday: 3 },
+                { date: "2026-01-01", contributionCount: 50, weekday: 4 },
+                { date: "2026-01-02", contributionCount: 50, weekday: 5 },
+              ],
+            },
+          ],
+        },
+      },
+    };
+    const portrait = computePortrait(raw);
+    expect(portrait.estimatedHours).toBe(Math.round((2 * 22) / 60));
+    expect(portrait.timeTone).toBe("quiet");
+  });
 });
