@@ -32,7 +32,9 @@ export function Replay({
 
   return (
     <main className="relative isolate min-h-dvh px-5 py-10 text-white sm:px-8">
-      <div className="fixed inset-0 -z-10">
+      {/* A height that does not follow the address bar (lvh, not inset-0): resized while it
+          slid away, Android Chrome painted the aurora's lines as solid blocks of colour. */}
+      <div className="fixed inset-x-0 top-0 -z-10 h-lvh">
         <CopilotSky paused={reduced} />
       </div>
       <div className="mx-auto flex w-full max-w-6xl flex-col gap-8">
