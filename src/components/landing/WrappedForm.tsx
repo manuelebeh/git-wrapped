@@ -4,23 +4,33 @@ import { useTranslations } from "next-intl";
 import { type FormEvent, useEffect, useId, useRef, useState } from "react";
 import { useIntro } from "@/components/intro/IntroProvider";
 import { isValidUsername, normalizeUsername } from "@/lib/username";
-import { yearsBetween } from "@/lib/year";
+import { selectedYear, yearsBetween } from "@/lib/year";
 
 /** Wait after the last keystroke before asking which years the account has. */
 const LOOKUP_DELAY_MS = 400;
 
-// The landing form (US-01): a GitHub login and a year, current year first. The list holds only
-// the current year until a valid login is typed: then the years since that account was created
-// are fetched (a light query, cached) and fill the list. The Wrapped route checks the rest
+// The landing form (US-01): a GitHub login and a year, current year first. `defaultYear` is
+// selected: the current year, or in January the one that just ended (vsYear). The list holds
+// only these until a valid login is typed: then the years since that account was created are
+// fetched (a light query, cached) and fill the list. The Wrapped route checks the rest
 // (unknown user, year before the account). Provisional look (#62).
-export function WrappedForm({ years }: { years: number[] }) {
+export function WrappedForm({
+  years,
+  defaultYear,
+}: {
+  years: number[];
+  defaultYear: number;
+}) {
   const t = useTranslations("Home");
   const intro = useIntro();
   const id = useId();
   const [invalid, setInvalid] = useState(false);
   const current = years[0];
-  const [available, setAvailable] = useState<number[]>([current]);
-  const [year, setYear] = useState(String(current));
+  const [available, setAvailable] = useState(() =>
+    yearsBetween(defaultYear, current),
+  );
+  const [picked, setPicked] = useState<number | null>(null);
+  const year = selectedYear(available, picked, defaultYear);
   const [login, setLogin] = useState("");
   // First year already asked for, by login: typing the same name again costs nothing.
   const known = useRef(new Map<string, number>());
@@ -28,7 +38,7 @@ export function WrappedForm({ years }: { years: number[] }) {
   useEffect(() => {
     const name = normalizeUsername(login);
     if (!isValidUsername(name)) {
-      setAvailable([current]);
+      setAvailable(yearsBetween(defaultYear, current));
       return;
     }
     const cached = known.current.get(name.toLowerCase());
@@ -36,13 +46,18 @@ export function WrappedForm({ years }: { years: number[] }) {
       setAvailable(yearsBetween(cached, current));
       return;
     }
+    // The last account may be too recent for the default year: do not keep its list meanwhile.
+    setAvailable((list) =>
+      list.includes(defaultYear) ? list : yearsBetween(defaultYear, current),
+    );
     const controller = new AbortController();
     const timer = window.setTimeout(async () => {
       try {
         const response = await fetch(`/api/account/${name}`, {
           signal: controller.signal,
         });
-        if (!response.ok) return setAvailable([current]);
+        if (!response.ok)
+          return setAvailable(yearsBetween(defaultYear, current));
         const { firstYear } = (await response.json()) as { firstYear: number };
         known.current.set(name.toLowerCase(), firstYear);
         setAvailable(yearsBetween(firstYear, current));
@@ -54,12 +69,7 @@ export function WrappedForm({ years }: { years: number[] }) {
       window.clearTimeout(timer);
       controller.abort();
     };
-  }, [login, current]);
-
-  // A year the new list no longer has falls back to the current one.
-  useEffect(() => {
-    if (!available.includes(Number(year))) setYear(String(current));
-  }, [available, year, current]);
+  }, [login, current, defaultYear]);
 
   function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -114,7 +124,7 @@ export function WrappedForm({ years }: { years: number[] }) {
             id={`${id}-year`}
             name="year"
             value={year}
-            onChange={(event) => setYear(event.target.value)}
+            onChange={(event) => setPicked(Number(event.target.value))}
             className="type-text w-full cursor-pointer appearance-none bg-transparent py-3 pr-10 pl-5 text-lg text-white outline-none sm:w-auto"
           >
             {available.map((option) => (
