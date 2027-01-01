@@ -35,8 +35,8 @@ async function formYears(): Promise<number[]> {
   return years;
 }
 
-/** The year of the head to head strip (vsYear), cached like the form's years. */
-async function headToHeadYear(): Promise<number> {
+/** The year the landing talks about: title bar, form default, head to head (vsYear). Cached too. */
+async function defaultYear(): Promise<number> {
   "use cache";
   cacheLife("hours");
   return vsYear();
@@ -97,10 +97,10 @@ const WRAP = "mx-auto w-full max-w-[100rem] px-6 lg:px-12 2xl:px-16";
 // Landing: username and year, and how to include private contributions (US-01, US-02).
 // One screen: centered pitch and form framed by the 3D solids, then a quiet footer.
 export default async function HomePage() {
-  const [t, years, duelYear, messages] = await Promise.all([
+  const [t, years, recentYear, messages] = await Promise.all([
     getTranslations("Home"),
     formYears(),
-    headToHeadYear(),
+    defaultYear(),
     getMessages(),
   ]);
   const clientMessages = pickMessages(messages, [
@@ -123,7 +123,7 @@ export default async function HomePage() {
               <Logo className="block w-full" />
             </span>
             <p data-after-logo="" className="type-display text-base text-white">
-              {t("eyebrow", { year: years[0] })}
+              {t("eyebrow", { year: recentYear })}
             </p>
           </div>
           <div data-after-logo="">
@@ -152,7 +152,7 @@ export default async function HomePage() {
               </p>
             </Enter>
             <Enter order={2} className="w-full max-w-3xl">
-              <WrappedForm years={years} />
+              <WrappedForm years={years} defaultYear={recentYear} />
             </Enter>
             <Enter order={3}>
               <ul className="type-text flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm text-white/70">
@@ -182,7 +182,7 @@ export default async function HomePage() {
         </main>
 
         <div data-after-logo="" className={WRAP}>
-          <HeadToHead year={duelYear} />
+          <HeadToHead year={recentYear} />
         </div>
 
         <footer data-after-logo="" className={WRAP}>

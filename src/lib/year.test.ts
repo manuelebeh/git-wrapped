@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   checkYear,
   resolveYear,
+  selectedYear,
   vsYear,
   yearsBetween,
   yearsFrom,
@@ -116,5 +117,23 @@ describe("vsYear", () => {
   it("is the year that just ended during January", () => {
     expect(vsYear(new Date("2027-01-01T00:00:00Z"))).toBe(2026);
     expect(vsYear(new Date("2027-01-31T23:59:59Z"))).toBe(2026);
+  });
+});
+
+describe("selectedYear", () => {
+  it("is the default year until the visitor picks one", () => {
+    expect(selectedYear([2027, 2026, 2025], null, 2026)).toBe(2026);
+    expect(selectedYear([2026, 2025], null, 2026)).toBe(2026);
+  });
+  it("is the picked year when the list has it", () => {
+    expect(selectedYear([2027, 2026, 2025], 2027, 2026)).toBe(2027);
+    expect(selectedYear([2027, 2026, 2025], 2025, 2026)).toBe(2025);
+  });
+  it("goes back to the default when the list lacks the picked year", () => {
+    expect(selectedYear([2027, 2026], 2020, 2026)).toBe(2026);
+  });
+  it("is the newest year for an account created after the default year", () => {
+    expect(selectedYear([2027], null, 2026)).toBe(2027);
+    expect(selectedYear([2027], 2025, 2026)).toBe(2027);
   });
 });

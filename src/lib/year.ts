@@ -9,8 +9,9 @@ export function currentYear(now: Date = new Date()): number {
 }
 
 /**
- * The year a head to head compares: the current one, except in January, when it has barely
- * started and almost every duel would end 0–0. Then it is the year that just ended.
+ * The year a head to head compares, and the one the landing form selects by default: the
+ * current one, except in January, when it has barely started: almost every duel would end 0–0
+ * and every Wrapped would be empty. Then it is the year that just ended.
  */
 export function vsYear(now: Date = new Date()): number {
   const year = currentYear(now);
@@ -65,4 +66,18 @@ export function yearsBetween(first: number, current: number): number[] {
 /** The years a Wrapped can exist for, newest first: from `first` to the current year. */
 export function yearsFrom(first: number, now: Date = new Date()): number[] {
   return yearsBetween(first, currentYear(now));
+}
+
+/**
+ * The year the landing form shows as selected: the one the visitor picked, else the default.
+ * A year missing from `available` (newest first, never empty) is skipped; an account created
+ * after the default year gets its newest one.
+ */
+export function selectedYear(
+  available: number[],
+  picked: number | null,
+  defaultYear: number,
+): number {
+  if (picked !== null && available.includes(picked)) return picked;
+  return available.includes(defaultYear) ? defaultYear : available[0];
 }
